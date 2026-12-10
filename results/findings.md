@@ -19,7 +19,7 @@ Status `candidate` means the finding is pending owner sign-off. A `proved` or `m
 | `refs-resolve`: Every extracted internal reference cites an existing article | proved | ZDR-1, all articles (229 extracted references) | candidate |
 | `art9-ref-222`: Art. 9(3) still lists Art. 222, which is marked repealed | reading | ZDR-1 Art. 9(3) | candidate |
 | `napaka-operative-text`: Operative text of the act is carried in PIS elements typed `napaka` | mechanical | ZDR-1 Arts. 94(2), 94(3), 94(3), 98, 112(1), 157, 165, 191(1), 196 | candidate |
-| `art94-curve`: Art. 94(3) minimum notice curve, as encoded | reading | ZDR-1 Art. 94(3) | candidate |
+| `art94-curve`: Art. 94(3) minimum notice curve, as encoded | reading | ZDR-1 Art. 94(3) | agreed |
 | `counts`: Size and reference counts of ZDR-1 (NPB 14) | mechanical | ZDR-1, whole act | candidate |
 
 ## `refs-resolve`: Every extracted internal reference cites an existing article
@@ -98,7 +98,7 @@ Source: PIS NPB 14 (347057165) sha256 8458c5802e61033d376c4230991434e4e3eb3e2a8c
 
 - Basis: reading (the shape of `minNotice` as encoded is proved in Lean; that the encoding matches the law is a reading)
 - Citation: ZDR-1 Art. 94(3)
-- Status: candidate
+- Status: agreed
 
 Described from the definition of `minNotice` (`SlLaw/Rules/ZDR1/Art94.lean`) for regular termination by the employer for a business reason or incapacity. Length of service with the employer (including legal predecessors, Art. 94(5)) is given in completed years, with a flag `over` that is true when service exceeds those completed years by any amount, even a day:
 
@@ -114,7 +114,7 @@ Caveats:
 - An earlier encoding counted completed months and gave 60 days for 25 years and some days (300 completed months). An independent second reading disagreed, reading "Nad 25 let" as strictly more than 25 years, and the encoding was changed to completed years with `over` (earlier readings: id `art94-encoding-v1`).
 - The "+2 days per completed year beyond the second" reading should be confirmed by a lawyer. A literal alternative reading counts every completed year of service.
 
-Readings on record (`data/reading/`, id `art94-encoding-v2`): reading-1.
+Readings on record (`data/reading/`, id `art94-encoding-v2`): reading-1, reading-2 (agree).
 
 Quote:
 
