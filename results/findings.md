@@ -12,13 +12,13 @@ Basis of each finding:
 - `mechanical`: computed by the Python tooling (parser, regular expressions); tested and spot-checked, not proved.
 - `reading`: an interpretation of the text. A finding that combines a proved fact with a reading is labelled `reading`.
 
-Status `candidate` means the finding is pending owner sign-off. A `proved` or `mechanical` finding becomes final on owner sign-off; a `reading` finding also needs two independent readings recorded in `data/reading/` that agree. Status `agreed` means two such readings agree. No finding has been reviewed by a lawyer.
+Every finding, including `agreed` ones, is pending owner sign-off and a check against the Uradni list RS before publication. Status `agreed` means two independent automated readings of the text, recorded in `data/reading/`, reached the same result; `candidate` means no such agreement is recorded. Neither reading is a legal review, and no finding has been reviewed by a lawyer.
 
 | Finding | Basis | Citation | Status |
 |---|---|---|---|
 | `refs-resolve`: Every extracted internal reference cites an existing article | proved | ZDR-1, all articles (229 extracted references) | candidate |
 | `art9-ref-222`: Art. 9(3) still lists Art. 222, which is marked repealed | reading | ZDR-1 Art. 9(3) | agreed |
-| `napaka-operative-text`: Operative text of the act is carried in PIS elements typed `napaka` | mechanical | ZDR-1 Arts. 94(2), 94(3), 94(3), 98, 112(1), 157, 165, 191(1), 196 | candidate |
+| `napaka-operative-text`: Operative text of the act is carried in PIS elements typed `napaka` | mechanical | ZDR-1 Arts. 94(2), 94(3), 98, 112(1), 157, 165, 191(1), 196 | candidate |
 | `pis-npb-222-lag`: PIS consolidated texts NPB 2–12 keep the original Art. 222 in the body after noting its repeal | mechanical | PIS ZDR-1 NPB 2–12, Art. 222 | candidate |
 | `art94-curve`: Art. 94(3) minimum notice curve, as encoded | reading | ZDR-1 Art. 94(3) | agreed |
 | `counts`: Size and reference counts of ZDR-1 (NPB 14) | mechanical | ZDR-1, whole act | candidate |
@@ -57,7 +57,7 @@ Art. 9(3) names the articles in whose cases a collective agreement may also prov
 
 History, from the 15 pinned PIS consolidated texts (Osnovni to NPB 14; `tools/sltools/history.py`, table under `pis-npb-222-lag`):
 
-- In the original text, Art. 222 (dodatek za delovno dobo) let workers keep a seniority allowance of at least 0.5 per cent of base pay per completed year of service, "razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače"; which would explain its place in the Art. 9(3) list.
+- In the original text, Art. 222 (dodatek za delovno dobo) let workers who had the allowance when ZDR-1 took effect ("ob uveljavitvi tega zakona") keep a seniority allowance of at least 0.5 per cent of base pay per completed year of service, "razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače"; which would explain its place in the Art. 9(3) list.
 - PZ-F (Uradni list RS, št. 33/16) changed Art. 222 to "(prenehal veljati)".
 - ZDR-1A (Uradni list RS, št. 52/16) Art. 2 restates a seniority-allowance rule for workers who kept the allowance up to PZ-F, with the same collective-agreement exception wording ("razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače"), outside the text of ZDR-1.
 - The text of Art. 9(3) is identical in all 15 pinned texts, so it still lists Art. 222 through NPB 14.
@@ -68,7 +68,7 @@ For a lawyer to confirm:
 
 - PZ-F and ZDR-1A wording against the Uradni list RS (the ZDR-1A text here comes only from the PIS NPB 12 notes).
 - Whether any Constitutional Court decision or official consolidated text treats the reference.
-- Whether the stale reference could be read as allowing a wider collective-agreement exception than ZDR-1A Art. 2 (on a literal reading it cannot).
+- Whether the reference could be read as allowing a wider collective-agreement exception than ZDR-1A Art. 2.
 
 Extracted reference: `33., 54., 59., 94., 120., 132., 144., 158., 172. in 222. člena tega zakona`.
 
@@ -83,7 +83,7 @@ Source: PIS NPB 14 (347057165) sha256 8458c5802e61033d376c4230991434e4e3eb3e2a8c
 ## `napaka-operative-text`: Operative text of the act is carried in PIS elements typed `napaka`
 
 - Basis: mechanical (counted by the Python parser from the PIS JSON)
-- Citation: ZDR-1 Arts. 94(2), 94(3), 94(3), 98, 112(1), 157, 165, 191(1), 196
+- Citation: ZDR-1 Arts. 94(2), 94(3), 98, 112(1), 157, 165, 191(1), 196
 - Status: candidate
 
 In the PIS JSON of NPB 14, 12 elements have the type `napaka` (literally "error"). 3 are empty; the other 9 carry operative text of the act. A consumer of the JSON that drops `napaka` elements loses these sentences, for example the 60-day cap on a longer agreed notice period in Art. 94(2) (quoted below). 6 of them (Arts. 98, 112, 157, 165, 191, 196) begin in lower case and appear to continue a sentence started before a list of indents.
@@ -116,29 +116,29 @@ Source: PIS NPB 14 (347057165) sha256 8458c5802e61033d376c4230991434e4e3eb3e2a8c
 - Citation: PIS ZDR-1 NPB 2–12, Art. 222
 - Status: candidate
 
-In PIS consolidated texts NPB 2 to NPB 12, the body of the act still shows Art. 222 with its original title "(dodatek za delovno dobo)" and text, while the notes at the end of the same text record that PZ-F (Uradni list RS, št. 33/16) changed it to "(prenehal veljati)" (quoted below, from NPB 12). NPB 13 is the first text whose body shows Art. 222 as "(prenehal veljati)". Art. 223, repealed by the same PZ-F provision, shows the same pattern: in NPB 2–12 its body still shows "(ekonomsko odvisne osebe)" while the notes record "(prenehal veljati)", and NPB 13 shows it as "(prenehal veljati)" in the body.
+In PIS consolidated texts NPB 2 to NPB 12, the body of the act still shows Art. 222 with its original title "(dodatek za delovno dobo)" and text, while the notes at the end of the same text record that PZ-F (Uradni list RS, št. 33/16) changed it to "(prenehal veljati)" (quoted below, from NPB 12). NPB 13 is the first text whose body shows Art. 222 as "(prenehal veljati)". Art. 223, also repealed by PZ-F, shows the same pattern: in NPB 2–12 its body still shows "(ekonomsko odvisne osebe)" while the notes record "(prenehal veljati)", and NPB 13 is the first text whose body shows it as "(prenehal veljati)".
 
 This is a finding about the PIS consolidated texts, not about the law. Only the Uradni list RS is authoritative.
 
-Columns: `art222_in_body`, Art. 222 header is followed by "(dodatek za delovno dobo)" and does not say "prenehal veljati"; `pzf_note_on_222`, some element contains "PZ-F" and "spreminja 222"; `art9_lists_222`, Art. 9(3) cites "222. člena tega zakona"; `art181_struck`, Art. 181 header is followed by "(črtan)".
+Columns: `art222_in_body`, Art. 222 header is followed by "(dodatek za delovno dobo)" and does not say "prenehal veljati"; `art222_text_original`, the Art. 222 body after its title equals the Osnovni text; `pzf_note_on_222`, some element contains "PZ-F" and "spreminja 222"; `art223_in_body`, Art. 223 header is followed by "(ekonomsko odvisne osebe)" and does not say "prenehal veljati"; `pzf_note_on_223`, that PZ-F note continues with "spreminja 223"; `art9_lists_222`, Art. 9(3) cites "222. člena tega zakona"; `art181_struck`, Art. 181 header is followed by "(črtan)".
 
-| Version | art222_in_body | pzf_note_on_222 | art9_lists_222 | art181_struck |
-|---|---|---|---|---|
-| Osnovni | yes | no | yes | no |
-| NPB 1 | yes | no | yes | no |
-| NPB 2 | yes | yes | yes | no |
-| NPB 3 | yes | yes | yes | no |
-| NPB 4 | yes | yes | yes | no |
-| NPB 5 | yes | yes | yes | no |
-| NPB 6 | yes | yes | yes | no |
-| NPB 7 | yes | yes | yes | no |
-| NPB 8 | yes | yes | yes | no |
-| NPB 9 | yes | yes | yes | no |
-| NPB 10 | yes | yes | yes | no |
-| NPB 11 | yes | yes | yes | no |
-| NPB 12 | yes | yes | yes | yes |
-| NPB 13 | no | no | yes | yes |
-| NPB 14 | no | no | yes | yes |
+| Version | art222_in_body | art222_text_original | pzf_note_on_222 | art223_in_body | pzf_note_on_223 | art9_lists_222 | art181_struck |
+|---|---|---|---|---|---|---|---|
+| Osnovni | yes | yes | no | yes | no | yes | no |
+| NPB 1 | yes | yes | no | yes | no | yes | no |
+| NPB 2 | yes | yes | yes | yes | yes | yes | no |
+| NPB 3 | yes | yes | yes | yes | yes | yes | no |
+| NPB 4 | yes | yes | yes | yes | yes | yes | no |
+| NPB 5 | yes | yes | yes | yes | yes | yes | no |
+| NPB 6 | yes | yes | yes | yes | yes | yes | no |
+| NPB 7 | yes | yes | yes | yes | yes | yes | no |
+| NPB 8 | yes | yes | yes | yes | yes | yes | no |
+| NPB 9 | yes | yes | yes | yes | yes | yes | no |
+| NPB 10 | yes | yes | yes | yes | yes | yes | no |
+| NPB 11 | yes | yes | yes | yes | yes | yes | no |
+| NPB 12 | yes | yes | yes | yes | yes | yes | yes |
+| NPB 13 | no | no | no | no | no | yes | yes |
+| NPB 14 | no | no | no | no | no | yes | yes |
 
 Readings on record (`data/reading/`, id `pis-npb-222-lag`): reading-1.
 
@@ -161,12 +161,14 @@ Described from the definition of `minNotice` (`SlLaw/Rules/ZDR1/Art94.lean`) for
 - over two years: 30 days plus 2 days per completed year beyond the second, capped at 60 days; the cap is reached from 17 completed years;
 - over 25 years (25 years and any day more): 80 days, or the period set by a collective agreement at the level of the sector, but not less than 60 days.
 
-Proved: the Lean kernel checks the values of `minNotice` at 0, 1, 2, 3, 16, 17, 24, 25 and 26 completed years, on both sides of the two-year and 25-year boundaries (with and without a sectoral period), and that without a sectoral period the result never exceeds 80 days for any number of completed years below 50, with either value of `over` (`employer_le_80`). This shows only that the encoding has this shape. That the encoding matches the law is a reading.
+Proved: the Lean kernel checks the values of `minNotice` at 0, 1, 2, 3, 16, 17, 24, 25 and 26 completed years, on both sides of the two-year boundary and of the 25-year boundary (with and without a sectoral period), and that without a sectoral period the result never exceeds 80 days for any number of completed years below 50, with either value of `over` (`employer_le_80`). This shows only that the encoding has this shape. That the encoding matches the law is a reading.
 
 Caveats:
 
 - An earlier encoding counted completed months and gave 60 days for 25 years and some days (300 completed months). An independent second reading disagreed, reading "Nad 25 let" as strictly more than 25 years, and the encoding was changed to completed years with `over` (earlier readings: id `art94-encoding-v1`).
 - The "+2 days per completed year beyond the second" reading should be confirmed by a lawyer. A literal alternative reading counts every completed year of service.
+- Exactly one year of service gives 30 days ('od enega leta' read as inclusive, 'do enega leta' as exclusive); to be confirmed by a lawyer.
+- A sectoral period (kolektivna pogodba na ravni dejavnosti) applies only over 25 years, with a floor of 60 days and no ceiling, as read.
 
 Readings on record (`data/reading/`, id `art94-encoding-v2`): reading-1, reading-2 (agree).
 
@@ -199,3 +201,9 @@ Quote:
 > 181. člen (črtan)
 
 Source: PIS NPB 14 (347057165) sha256 8458c5802e61033d376c4230991434e4e3eb3e2a8c1313638feed9f0781f54b6; ZDR-1, Uradni list RS, št. 21/13 with amendments.
+
+## Before publishing
+
+- [ ] Owner sign-off on each finding.
+- [ ] Check every quote and citation against the Uradni list RS: ZDR-1 (Uradni list RS, št. 21/13 with amendments), PZ-F (Uradni list RS, št. 33/16) and ZDR-1A (Uradni list RS, št. 52/16).
+- [ ] Lawyer review of every finding whose basis is `reading` or that relies on a reading.

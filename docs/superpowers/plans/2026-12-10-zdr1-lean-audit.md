@@ -187,6 +187,8 @@ def test_counts_golden(refs, act):
 
 ### Task 5: Art. 94 notice periods (M2)
 
+Superseded: Art. 94 now uses completed years + over flag (commit c4ce210) after a second reading found the month boundary error.
+
 **Files:**
 - Create: `SlLaw/Rules/ZDR1/Art94.lean`, `data/reading/art94.jsonl`
 - Modify: `SlLaw.lean`

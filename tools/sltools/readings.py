@@ -20,10 +20,11 @@ def load_readings(dir: Path) -> dict[str, list[dict]]:
 
 
 def agreed(readings: dict[str, list[dict]], finding_id: str) -> bool:
-    """True iff reading-1 exists, a reading-2 says "agree", and nobody says "disagree"."""
+    """True iff reading-1 exists, at least one reading-2 exists, every reading-2 says "agree",
+    and nobody says "disagree"."""
     recs = readings.get(finding_id, [])
     if any(r.get("verdict") == "disagree" for r in recs):
         return False
     has1 = any(r.get("reader") == "reading-1" for r in recs)
-    has2 = any(r.get("reader") == "reading-2" and r.get("verdict") == "agree" for r in recs)
-    return has1 and has2
+    r2 = [r for r in recs if r.get("reader") == "reading-2"]
+    return has1 and bool(r2) and all(r.get("verdict") == "agree" for r in r2)

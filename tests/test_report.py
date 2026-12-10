@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -8,6 +9,7 @@ from sltools.report import (
     CSV_OUT,
     DISCLAIMER,
     MD_OUT,
+    NPB14_ID,
     READING_IDS,
     SOURCE,
     build_findings,
@@ -96,6 +98,10 @@ def test_art9_history(findings):
     assert "has not yet been pinned" not in body
     assert "`pis-npb-222-lag`" in body
     assert "restates a seniority-allowance rule" in body
+    assert "who had the allowance when ZDR-1 took effect (\"ob uveljavitvi tega zakona\")" in body
+    assert "Whether the reference could be read as allowing a wider" in body
+    assert "stale reference" not in body
+    assert "on a literal reading it cannot" not in body
     assert "which would explain its place" in body
     assert "For a lawyer to confirm" in body
 
@@ -109,9 +115,13 @@ def test_pis_lag(findings):
     for tid in ("11435208", "11468167", "10924029", "19985789", "9350787", "347057165"):
         assert tid in f.source
     assert "SHA256SUMS" in f.source
-    assert "| NPB 12 | yes | yes | yes | yes |" in f.body
-    assert "| NPB 13 | no | no | yes | yes |" in f.body
+    assert "| NPB 12 | yes | yes | yes | yes | yes | yes | yes |" in f.body
+    assert "| NPB 13 | no | no | no | no | no | yes | yes |" in f.body
     assert "not about the law" in f.body
+    assert "its original title \"(dodatek za delovno dobo)\" and text" in f.body
+    assert "Art. 223, also repealed by PZ-F, shows the same pattern: in NPB 2–12" in f.body
+    assert "NPB 13 is the first text whose body shows it as \"(prenehal veljati)\"" in f.body
+    assert "same PZ-F provision" not in f.body
 
 
 def test_status_pis_lag_with_fake_readings(elements):
@@ -127,7 +137,9 @@ def test_status_pis_lag_with_fake_readings(elements):
 def test_napaka_sites(findings):
     f = by_id(findings, "napaka-operative-text")
     assert "ne daljši kot 60 dni" in f.quote
-    assert f.site == "ZDR-1 Arts. 94(2), 94(3), 94(3), 98, 112(1), 157, 165, 191(1), 196"
+    assert f.site == "ZDR-1 Arts. 94(2), 94(3), 98, 112(1), 157, 165, 191(1), 196"
+    assert f.body.count("| Art. 94(3) |") == 2
+    assert "3 are empty; the other 9 carry" in f.body
 
 
 def test_art94_reading_id():
@@ -138,6 +150,33 @@ def test_art94_curve_in_years(findings):
     body = by_id(findings, "art94-curve").body
     assert "months" not in body.replace("completed months", "")
     assert "`art94-encoding-v2`" in body
+
+
+def test_art94_caveats(findings):
+    body = by_id(findings, "art94-curve").body
+    assert ("- Exactly one year of service gives 30 days ('od enega leta' read as inclusive, 'do enega leta' "
+            "as exclusive); to be confirmed by a lawyer.") in body
+    assert ("- A sectoral period (kolektivna pogodba na ravni dejavnosti) applies only over 25 years, with a "
+            "floor of 60 days and no ceiling, as read.") in body
+    assert body.count("(with and without a sectoral period)") == 1
+    assert "25-year boundary (with and without a sectoral period)" in body
+
+
+def test_art94_proved_years_match_lean(findings):
+    lean = (ROOT / "SlLaw" / "Rules" / "ZDR1" / "Art94.lean").read_text(encoding="utf-8")
+    examples = [l for l in lean.splitlines() if l.startswith("example : minNotice .businessOrIncapacity ")]
+    cited = [int(y) for y in re.search(r"values of `minNotice` at ([\d, and]+) completed",
+                                       by_id(findings, "art94-curve").body).group(1)
+             .replace(" and ", ", ").split(", ")]
+    assert cited == [0, 1, 2, 3, 16, 17, 24, 25, 26]
+    for y in cited:
+        assert any(l.split()[4] == str(y) for l in examples), y
+    assert "List.range 50" in lean
+
+
+def test_npb14_id():
+    assert NPB14_ID == "347057165"
+    assert f"PIS NPB 14 ({NPB14_ID})" in SOURCE
 
 
 def test_art94_quote_complete(findings):
@@ -162,6 +201,12 @@ def test_md(findings):
     assert "25 years and any day more" in md
     assert "completed years" in md
     assert "pending owner sign-off" in md
+    assert ("Every finding, including `agreed` ones, is pending owner sign-off and a check against the "
+            "Uradni list RS before publication.") in md
+    assert "two independent automated readings of the text" in md
+    assert "Neither reading is a legal review" in md
+    for vendor in ("Claude", "Anthropic", "OpenAI", "GPT", "LLM"):
+        assert vendor not in md
     assert "appear to continue a sentence" in md
     assert "left in place when Art. 222 stopped being in force" in md
     assert "the amendment that repealed it" not in md
@@ -169,6 +214,16 @@ def test_md(findings):
     assert "comes from the Python extraction, not from Lean" in md
     for fid in IDS:
         assert f"`{fid}`" in md
+
+
+def test_before_publishing(findings):
+    md = render_md(findings)
+    tail = md[md.index("## Before publishing"):]
+    assert md.rstrip().endswith(tail.rstrip())
+    assert "Owner sign-off on each finding" in tail
+    for cite in ("21/13", "PZ-F", "33/16", "ZDR-1A", "52/16", "Uradni list RS"):
+        assert cite in tail
+    assert "Lawyer review" in tail and "`reading`" in tail
 
 
 def test_deterministic(findings):

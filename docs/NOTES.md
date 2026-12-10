@@ -11,3 +11,4 @@ Official API (pisrs.si/swagger) needs a token via /api-access/request-access (em
 
 ZDR-1 NPB 14 stats (own analysis): 1,596 elements; 243 articles; 158 "N. člen(a) tega zakona" refs, all resolve;
 101 relative refs "prejšnji odstavek/člen"; 12 'napaka' elements carrying trailing sentences after bullet lists (e.g. 94(2),(3)).
+Superseded: the naive counts above (12 napaka "carrying trailing sentences", 158 refs, 101 relative) are superseded by results/findings.md.

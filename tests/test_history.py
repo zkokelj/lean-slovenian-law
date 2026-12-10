@@ -47,9 +47,28 @@ def test_art181_struck(history):
     assert got == want
 
 
+def test_art223_in_body(history):
+    got = {h["label"]: h["art223_in_body"] for h in history}
+    want = {lab: lab not in ("NPB 13", "NPB 14") for lab in LABELS}
+    assert got == want
+
+
+def test_pzf_note_on_223(history):
+    got = {h["label"]: h["pzf_note_on_223"] for h in history}
+    want = {lab: lab in [f"NPB {n}" for n in range(2, 13)] for lab in LABELS}
+    assert got == want
+
+
+def test_art222_text_original(history):
+    got = {h["label"]: h["art222_text_original"] for h in history}
+    want = {lab: lab not in ("NPB 13", "NPB 14") for lab in LABELS}
+    assert got == want
+
+
 def test_keys(history):
     for h in history:
-        assert set(h) == {"label", "art222_in_body", "pzf_note_on_222", "art9_lists_222", "art181_struck"}
+        assert set(h) == {"label", "art222_in_body", "art222_text_original", "pzf_note_on_222",
+                          "art223_in_body", "pzf_note_on_223", "art9_lists_222", "art181_struck"}
 
 
 def test_art9_par3_unchanged():
