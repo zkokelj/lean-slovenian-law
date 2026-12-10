@@ -34,7 +34,7 @@ READING_IDS = {
     "refs-resolve": "refs-resolve",
     "art9-ref-222": "art9-ref-222",
     "napaka-operative-text": "napaka-operative-text",
-    "art94-curve": "art94-encoding",
+    "art94-curve": "art94-encoding-v2",
     "counts": "counts",
 }
 
@@ -140,8 +140,8 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
             f"The paragraph number ({r9.citing_par}) comes from the Python extraction, not from Lean.\n\n"
             f"Art. {_cite(r9.citing, r9.citing_par)} names the articles in whose cases a collective "
             f"agreement may also provide otherwise; the list still includes Art. {r9.cited}. Why, and "
-            "whether this is a leftover from the amendment that repealed it, is under review: the "
-            "amending act has not yet been pinned as a source. The basis is `reading` because what the "
+            f"whether this is a reference left in place when Art. {r9.cited} stopped being in force, "
+            "is under review: the amending act has not yet been pinned as a source. The basis is `reading` because what the "
             "reference means is an interpretation; only its presence in the extracted data is proved.\n\n"
             f"Extracted reference: `{r9.quote}`."
         ) + footer("art9-ref-222"),
@@ -169,7 +169,7 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
             "operative text of the act. A consumer of the JSON that drops `napaka` elements loses these "
             "sentences, for example the 60-day cap on a longer agreed notice period in Art. 94(2) "
             "(quoted below). "
-            f"{len(mid)} of them (Arts. {', '.join(mid)}) begin in lower case and continue a sentence "
+            f"{len(mid)} of them (Arts. {', '.join(mid)}) begin in lower case and appear to continue a sentence "
             "started before a list of indents.\n\n"
             "This is a finding about the PIS data format, not about the law. The parser keeps all of "
             "them as trailing text of the current paragraph.\n\n"
@@ -191,22 +191,26 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
         status=status("art94-curve"),
         body=(
             "Described from the definition of `minNotice` (`SlLaw/Rules/ZDR1/Art94.lean`) for regular "
-            "termination by the employer for a business reason or incapacity, by completed months of "
-            "service with the employer (including legal predecessors, Art. 94(5)):\n\n"
-            "- under 12 months: 15 days;\n"
-            "- 12 to 24 months: 30 days;\n"
-            "- from 25 months: 30 days plus 2 days per completed year beyond the second, capped at "
-            "60 days; the cap is reached from 17 completed years (204 months);\n"
-            "- over 300 months (over 25 years): 80 days, or the period set by a sector-level collective "
-            "agreement, but not less than 60 days.\n\n"
-            "Proved: the Lean kernel checks the values of `minNotice` at 0, 11, 12, 24, 25, 36, 192, 204, "
-            "300 and 301 months (with and without a sectoral period) and that the result never exceeds "
-            "80 days for any month count below 600 (`employer_le_80`). This shows only that the encoding "
-            "has this shape. That the encoding matches the law is a reading.\n\n"
+            "termination by the employer for a business reason or incapacity. Length of service with the "
+            "employer (including legal predecessors, Art. 94(5)) is given in completed years, with a flag "
+            "`over` that is true when service exceeds those completed years by any amount, even a day:\n\n"
+            "- under one year: 15 days;\n"
+            "- from one to two years (up to and including exactly two years): 30 days;\n"
+            "- over two years: 30 days plus 2 days per completed year beyond the second, capped at "
+            "60 days; the cap is reached from 17 completed years;\n"
+            "- over 25 years (25 years and any day more): 80 days, or the period set by a collective "
+            "agreement at the level of the sector, but not less than 60 days.\n\n"
+            "Proved: the Lean kernel checks the values of `minNotice` at 0, 1, 2, 3, 16, 17, 24, 25 and "
+            "26 completed years, on both sides of the two-year and 25-year boundaries (with and without a "
+            "sectoral period), and that without a sectoral period the result never exceeds 80 days for "
+            "any number of completed years below 50, with either value of `over` (`employer_le_80`). "
+            "This shows only that the encoding has this shape. That the encoding matches the law is a "
+            "reading.\n\n"
             "Caveats:\n\n"
-            "- The boundary at 25 years is under review. Counting completed months cannot distinguish "
-            "exactly 25 years from 25 years and some days; the encoding treats \"Nad 25 let\" as more "
-            "than 300 completed months.\n"
+            "- An earlier encoding counted completed months and gave 60 days for 25 years and some days "
+            "(300 completed months). An independent second reading disagreed, reading \"Nad 25 let\" as "
+            "strictly more than 25 years, and the encoding was changed to completed years with `over` "
+            "(earlier readings: id `art94-encoding-v1`).\n"
             "- The \"+2 days per completed year beyond the second\" reading should be confirmed by a "
             "lawyer. A literal alternative reading counts every completed year of service."
         ) + footer("art94-curve"),
@@ -267,8 +271,10 @@ def render_md(findings: list[Finding]) -> str:
         "- `reading`: an interpretation of the text. A finding that combines a proved fact with a "
         "reading is labelled `reading`.",
         "",
-        "Status `agreed` means two independent readings recorded in `data/reading/` agree; otherwise "
-        "the finding is a `candidate`. No finding has been reviewed by a lawyer.",
+        "Status `candidate` means the finding is pending owner sign-off. A `proved` or `mechanical` "
+        "finding becomes final on owner sign-off; a `reading` finding also needs two independent "
+        "readings recorded in `data/reading/` that agree. Status `agreed` means two such readings "
+        "agree. No finding has been reviewed by a lawyer.",
         "",
         "| Finding | Basis | Citation | Status |",
         "|---|---|---|---|",
