@@ -17,7 +17,7 @@ Status `candidate` means the finding is pending owner sign-off. A `proved` or `m
 | Finding | Basis | Citation | Status |
 |---|---|---|---|
 | `refs-resolve`: Every extracted internal reference cites an existing article | proved | ZDR-1, all articles (229 extracted references) | candidate |
-| `art9-ref-222`: Art. 9(3) still lists Art. 222, which is marked repealed | reading | ZDR-1 Art. 9(3) | candidate |
+| `art9-ref-222`: Art. 9(3) still lists Art. 222, which is marked repealed | reading | ZDR-1 Art. 9(3) | agreed |
 | `napaka-operative-text`: Operative text of the act is carried in PIS elements typed `napaka` | mechanical | ZDR-1 Arts. 94(2), 94(3), 94(3), 98, 112(1), 157, 165, 191(1), 196 | candidate |
 | `pis-npb-222-lag`: PIS consolidated texts NPB 2–12 keep the original Art. 222 in the body after noting its repeal | mechanical | PIS ZDR-1 NPB 2–12, Art. 222 | candidate |
 | `art94-curve`: Art. 94(3) minimum notice curve, as encoded | reading | ZDR-1 Art. 94(3) | agreed |
@@ -49,7 +49,7 @@ Source: PIS NPB 14 (347057165) sha256 8458c5802e61033d376c4230991434e4e3eb3e2a8c
 
 - Basis: reading (existence of the reference among extracted references proved in Lean; its meaning is a reading)
 - Citation: ZDR-1 Art. 9(3)
-- Status: candidate
+- Status: agreed
 
 Among extracted references, the only one that cites an article not in force (repealed or struck) is Art. 9 → Art. 222. This is proved in Lean over the extracted data (`zdr1_refs_to_not_in_force`, `zdr1_refs_to_repealed`), as is the fact that Art. 222 is marked "(prenehal veljati)" in NPB 14 (`zdr1_repealed_ids`). The paragraph number (3) comes from the Python extraction, not from Lean.
 
@@ -57,16 +57,22 @@ Art. 9(3) names the articles in whose cases a collective agreement may also prov
 
 History, from the 15 pinned PIS consolidated texts (Osnovni to NPB 14; `tools/sltools/history.py`, table under `pis-npb-222-lag`):
 
-- In the original text, Art. 222 (dodatek za delovno dobo) let workers keep a seniority allowance of at least 0.5 per cent of base pay per completed year of service, "razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače"; hence its place in the Art. 9(3) list.
+- In the original text, Art. 222 (dodatek za delovno dobo) let workers keep a seniority allowance of at least 0.5 per cent of base pay per completed year of service, "razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače"; which would explain its place in the Art. 9(3) list.
 - PZ-F (Uradni list RS, št. 33/16) changed Art. 222 to "(prenehal veljati)".
-- ZDR-1A (Uradni list RS, št. 52/16) Art. 2 now carries the seniority-allowance rule, including the same collective-agreement exception, as a provision of ZDR-1A, outside ZDR-1.
+- ZDR-1A (Uradni list RS, št. 52/16) Art. 2 restates a seniority-allowance rule for workers who kept the allowance up to PZ-F, with the same collective-agreement exception wording ("razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače"), outside the text of ZDR-1.
 - The text of Art. 9(3) is identical in all 15 pinned texts, so it still lists Art. 222 through NPB 14.
 
 Whether this is a reference left in place when Art. 222 stopped being in force, and whether it keeps any effect (for example read together with ZDR-1A Art. 2), is a reading for a lawyer to confirm. The basis is `reading` because what the reference means is an interpretation; only its presence in the extracted data is proved.
 
+For a lawyer to confirm:
+
+- PZ-F and ZDR-1A wording against the Uradni list RS (the ZDR-1A text here comes only from the PIS NPB 12 notes).
+- Whether any Constitutional Court decision or official consolidated text treats the reference.
+- Whether the stale reference could be read as allowing a wider collective-agreement exception than ZDR-1A Art. 2 (on a literal reading it cannot).
+
 Extracted reference: `33., 54., 59., 94., 120., 132., 144., 158., 172. in 222. člena tega zakona`.
 
-Readings on record (`data/reading/`, id `art9-ref-222`): reading-1.
+Readings on record (`data/reading/`, id `art9-ref-222`): reading-1, reading-2 (agree).
 
 Quote:
 
@@ -110,7 +116,7 @@ Source: PIS NPB 14 (347057165) sha256 8458c5802e61033d376c4230991434e4e3eb3e2a8c
 - Citation: PIS ZDR-1 NPB 2–12, Art. 222
 - Status: candidate
 
-In PIS consolidated texts NPB 2 to NPB 12, the body of the act still shows Art. 222 with its original title "(dodatek za delovno dobo)" and text, while the notes at the end of the same text record that PZ-F (Uradni list RS, št. 33/16) changed it to "(prenehal veljati)" (quoted below, from NPB 12). NPB 13 is the first text whose body shows Art. 222 as "(prenehal veljati)".
+In PIS consolidated texts NPB 2 to NPB 12, the body of the act still shows Art. 222 with its original title "(dodatek za delovno dobo)" and text, while the notes at the end of the same text record that PZ-F (Uradni list RS, št. 33/16) changed it to "(prenehal veljati)" (quoted below, from NPB 12). NPB 13 is the first text whose body shows Art. 222 as "(prenehal veljati)". Art. 223, repealed by the same PZ-F provision, shows the same pattern: in NPB 2–12 its body still shows "(ekonomsko odvisne osebe)" while the notes record "(prenehal veljati)", and NPB 13 shows it as "(prenehal veljati)" in the body.
 
 This is a finding about the PIS consolidated texts, not about the law. Only the Uradni list RS is authoritative.
 
