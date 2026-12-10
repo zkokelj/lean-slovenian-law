@@ -95,6 +95,9 @@ def test_art9_history(findings):
     assert "through NPB 14" in body
     assert "has not yet been pinned" not in body
     assert "`pis-npb-222-lag`" in body
+    assert "restates a seniority-allowance rule" in body
+    assert "which would explain its place" in body
+    assert "For a lawyer to confirm" in body
 
 
 def test_pis_lag(findings):
