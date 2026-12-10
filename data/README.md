@@ -47,6 +47,29 @@ NPB text ids from the register entry (`besedilo.npbVerzije`):
 - 101 relative references "prejšnji odstavek/člen" (naive research count; superseded below).
 - `napaka` elements can hold real trailing sentences (Art. 94(2), 94(3)); don't drop them.
 
+## NPB history (data/raw/npb/)
+
+The original text and NPB 1–13 of ZDR-1, saved by the owner from the browser on 2026-12-10 from `https://pisrs.si/api/rezultat/neuradno-precisceno-besedilo/<id>` (one file per text id). Fetching the same URLs with `curl` via the sandbox proxy failed, so they were saved by hand. Each file has the same shape as `zdr1_npb14.json` (`{"data": [...], "error": null}`, more than 1,000 elements). NPB 14 is `raw/zdr1_npb14.json` above. sha256 of every file is in `raw/SHA256SUMS` (paths relative to `data/raw/`) and checked by `tests/test_pinned.py`.
+
+| Label | Text id | File |
+|---|---|---|
+| Osnovni | 11435208 | `npb/zdr1_osnovni_11435208.json` |
+| NPB 1 | 11468167 | `npb/zdr1_npb01_11468167.json` |
+| NPB 2 | 10924029 | `npb/zdr1_npb02_10924029.json` |
+| NPB 3 | 19994516 | `npb/zdr1_npb03_19994516.json` |
+| NPB 4 | 5175139 | `npb/zdr1_npb04_5175139.json` |
+| NPB 5 | 9622413 | `npb/zdr1_npb05_9622413.json` |
+| NPB 6 | 10304873 | `npb/zdr1_npb06_10304873.json` |
+| NPB 7 | 10012957 | `npb/zdr1_npb07_10012957.json` |
+| NPB 8 | 9904696 | `npb/zdr1_npb08_9904696.json` |
+| NPB 9 | 5259536 | `npb/zdr1_npb09_5259536.json` |
+| NPB 10 | 9708994 | `npb/zdr1_npb10_9708994.json` |
+| NPB 11 | 9788393 | `npb/zdr1_npb11_9788393.json` |
+| NPB 12 | 19985789 | `npb/zdr1_npb12_19985789.json` |
+| NPB 13 | 9350787 | `npb/zdr1_npb13_9350787.json` |
+
+`tools/sltools/history.py` reads all 15 texts and traces Arts. 9(3), 181 and 222 (table in `results/findings.md`, finding `pis-npb-222-lag`). Older texts carry the amending acts' transitional provisions at the end, including quoted article headers such as `»222. člen`; the history code only treats headers that start with the article number as the act's own.
+
 ## Reference counts, NPB 14
 
 Counted by `tools/sltools/refs.py` and pinned as golden constants in `tests/test_refs.py`:

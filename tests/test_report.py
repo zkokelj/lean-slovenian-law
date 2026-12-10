@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw" / "zdr1_npb14.json"
 READINGS = ROOT / "data" / "reading"
 
-IDS = ["refs-resolve", "art9-ref-222", "napaka-operative-text", "art94-curve", "counts"]
+IDS = ["refs-resolve", "art9-ref-222", "napaka-operative-text", "pis-npb-222-lag", "art94-curve", "counts"]
 
 
 @pytest.fixture(scope="module")
@@ -48,6 +48,8 @@ def test_ids(findings):
 def test_quote_and_source(findings):
     for f in findings:
         assert f.quote.strip(), f.id
+        if f.id == "pis-npb-222-lag":
+            continue
         assert f.source == SOURCE
         assert "8458c5802e61033d376c4230991434e4e3eb3e2a8c1313638feed9f0781f54b6" in f.source
 
@@ -76,12 +78,47 @@ def test_mixed_findings_not_labelled_proved(findings):
     assert by_id(findings, "refs-resolve").basis == "proved"
     assert by_id(findings, "napaka-operative-text").basis == "mechanical"
     assert by_id(findings, "counts").basis == "mechanical"
+    assert by_id(findings, "pis-npb-222-lag").basis == "mechanical"
 
 
 def test_art9_quote(findings):
     f = by_id(findings, "art9-ref-222")
     assert "172. in 222. člena tega zakona" in f.quote
     assert f.site == "ZDR-1 Art. 9(3)"
+
+
+def test_art9_history(findings):
+    body = by_id(findings, "art9-ref-222").body
+    assert "PZ-F (Uradni list RS, št. 33/16)" in body
+    assert "ZDR-1A (Uradni list RS, št. 52/16) Art. 2" in body
+    assert "identical in all 15 pinned texts" in body
+    assert "through NPB 14" in body
+    assert "has not yet been pinned" not in body
+    assert "`pis-npb-222-lag`" in body
+
+
+def test_pis_lag(findings):
+    f = by_id(findings, "pis-npb-222-lag")
+    assert f.title == "PIS consolidated texts NPB 2–12 keep the original Art. 222 in the body after noting its repeal"
+    assert f.site == "PIS ZDR-1 NPB 2–12, Art. 222"
+    assert f.quote == ("Zakon o spremembah in dopolnitvah Pomorskega zakonika – PZ-F (Uradni list RS, št. 33/16) "
+                       "spreminja 222. člen zakona tako, da se glasi: »222. člen (prenehal veljati)«;")
+    for tid in ("11435208", "11468167", "10924029", "19985789", "9350787", "347057165"):
+        assert tid in f.source
+    assert "SHA256SUMS" in f.source
+    assert "| NPB 12 | yes | yes | yes | yes |" in f.body
+    assert "| NPB 13 | no | no | yes | yes |" in f.body
+    assert "not about the law" in f.body
+
+
+def test_status_pis_lag_with_fake_readings(elements):
+    fake = {"pis-npb-222-lag": [
+        {"finding": "pis-npb-222-lag", "reader": "reading-1", "verdict": "x"},
+        {"finding": "pis-npb-222-lag", "reader": "reading-2", "verdict": "agree"},
+    ]}
+    fs = build_findings(elements, fake)
+    assert by_id(fs, "pis-npb-222-lag").status == "agreed"
+    assert by_id(fs, "art9-ref-222").status == "candidate"
 
 
 def test_napaka_sites(findings):
