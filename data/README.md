@@ -43,9 +43,24 @@ NPB text ids from the register entry (`besedilo.npbVerzije`):
 `odstavek` 714, `clen` 476, `alinea_za_odstavkom` 212, `stevilcna_tocka` 99, `oddelek` 35, `odsek` 20, `pododdelek` 14, `napaka` 12, `poglavje` 10, `naslov` 2, `opozorilo` 1, `npb` 1.
 
 - 243 article-number lines (6 of them, Arts. 218–223, with inline `<div>(prenehal veljati)</div>`).
-- 158 internal references `N. člen… tega zakona`, all resolving.
-- 101 relative references "prejšnji odstavek/člen".
+- 158 internal references `N. člen… tega zakona`, all resolving (naive research count; superseded by "Reference counts, NPB 14" below).
+- 101 relative references "prejšnji odstavek/člen" (naive research count; superseded below).
 - `napaka` elements can hold real trailing sentences (Art. 94(2), 94(3)); don't drop them.
+
+## Reference counts, NPB 14
+
+Counted by `tools/sltools/refs.py` and pinned as golden constants in `tests/test_refs.py`:
+
+| Kind | Count | What is counted |
+|---|---|---|
+| explicit | 198 | one per cited article per occurrence of `<list> člen… tega zakona`; lists and ranges expanded (`126. do 130.` is 5); `tega zakona` also closes a chain such as `s 85. členom in tretjim odstavkom 89. člena tega zakona` |
+| parenthetical | 31 | one per cited article in 21 `( … člen …)` groups that name no act, all in Arts. 146, 217, 217.a, 217.b, 217.c |
+| relative | 102 | matches of `[Pp]rejšnj\w+ (odstav\w*\|člen\w*)` |
+| external | 2 | Art. 141.a (`Zakona o čezmejnem izvajanju storitev`), Art. 229 (old ZDR 218.–223.) |
+
+How checked (10 Dec 2026): every `N. člen…` segment in the normalised text was confirmed to fall in exactly one of explicit, parenthetical or external; all 31 parenthetical refs and 20 random explicit refs (`random.seed(20261210)`) were read against the normalised text and all matched. A strict reading (no chains, separators only `,`/`in`/`ali`/`do`) gives 189 explicit; the 9 extra come from chains in Arts. 49(2), 114(2), 217(1) and 217.a(1) and from the separators `oziroma`, `v povezavi z` (Art. 13(2)) and `in iz` (Art. 189). The literal relative pattern `prejšnj\w+ (odstavk\w*\|člen\w*)` gives 99; it misses nominative `prejšnji odstavek` (Arts. 97, 215) and sentence-initial `Prejšnji odstavek` (Art. 210).
+
+One explicit ref targets a repealed article: Art. 9(3) cites 222. (Art. 222 is "prenehal veljati"). No ref targets the struck Art. 181 or a non-existent article.
 
 ## Reference READMEs (not tracked; local copies live in the ignored handoff folder)
 

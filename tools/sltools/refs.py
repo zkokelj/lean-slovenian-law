@@ -1,0 +1,155 @@
+"""Extract article references from a parsed act.
+
+Kinds of reference:
+- explicit: "<list> člen… tega zakona", where "tega zakona" may close a chain of
+  several "<list> člen…" segments ("s 85. členom in tretjim odstavkom 89. člena
+  tega zakona").
+- parenthetical: "<list> člen…" inside a "( … )" group that names no law
+  ("(151. in 152. člen)", "(prvi odstavek 86. člena)").
+- external: "<list> člen… Zakona …" / "… zakona o …" (another act).
+- relative: "prejšnji odstavek", "prejšnjega člena", … (counted only).
+"""
+import re
+from collections.abc import Iterator
+from dataclasses import dataclass
+from typing import Literal
+
+from sltools.parse import Article
+
+_ORDINALS = ["prv", "drug", "tretj", "četrt", "pet", "šest", "sedm", "osm", "devet", "deset"]
+# ordinal adjective in genitive/nominative/instrumental/locative: prvega, prvi, prvim, prvem
+_ORD_WORD = rf"\b(?:{'|'.join(_ORDINALS)})(?:ega|em|im|i)\b"
+_ORD_STEM = re.compile(rf"\b({'|'.join(_ORDINALS)})(?:ega|em|im|i)\b")
+# "prvega odstavka", "prvega in tretjega odstavka", "tretjega do sedmega odstavka"
+_ORD_PHRASE = rf"{_ORD_WORD}(?:(?:,\s*|\s+(?:in|ali|do|oziroma)\s+){_ORD_WORD})*\s+odstav\w*"
+_NUM = r"\d+\.(?:[a-zčšž](?!\w))?"
+_ITEM = rf"(?:{_ORD_PHRASE}\s+)?{_NUM}"
+# separators inside one number list; "in iz" and "v povezavi z" occur in Arts. 189 and 13
+_SEP = r"(?:,\s*|\s+(?:in|ali|do|oziroma)\s+)(?:(?:iz|v povezavi z)\s+)?"
+_SEG = re.compile(rf"(?P<list>{_ITEM}(?:{_SEP}{_ITEM})*)\s+člen\w*")
+# text allowed between two segments of one chain closed by "tega zakona"
+_GAP = re.compile(r"(?:,\s*|\s+(?:in|ali|ter|oziroma)\s+)(?:(?:v skladu (?:s|z)|v primerih iz|iz|s|z|po)\s+)?")
+_TEGA_ZAKONA = re.compile(r"\s+tega zakona\b")
+_EXTERNAL = re.compile(r"\s+(?:Zakona\b|zakona o\b)[^,;()]*")
+_PAREN = re.compile(r"\([^()]*\)")
+_RELATIVE = re.compile(r"\b[Pp]rejšnj\w+ (?:odstav\w*|člen\w*)")
+
+_NUM_TOKEN = re.compile(r"(\d+)\.(?:([a-zčšž])(?!\w))?")
+_ITEM_RE = re.compile(rf"(?:(?P<ord>{_ORD_PHRASE})\s+)?(?P<num>{_NUM})")
+
+
+@dataclass
+class PyRef:
+    citing: str
+    citing_par: int | None
+    cited: str
+    cited_par: int | None
+    kind: Literal["explicit", "parenthetical"]
+    quote: str
+
+
+def parse_number_list(s: str) -> list[str]:
+    """Article ids in a list such as "126. do 130., 133. do 135. in 137."."""
+    toks = list(_NUM_TOKEN.finditer(s))
+    out: list[str] = []
+    for i, m in enumerate(toks):
+        art = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+        prev = toks[i - 1] if i else None
+        if prev and re.fullmatch(r"\s*do\s+", s[prev.end():m.start()]):
+            if prev.group(2) or m.group(2):
+                raise ValueError(f"range over lettered article: {s!r}")
+            out.extend(str(n) for n in range(int(prev.group(1)) + 1, int(m.group(1)) + 1))
+        else:
+            out.append(art)
+    return out
+
+
+def _ord_par(phrase: str | None) -> int | None:
+    """Paragraph number of an ordinal phrase naming exactly one paragraph."""
+    if not phrase:
+        return None
+    stems = _ORD_STEM.findall(phrase)
+    return _ORDINALS.index(stems[0]) + 1 if len(stems) == 1 else None
+
+
+def _texts(a: Article) -> Iterator[tuple[int | None, str]]:
+    for p in a.paragraphs:
+        for t in [p.text, *p.items, *p.trailing]:
+            yield p.num, t
+
+
+def _refs_in_text(citing: str, par: int | None, text: str) -> list[tuple[int, PyRef]]:
+    found: list[tuple[int, PyRef]] = []
+    groups = [g for g in _PAREN.finditer(text)
+              if "člen" in g.group() and "tega zakona" not in g.group()
+              and not re.search(r"Zakona|zakona o", g.group())]
+
+    def in_group(m: re.Match) -> re.Match | None:
+        return next((g for g in groups if g.start() <= m.start() and m.end() <= g.end()), None)
+
+    def add(m: re.Match, kind: str, quote: str) -> None:
+        for cited, cited_par in _targets(m.group("list")):
+            found.append((m.start(), PyRef(citing, par, cited, cited_par, kind, quote)))
+
+    segs = list(_SEG.finditer(text))
+    chain: list[re.Match] = []
+    for i, m in enumerate(segs):
+        g = in_group(m)
+        if g:
+            add(m, "parenthetical", g.group())
+            chain = []
+            continue
+        chain.append(m)
+        tz = _TEGA_ZAKONA.match(text, m.end())
+        if tz:
+            quote = text[chain[0].start():tz.end()]
+            for c in chain:
+                add(c, "explicit", quote)
+            chain = []
+        elif not (i + 1 < len(segs) and _GAP.fullmatch(text, m.end(), segs[i + 1].start())):
+            chain = []
+    return found
+
+
+def _targets(list_text: str) -> list[tuple[str, int | None]]:
+    """(cited, cited_par) for one segment. An ordinal paragraph phrase applies only to
+    the number right after it, so a leading one sets cited_par on the first article only."""
+    out: list[tuple[str, int | None]] = []
+    pos = 0
+    for m in _ITEM_RE.finditer(list_text):
+        sep = list_text[pos:m.start()]
+        num = m.group("num")
+        par = _ord_par(m.group("ord"))
+        if out and re.fullmatch(r"\s+do\s+", sep):
+            for cited in parse_number_list(f"{out[-1][0]}. do {num}")[1:]:
+                out.append((cited, None))
+        else:
+            out.append((parse_number_list(num)[0], par))
+        pos = m.end()
+    return out
+
+
+def extract_refs(act: list[Article]) -> list[PyRef]:
+    """Explicit and parenthetical references, in document order, then by position in text."""
+    refs: list[PyRef] = []
+    for a in act:
+        for par, text in _texts(a):
+            refs.extend(r for _, r in sorted(_refs_in_text(a.id, par, text), key=lambda x: x[0]))
+    return refs
+
+
+def extract_external(act: list[Article]) -> list[tuple[str, str]]:
+    """(citing, quote) for references to articles of other acts."""
+    out: list[tuple[str, str]] = []
+    for a in act:
+        for _, text in _texts(a):
+            for m in _SEG.finditer(text):
+                e = _EXTERNAL.match(text, m.end())
+                if e:
+                    out.append((a.id, text[m.start():e.end()].rstrip()))
+    return out
+
+
+def count_relative(act: list[Article]) -> int:
+    """Number of "prejšnji odstavek" / "prejšnjega člena" style references."""
+    return sum(len(_RELATIVE.findall(t)) for a in act for _, t in _texts(a))
