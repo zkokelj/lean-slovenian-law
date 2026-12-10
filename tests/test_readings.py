@@ -23,6 +23,12 @@ def test_disagree(tmp_path):
     assert agreed(load_readings(tmp_path), "f1") is False
 
 
+def test_agree_and_unsure(tmp_path):
+    _write(tmp_path / "a.jsonl", [R1, {"finding": "f1", "reader": "reading-2", "verdict": "agree"},
+                                  {"finding": "f1", "reader": "reading-2", "verdict": "unsure"}])
+    assert agreed(load_readings(tmp_path), "f1") is False
+
+
 def test_reading2_missing(tmp_path):
     _write(tmp_path / "a.jsonl", [R1])
     assert agreed(load_readings(tmp_path), "f1") is False
