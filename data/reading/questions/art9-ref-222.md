@@ -1,0 +1,13 @@
+# Art. 9(3) reference to Art. 222
+
+**Question:** Is the reference to Art. 222 in ZDR-1 Art. 9(3) a reference to a provision no longer in force, left in place after Art. 222 was repealed? Does anything in the quoted texts give it a remaining function?
+
+Texts are from the PIS JSON of the ZDR-1 consolidated texts (NPB), HTML stripped and whitespace normalised; element numbers are 0-based indexes into the file's `data` list.
+
+## Verbatim texts
+
+- **ZDR-1 9(3), NPB 14** (`data/raw/zdr1_npb14.json`, element 85): (3) Ne glede na določbo prejšnjega odstavka se lahko v primerih iz 33., 54., 59., 94., 120., 132., 144., 158., 172. in 222. člena tega zakona s kolektivno pogodbo določi tudi drugače.
+- **ZDR-1 222 (original), Osnovni** (`data/raw/npb/zdr1_osnovni_11435208.json`, elements 1453, 1454, 1455): 222. člen (dodatek za delovno dobo) Delavci, ki imajo ob uveljavitvi tega zakona dodatek za delovno dobo najmanj v višini 0,5 odstotkov od osnovne plače za vsako izpolnjeno leto delovne dobe, ohranijo tak dodatek, razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače.
+- **PZ-F note on 222, NPB 12 tail** (`data/raw/npb/zdr1_npb12_19985789.json`, elements 1605, 1606, 1607): Zakon o spremembah in dopolnitvah Pomorskega zakonika – PZ-F (Uradni list RS, št. 33/16) spreminja 222. člen zakona tako, da se glasi: »222. člen (prenehal veljati)«;
+- **ZDR-1A 2, NPB 12 tail** (`data/raw/npb/zdr1_npb12_19985789.json`, elements 1615, 1616, 1617, 1618, 1619): Zakon o dopolnitvah Zakona o delovnih razmerjih – ZDR-1A (Uradni list RS, št. 52/16) vsebuje naslednji prehodni in končno določbo: »PREHODNI IN KONČNA DOLOČBA 2. člen (dodatek za delovno dobo) Delavci, ki so ob uveljavitvi Zakona o delovnih razmerjih (Uradni list RS, št. 21/13) ohranili dodatek za delovno dobo najmanj v višini 0,5 odstotka od osnovne plače za vsako izpolnjeno leto delovne dobe in so ga v tej višini imeli do uveljavitve Zakona o spremembah in dopolnitvah Pomorskega zakonika (Uradni list RS, št. 33/16; v nadaljnjem besedilu: PZ-F), ohranijo tak dodatek tudi po uveljavitvi PZ-F, razen če je s kolektivno pogodbo na ravni dejavnosti določeno drugače.
+- **ZDR-1 229, NPB 14** (`data/raw/zdr1_npb14.json`, elements 1586, 1587, 1588, 1589): 229. člen (prenehanje veljavnosti zakona) (1) Z dnem uveljavitve tega zakona preneha veljati Zakon o delovnih razmerjih (Uradni list RS, št. 42/02 in 103/07). (2) Ne glede na določbo prejšnjega odstavka se določbe 218., 219., 220., 221., 222. in 223. člena Zakona o delovnih razmerjih (Uradni list RS, št. 42/02 in 103/07) uporabljajo do dneva uveljavitve posebnega zakona, ki bo uredil delovna razmerja za pomorščake.

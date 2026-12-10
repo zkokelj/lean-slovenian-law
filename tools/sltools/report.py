@@ -10,13 +10,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from sltools.history import art9_par3, article_status_history, label_of, pinned_paths, pzf_note_222, render_table
 from sltools.normalize import normalize
 from sltools.parse import Article, load_elements, parse_act
 from sltools.readings import agreed, load_readings
 from sltools.refs import count_relative, extract_external, extract_refs
 
 ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw" / "zdr1_npb14.json"
+RAW_DIR = ROOT / "data" / "raw"
+RAW = RAW_DIR / "zdr1_npb14.json"
 READINGS = ROOT / "data" / "reading"
 RESULTS = ROOT / "results"
 MD_OUT = RESULTS / "findings.md"
@@ -34,6 +36,7 @@ READING_IDS = {
     "refs-resolve": "refs-resolve",
     "art9-ref-222": "art9-ref-222",
     "napaka-operative-text": "napaka-operative-text",
+    "pis-npb-222-lag": "pis-npb-222-lag",
     "art94-curve": "art94-encoding-v2",
     "counts": "counts",
 }
@@ -71,7 +74,21 @@ def _reading_summary(readings: dict[str, list[dict]], rid: str) -> str:
     return f"Readings on record (`data/reading/`, id `{rid}`): {', '.join(parts)}."
 
 
-def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> list[Finding]:
+def _history_source(paths: list[Path]) -> str:
+    ids = []
+    for p in paths:
+        tid = "347057165" if p.name == "zdr1_npb14.json" else p.stem.rsplit("_", 1)[1]
+        ids.append(f"{label_of(p)} ({tid})")
+    return ("PIS ZDR-1 consolidated texts " + ", ".join(ids)
+            + "; files in data/raw/npb/ and data/raw/zdr1_npb14.json, sha256 in data/raw/SHA256SUMS")
+
+
+def build_findings(elements: list[dict], readings: dict[str, list[dict]],
+                   history_paths: list[Path] | None = None) -> list[Finding]:
+    """``history_paths``: the pinned consolidated texts, Osnovni first and NPB 14 last
+    (default: ``pinned_paths(data/raw)``)."""
+    paths = pinned_paths(RAW_DIR) if history_paths is None else history_paths
+    history = article_status_history(paths)
     act = parse_act(elements)
     refs = extract_refs(act)
     external = extract_external(act)
@@ -123,6 +140,10 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
     r9 = to_not_in_force[0]
     a9 = _by_id(act, r9.citing)
     p9 = next(p for p in a9.paragraphs if p.num == r9.citing_par)
+    # the history text below says Art. 9(3) is unchanged and still lists 222 in every pinned text
+    if (len({art9_par3(load_elements(p)) for p in paths}) != 1
+            or not all(h["art9_lists_222"] for h in history)):
+        raise ValueError("Art. 9(3) differs across the pinned texts; update the art9-ref-222 body")
     art9 = Finding(
         id="art9-ref-222",
         title=f"Art. {_cite(r9.citing, r9.citing_par)} still lists Art. {r9.cited}, which is marked repealed",
@@ -139,10 +160,22 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
             f"Art. {r9.cited} is marked \"(prenehal veljati)\" in NPB 14 (`zdr1_repealed_ids`). "
             f"The paragraph number ({r9.citing_par}) comes from the Python extraction, not from Lean.\n\n"
             f"Art. {_cite(r9.citing, r9.citing_par)} names the articles in whose cases a collective "
-            f"agreement may also provide otherwise; the list still includes Art. {r9.cited}. Why, and "
-            f"whether this is a reference left in place when Art. {r9.cited} stopped being in force, "
-            "is under review: the amending act has not yet been pinned as a source. The basis is `reading` because what the "
-            "reference means is an interpretation; only its presence in the extracted data is proved.\n\n"
+            f"agreement may also provide otherwise; the list still includes Art. {r9.cited}.\n\n"
+            f"History, from the {len(history)} pinned PIS consolidated texts ({history[0]['label']} to "
+            f"{history[-1]['label']}; `tools/sltools/history.py`, table under `pis-npb-222-lag`):\n\n"
+            "- In the original text, Art. 222 (dodatek za delovno dobo) let workers keep a seniority "
+            "allowance of at least 0.5 per cent of base pay per completed year of service, \"razen če je s "
+            "kolektivno pogodbo na ravni dejavnosti določeno drugače\"; hence its place in the "
+            f"Art. {_cite(r9.citing, r9.citing_par)} list.\n"
+            "- PZ-F (Uradni list RS, št. 33/16) changed Art. 222 to \"(prenehal veljati)\".\n"
+            "- ZDR-1A (Uradni list RS, št. 52/16) Art. 2 now carries the seniority-allowance rule, "
+            "including the same collective-agreement exception, as a provision of ZDR-1A, outside ZDR-1.\n"
+            f"- The text of Art. {_cite(r9.citing, r9.citing_par)} is identical in all {len(history)} "
+            f"pinned texts, so it still lists Art. {r9.cited} through {history[-1]['label']}.\n\n"
+            f"Whether this is a reference left in place when Art. {r9.cited} stopped being in force, and "
+            "whether it keeps any effect (for example read together with ZDR-1A Art. 2), is a reading for "
+            "a lawyer to confirm. The basis is `reading` because what the reference means is an "
+            "interpretation; only its presence in the extracted data is proved.\n\n"
             f"Extracted reference: `{r9.quote}`."
         ) + footer("art9-ref-222"),
     )
@@ -175,6 +208,36 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
             "them as trailing text of the current paragraph.\n\n"
             "| Site | Text of the `napaka` element |\n|---|---|\n" + rows
         ) + footer("napaka-operative-text"),
+    )
+
+    # --- pis-npb-222-lag
+    lag = [h["label"] for h in history if h["art222_in_body"] and h["pzf_note_on_222"]]
+    fixed = next(h["label"] for h in history if not h["art222_in_body"])
+    lag_paths = [p for p, h in zip(paths, history) if h["label"] in lag]
+    pis_lag = Finding(
+        id="pis-npb-222-lag",
+        title=f"PIS consolidated texts {lag[0]}–{lag[-1].split()[1]} keep the original Art. 222 in the body "
+              "after noting its repeal",
+        basis="mechanical",
+        basis_note=f"computed by `tools/sltools/history.py` from the {len(history)} pinned PIS texts",
+        site=f"PIS ZDR-1 {lag[0]}–{lag[-1].split()[1]}, Art. 222",
+        quote=pzf_note_222(load_elements(lag_paths[-1])),
+        source=_history_source(paths),
+        status=status("pis-npb-222-lag"),
+        body=(
+            f"In PIS consolidated texts {lag[0]} to {lag[-1]}, the body of the act still shows Art. 222 "
+            "with its original title \"(dodatek za delovno dobo)\" and text, while the notes at the end of "
+            "the same text record that PZ-F (Uradni list RS, št. 33/16) changed it to \"(prenehal "
+            f"veljati)\" (quoted below, from {lag[-1]}). {fixed} is the first text whose body shows "
+            "Art. 222 as \"(prenehal veljati)\".\n\n"
+            "This is a finding about the PIS consolidated texts, not about the law. Only the Uradni list "
+            "RS is authoritative.\n\n"
+            "Columns: `art222_in_body`, Art. 222 header is followed by \"(dodatek za delovno dobo)\" and "
+            "does not say \"prenehal veljati\"; `pzf_note_on_222`, some element contains \"PZ-F\" and "
+            "\"spreminja 222\"; `art9_lists_222`, Art. 9(3) cites \"222. člena tega zakona\"; "
+            "`art181_struck`, Art. 181 header is followed by \"(črtan)\".\n\n"
+            + render_table(history)
+        ) + footer("pis-npb-222-lag"),
     )
 
     # --- art94-curve
@@ -245,7 +308,7 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]]) -> lis
         ) + footer("counts"),
     )
 
-    return [refs_resolve, art9, napaka_f, curve, counts]
+    return [refs_resolve, art9, napaka_f, pis_lag, curve, counts]
 
 
 def render_md(findings: list[Finding]) -> str:
