@@ -23,7 +23,7 @@ class Paragraph:
 class Article:
     id: str
     title: str
-    status: Literal["in_force", "repealed"]
+    status: Literal["in_force", "repealed", "struck"]
     chapter: str
     paragraphs: list[Paragraph] = field(default_factory=list)
 
@@ -64,6 +64,8 @@ def parse_act(elements: list[dict]) -> list[Article]:
                 expect_title = True
             elif cur is not None and expect_title:
                 cur.title = text
+                if text == "(črtan)":  # struck by an amending act
+                    cur.status = "struck"
                 expect_title = False
         elif cur is None:
             continue

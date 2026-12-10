@@ -30,6 +30,10 @@ def test_repealed(act):
     assert [a.id for a in act if a.status == "repealed"] == ["218", "219", "220", "221", "222", "223"]
 
 
+def test_struck(act):
+    assert [a.id for a in act if a.status == "struck"] == ["181"]
+
+
 def test_titles(act):
     assert by_id(act, "94").title == "(minimalni odpovedni roki)"
 
