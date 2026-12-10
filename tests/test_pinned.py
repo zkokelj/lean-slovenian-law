@@ -1,0 +1,53 @@
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "data" / "raw"
+SUMS = RAW / "SHA256SUMS"
+
+NPB_FILES = [
+    "zdr1_osnovni_11435208.json",
+    "zdr1_npb01_11468167.json",
+    "zdr1_npb02_10924029.json",
+    "zdr1_npb03_19994516.json",
+    "zdr1_npb04_5175139.json",
+    "zdr1_npb05_9622413.json",
+    "zdr1_npb06_10304873.json",
+    "zdr1_npb07_10012957.json",
+    "zdr1_npb08_9904696.json",
+    "zdr1_npb09_5259536.json",
+    "zdr1_npb10_9708994.json",
+    "zdr1_npb11_9788393.json",
+    "zdr1_npb12_19985789.json",
+    "zdr1_npb13_9350787.json",
+]
+
+
+def _sums() -> dict[str, str]:
+    out = {}
+    for line in SUMS.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            digest, name = line.split("  ", 1)
+            out[name] = digest
+    return out
+
+
+def test_sha256sums():
+    sums = _sums()
+    assert sums
+    for name, digest in sums.items():
+        assert hashlib.sha256((RAW / name).read_bytes()).hexdigest() == digest, name
+
+
+def test_npb_history_pinned():
+    sums = _sums()
+    for f in NPB_FILES:
+        assert f"npb/{f}" in sums, f
+    assert set(p.name for p in (RAW / "npb").glob("*.json")) == set(NPB_FILES)
+
+
+def test_npb_files_parse():
+    for f in NPB_FILES:
+        d = json.loads((RAW / "npb" / f).read_text(encoding="utf-8"))
+        assert isinstance(d["data"], list) and len(d["data"]) > 1000, f

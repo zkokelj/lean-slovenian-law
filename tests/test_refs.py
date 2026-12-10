@@ -1,0 +1,86 @@
+from pathlib import Path
+
+import pytest
+
+from sltools.parse import load_elements, parse_act
+from sltools.refs import count_relative, extract_external, extract_refs, parse_number_list
+
+RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "zdr1_npb14.json"
+
+# Golden counts for NPB 14, fixed after a manual spot check (see data/README.md).
+EXPLICIT_N = 198
+PAREN_N = 31
+RELATIVE_N = 102
+
+
+@pytest.fixture(scope="module")
+def act():
+    return parse_act(load_elements(RAW))
+
+
+@pytest.fixture(scope="module")
+def refs(act):
+    return extract_refs(act)
+
+
+def texts(act, art_id):
+    a = next(a for a in act if a.id == art_id)
+    return [t for p in a.paragraphs for t in [p.text, *p.items, *p.trailing]]
+
+
+def test_list_with_repealed(refs):
+    r = [x.cited for x in refs if x.citing == "9" and x.kind == "explicit" and "222." in x.quote]
+    assert r == ["33", "54", "59", "94", "120", "132", "144", "158", "172", "222"]
+
+
+def test_range():
+    assert parse_number_list("126. do 130., 133. do 135. in 137.") == ["126", "127", "128", "129", "130", "133", "134", "135", "137"]
+
+
+def test_lettered_ref():
+    assert parse_number_list("217.č") == ["217.č"]
+
+
+def test_number_list_separators():
+    assert parse_number_list("65. ali 67.") == ["65", "67"]
+    assert parse_number_list("168. ali 168.a") == ["168", "168.a"]
+    assert parse_number_list("4.") == ["4"]
+
+
+def test_paragraph_ref(refs):
+    assert any(x.cited == "31" and x.cited_par == 1 for x in refs)
+
+
+def test_paragraph_only_on_first(refs):
+    # 217.a(1) 16.: "tretji, četrti in peti odstavek 160. člena" names several paragraphs
+    r = [x for x in refs if x.citing == "217.a" and x.cited in ("66", "159", "160")]
+    assert [(x.cited, x.cited_par) for x in r] == [("66", 3), ("159", None), ("160", None)]
+
+
+def test_parenthetical(refs):
+    p = [(x.citing, x.cited) for x in refs if x.kind == "parenthetical"]
+    # "(151. in 152. člen)" is in Art. 217.a (penalty provision), not Art. 217
+    assert ("217.a", "151") in p and ("217.a", "152") in p
+    assert {c for c, _ in p} <= {"146", "217", "217.a", "217.b", "217.c"}
+
+
+def test_chain_before_tega_zakona(refs):
+    # 217(1) 15.: "v nasprotju s 85. členom in tretjim odstavkom 89. člena tega zakona"
+    r = [(x.cited, x.cited_par) for x in refs if x.citing == "217" and x.cited in ("85", "89")]
+    assert r == [("85", None), ("89", 3)]
+
+
+def test_quotes_are_verbatim(refs, act):
+    for x in refs:
+        assert any(x.quote in t for t in texts(act, x.citing)), x
+
+
+def test_external_not_internal(refs, act):
+    assert not any(x.citing == "229" for x in refs)  # 229(2) cites old ZDR 218–223
+    assert any(c == "229" for c, _ in extract_external(act))
+
+
+def test_counts_golden(refs, act):
+    assert len([x for x in refs if x.kind == "explicit"]) == EXPLICIT_N
+    assert len([x for x in refs if x.kind == "parenthetical"]) == PAREN_N
+    assert count_relative(act) == RELATIVE_N
