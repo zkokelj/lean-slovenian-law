@@ -90,6 +90,16 @@ def test_napaka_sites(findings):
     assert f.site == "ZDR-1 Arts. 94(2), 94(3), 94(3), 98, 112(1), 157, 165, 191(1), 196"
 
 
+def test_art94_reading_id():
+    assert READING_IDS["art94-curve"] == "art94-encoding-v2"
+
+
+def test_art94_curve_in_years(findings):
+    body = by_id(findings, "art94-curve").body
+    assert "months" not in body.replace("completed months", "")
+    assert "`art94-encoding-v2`" in body
+
+
 def test_art94_quote_complete(findings):
     q = by_id(findings, "art94-curve").quote
     for part in ("- do enega leta zaposlitve pri delodajalcu 15 dni,",
@@ -108,7 +118,13 @@ def test_md(findings):
     assert "among extracted references" in md
     assert "error in law" not in md.lower()
     assert "(črtan)" in md
-    assert "boundary at 25 years is under review" in md
+    assert "boundary at 25 years is under review" not in md
+    assert "25 years and any day more" in md
+    assert "completed years" in md
+    assert "pending owner sign-off" in md
+    assert "appear to continue a sentence" in md
+    assert "left in place when Art. 222 stopped being in force" in md
+    assert "the amendment that repealed it" not in md
     assert "confirmed by a lawyer" in md
     assert "comes from the Python extraction, not from Lean" in md
     for fid in IDS:

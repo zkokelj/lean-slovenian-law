@@ -15,21 +15,30 @@
 
 ## Encoded rule
 
-Input: reason of termination, months of service with the employer (completed months, including legal predecessors), optional sector-level collective-agreement period `s`. Output: minimum notice in days.
+Input: reason of termination; length of service with the employer (including legal predecessors) given as `years`, the number of completed years, and `over`, which is true when service strictly exceeds `years` completed years, even by a day; optional sector-level collective-agreement period `s`. Output: minimum notice in days.
 
-| Case | Months of service | Days |
-|---|---|---|
-| Probation | any | 7 |
-| Employer, fault | any | 15 |
-| Employee, regular | 0-11 | 15 |
-| Employee, regular | 12 or more | 30 |
-| Employer, business reason or incapacity | 0-11 | 15 |
-| Employer, business reason or incapacity | 12-24 | 30 |
-| Employer, business reason or incapacity | 25-300 | min(60, 30 + 2 * (floor(months / 12) - 2)) |
-| Employer, business reason or incapacity | 301 or more, no sectoral period | 80 |
-| Employer, business reason or incapacity | 301 or more, sectoral period s | max(60, s) |
+| Case | Completed years | Over | Days |
+|---|---|---|---|
+| Probation | any | any | 7 |
+| Employer, fault | any | any | 15 |
+| Employee, regular | 0 | any | 15 |
+| Employee, regular | 1 or more | any | 30 |
+| Employer, business reason or incapacity | 0 | any | 15 |
+| Employer, business reason or incapacity | 1 | any | 30 |
+| Employer, business reason or incapacity | 2 | false | 30 |
+| Employer, business reason or incapacity | 2 | true | min(60, 30 + 2 * (years - 2)) |
+| Employer, business reason or incapacity | 3-24 | any | min(60, 30 + 2 * (years - 2)) |
+| Employer, business reason or incapacity | 25 | false | min(60, 30 + 2 * (years - 2)) |
+| Employer, business reason or incapacity | 25 | true, no sectoral period | 80 |
+| Employer, business reason or incapacity | 26 or more | any, no sectoral period | 80 |
+| Employer, business reason or incapacity | 25 | true, sectoral period s | max(60, s) |
+| Employer, business reason or incapacity | 26 or more | any, sectoral period s | max(60, s) |
 
-Sample values (business reason or incapacity): 25 months -> 30; 36 -> 32; 192 -> 58; 204 -> 60; 300 -> 60; 301 -> 80; 301 with s=70 -> 70; 301 with s=50 -> 60; 300 with s=70 -> 60.
+The sectoral period `s` is not used in any other row.
+
+Sample values (business reason or incapacity, as years/over): 0/true -> 15; 1/false -> 30; 2/false -> 30; 2/true -> 30; 3/false -> 32; 16/false -> 58; 17/false -> 60; 24/true -> 60; 25/false -> 60; 25/true -> 80; 26/false -> 80; 25/true with s=70 -> 70; 25/true with s=50 -> 60; 25/false with s=70 -> 60; 26/false with s=90 -> 90.
+
+Sample values (employee, regular): 0/true -> 15; 1/false -> 30; 40/true -> 30.
 
 Parameter: maximum notice period that may be agreed for an employee's notice: 60 days.
 
