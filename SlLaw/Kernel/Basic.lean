@@ -5,6 +5,7 @@ abbrev ArtId := String
 inductive Status where
   | inForce
   | repealed
+  | struck
   deriving DecidableEq, Repr
 
 structure Article where
