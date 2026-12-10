@@ -1,0 +1,15 @@
+# Original handoff bundle (kept locally as an untouched archive; useful parts promoted into the repo)
+lean-sl-law-handoff/
+
+# OS
+.DS_Store
+
+# Lean / Lake
+.lake/
+build/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
