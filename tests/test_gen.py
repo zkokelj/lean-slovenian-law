@@ -81,3 +81,16 @@ def test_corpus_facts_up_to_date():
         assert (c.spec.gen_dir / "Facts.lean").read_text(encoding="utf-8") == render_facts(
             act, extract_refs(act), c.spec.raw, c.spec)
     assert (GROOT / "SlLaw" / "Gen" / "Corpus.lean").read_text(encoding="utf-8") == render_corpus(corpus)
+
+
+def test_crossrefs_up_to_date():
+    from sltools.gen_lean import (ACTS, CROSSREFS_CSV, CROSSREFS_OUT, cross_refs, render_crossrefs,
+                                  render_crossrefs_csv)
+    elements = {s.module: load_elements(s.raw) for s in ACTS}
+    acts = {m: parse_act(e) for m, e in elements.items()}
+    found, other = cross_refs(ACTS, elements, acts)
+    assert CROSSREFS_OUT.read_text(encoding="utf-8") == render_crossrefs(found, ACTS, acts)
+    assert CROSSREFS_CSV.read_text(encoding="utf-8") == render_crossrefs_csv(found, other, acts)
+    # golden counts: matches to an act of the corpus, and to an older act with the same title
+    assert (len(found), len(other)) == (512, 16)
+    assert all(r.cited in {a.id for a in acts[r.cited_act]} for r in found)
