@@ -70,3 +70,14 @@ def test_all_acts_up_to_date():
         assert (spec.gen_dir / "Articles.lean").read_text(encoding="utf-8") == render_articles(act, spec.raw, spec)
         order = [a.id for a in act] if spec.targets else None
         assert (spec.gen_dir / "Refs.lean").read_text(encoding="utf-8") == render_refs(extract_refs(act), spec.raw, spec, order)
+
+
+def test_corpus_facts_up_to_date():
+    from sltools.gen_lean import ROOT as GROOT, corpus_acts, render_corpus, render_facts
+    corpus = corpus_acts()
+    assert corpus
+    for c in corpus:
+        act = parse_act(load_elements(c.spec.raw))
+        assert (c.spec.gen_dir / "Facts.lean").read_text(encoding="utf-8") == render_facts(
+            act, extract_refs(act), c.spec.raw, c.spec)
+    assert (GROOT / "SlLaw" / "Gen" / "Corpus.lean").read_text(encoding="utf-8") == render_corpus(corpus)

@@ -80,13 +80,16 @@ def parse_act(elements: list[dict]) -> list[Article]:
                 return
         a.title = text
 
-    quoted = False  # inside »…«: new wording for another act, kept as text, never a new article
+    depth = 0  # nesting depth of »…«: quoted text is kept as text, never a new article
     for el in elements:
         kind = el["struktura"]
         text = normalize(el["vsebina"])
-        was_quoted = quoted
-        if "»" in text or "«" in text:
-            quoted = text.rfind("»") > text.rfind("«")
+        was_quoted = depth > 0
+        for ch in text:  # quotes nest: »… »upravni spor« …«
+            if ch == "»":
+                depth += 1
+            elif ch == "«":
+                depth = max(0, depth - 1)
         opens_quote = "»" in text and kind not in ("odstavek", "napaka", "tabela", *_ITEM_KINDS)
         if cur is not None and (was_quoted or opens_quote):
             if text:

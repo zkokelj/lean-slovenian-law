@@ -73,6 +73,12 @@ Parser quirks found in these texts (handled in `tools/sltools/parse.py`, tested 
 
 Article counts: ZVPot-1 NPB 1 266, ZGD-1 NPB 24 843, ZPP NPB 30 554, OZ NPB 4 1,060. Lean data is generated for all four (`SlLaw/Gen/<act>/`, theorems in `SlLaw/Audit/<act>.lean`). For ZGD-1, ZPP and OZ the generator also writes the index of each cited article (`<act>RefTargets`), so the kernel checks one lookup per reference (`SlLaw/Kernel/Refs.lean`). Not yet reviewed: ZGD-1 Art. 695(6) cites Art. 244, which is struck (`zgd1_refs_to_not_in_force`); the other hit, 281.b → 579.a, comes only from the range "579. do 673.a".
 
+## Core acts (data/acts.json, saved 2026-12-11)
+
+21 acts, fetched the same way as the four above (owner's Chrome session, one bundle, sha256 per response checked on unpacking; 1.5 s between requests). For each act `data/acts.json` records the PIS id, title, register file, the text file and its NPB label and text id, and PIS's start-of-use date where given; the text is the highest-numbered NPB in the register entry. One of them starts later than the day of saving: ZKP NPB 46 (2027-01-01). `tests/test_pinned.py::test_corpus_manifest` checks each text against its register entry. PIS ids were checked against the register title; ZPOmK-2, ZTFI-1 and ZZK-1 were found through `/api/rezultat/zbirka/sop/<SOP>` with the Uradni list SOP number.
+
+The NPB of an act whose original transitional and final provisions are reproduced in the notes (ZUS-1, SPZ, OZ, ZPIZ-2, …) quotes them inside »…«; they are not counted as articles of the body.
+
 ## NPB history (data/raw/npb/)
 
 The original text and NPB 1–13 of ZDR-1, saved by the owner from the browser on 2026-12-10 from `https://pisrs.si/api/rezultat/neuradno-precisceno-besedilo/<id>` (one file per text id). Fetching the same URLs with `curl` via the sandbox proxy failed, so they were saved by hand. Each file has the same shape as `zdr1_npb14.json` (`{"data": [...], "error": null}`, more than 1,000 elements). NPB 14 is `raw/zdr1_npb14.json` above. sha256 of every file is in `raw/SHA256SUMS` (paths relative to `data/raw/`) and checked by `tests/test_pinned.py`.
