@@ -37,13 +37,16 @@ def site_text(act: list[Article], site: str) -> str:
 
 
 def load_inventory(path: Path) -> dict[str, list[dict]]:
-    """Entries per reader from an inventory JSONL file (one line per reader)."""
+    """Entries per reader from an inventory JSONL file (one line per reader).
+    Verdict-only lines (no ``entries``) belong to ``readings.agreed`` and are skipped."""
     out: dict[str, list[dict]] = {}
     for n, line in enumerate(Path(path).read_text(encoding="utf-8").splitlines(), start=1):
         if not line.strip():
             continue
         try:
             rec = json.loads(line)
+            if "entries" not in rec and "verdict" in rec:
+                continue
             out.setdefault(rec["reader"], []).extend(rec["entries"])
         except (json.JSONDecodeError, KeyError, TypeError) as e:
             raise ValueError(f"{Path(path).name} line {n}: invalid inventory record ({e})") from e
