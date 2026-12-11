@@ -1,0 +1,26 @@
+{
+  "name": "planted",
+  "contract": "docs/examples/contracts/planted.md",
+  "extracted_by": "reading (Claude, by hand; no API run)",
+  "fields": {
+    "employee_notice": [
+      {"clause": "7(1)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delavca je odpovedni rok 90 dni.", "value": 90},
+      {"clause": "8(1)", "quote": "Če delavec pogodbo o zaposlitvi redno odpove, je odpovedni rok 45 dni.", "value": 45}
+    ],
+    "employer_notice": [
+      {"clause": "7(2)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delodajalca iz poslovnega razloga ali iz razloga nesposobnosti je odpovedni rok 30 dni.", "value": 30}
+    ],
+    "service": [
+      {"clause": "6(1)", "quote": "doba zaposlitve delavca pri delodajalcu, vključno z dobo pri njegovih pravnih prednikih, na dan podpisa te pogodbe znaša 10 let in 3 mesece", "value": {"years": 10, "over": true}}
+    ],
+    "probation_months": [
+      {"clause": "3(1)", "quote": "Poskusno delo traja 6 mesecev.", "value": 6}
+    ],
+    "pay_day": [
+      {"clause": "5(1)", "quote": "Plača se izplača najkasneje do 18. dne v mesecu za pretekli mesec.", "value": 18}
+    ],
+    "start_date": [
+      {"clause": "2(1)", "quote": "Delavec nastopi delo dne 1. 2. 2027.", "value": {"year": 2027, "month": 2, "day": 1}}
+    ]
+  }
+}

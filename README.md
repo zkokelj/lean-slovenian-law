@@ -2,7 +2,7 @@
 
 Starter kit for a project that (1) formalises Slovenian law in Lean 4, in the spirit of `lexifina/lean-us-law`, and (2) builds a contract-to-Lean checker that tests a contract's invariants against the law and against itself.
 
-Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and internal references of 61 more acts (ZVPot-1, ZGD-1, ZPP, OZ and 57 acts in `data/acts.json`). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
+Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for the contract checker on two example contracts (M3), for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and internal references of 61 more acts (ZVPot-1, ZGD-1, ZPP, OZ and 57 acts in `data/acts.json`). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
 
 ## Contents
 
@@ -141,6 +141,34 @@ Each act now has `SlLaw/Gen/<act>/Paragraphs.lean`: the status of every paragrap
 
 A paragraph count can be off where PIS splits or joins paragraphs differently from the Uradni list; none of these has had a second reading yet.
 
+## Contract checker (M3)
+
+A made-up example employment contract and a variant with planted problems are in `docs/examples/contracts/` (both marked EXAMPLE ONLY). The extraction is a reading of each contract into a closed schema (`data/contracts/<name>.json`). For each field, it gives the statements the contract makes, each with its clause id ("7(1)"), the verbatim words and the value. An empty list means the contract does not say it. Here the extraction was done by hand (no API run).
+
+- `SlLaw/Contract/Schema.lean` defines `EmploymentContract` and the checks:
+  - notice by the employee is at least the Art. 94(2) minimum and at most 60 days (94(2), trailing sentence);
+  - notice by the employer for a business reason or incapacity is at least the Art. 94(3) minimum;
+  - the pay day and start date are valid;
+  - no two clauses give different values for the same field.
+
+  The minimums come from `SlLaw.ZDR1.Art94.minNotice`. A check that needs a field the contract does not state is `notStated`, never passed.
+- `uv run python -m sltools.contract` does four things:
+  1. validates each JSON;
+  2. checks that every quote occurs verbatim in the clause it names;
+  3. writes `SlLaw/Gen/Contract/<Name>.lean`, the contract as Lean data plus theorems listing the failed and the not-stated checks, which the kernel decides `by decide`;
+  4. writes `results/contract_<name>.md`, mapping each failed check to the contract clauses and the ZDR-1 paragraph.
+- Results: the clean example passes every check. The planted one fails exactly three:
+  - `employeeNoticeCap`: clause 7(1) sets 90 days, over the 60-day cap in 94(2);
+  - `employerNoticeMin`: clause 7(2) sets 30 days, while 94(3) gives 46 days for the 10 completed years stated in clause 6(1);
+  - `consistentEmployeeNotice`: clause 7(1) says 90 days and clause 8(1) says 45.
+
+Limits:
+- Years of service are those stated for the day of signing. The minimum grows with service, so a notice that passes now may later fall short.
+- No sectoral collective agreement is assumed. `outcomes` takes it as an explicit parameter.
+- Probation length is extracted but not checked against the law.
+
+These are checks to review, not legal advice.
+
 ## Working-time pilot (ZDR-1 Arts. 142–165)
 
 The pilot encodes the working-time, rest and leave articles as typed rules and proves facts about that encoding:
@@ -158,6 +186,7 @@ The pilot builds on the logic kernel of [lexifina/lean-us-law](https://github.co
 
 ```
 uv run python -m sltools.gen_lean
+uv run python -m sltools.contract
 source ~/.elan/env && lake build
 uv run pytest -q
 uv run python -m sltools.report
@@ -168,7 +197,7 @@ uv run python -m sltools.report
 - **M0** Setup, pin data.
 - **M1** Ingest ZDR-1 NPB 14 into Lean; theorem that all extracted internal references resolve (243 article headers).
 - **M2** Encode ZDR-1 Art. 94 notice periods.
-- **M3** Contract checker on a sample employment contract (clean and planted-problem variants).
+- **M3** Contract checker on a sample employment contract (clean and planted-problem variants): done.
 - **M4+** Cross-act references (title and abbreviation forms: done), relative references (articles and paragraphs: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
 
 ## Open questions
@@ -206,4 +235,4 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 **Next steps**
 
 17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked by the kernel too (see Paragraphs).
-18. Which acts to add next, and when to move on to the contract checker (M3). References between acts are done (see above); second readings of the candidate findings are not done yet.
+18. Which acts to add next. The contract checker (M3) is done for the two example contracts; next would be an extraction step run by an LLM API, and more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.
