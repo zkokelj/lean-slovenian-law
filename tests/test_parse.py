@@ -113,3 +113,51 @@ def test_numbering_has_no_gaps(acts):
         assert set(nums) == set(range(1, max(nums) + 1)), name
     assert {k: max(int(i.split(".")[0]) for i in v) for k, v in acts.items()} == {
         "zvpot1": 249, "zgd1": 709, "zpp": 503, "oz": 1059}
+
+
+# --- corpus acts (data/acts.json) ---------------------------------------------------------
+
+import json  # noqa: E402
+
+from sltools.parse import quote_depth  # noqa: E402
+
+MANIFEST = json.loads((DATA.parent / "acts.json").read_text())
+
+
+@pytest.fixture(scope="module")
+def corpus():
+    return {r["key"]: parse_act(load_elements(DATA / r["text"])) for r in MANIFEST}
+
+
+def test_corpus_numbering_has_no_gaps(corpus):
+    for name, arts in corpus.items():
+        nums = [int(a.id.split(".")[0]) for a in arts]
+        assert nums == sorted(nums), name
+        assert set(nums) == set(range(1, max(nums) + 1)), name
+        assert len({a.id for a in arts}) == len(arts), name
+
+
+def test_quote_carries_over_only_when_element_starts_with_it():
+    assert quote_depth("»III. PREHODNE IN KONČNE DOLOČBE", 0) == 1  # quoted note opens
+    assert quote_depth("Ta zakon začne veljati … Slovenije.«.", 1) == 0
+    # ZTuj-2 Art. 31(2): an unclosed » inside a sentence stays local to its element
+    assert quote_depth("(2) Pravico … »modri karti EU ali", 0) == 0
+    assert quote_depth("V členu se besedilo »x« nadomesti z besedilom »y«.", 0) == 0
+
+
+def test_unclosed_quote_does_not_swallow_articles(corpus):
+    ids = {k: [a.id for a in v] for k, v in corpus.items()}
+    assert len(ids["ztuj2"]) == 209 and ids["ztuj2"][-1] == "152"
+    assert ids["zpiz2"][-3:] == ["430", "430.a", "431"]  # once lost to ZPIZ-2's last note
+
+
+def test_nested_items_kept(corpus):
+    # points and indents below other points (crkovna_tocka_za_odstavkom, alinea_za_stevilcno_tocko, …)
+    zekom2 = {x.id: x for x in corpus["zekom2"]}
+    assert sum(len(p.items) for p in zekom2["3"].paragraphs) == 100
+    assert sum(len(p.items) for x in corpus["zutd"] for p in x.paragraphs) == 640
+
+
+def test_rocni_vnos_kept(corpus):
+    texts = [t for a in corpus["zvis1"] for p in a.paragraphs for t in p.trailing]
+    assert any("kot njena članica pripojijo javni univerzi" in t for t in texts)
