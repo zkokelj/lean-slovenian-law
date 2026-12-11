@@ -16,6 +16,14 @@ _STATUS_MARKS = {
     "(razveljavljen)": "annulled",  # annulled (Ustavno sodišče)
 }
 _ITEM_KINDS = ("alinea_za_odstavkom", "alinea", "stevilcna_tocka", "crkovna_tocka")
+# Text that continues the current paragraph: `napaka` (see data/README.md), tables, annexes,
+# `rocni_vnos` (hand-entered text) and `opombe` (in ZBan-4, paragraph text).
+_TRAILING_KINDS = ("napaka", "tabela", "rocni_vnos", "opombe", "priloga")
+
+
+def _is_item(kind: str) -> bool:
+    """Indents and points at any level: alinea_za_crkovno_tocko, crkovna_tocka_za_odstavkom, …"""
+    return kind in _ITEM_KINDS or kind.startswith("alinea") or "tocka" in kind
 _PARA_NUM = re.compile(r"^\((\d+)\)\s*")
 
 
@@ -39,6 +47,22 @@ class Article:
 def load_elements(path: Path) -> list[dict]:
     with open(path, encoding="utf-8") as f:
         return json.load(f)["data"]
+
+
+def quote_depth(text: str, depth: int) -> int:
+    """Open »…« quotes after `text`, given `depth` open before it. Quotes nest
+    (»… »upravni spor« …«). A quote carries over to the next element only if this element
+    starts one (an amending article's new wording, a quoted note); an unclosed » inside a
+    sentence (ZTuj-2 Art. 31) stays local to its element."""
+    start = depth
+    for ch in text:
+        if ch == "»":
+            depth += 1
+        elif ch == "«":
+            depth = max(0, depth - 1)
+    if depth > start and not text.lstrip().startswith("»"):
+        return start
+    return depth
 
 
 def _is_paren(text: str) -> bool:
@@ -85,12 +109,9 @@ def parse_act(elements: list[dict]) -> list[Article]:
         kind = el["struktura"]
         text = normalize(el["vsebina"])
         was_quoted = depth > 0
-        for ch in text:  # quotes nest: »… »upravni spor« …«
-            if ch == "»":
-                depth += 1
-            elif ch == "«":
-                depth = max(0, depth - 1)
-        opens_quote = "»" in text and kind not in ("odstavek", "napaka", "tabela", *_ITEM_KINDS)
+        depth = quote_depth(text, depth)
+        opens_quote = ("»" in text and kind != "odstavek" and kind not in _TRAILING_KINDS
+                       and not _is_item(kind))
         if cur is not None and (was_quoted or opens_quote):
             if text:
                 expect_title = False
@@ -131,10 +152,10 @@ def parse_act(elements: list[dict]) -> list[Article]:
             num = int(m.group(1)) if m else None
             para = Paragraph(num, text[m.end():] if m else text)
             cur.paragraphs.append(para)
-        elif kind in _ITEM_KINDS:
+        elif _is_item(kind):
             expect_title = False
             current_para().items.append(text)
-        elif kind in ("napaka", "tabela") and text:
+        elif kind in _TRAILING_KINDS and text:
             expect_title = False
             current_para().trailing.append(text)
     return articles
