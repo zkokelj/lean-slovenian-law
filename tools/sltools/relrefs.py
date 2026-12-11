@@ -1,7 +1,8 @@
 """Relative references: "prejšnji člen", "prejšnjega odstavka", "prejšnjih dveh odstavkov".
 
 A relative reference to an article cites the article(s) right before the citing one in
-document order (Art. 67.a's "prejšnji člen" is Art. 67). One to a paragraph cites the
+document order (Art. 67.a's "prejšnji člen" is Art. 67), except that an unlettered article skips
+articles inserted later: in Art. 11, "prejšnji člen" is Art. 10 even when 10.a and 10.b exist. One to a paragraph cites the
 paragraph(s) right before the one it stands in (items and trailing text belong to their
 paragraph). A plural without a number ("prejšnjih odstavkov") cites all earlier paragraphs;
 for articles it is left unresolved (the text does not say how many).
@@ -61,7 +62,10 @@ def extract_relative(act: list[Article]) -> list[RelRef]:
                 if m.group("unit").startswith("člen"):
                     if n is None:
                         continue
-                    before = act[max(0, i - n):i]
+                    # an article inserted later (10.a, 10.b) does not shift "prejšnji člen" in the
+                    # unlettered article after it: Art. 11's previous article stays Art. 10 (ZTuj-2)
+                    pool = act[:i] if "." in a.id else [b for b in act[:i] if "." not in b.id]
+                    before = pool[max(0, len(pool) - n):]
                     problem = ""
                     if len(before) < n:
                         problem = "no article before"
