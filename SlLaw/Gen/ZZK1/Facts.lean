@@ -15,7 +15,7 @@ theorem zzk1_article_count : zzk1Articles.length = 267 := by decide +kernel
 theorem zzk1_not_in_force_ids :
     zzk1NotInForceIds = ["20", "44", "117", "118", "137", "139", "140.a", "140.b", "143", "144", "145", "153", "154", "155", "156", "162", "163", "164", "165", "166", "167", "168", "169", "170", "171", "172", "173", "174", "176", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "201", "203"] := by decide +kernel
 
-theorem zzk1_ref_count : zzk1Refs.length = 249 := by decide +kernel
+theorem zzk1_ref_count : zzk1Refs.length = 264 := by decide +kernel
 
 theorem zzk1_ref_targets_ok : targetsOkOpt zzk1ArticleIds zzk1Refs zzk1RefTargets = true := by
   decide +kernel
