@@ -15,7 +15,7 @@ theorem zdoh2_article_count : zdoh2Articles.length = 178 := by decide +kernel
 theorem zdoh2_not_in_force_ids :
     zdoh2NotInForceIds = ["141"] := by decide +kernel
 
-theorem zdoh2_ref_count : zdoh2Refs.length = 290 := by decide +kernel
+theorem zdoh2_ref_count : zdoh2Refs.length = 291 := by decide +kernel
 
 theorem zdoh2_ref_targets_ok : targetsOkOpt zdoh2ArticleIds zdoh2Refs zdoh2RefTargets = true := by
   decide +kernel

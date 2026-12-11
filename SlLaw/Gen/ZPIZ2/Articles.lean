@@ -507,7 +507,10 @@ def zpiz2Articles : List Article := [
   { id := "426", title := "(poslovanje sklada obrtnikov do preoblikovanja)", status := .inForce },
   { id := "427", title := "(demografski rezervni sklad)", status := .inForce },
   { id := "428", title := "(prenehanje veljavnosti podzakonskih aktov)", status := .inForce },
-  { id := "429", title := "(prenehanje veljavnosti zakonov)", status := .inForce }
+  { id := "429", title := "(prenehanje veljavnosti zakonov)", status := .inForce },
+  { id := "430", title := "(uporaba določb tega zakona)", status := .inForce },
+  { id := "430.a", title := "(dodatna uskladitev)", status := .inForce },
+  { id := "431", title := "(začetek veljavnosti)", status := .inForce }
 ]
 
 def zpiz2ArticleIds : List ArtId := zpiz2Articles.map (·.id)

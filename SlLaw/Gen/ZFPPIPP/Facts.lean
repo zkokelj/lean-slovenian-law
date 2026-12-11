@@ -15,7 +15,7 @@ theorem zfppipp_article_count : zfppippArticles.length = 611 := by decide +kerne
 theorem zfppipp_not_in_force_ids :
     zfppippNotInForceIds = ["1.a", "35", "221.c", "221.d", "221.e", "221.f", "221.g", "221.v", "221.z", "288", "307", "417.a", "417.b", "496"] := by decide +kernel
 
-theorem zfppipp_ref_count : zfppippRefs.length = 1305 := by decide +kernel
+theorem zfppipp_ref_count : zfppippRefs.length = 1446 := by decide +kernel
 
 theorem zfppipp_ref_targets_ok : targetsOkOpt zfppippArticleIds zfppippRefs zfppippRefTargets = true := by
   decide +kernel
