@@ -116,19 +116,29 @@ None of these hits has had a second reading or a check against the Uradni list. 
 
 ### Relative references
 
-`tools/sltools/relrefs.py` resolves "prejšnji člen", "prejšnjega odstavka", "prejšnjih dveh odstavkov" and the like: an article reference cites the article(s) right before the citing one in document order, a paragraph reference the paragraph(s) before the one it stands in. A plural without a number ("prejšnjih odstavkov") cites all earlier paragraphs; for articles it is left out. In the 62 acts: 6,988 relative references (1,129 to articles, 5,859 to paragraphs).
+`tools/sltools/relrefs.py` resolves "prejšnji člen", "prejšnjega odstavka", "prejšnjih dveh odstavkov" and the like: an article reference cites the article(s) right before the citing one in document order (from an unlettered article, skipping articles inserted later: in ZTuj-2 Art. 11, "prejšnji člen" is Art. 10, not 10.a or 10.b), a paragraph reference the paragraph(s) before the one it stands in. A plural without a number ("prejšnjih odstavkov") cites all earlier paragraphs; for articles it is left out. In the 62 acts: 6,988 relative references (1,129 to articles, 5,859 to paragraphs).
 
-`SlLaw/Gen/Relative.lean` holds the article references; the kernel checks that each cited article stands before the citing one (`prevOk`, with `cited_before_of_prevOk` in `SlLaw/Kernel/Relative.lean`) and which are not in force. Paragraphs are not in the Lean data yet, so paragraph references are checked in Python only. `results/relative.csv` lists the six with something to look at:
+`SlLaw/Gen/Relative.lean` holds the article references; the kernel checks that each cited article stands before the citing one (`prevOk`, with `cited_before_of_prevOk` in `SlLaw/Kernel/Relative.lean`) and which are not in force. Paragraph references are checked in `Paragraphs.lean` (see Paragraphs). `results/relative.csv` lists the five with something to look at:
 
 | Act | Article | Words | Check |
 |---|---|---|---|
 | ZDR-1 | 88(5) | "na naslovu iz prejšnjega odstavka" | 88(4) is "(razveljavljen)" |
 | ZVO-2 | 233(13) | "prejšnjega odstavka" | 233(12) is "(prenehal veljati)" |
 | ZUTD | 161(1) | "v postopku preverjanja iz prejšnjega odstavka" | first paragraph: there is no paragraph before |
-| ZTuj-2 | 11(2) | "prejšnjem členu" | Art. 10.b is annulled |
 | ZDru-1 | 49(2) | "evidenčno knjigo iz prejšnjega člena" | Art. 48 is struck |
 
 None has had a second reading; a reference may have been left on purpose, or mean an article other than the one before (ZUTD 161 may mean Art. 160).
+
+### Paragraphs
+
+Each act now has `SlLaw/Gen/<act>/Paragraphs.lean`: the status of every paragraph of every article (49,288 paragraphs in the 62 acts; "(črtan)", "(prenehal veljati)" and "(razveljavljen)" as a paragraph's whole text give its status). With it the kernel checks references to paragraphs (`SlLaw/Kernel/Paragraphs.lean`):
+
+- **Explicit references with a paragraph** ("tretjega odstavka 59. člena tega zakona", 7,586 of them): 18 cite a paragraph that the cited article, in force, does not have; 8 cite a paragraph that is not in force.
+  - Missing paragraph: ZGD-1 346 → 345.a(4), 626 → 636(5), 686 → 294(5); ZP-1 221 → 203(3) and 204(2), 223 → 52(4); ZDavP-2 241 → 234(9), 366 → 365(5), 409 → 51(5); ZPIZ-2 156 → 29(2), 422 → 334(3); ZFPPIPP 372 → 281(3); DZ 301 → 281(4); ZTFI-1 543 → 442(5); ZZK-1 249 → 12(5); ZUreP-3 97 and 108 → 125(6); ZTuj-2 151 → 20(5).
+  - Paragraph not in force: ZDR-1 217 → 89(3) (annulled); ZDavP-2 114 and 117.a → 111(2); ZFPPIPP 443 → 442(6); ZPacP 87 → 15(9); ZSPJS 52 → 49(1); ZUJF 250 → 143(6).
+- **Relative references to paragraphs** (6,443, one per cited paragraph): `relParOk` checks that each cited paragraph comes before the citing one (`relParOk_cited_before`); one "prejšnjega odstavka" stands in a first paragraph (ZUTD 161(1)); two cite a paragraph not in force (ZDR-1 88(5) → 88(4), ZVO-2 233(13) → 233(12)).
+
+A paragraph count can be off where PIS splits or joins paragraphs differently from the Uradni list; none of these has had a second reading yet.
 
 ## Contract checker (M3)
 
@@ -223,5 +233,5 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 
 **Next steps**
 
-17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked in Python only; adding paragraphs to the Lean data would let the kernel check them too.
+17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked by the kernel too (see Paragraphs).
 18. Which acts to add next. The contract checker (M3) is done for the two example contracts; next would be an extraction step run by an LLM API, and more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.
