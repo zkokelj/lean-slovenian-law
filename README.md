@@ -157,7 +157,7 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 
 **Parsing**
 
-4. **Notes after the last article.** NPB texts end with notes on amending acts. Text in »…« is excluded; other note text is still attached to the last article, so a reference in a note counts as one from that article. Option: detect where the notes start and drop or keep them separately.
+4. **Notes after the last article.** NPB texts end with notes on amending acts. Text in »…« is excluded; other note text is still attached to the last article, so a reference in a note counts as one from that article. Measured over all 62 acts: 2 references come from such text, both from the ZST-1 tariff (an annex of the act). Option: detect where the notes start and keep them apart.
 5. **Transitional provisions reproduced in the notes** (ZUS-1, SPZ, OZ, ZPIZ-2, …) are quoted, so they are not counted as articles (OZ: 1,060 articles, Arts. 1060–1062 only in the notes). Confirm that the body of the NPB, not the original act, is what we count.
 6. **Ranges and lettered articles.** "65. do 67. člena" is expanded numerically (65.a, 66.a are not included); a range ending in a lettered article ("579. do 673.a") follows document order and includes them. Confirm, or switch all ranges to document order (this would change the ZDR-1 reference counts).
 7. **Status marker as title.** A marker on its own line ("(črtan)") is kept as the title (ZDR-1 Art. 181) unless the article already has one (OZ Art. 184); a marker on the header line is not. Kept for byte-identical ZDR-1 output; could be made uniform.
@@ -179,4 +179,4 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 
 **Next steps**
 
-17. Which acts to add next, and when to move on to the contract checker (M3). References between acts are in (see above); second readings of the candidate findings are not done yet.
+17. Which acts to add next, and when to move on to the contract checker (M3). References between acts are done (see above); second readings of the candidate findings are not done yet.
