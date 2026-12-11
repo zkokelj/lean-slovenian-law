@@ -47,6 +47,22 @@ NPB text ids from the register entry (`besedilo.npbVerzije`):
 - 101 relative references "prejšnji odstavek/člen" (naive research count; superseded below).
 - `napaka` elements can hold real trailing sentences (Art. 94(2), 94(3)); don't drop them.
 
+## Further acts (data/raw/, saved 2026-12-11)
+
+The register entry and the latest consolidated text of four more acts. On 11 Dec 2026 pisrs.si answered `curl` with HTTP 407 (from its own Apache server, for every page). The files were fetched in the owner's Chrome session from the same `/api/rezultat/...` URLs, bundled into one download with the sha256 of each response computed in the browser, and unpacked here; the unpacked bytes match those digests. sha256 of every file is in `raw/SHA256SUMS`; `tests/test_pinned.py` checks that each text id is listed under its label in the register entry.
+
+| Act | PIS id | Register file | Text | Text id | Elements |
+|---|---|---|---|---|---|
+| Zakon o varstvu potrošnikov (ZVPot-1), Uradni list RS, št. 130/22 in 1799/26 | `ZAKO7054` | `zvpot1_register.json` | Osnovni (`zvpot1_osnovni_10337714.json`) | 10337714 | 1,830 |
+| ZVPot-1 | `ZAKO7054` | | NPB 1 (`zvpot1_npb01_662020552.json`), start of use 2026-12-12 | 662020552 | 2,017 |
+| Zakon o gospodarskih družbah (ZGD-1) | `ZAKO4291` | `zgd1_register.json` | NPB 24 (`zgd1_npb24_603422892.json`), start of use 2026-07-24 | 603422892 | 6,164 |
+| Zakon o pravdnem postopku (ZPP) | `ZAKO1212` | `zpp_register.json` | NPB 30 (`zpp_npb30_161587001.json`) | 161587001 | 2,261 |
+| Obligacijski zakonik (OZ) | `ZAKO1263` | `oz_register.json` | NPB 4 (`oz_npb04_4903572.json`) | 4903572 | 4,769 |
+
+ZVPot-1 NPB 1 (with ZVPot-1A) applies from 12 Dec 2026, so the original text, in force on the day of saving, is kept as well. Older versions are not saved; fetch them only when a finding needs the history. Uradni list citations are in each register entry (`evidencniPodatki.citat`).
+
+First look, not yet checked by a parser: these texts use element kinds that ZDR-1 NPB 14 does not (`alinea`, `crkovna_tocka`, `del`, `naslov`), and in ZPP most article numbers are not followed by a title line (567 `clen` elements, 554 of them article numbers).
+
 ## NPB history (data/raw/npb/)
 
 The original text and NPB 1–13 of ZDR-1, saved by the owner from the browser on 2026-12-10 from `https://pisrs.si/api/rezultat/neuradno-precisceno-besedilo/<id>` (one file per text id). Fetching the same URLs with `curl` via the sandbox proxy failed, so they were saved by hand. Each file has the same shape as `zdr1_npb14.json` (`{"data": [...], "error": null}`, more than 1,000 elements). NPB 14 is `raw/zdr1_npb14.json` above. sha256 of every file is in `raw/SHA256SUMS` (paths relative to `data/raw/`) and checked by `tests/test_pinned.py`.
