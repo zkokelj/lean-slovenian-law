@@ -71,8 +71,9 @@ def acts():
 
 
 def test_header_counts(acts):
-    # article-number lines counted by a plain regex over the raw elements
-    assert {k: len(v) for k, v in acts.items()} == {"zvpot1": 266, "zgd1": 843, "zpp": 554, "oz": 1063}
+    # article-number lines counted by a plain regex over the raw elements; OZ's 1060–1062
+    # appear only inside a quotation in the notes at the end, not in the body
+    assert {k: len(v) for k, v in acts.items()} == {"zvpot1": 266, "zgd1": 843, "zpp": 554, "oz": 1060}
 
 
 def test_title_on_header_line(acts):
@@ -111,4 +112,4 @@ def test_numbering_has_no_gaps(acts):
         assert nums == sorted(nums), name
         assert set(nums) == set(range(1, max(nums) + 1)), name
     assert {k: max(int(i.split(".")[0]) for i in v) for k, v in acts.items()} == {
-        "zvpot1": 249, "zgd1": 709, "zpp": 503, "oz": 1062}
+        "zvpot1": 249, "zgd1": 709, "zpp": 503, "oz": 1059}

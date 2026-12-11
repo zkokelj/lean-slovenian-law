@@ -51,7 +51,9 @@ def parse_act(elements: list[dict]) -> list[Article]:
     Title placement differs between acts: on the header line ("14. člen (…)"), in the next
     element (kind `clen`, `del` or `napaka`, in parentheses), or, in OZ, in a `clen`
     element without parentheses before the header. A status marker ("(prenehal veljati)",
-    "(črtan)", "(razveljavljen)") in any title position sets the status.
+    "(črtan)", "(razveljavljen)") in any title position sets the status. Inside »…« (an
+    article quoting new wording for another act) every element is kept as text of the
+    current paragraph, so a quoted "177.a člen" is not taken for an article.
     """
     articles: list[Article] = []
     chapter = ""
@@ -78,9 +80,19 @@ def parse_act(elements: list[dict]) -> list[Article]:
                 return
         a.title = text
 
+    quoted = False  # inside »…«: new wording for another act, kept as text, never a new article
     for el in elements:
         kind = el["struktura"]
         text = normalize(el["vsebina"])
+        was_quoted = quoted
+        if "»" in text or "«" in text:
+            quoted = text.rfind("»") > text.rfind("«")
+        opens_quote = "»" in text and kind not in ("odstavek", "napaka", "tabela", *_ITEM_KINDS)
+        if cur is not None and (was_quoted or opens_quote):
+            if text:
+                expect_title = False
+                current_para().trailing.append(text)
+            continue
         if kind == "poglavje":
             chapter = text
         elif kind == "clen":

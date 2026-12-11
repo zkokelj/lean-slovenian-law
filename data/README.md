@@ -67,9 +67,11 @@ Parser quirks found in these texts (handled in `tools/sltools/parse.py`, tested 
 - Status markers: "(prenehal veljati)", "(črtan)" (also inside a `napaka` element, ZPP Art. 121) and "(razveljavljen)" (OZ Art. 184, annulled by the Ustavno sodišče; Lean status `annulled`).
 - Two-letter suffixes: ZGD-1 Art. 70.da. A reference range may end in a lettered article ("579. do 673.a", ZGD-1 Art. 281.b); it is expanded in document order.
 - Items also come as `alinea` and `crkovna_tocka`; `tabela` text is kept as trailing text.
-- OZ calls itself "zakonik": internal references end in "tega zakonika". OZ has almost no numbered internal references (1 found); it uses relative ones ("prejšnji člen").
+- OZ calls itself "zakonik": internal references end in "tega zakonika". The body of OZ has no numbered internal reference; it uses relative ones ("prejšnji člen").
+- Text inside »…« is new wording for another act (an amending article) or, in the notes at the end, a quotation of an earlier act; it is kept as text, is never taken for an article (OZ notes quote Arts. 1060–1062), and its references are not internal ones.
+- Notes after the last article (amending acts' transitional provisions) are still attached to the last article.
 
-Article counts: ZVPot-1 NPB 1 266, ZGD-1 NPB 24 843, ZPP NPB 30 554, OZ NPB 4 1,063. Lean data is generated for all four (`SlLaw/Gen/<act>/`, theorems in `SlLaw/Audit/<act>.lean`). For ZGD-1, ZPP and OZ the generator also writes the index of each cited article (`<act>RefTargets`), so the kernel checks one lookup per reference (`SlLaw/Kernel/Refs.lean`). Not yet reviewed: ZGD-1 Art. 695(6) cites Art. 244, which is struck (`zgd1_refs_to_not_in_force`); the other hit, 281.b → 579.a, comes only from the range "579. do 673.a".
+Article counts: ZVPot-1 NPB 1 266, ZGD-1 NPB 24 843, ZPP NPB 30 554, OZ NPB 4 1,060. Lean data is generated for all four (`SlLaw/Gen/<act>/`, theorems in `SlLaw/Audit/<act>.lean`). For ZGD-1, ZPP and OZ the generator also writes the index of each cited article (`<act>RefTargets`), so the kernel checks one lookup per reference (`SlLaw/Kernel/Refs.lean`). Not yet reviewed: ZGD-1 Art. 695(6) cites Art. 244, which is struck (`zgd1_refs_to_not_in_force`); the other hit, 281.b → 579.a, comes only from the range "579. do 673.a".
 
 ## NPB history (data/raw/npb/)
 

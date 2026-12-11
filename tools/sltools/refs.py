@@ -75,9 +75,35 @@ def _ord_par(phrase: str | None) -> int | None:
 
 
 def _texts(a: Article) -> Iterator[tuple[int | None, str]]:
+    """Text of each paragraph, item and trailing sentence, with quoted text removed.
+
+    Text between »…« (blanked with "#") is new wording for another act (ZPOmK-2 Art. 143 amends the Zakon o
+    kmetijstvu), so its "tega zakona" is that act's; a quote may run over several elements."""
+    quoted = False
     for p in a.paragraphs:
         for t in [p.text, *p.items, *p.trailing]:
-            yield p.num, t
+            out, quoted = _unquoted(t, quoted)
+            yield p.num, out
+
+
+def _unquoted(text: str, quoted: bool) -> tuple[str, bool]:
+    """Blank out »…« with "#" (same length, so no match can join text around a quote)."""
+    out = []
+    for ch in text:
+        if ch == "»":
+            quoted = True
+        out.append("#" if quoted else ch)
+        if ch == "«":
+            quoted = False
+    return "".join(out), quoted
+
+
+def _names_other_act(group: str) -> bool:
+    """A "( … )" group whose last "člen…" is followed by more words names another act:
+    "(75., 77.a in 77.b člen kazenskega zakonika)", "(… 805. členom OZ)", "(157. člen KZ-1)",
+    "(… 11.a člena Uredbe 600/2014/EU)". An internal one ends right after it: "(151. in 152. člen)"."""
+    segs = list(_SEG.finditer(group))
+    return bool(segs) and group[segs[-1].end():].strip() != ")"
 
 
 def _refs_in_text(citing: str, par: int | None, text: str,
@@ -85,7 +111,8 @@ def _refs_in_text(citing: str, par: int | None, text: str,
     found: list[tuple[int, PyRef]] = []
     groups = [g for g in _PAREN.finditer(text)
               if "člen" in g.group() and "tega zakon" not in g.group()
-              and not re.search(r"Zakona|zakona o", g.group())]
+              and not re.search(r"Zakona|zakona o|Uradn\w* list", g.group())
+              and not _names_other_act(g.group())]
 
     def in_group(m: re.Match) -> re.Match | None:
         return next((g for g in groups if g.start() <= m.start() and m.end() <= g.end()), None)

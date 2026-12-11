@@ -3,6 +3,7 @@
 CLI: uv run python -m sltools.gen_lean
 """
 import hashlib
+import json
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
@@ -38,7 +39,68 @@ ZVPOT1 = ActSpec(ROOT / "data" / "raw" / "zvpot1_npb01_662020552.json", "ZVPot1"
 ZGD1 = ActSpec(ROOT / "data" / "raw" / "zgd1_npb24_603422892.json", "ZGD1", "zgd1", "ZGD-1 (NPB 24)", targets=True)
 ZPP = ActSpec(ROOT / "data" / "raw" / "zpp_npb30_161587001.json", "ZPP", "zpp", "ZPP (NPB 30)", targets=True)
 OZ = ActSpec(ROOT / "data" / "raw" / "oz_npb04_4903572.json", "OZ", "oz", "OZ (NPB 4)", targets=True)
-ACTS = [ZDR1, ZVPOT1, ZGD1, ZPP, OZ]
+MANIFEST = ROOT / "data" / "acts.json"
+
+
+@dataclass(frozen=True)
+class CorpusAct:
+    """An act from data/acts.json: generated data plus generated facts (Facts.lean)."""
+    spec: ActSpec
+    abbr: str
+
+
+def corpus_acts() -> list[CorpusAct]:
+    """Acts listed in data/acts.json, in file order."""
+    if not MANIFEST.exists():
+        return []
+    out = []
+    for e in json.loads(MANIFEST.read_text(encoding="utf-8")):
+        spec = ActSpec(ROOT / "data" / "raw" / e["text"], e["module"], e["key"],
+                       f"{e['abbr']} ({e['label']})", targets=True)
+        out.append(CorpusAct(spec, e["abbr"]))
+    return out
+
+
+ACTS = [ZDR1, ZVPOT1, ZGD1, ZPP, OZ] + [c.spec for c in corpus_acts()]
+
+
+def _str_list(xs: list[str]) -> str:
+    return "[" + ", ".join(lean_str(x) for x in xs) + "]"
+
+
+def _pair_list(xs: list[tuple[str, str]]) -> str:
+    return "[" + ", ".join(f"({lean_str(a)}, {lean_str(b)})" for a, b in xs) + "]"
+
+
+def render_facts(act: list[Article], refs: list[PyRef], src: Path, spec: ActSpec) -> str:
+    """Theorems whose values come from the Python extractor and are checked by the kernel.
+
+    The values are not independent of the extractor (they are what it found); the kernel
+    checks that the generated Lean data has them. `<prefix>_refs_resolve` is the real check.
+    """
+    n, x = spec.module, spec.prefix
+    nif = [a.id for a in act if a.status != "in_force"]
+    nif_set = set(nif)
+    dead = [(r.citing, r.cited) for r in refs if r.cited in nif_set]
+    return (
+        header(src)
+        + f"import SlLaw.Gen.{n}.Articles\nimport SlLaw.Gen.{n}.Refs\nimport SlLaw.Kernel.Refs\n\n"
+        + f"/-! Generated facts about {spec.label}: values found by the Python extractor, checked\n"
+        + "by the Lean kernel (`decide +kernel`, no compiled code). -/\n\n"
+        + f"namespace SlLaw.{n}\n\n"
+        + "set_option maxRecDepth 100000\n\n"
+        + f"theorem {x}_article_count : {x}Articles.length = {len(act)} := by decide +kernel\n\n"
+        + f"theorem {x}_not_in_force_ids :\n    {x}NotInForceIds = {_str_list(nif)} := by decide +kernel\n\n"
+        + f"theorem {x}_ref_count : {x}Refs.length = {len(refs)} := by decide +kernel\n\n"
+        + f"theorem {x}_ref_targets_ok : targetsOk {x}ArticleIds {x}Refs {x}RefTargets = true := by\n  decide +kernel\n\n"
+        + "/-- Every internal reference cites an article that exists in the act. -/\n"
+        + f"theorem {x}_refs_resolve :\n    {x}Refs.all (fun r => {x}ArticleIds.contains r.cited) = true :=\n"
+        + f"  refs_resolve_of_targets _ _ _ {x}_ref_targets_ok\n\n"
+        + "/-- Internal references to an article not in force, as (citing, cited). -/\n"
+        + f"theorem {x}_refs_to_not_in_force :\n    ({x}Refs.filter (fun r => {x}NotInForceIds.contains r.cited)).map\n"
+        + f"      (fun r => (r.citing, r.cited)) = {_pair_list(dead)} := by decide +kernel\n\n"
+        + f"end SlLaw.{n}\n"
+    )
 _KIND = {"explicit": ".explicit", "parenthetical": ".parenthetical"}
 
 
@@ -137,6 +199,11 @@ def main() -> None:
         refs_out.write_text(render_refs(refs, spec.raw, spec, order), encoding="utf-8")
         print(f"wrote {arts_out.relative_to(ROOT)} ({len(act)} articles)")
         print(f"wrote {refs_out.relative_to(ROOT)} ({len(refs)} refs)")
+    for c in corpus_acts():
+        act = parse_act(load_elements(c.spec.raw))
+        out = c.spec.gen_dir / "Facts.lean"
+        out.write_text(render_facts(act, extract_refs(act), c.spec.raw, c.spec), encoding="utf-8")
+        print(f"wrote {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
