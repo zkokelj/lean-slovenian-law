@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="368" viewBox="0 0 900 368" role="img" aria-label="Example contract with planted problems: Lean&#x27;s verdict" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Example contract with planted problems: Lean&#x27;s verdict</title>
+<rect width="900" height="368" rx="14" fill="#0d1117"/>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#efefef" text-anchor="start">Example contract with planted problems: Lean&#x27;s verdict</text>
+<text x="28" y="63" font-size="13.5" font-weight="400" fill="#9c9c9c" text-anchor="start">Each check names the contract clause and the paragraph of ZDR-1 it rests on</text>
+<rect x="28" y="84" width="844" height="38" rx="10" fill="#1f2630" />
+<circle cx="50" cy="103" r="11" fill="#dc3c3d"/><path d="M46,99 l8,8 M54,99 l-8,8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="108" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="start">fails</text>
+<text x="160" y="108" font-size="13.5" font-weight="600" fill="#efefef" text-anchor="start">Employee notice is at most 60 days</text>
+<text x="612" y="108" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(1): 90 days</text>
+<text x="862" y="108" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="end">ZDR-1 94(2)</text>
+<rect x="28" y="128" width="844" height="38" rx="10" fill="#1f2630" />
+<circle cx="50" cy="147" r="11" fill="#dc3c3d"/><path d="M46,143 l8,8 M54,143 l-8,8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="152" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="start">fails</text>
+<text x="160" y="152" font-size="13.5" font-weight="600" fill="#efefef" text-anchor="start">Employer notice meets the minimum for 10 years (46 days)</text>
+<text x="612" y="152" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(2): 30 days</text>
+<text x="862" y="152" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="end">ZDR-1 94(3)</text>
+<rect x="28" y="172" width="844" height="38" rx="10" fill="#1f2630" />
+<circle cx="50" cy="191" r="11" fill="#dc3c3d"/><path d="M46,187 l8,8 M54,187 l-8,8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="196" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="start">fails</text>
+<text x="160" y="196" font-size="13.5" font-weight="600" fill="#efefef" text-anchor="start">Clauses agree on the employee&#x27;s notice</text>
+<text x="612" y="196" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(1): 90 · 8(1): 45</text>
+<text x="862" y="196" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="end">contract</text>
+<rect x="28" y="216" width="844" height="38" rx="10" fill="#161b22" />
+<circle cx="50" cy="235" r="11" fill="#0aac23"/><path d="M45,235 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="240" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="start">passes</text>
+<text x="160" y="240" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">Employee notice meets the statutory minimum</text>
+<text x="612" y="240" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(1), 8(1)</text>
+<text x="862" y="240" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="end">ZDR-1 94(2)</text>
+<rect x="28" y="260" width="844" height="38" rx="10" fill="#161b22" />
+<circle cx="50" cy="279" r="11" fill="#0aac23"/><path d="M45,279 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="284" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="start">passes</text>
+<text x="160" y="284" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">Pay day is a valid day of the month</text>
+<text x="612" y="284" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>5(1): the 18th</text>
+<text x="862" y="284" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="end">contract</text>
+<rect x="28" y="304" width="844" height="38" rx="10" fill="#161b22" />
+<circle cx="50" cy="323" r="11" fill="#0aac23"/><path d="M45,323 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="328" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="start">passes</text>
+<text x="160" y="328" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">Start date is a valid date</text>
+<text x="612" y="328" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>2(1): 1. 2. 2027</text>
+<text x="862" y="328" font-size="12.5" font-weight="400" fill="#9c9c9c" text-anchor="end">contract</text>
+</svg>

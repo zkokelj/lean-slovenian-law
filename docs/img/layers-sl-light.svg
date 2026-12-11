@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="Kaj je dokazano in kaj ne" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Kaj je dokazano in kaj ne</title>
+<rect width="900" height="250" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Kaj je dokazano in kaj ne</text>
+<text x="28" y="63" font-size="13.5" font-weight="400" fill="#666666" text-anchor="start">Vsaka ugotovitev nosi eno od treh oznak</text>
+<rect x="28" y="86" width="844" height="44" rx="10" fill="#f4f6f9" />
+<rect x="28" y="86" width="6" height="44" rx="3" fill="#00b894" />
+<text x="50" y="113" font-size="14" font-weight="700" fill="#191919" text-anchor="start">mehansko</text>
+<text x="170" y="113" font-size="13" font-weight="400" fill="#666666" text-anchor="start">Python, preverjeno s testi</text>
+<text x="500" y="113" font-size="13" font-weight="400" fill="#191919" text-anchor="start">„razčlenjevalnik je pravilno prebral besedilo PIS“</text>
+<rect x="28" y="138" width="844" height="44" rx="10" fill="#f4f6f9" />
+<rect x="28" y="138" width="6" height="44" rx="3" fill="#257de0" />
+<text x="50" y="165" font-size="14" font-weight="700" fill="#191919" text-anchor="start">dokazano</text>
+<text x="170" y="165" font-size="13" font-weight="400" fill="#666666" text-anchor="start">preveri jedro Lean</text>
+<text x="500" y="165" font-size="13" font-weight="400" fill="#191919" text-anchor="start">„88(5) se sklicuje na 88(4), ki je označen kot razveljavljen“</text>
+<rect x="28" y="190" width="844" height="44" rx="10" fill="#f4f6f9" />
+<rect x="28" y="190" width="6" height="44" rx="3" fill="#f47230" />
+<text x="50" y="217" font-size="14" font-weight="700" fill="#191919" text-anchor="start">branje</text>
+<text x="170" y="217" font-size="13" font-weight="400" fill="#666666" text-anchor="start">dve ločeni branji se ujemata</text>
+<text x="500" y="217" font-size="13" font-weight="400" fill="#191919" text-anchor="start">„gre za ostanek pri spremembah, ne za namerno pravilo“</text>
+</svg>

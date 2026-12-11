@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="250" viewBox="0 0 900 250" role="img" aria-label="What is proved, and what is not" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>What is proved, and what is not</title>
+<rect width="900" height="250" rx="14" fill="#0d1117"/>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#efefef" text-anchor="start">What is proved, and what is not</text>
+<text x="28" y="63" font-size="13.5" font-weight="400" fill="#9c9c9c" text-anchor="start">Every finding carries one of three labels</text>
+<rect x="28" y="86" width="844" height="44" rx="10" fill="#161b22" />
+<rect x="28" y="86" width="6" height="44" rx="3" fill="#00a888" />
+<text x="50" y="113" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">mechanical</text>
+<text x="170" y="113" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">Python, tested against golden counts</text>
+<text x="500" y="113" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">“the parser read the PIS text correctly”</text>
+<rect x="28" y="138" width="844" height="44" rx="10" fill="#161b22" />
+<rect x="28" y="138" width="6" height="44" rx="3" fill="#338ced" />
+<text x="50" y="165" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">proved</text>
+<text x="170" y="165" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">checked by the Lean kernel</text>
+<text x="500" y="165" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">“88(5) cites 88(4), and 88(4) is marked annulled”</text>
+<rect x="28" y="190" width="844" height="44" rx="10" fill="#161b22" />
+<rect x="28" y="190" width="6" height="44" rx="3" fill="#e76624" />
+<text x="50" y="217" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">reading</text>
+<text x="170" y="217" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">two separate readings agree</text>
+<text x="500" y="217" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">“this is a drafting leftover, not an intended rule”</text>
+</svg>

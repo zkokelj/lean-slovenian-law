@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-label="Second readings of 69 suspicious references" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Second readings of 69 suspicious references</title>
+<rect width="900" height="220" rx="14" fill="#0d1117"/>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#efefef" text-anchor="start">Second readings of 69 suspicious references</text>
+<text x="28" y="63" font-size="13.5" font-weight="400" fill="#9c9c9c" text-anchor="start">Two separate LLM readings per reference; a verdict counts only when both agree</text>
+<rect x="28.0" y="84" width="193.7" height="56" rx="4" fill="#338ced" />
+<text x="125.9" y="119.0" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">16</text>
+<rect x="223.7" y="84" width="585.1" height="56" rx="4" fill="#e76624" />
+<text x="517.3" y="119.0" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle">48</text>
+<rect x="810.8" y="84" width="34.7" height="56" rx="4" fill="#00a888" />
+<rect x="847.5" y="84" width="24.5" height="56" rx="4" fill="#d28e05" />
+<rect x="28" y="159" width="12" height="12" rx="3" fill="#338ced" />
+<text x="46" y="170" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">16 · Dangling: points at law that no longer exists</text>
+<rect x="458" y="159" width="12" height="12" rx="3" fill="#e76624" />
+<text x="476" y="170" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">48 · Intended: transitional or time-limited</text>
+<rect x="28" y="183" width="12" height="12" rx="3" fill="#00a888" />
+<text x="46" y="194" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">3 · Unclear from the text</text>
+<rect x="458" y="183" width="12" height="12" rx="3" fill="#d28e05" />
+<text x="476" y="194" font-size="13" font-weight="400" fill="#efefef" text-anchor="start">2 · The two readings differ</text>
+</svg>
