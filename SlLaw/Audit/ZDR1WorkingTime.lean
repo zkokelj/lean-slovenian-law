@@ -22,8 +22,8 @@ situation `s` and its grid representative `take (repv K s) nSituation` (each mea
 limits in force, `P (wtLimits s)`, therefore holds for every `s` in `dom` exactly when it holds on the
 `dom` points of the finite grid, which `decide` checks.
 
-The thresholds are taken once each (`K11`), not with the repetitions of `GLaw.consts`, so the grid
-has 2¹¹ = 2048 points. For consistency, each quantity is checked on its own (two outcomes clash only
+The thresholds are taken once each (`Kmeas`), not with the repetitions of `GLaw.consts`, so the grid
+has 2¹² = 4096 points, 96 of them in `dom` (`domGrid_length`). For consistency, each quantity is checked on its own (two outcomes clash only
 on the same quantity, `outClash_iff`) over the grid of that quantity's rules' thresholds.
 -/
 
@@ -79,7 +79,7 @@ theorem mem_dedupConsts {Out : Type} (L : GLaw Out) :
 
 /-! ## Consistency -/
 
-/-- Every rule of `wtLawOn` limits one of the eleven quantities. -/
+/-- Every rule of `wtLawOn` limits one of the quantities in `Q.all`. -/
 theorem wtLawOn_out_idx : wtLawOn.rules.all (fun g => Q.all.any fun q => g.out.1 == q.idx) = true := by decide
 
 /-- `wtLawOn` names only situation measures. -/
@@ -119,14 +119,18 @@ theorem wt_consistent : wtLawOn.toLaw.Consistent := by
 /-! ## From every situation to the grid -/
 
 /-- Each situation measure with its one threshold, 1. -/
-def K11 : List (Nat × Nat) := (List.range nSituation).map fun i => (i, 1)
+def Kmeas : List (Nat × Nat) := (List.range nSituation).map fun i => (i, 1)
 
-theorem K11_rules : ∀ r ∈ wtRules, ∀ p ∈ r.cond.consts, p ∈ K11 := by decide
-theorem K11_dom : ∀ p ∈ dom.consts, p ∈ K11 := by decide
-theorem K11_scoped : ∀ p ∈ K11, p.1 < nSituation := by decide
+theorem Kmeas_rules : ∀ r ∈ wtRules, ∀ p ∈ r.cond.consts, p ∈ Kmeas := by decide
+theorem Kmeas_dom : ∀ p ∈ dom.consts, p ∈ Kmeas := by decide
+theorem Kmeas_scoped : ∀ p ∈ Kmeas, p.1 < nSituation := by decide
 
 /-- The grid points in `dom`: one representative for each well-formed, deviation-free situation. -/
-def domGrid : List (List Nat) := (grid K11 nSituation).filter fun v => dom.eval (vecFun v)
+def domGrid : List (List Nat) := (grid Kmeas nSituation).filter fun v => dom.eval (vecFun v)
+
+/-- The five deviation flags are 0 on `dom` and one point is not well-formed, so `dom` keeps
+2⁷ − 2⁵ = 96 grid points. -/
+theorem domGrid_length : domGrid.length = 96 := by decide
 
 /-- The limits in force depend on the situation only through the rule conditions. -/
 theorem wtLimits_congr {x y : Nat → Nat} (h : ∀ r ∈ wtRules, r.cond.eval x = r.cond.eval y) :
@@ -137,12 +141,12 @@ theorem wtLimits_congr {x y : Nat → Nat} (h : ∀ r ∈ wtRules, r.cond.eval x
 /-- Every situation has a grid representative that gives `dom` and every rule condition the same
 value, hence the same limits in force. -/
 theorem rep_of (s : Nat → Nat) :
-    ∃ v ∈ grid K11 nSituation, dom.eval (vecFun v) = dom.eval s ∧ wtLimits (vecFun v) = wtLimits s := by
-  let v := take (repv K11 s) nSituation
-  have back : ∀ c : GCond, (∀ p ∈ c.consts, p ∈ K11) → c.eval (vecFun v) = c.eval s := fun c sub =>
-    (c.eval_congr (vecFun v) (repv K11 s) fun p hp => vecFun_take _ _ _ (K11_scoped p (sub p hp))).trans
-      (c.eval_repv K11 sub s)
-  exact ⟨v, take_repv_mem _ _ _, back dom K11_dom, wtLimits_congr fun r hr => back r.cond (K11_rules r hr)⟩
+    ∃ v ∈ grid Kmeas nSituation, dom.eval (vecFun v) = dom.eval s ∧ wtLimits (vecFun v) = wtLimits s := by
+  let v := take (repv Kmeas s) nSituation
+  have back : ∀ c : GCond, (∀ p ∈ c.consts, p ∈ Kmeas) → c.eval (vecFun v) = c.eval s := fun c sub =>
+    (c.eval_congr (vecFun v) (repv Kmeas s) fun p hp => vecFun_take _ _ _ (Kmeas_scoped p (sub p hp))).trans
+      (c.eval_repv Kmeas sub s)
+  exact ⟨v, take_repv_mem _ _ _, back dom Kmeas_dom, wtLimits_congr fun r hr => back r.cond (Kmeas_rules r hr)⟩
 
 /-- A property of the limits in force holds in every `dom` situation if it holds at every point of
 `domGrid`. -/
@@ -202,7 +206,7 @@ theorem wt_compliable : ∀ s, dom.eval s = true →
 
 /-- The rules of `wtLawOn` that no grid point meets (`DLaw.deadRules` over the grid). -/
 def wtDeadOnGrid : List (GRule (Nat × Limit)) :=
-  wtLawOn.rules.filter fun r => (grid K11 nSituation).all fun v => !r.cond.eval (vecFun v)
+  wtLawOn.rules.filter fun r => (grid Kmeas nSituation).all fun v => !r.cond.eval (vecFun v)
 
 theorem wt_dead_search : wtDeadOnGrid = [] := by decide
 
@@ -213,7 +217,7 @@ theorem wt_no_dead_rules : ∀ r ∈ wtLawOn.toLaw.rules, ¬ r.Dead := by
   simp only [GLaw.toLaw, List.mem_map] at hr
   obtain ⟨g, hg, rfl⟩ := hr
   have hn : g ∉ wtDeadOnGrid := by rw [wt_dead_search]; exact List.not_mem_nil
-  cases h : (grid K11 nSituation).all (fun v => !g.cond.eval (vecFun v))
+  cases h : (grid Kmeas nSituation).all (fun v => !g.cond.eval (vecFun v))
   · obtain ⟨v, -, hv⟩ := List.all_eq_false.1 h
     exact hdead (vecFun v) (by simpa using hv)
   · exact hn (List.mem_filter.2 ⟨hg, h⟩)
@@ -265,8 +269,8 @@ weekly rest (156(1) 1440 min).
 
 The domain is `dom`. `WellFormed` excludes only a worker under the sixth case of 146(2) who works
 full time ("dela krajši delovni čas"). The deviation flags are excluded because each displaces one of
-these rules: `devAverage` the day ceiling (144(3), third sentence), `devRest` both rest floors
-(158(2), 158(3)), `devContract` all of them (157). What a deviation puts in their place is out of
+these rules: `devAverage` the day ceiling (144(3), third sentence), `devDailyRest` the daily rest
+floors and `devWeeklyRest` the weekly rest floor (158(2), 158(3)), `devContract` all of them (157). What a deviation puts in their place is out of
 model. -/
 theorem wt_complete : ∀ s, dom.eval s = true →
     (∃ k, (Q.otYear.idx, Limit.atMost k) ∈ wtLimits s) ∧ (∃ k, (Q.day.idx, Limit.atMost k) ∈ wtLimits s) ∧

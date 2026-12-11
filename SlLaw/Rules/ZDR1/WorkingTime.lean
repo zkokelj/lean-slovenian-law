@@ -21,9 +21,9 @@ The encoding is a reading of the text. Theorems about `wtLaw` are theorems about
 * **Exceptions are guards.** Where the text makes an exception that changes a figure, the general
   rule is guarded by the negated exception condition (144(3) 170 h under `consent = 0`, 144(4)
   230 h under `consent = 1`; 155(1) 720 min under `uneven = 0`, 155(2) 660 min under `uneven = 1`).
-* **Deviation flags** (`devFullTime`, `devAverage`, `devRest`, `devContract`) mark a case where a
-  law, collective agreement or contract uses a deviation the text allows. A rule the deviation
-  displaces is guarded by its flag being 0. What the deviation puts in its place is out of model.
+* **Deviation flags** (`devFullTime`, `devAverage`, `devDailyRest`, `devWeeklyRest`,
+  `devContract`) mark a case where a law, collective agreement or contract uses a deviation the
+  text allows. A rule the deviation displaces is guarded by its flag being 0. What the deviation puts in its place is out of model.
 
 ## Units
 
@@ -53,9 +53,13 @@ def nightWorker : Nat := 2
 def riskyPost : Nat := 3
 /-- 1 iff the worker works full time ("delavec, ki dela polni delovni čas", 154(1), 147(1)). -/
 def fullTimeWorker : Nat := 4
-/-- 1 iff one of the first five cases of 146(2) applies: protection of pregnancy and parenthood,
-older worker, under 18, written occupational-medicine opinion, full time below 36 h on a post with
-higher risks under 143(3). All five give the same outcome, so they share one measure. -/
+/-- 1 iff the worker is in one of the first five cases of 146(2) **and** the conditions under which
+the provision that case cites bars overtime are met (ruling T7-2). The cases: protection of
+pregnancy and parenthood (185: e.g. no prior written consent where 185 asks for it, or pregnancy or
+breastfeeding with a risk shown), older worker (199: no written consent of the older worker), under
+18, written occupational-medicine opinion, full time below 36 h on a post with higher risks under
+143(3). The measure is a fact of the case; the encoding does not model the conditions of 185 or 199.
+All five give the same outcome, so they share one measure. -/
 def overtimeBan : Nat := 5
 /-- 1 iff the worker works shorter hours under pension, disability, health insurance or other
 regulations (the sixth case of 146(2)). Kept apart from `overtimeBan` because it implies part time
@@ -68,16 +72,21 @@ def devFullTime : Nat := 7
 period set by law or collective agreement (144(3), third sentence). Displaces the day, overtime
 week and overtime month ceilings. -/
 def devAverage : Nat := 8
-/-- Deviation flag: a law or sector-level collective agreement lets daily and weekly rest be given
-as an average over a longer period (158(2), 158(3)). Displaces the rest floors of 155 and 156. -/
-def devRest : Nat := 9
+/-- Deviation flag: a law or sector-level collective agreement lets the **daily** rest be given as
+an average over a longer period (158(2), shift work, daily and weekly rest; 158(3), daily or weekly
+rest). Displaces the daily rest floors of 155(1) and 155(2). Split from the weekly flag by ruling
+T7-1, because 158(3) allows averaging either one. -/
+def devDailyRest : Nat := 9
+/-- Deviation flag: a law or sector-level collective agreement lets the **weekly** rest be given as
+an average over a longer period (158(2), 158(3)). Displaces the weekly rest floor of 156(1). -/
+def devWeeklyRest : Nat := 10
 /-- Deviation flag: a contract under 157 (managers, procurators, executive staff, home workers)
 arranges working time, night work, break and rest otherwise. Displaces every rule of 143–156 here
 except 147(1), which concerns a separate contract with another employer. -/
-def devContract : Nat := 10
+def devContract : Nat := 11
 
 /-- Number of situation measures. -/
-def nSituation : Nat := 11
+def nSituation : Nat := 12
 
 /-! ## Quantities -/
 
@@ -148,7 +157,7 @@ def WellFormed : GCond :=
 
 /-- No deviation flag is set. -/
 def noDeviation : GCond :=
-  allOf [is0 devFullTime, is0 devAverage, is0 devRest, is0 devContract]
+  allOf [is0 devFullTime, is0 devAverage, is0 devDailyRest, is0 devWeeklyRest, is0 devContract]
 
 /-- The domain of the audit theorems: well-formed and no deviation. -/
 def dom : GCond := .both WellFormed noDeviation
@@ -242,18 +251,18 @@ def r154_1 : GRule (Nat × Limit) :=
 /-- 155(1): daily rest at least 12 h (720 min). Guard: `uneven = 0`, because 155(2) sets 11 h for
 uneven or redistributed working time. -/
 def r155_1 : GRule (Nat × Limit) :=
-  { cite := "wt.155-1.dailyRest.atLeast720", cond := allOf [is0 uneven, is0 devRest, no157]
+  { cite := "wt.155-1.dailyRest.atLeast720", cond := allOf [is0 uneven, is0 devDailyRest, no157]
     out := (Q.dailyRest.idx, .atLeast 720) }
 
 /-- 155(2): daily rest at least 11 h (660 min) under uneven or redistributed working time. -/
 def r155_2 : GRule (Nat × Limit) :=
-  { cite := "wt.155-2.dailyRest.atLeast660", cond := allOf [is1 uneven, is0 devRest, no157]
+  { cite := "wt.155-2.dailyRest.atLeast660", cond := allOf [is1 uneven, is0 devDailyRest, no157]
     out := (Q.dailyRest.idx, .atLeast 660) }
 
 /-- 156(1): weekly rest at least 24 h (1440 min), modelled per 7-day period. The 14-day average of
 156(3) is out of model; the per-week floor is stricter than the averaged one (ruling T4-156). -/
 def r156_1 : GRule (Nat × Limit) :=
-  { cite := "wt.156-1.weeklyRest.atLeast1440.perWeek", cond := allOf [is0 devRest, no157]
+  { cite := "wt.156-1.weeklyRest.atLeast1440.perWeek", cond := allOf [is0 devWeeklyRest, no157]
     out := (Q.weeklyRest.idx, .atLeast 1440) }
 
 def wtRules : List (GRule (Nat × Limit)) :=
@@ -367,9 +376,9 @@ def wtQuotes : List (String × String × String) := [
    "Delavec, ki dela ponoči vsaj tri ure svojega dnevnega delovnega časa oziroma delavec, ki dela ponoči vsaj tretjino polnega letnega delovnega časa, ima pravico do posebnega varstva (v nadaljnjem besedilu: nočni delavec)."),
   ("wt.m.riskyPost", "152(2)", "na katerem iz ocene tveganja izhaja večja nevarnost za poškodbe ali zdravstvene okvare"),
   ("wt.m.fullTimeWorker", "154(1)", "delavec, ki dela polni delovni čas"),
-  ("wt.m.overtimeBan.protection", "146(2)",
+  ("wt.m.overtimeBan.protection185", "146(2)",
    "delavki ali delavcu v skladu z določbami tega zakona zaradi varstva nosečnosti in starševstva (185. člen)"),
-  ("wt.m.overtimeBan.older", "146(2)", "starejšemu delavcu (199. člen)"),
+  ("wt.m.overtimeBan.older199", "146(2)", "starejšemu delavcu (199. člen)"),
   ("wt.m.overtimeBan.under18", "146(2)", "delavcu, ki še ni dopolnil 18 let starosti"),
   ("wt.m.overtimeBan.medical", "146(2)",
    "delavcu, kateremu bi se po pisnem mnenju izvajalca medicine dela, oblikovanem ob upoštevanju mnenja osebnega zdravnika, zaradi takega dela lahko poslabšalo zdravstveno stanje"),
@@ -384,9 +393,13 @@ def wtQuotes : List (String × String × String) := [
    "Z zakonom ali drugim predpisom v skladu z zakonom ali kolektivno pogodbo se lahko določi za delovna mesta, pri katerih obstajajo večje nevarnosti za poškodbe ali zdravstvene okvare, polni delovni čas, ki traja manj kot 36 ur na teden."),
   ("wt.dev.average.144-3", "144(3)",
    "Dnevna, tedenska in mesečna časovna omejitev se lahko upošteva kot povprečna omejitev v obdobju, določenem z zakonom ali kolektivno pogodbo"),
-  ("wt.dev.rest.158-2", "158(2)",
+  ("wt.dev.dailyRest.158-2", "158(2)",
    "Z zakonom ali kolektivnimi pogodbami na ravni dejavnosti se lahko določi, da se dnevni in tedenski počitek v povprečnem minimalnem trajanju, kot ga določa zakon, v primerih izmenskega dela zagotavlja v določenem daljšem časovnem obdobju"),
-  ("wt.dev.rest.158-3", "158(3)",
+  ("wt.dev.dailyRest.158-3", "158(3)",
+   "se lahko z zakonom ali kolektivnimi pogodbami na ravni dejavnosti določi, da se dnevni ali tedenski počitek v povprečnem minimalnem trajanju, kot je določen z zakonom, zagotavlja v določenem daljšem časovnem obdobju"),
+  ("wt.dev.weeklyRest.158-2", "158(2)",
+   "Z zakonom ali kolektivnimi pogodbami na ravni dejavnosti se lahko določi, da se dnevni in tedenski počitek v povprečnem minimalnem trajanju, kot ga določa zakon, v primerih izmenskega dela zagotavlja v določenem daljšem časovnem obdobju"),
+  ("wt.dev.weeklyRest.158-3", "158(3)",
    "se lahko z zakonom ali kolektivnimi pogodbami na ravni dejavnosti določi, da se dnevni ali tedenski počitek v povprečnem minimalnem trajanju, kot je določen z zakonom, zagotavlja v določenem daljšem časovnem obdobju"),
   ("wt.dev.contract.157", "157",
    "Delavec in delodajalec lahko v pogodbi o zaposlitvi drugače, ne glede na določbe tega zakona, uredita delovni čas, nočno delo, odmor, dnevni in tedenski počitek"),
@@ -457,11 +470,19 @@ example :
 example :
     (Q.day.idx, Limit.atMost 600) ∉ wtLimits (sit [devAverage]) ∧
     (Q.otYear.idx, Limit.atMost 170) ∈ wtLimits (sit [devAverage]) ∧
-    (Q.dailyRest.idx, Limit.atLeast 720) ∉ wtLimits (sit [devRest]) ∧
     (Q.fullTime.idx, Limit.atLeast 40) ∉ wtLimits (sit [devFullTime]) ∧
     (Q.fullTime.idx, Limit.atMost 40) ∈ wtLimits (sit [devFullTime]) ∧
     wtLimits (sit [devContract]) = [] ∧
     wtLimits (sit [devContract, fullTimeWorker]) = [(Q.complementary.idx, .atMost 8)] := by
+  decide
+
+/-- The two rest flags (ruling T7-1): each removes only its own floors. -/
+example :
+    (Q.dailyRest.idx, Limit.atLeast 720) ∉ wtLimits (sit [devDailyRest]) ∧
+    (Q.dailyRest.idx, Limit.atLeast 660) ∉ wtLimits (sit [uneven, devDailyRest]) ∧
+    (Q.weeklyRest.idx, Limit.atLeast 1440) ∈ wtLimits (sit [devDailyRest]) ∧
+    (Q.weeklyRest.idx, Limit.atLeast 1440) ∉ wtLimits (sit [devWeeklyRest]) ∧
+    (Q.dailyRest.idx, Limit.atLeast 720) ∈ wtLimits (sit [devWeeklyRest]) := by
   decide
 
 /-! ## Guard pairs (Review Focus 1): the general rule never covers the exception's case -/
@@ -480,8 +501,8 @@ theorem guard_144_year_cover (s : Nat → Nat) (h : s devContract = 0) :
   simp only [r144_3_year, r144_4_year, allOf, no157, is0, is1, GCond.eval]
   simp [h]; omega
 
-/-- Without a rest deviation or 157 contract, exactly one daily rest floor of 155 applies. -/
-theorem guard_155_cover (s : Nat → Nat) (h₁ : s devRest = 0) (h₂ : s devContract = 0) :
+/-- Without a daily rest deviation or 157 contract, exactly one daily rest floor of 155 applies. -/
+theorem guard_155_cover (s : Nat → Nat) (h₁ : s devDailyRest = 0) (h₂ : s devContract = 0) :
     (r155_1.cond.eval s || r155_2.cond.eval s) = true := by
   simp only [r155_1, r155_2, allOf, no157, is0, is1, GCond.eval]
   simp [h₁, h₂]; omega
@@ -494,7 +515,7 @@ example : WellFormed.eval (sit [shorterTimeByRegs]) = true := by decide
 example : WellFormed.eval (sit [fullTimeWorker]) = true := by decide
 
 /-- `noDeviation` excludes each flag. -/
-example : [devFullTime, devAverage, devRest, devContract].all (fun f => !noDeviation.eval (sit [f])) = true := by
+example : [devFullTime, devAverage, devDailyRest, devWeeklyRest, devContract].all (fun f => !noDeviation.eval (sit [f])) = true := by
   decide
 example : dom.eval (sit []) = true := by decide
 
