@@ -1,6 +1,6 @@
 # Working-time rules, changed rows: encoding check (ZDR-1 Arts. 146, 158)
 
-**Task.** This file lists only the rows added after the earlier check. For each row below, read the cited paragraph of ZDR-1 in the source file and say whether the encoding states what the quoted words say. Answer `agree` or `disagree` for each id, with reasons. Check figures, units, conditions and which cases a row covers.
+**Task.** This file lists only the rows added or changed after the earlier check. For each row below, read the cited paragraph of ZDR-1 in the source file and say whether the encoding states what the quoted words say. Answer `agree` or `disagree` for each id, with reasons. Check figures, units, conditions and which cases a row covers.
 
 **Source:** `data/raw/zdr1_npb14.json` (ZDR-1, PIS NPB 14). Paragraph text includes indents and the sentences PIS tags `napaka` that follow an indent list.
 
@@ -43,3 +43,21 @@
 - **Site:** 158(3)
 - **Quote:** se lahko z zakonom ali kolektivnimi pogodbami na ravni dejavnosti določi, da se dnevni ali tedenski počitek v povprečnem minimalnem trajanju, kot je določen z zakonom, zagotavlja v določenem daljšem časovnem obdobju
 - **Encoding:** Deviation flag devWeeklyRest is 1 when, under 158(3), a law or sector-level collective agreement lets the weekly rest be given as an average over a longer period. 158(3) allows daily or weekly rest, so this flag is independent of devDailyRest.
+
+## `wt.155-1.dailyRest.atLeast720`
+
+- **Site:** 155(1)
+- **Quote:** Delavec ima v obdobju 24 ur pravico do počitka, ki traja nepretrgoma najmanj 12 ur.
+- **Encoding:** Rule: unbroken rest in a 24 h period (minutes) at least 720. Condition: uneven = 0, devDailyRest = 0 and no 157 contract (devContract = 0).
+
+## `wt.155-2.dailyRest.atLeast660`
+
+- **Site:** 155(2)
+- **Quote:** Delavec, ki mu je delovni čas neenakomerno razporejen ali začasno prerazporejen, ima v obdobju 24 ur pravico do počitka, ki traja nepretrgoma najmanj 11 ur.
+- **Encoding:** Rule: unbroken rest in a 24 h period (minutes) at least 660. Condition: uneven = 1, devDailyRest = 0 and no 157 contract (devContract = 0).
+
+## `wt.156-1.weeklyRest.atLeast1440.perWeek`
+
+- **Site:** 156(1)
+- **Quote:** pravico do počitka v trajanju najmanj 24 neprekinjenih ur
+- **Encoding:** Rule: unbroken rest in a 7-day period, beside the daily rest (minutes) at least 1440, modelled per 7-day period. Condition: devWeeklyRest = 0 and no 157 contract (devContract = 0).
