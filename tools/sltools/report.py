@@ -6,11 +6,14 @@ Output is deterministic (no timestamps) so tests can compare it with the committ
 """
 import csv
 import io
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
 from sltools.history import art9_par3, article_status_history, label_of, pinned_paths, pzf_note_222, render_table
+from sltools.inventory import load_inventory
+from sltools.lean_quotes import read_table
 from sltools.normalize import normalize
 from sltools.parse import Article, load_elements, parse_act
 from sltools.readings import agreed, load_readings
@@ -23,6 +26,10 @@ READINGS = ROOT / "data" / "reading"
 RESULTS = ROOT / "results"
 MD_OUT = RESULTS / "findings.md"
 CSV_OUT = RESULTS / "findings.csv"
+WT_READINGS = READINGS / "working-time"
+WT_INVENTORY = WT_READINGS / "inventory.jsonl"
+WT_LEAN = ROOT / "SlLaw" / "Rules" / "ZDR1" / "WorkingTime.lean"
+LEAVE_LEAN = ROOT / "SlLaw" / "Rules" / "ZDR1" / "Leave.lean"
 
 NPB14_ID = "347057165"  # PIS id of the ZDR-1 NPB 14 text
 SOURCE = (
@@ -85,9 +92,11 @@ def _history_source(paths: list[Path]) -> str:
 
 
 def build_findings(elements: list[dict], readings: dict[str, list[dict]],
-                   history_paths: list[Path] | None = None) -> list[Finding]:
+                   history_paths: list[Path] | None = None,
+                   wt_readings: dict[str, list[dict]] | None = None) -> list[Finding]:
     """``history_paths``: the pinned consolidated texts, Osnovni first and NPB 14 last
-    (default: ``pinned_paths(data/raw)``)."""
+    (default: ``pinned_paths(data/raw)``). ``wt_readings``: the working-time reading records
+    (default: ``load_readings(data/reading/working-time)``)."""
     paths = pinned_paths(RAW_DIR) if history_paths is None else history_paths
     history = article_status_history(paths)
     act = parse_act(elements)
@@ -337,7 +346,447 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]],
         ) + footer("counts"),
     )
 
-    return [refs_resolve, art9, napaka_f, pis_lag, curve, counts]
+    wt = build_wt_findings(act, load_readings(WT_READINGS) if wt_readings is None else wt_readings)
+    return [refs_resolve, art9, napaka_f, pis_lag, curve, counts, *wt]
+
+
+# --- working-time pilot (ZDR-1 Arts. 142-165) ------------------------------------------------
+
+WT_BASIS_NOTE = "proved over the encoding; the encoding is a reading"
+WT_INVENTORY_BASIS_NOTE = "a reading of the text (the reconciled inventory); nothing in it is proved"
+WT_FAULT_BASIS_NOTE = ("the figures are encoded and their interaction is shown by a Lean example; "
+                       "whether it is a real conflict is a reading")
+WEEKLY_REST = "wt.156-1.weeklyRest.atLeast1440.perWeek"
+
+# Leave ids each leave finding rests on (rows of `leaveQuotes`).
+_LEAVE_FLOOR_IDS = ["leave.159-2.fourWeeks", "leave.159-2.weeksToDays", "leave.160-4.workingDays",
+                    "leave.160-5.dayCounts", "leave.159-3.category", "leave.159-3.plus3",
+                    "leave.159-4.perChild", "leave.162-1.longestPart"]
+_FAULT3_IDS = ["leave.165.maxPaidAbsence", "leave.165.eachEvent", "leave.165.perEvent", "wt-fault-3"]
+_FAULT4_IDS = ["leave.159-2.weeksToDays", "leave.161-1.proRata", "leave.161-3.rounding",
+               "leave.162-1.longestPart", "leave.162-3.usedByYearEnd", "wt-fault-4"]
+
+
+def _wt_ids() -> list[str]:
+    return [r[0] for r in read_table(WT_LEAN, "wtQuotes")]
+
+
+def _leave_ids() -> list[str]:
+    return [r[0] for r in read_table(LEAVE_LEAN, "leaveQuotes")]
+
+
+def wt_rest_on() -> dict[str, list[str]]:
+    """Reading-record ids each working-time finding rests on. Status is `agreed` only if `agreed()`
+    holds for every one of them. Rule ids are the CURRENT rows of `wtQuotes` / `leaveQuotes`, read
+    from the Lean source, so records of retired ids still in rules.jsonl never count."""
+    wt, leave = _wt_ids(), set(_leave_ids())
+    for i in _LEAVE_FLOOR_IDS + _FAULT3_IDS + _FAULT4_IDS:
+        if not (i in leave or i.startswith("wt-fault-")):
+            raise ValueError(f"{i} is not a row of leaveQuotes; update the rest-on lists")
+    return {
+        "wt-consistent": wt,
+        "wt-coherent": wt,
+        "wt-out-of-model": ["wt-inventory"],
+        "wt-unlimited": wt + ["wt-fault-1", "wt-fault-2"],
+        "wt-leave-floor": list(_LEAVE_FLOOR_IDS),
+        "wt-fault-3": list(_FAULT3_IDS),
+        "wt-fault-4": list(_FAULT4_IDS),
+    }
+
+
+def _para_text(act: list[Article], art_id: str, num: int | None) -> str:
+    p = next(p for p in _by_id(act, art_id).paragraphs if p.num == num)
+    return " ".join([p.text, *p.items, *p.trailing])
+
+
+def _r2(recs: list[dict]) -> list[dict]:
+    return [r for r in recs if r.get("reader") == "reading-2" and "verdict" in r]
+
+
+def _wt_reading_summary(wt_readings: dict[str, list[dict]], ids: list[str], what: str) -> str:
+    """Footer: which records the finding rests on, which are not agreed, and which ids have a later
+    reading-2 record from the delta re-read."""
+    ok = [i for i in ids if agreed(wt_readings, i)]
+    bad = [i for i in ids if i not in ok]
+    n = len(ids)
+    out = [f"Readings on record (`data/reading/working-time/`): this finding rests on {what} "
+           f"({n} {'id' if n == 1 else 'ids'}); {len(ok)} of them {'has' if len(ok) == 1 else 'have'} a "
+           "reading-1 and only agreeing reading-2 verdicts."]
+    if bad:
+        parts = []
+        for i in bad:
+            v = [r["verdict"] for r in _r2(wt_readings.get(i, []))]
+            parts.append(f"`{i}` (reading-2: {', '.join(v) if v else 'none'})")
+        out.append("Not agreed: " + "; ".join(parts) + ".")
+    later = [i for i in ids if len(_r2(wt_readings.get(i, []))) > 1]
+    if later:
+        verdicts = ", ".join(f"`{i}` {_r2(wt_readings[i])[-1]['verdict']}" for i in later)
+        out.append("For " + ", ".join(f"`{i}`" for i in later) + " the encoding changed after the first "
+                   "reading-2 (the rest deviation was split into a daily and a weekly flag); the later "
+                   "reading-2 record, from the re-read of the changed rows "
+                   "(`data/reading/questions/wt-rules-delta.md`), is the one that judged the current "
+                   f"encoding: {verdicts}.")
+    return "\n\n" + " ".join(out)
+
+
+_PROV = re.compile(r"provenance: reading-1 (\S+) / reading-2 (\S+)")
+
+
+def _figures(notes: str) -> str:
+    segs = []
+    for seg in (x.strip() for x in notes.split(";")):
+        if not seg or seg.startswith("provenance"):
+            continue
+        low = seg.lower()
+        if low.startswith(("figure:", "figures:")):
+            seg = seg.split(":", 1)[1].strip()
+        elif "<=" not in seg and ">=" not in seg:
+            continue
+        seg = re.sub(r"\s*\(reading-2 [^)]*\)", "", seg).replace("<=", "≤").replace(">=", "≥")
+        if seg not in segs:
+            segs.append(seg)
+    return "; ".join(segs)
+
+
+def _reason(r: str) -> str:
+    return f"other ({r[6:]})" if r.startswith("other:") else r
+
+
+def _cell(t: str) -> str:
+    return t.replace("|", "\\|")
+
+
+WEEKLY_REST_SPLIT = (
+    f"One rule this finding rests on, `{WEEKLY_REST}` (156(1), 24 hours of weekly rest), has two "
+    "reading-2 records that disagree. Art. 156(3) says the minimum length of the weekly rest \"se "
+    "upošteva kot povprečje v obdobju 14 zaporednih dni\" (is taken as an average over 14 consecutive "
+    "days), so a single 7-day period may have less than 24 hours if the 14-day average reaches it. The "
+    "encoding keeps a floor of 24 hours in every 7-day period, a stricter reading chosen deliberately "
+    "and approved by the project owner. The two readings are kept as a genuine interpretive split, so "
+    "this finding is `candidate`.")
+
+WT_DOMAIN = (
+    "The domain of the working-time theorems is \"well-formed and no deviation flag set\" (`dom`). "
+    "Well-formed excludes only a worker under the sixth case of 146(2) (shorter working time under "
+    "pension, disability, health insurance or other regulations) who works full time. A deviation flag "
+    "marks a case where a law, collective agreement or contract uses a deviation the text allows "
+    "(143(2)–(3) full time; 144(3) averaging; 158(2)–(3) averaging of daily or weekly rest; 157 "
+    "contract). The rule it displaces is then out of force and what replaces it is out of model, so "
+    "nothing is claimed for those situations.")
+
+
+def _wt_caveats() -> str:
+    return (
+        "Caveats (from the second readings; not in the encoding):\n\n"
+        "- Art. 145: work in natural or other disasters \"lahko traja, dokler je nujno\" and, as read, is "
+        "not bound by the 144(3) limits. The model has no disaster situation; every result assumes there is none.\n"
+        "- 147(1): complementary work for another employer is allowed only \"izjemoma\", with the prior "
+        "consent of the employers and for the listed occupations. As read, when those conditions are not met "
+        "it is not allowed at all; the encoding only caps it at 8 hours a week for a full-time worker.\n"
+        "- 146(2): `overtimeBan` is a fact of the case: the worker is in one of the first five cases and "
+        "the conditions under which the cited article (for example 185 or 199) bars overtime are met. "
+        "Those conditions are not modelled.\n"
+        "- 158(1) may allow the 8-hour daily limit of 152(2) for a night worker on a post with higher "
+        "risks to be taken as an average over a longer period. There is no deviation flag for it, so "
+        "152(2) is encoded as a limit on every day.\n"
+        "- 154(2): the proportional break of a part-time worker is out of model (the text gives no base "
+        "for the proportion; the first reading took the 30 minutes of 154(1), the second found no formula).\n"
+        "- The weekly couplings count six daily rests beside the weekly rest. The second reading agreed "
+        "that this is a valid lower bound on the rest a 7-day period must hold. Because it is a lower "
+        "bound, a coupling can be met where the full rest pattern of a real week would not fit.\n"
+        f"- {WT_DOMAIN}")
+
+
+def build_wt_findings(act: list[Article], wt_readings: dict[str, list[dict]]) -> list[Finding]:
+    rest = wt_rest_on()
+    wt_rows = {r[0]: r for r in read_table(WT_LEAN, "wtQuotes")}
+    leave_rows = {r[0]: r for r in read_table(LEAVE_LEAN, "leaveQuotes")}
+    src = WT_LEAN.read_text(encoding="utf-8")
+    cites = re.findall(r'cite := "([^"]+)"', src)
+    rule_ids = [c for c in cites if not c.startswith("wt.c.")]
+    n_coup = len(cites) - len(rule_ids)
+    n_wt = len(wt_rows)
+
+    def status(fid: str, extra_ok: bool = True) -> Literal["candidate", "agreed"]:
+        return "agreed" if extra_ok and all(agreed(wt_readings, i) for i in rest[fid]) else "candidate"
+
+    wt_what = f"the {n_wt} rows of `wtQuotes` (every rule, guard, situation measure, deviation flag, definition and coupling of the encoding)"
+
+    def footer(fid: str, what: str) -> str:
+        return _wt_reading_summary(wt_readings, rest[fid], what)
+
+    model = (
+        f"The pilot encodes ZDR-1 Arts. 143–156 as {len(rule_ids)} rules (`wtRules` in "
+        "`SlLaw/Rules/ZDR1/WorkingTime.lean`). Each rule sets a floor or a ceiling on one quantity the "
+        "employer chooses (full time, overtime per week, month and year, the working day, the break, "
+        "daily and weekly rest, complementary work, working days a week, working time in a week) when "
+        "its condition on the facts of the case holds. An exception that changes a figure is encoded as "
+        "a guard: 144(3) 170 hours of overtime a year only without consent, 144(4) 230 hours with it; "
+        "155(1) 12 hours of daily rest only under even distribution, 155(2) 11 hours under uneven "
+        "distribution or temporary redistribution. Every rule, guard and measure quotes its words "
+        "(`wtQuotes`), checked against NPB 14 by `tests/test_lean_quotes.py`. The theorems are in "
+        "`SlLaw/Audit/ZDR1WorkingTime.lean`. The rule conditions read the facts of the case only "
+        "through 0/1 thresholds, so `decide` checks the 96 well-formed, deviation-free points of a "
+        "finite grid, and a lemma carries the result to every such situation.")
+
+    # --- wt-consistent
+    consistent = Finding(
+        id="wt-consistent",
+        title="Working-time rules as encoded: no floor above a ceiling (Arts. 143–156)",
+        basis="reading",
+        basis_note=WT_BASIS_NOTE,
+        site=f"ZDR-1 Arts. 143–156 ({len(rule_ids)} encoded rules)",
+        quote=wt_rows["wt.144-4.otYear.atMost230"][2],
+        source=SOURCE,
+        status=status("wt-consistent"),
+        body=(
+            model + "\n\n"
+            "Proved over the encoding, in every well-formed situation with no deviation flag set:\n\n"
+            "- `wt_consistent`: no two encoded rules set a floor and a ceiling on the same quantity with "
+            "the floor above the ceiling.\n"
+            "- `wt_no_dead_rules`: every encoded rule applies in at least one such situation, so the "
+            "result does not come from rules that never apply.\n"
+            "- `wt_complete`: the encoded rules always put in force a ceiling on yearly overtime (170 "
+            "hours, 230 with consent, or 0 under 146(2)), a ceiling on the working day (10 hours), a floor "
+            "on daily rest (12 hours, or 11 under uneven distribution) and a floor on weekly rest (24 "
+            "hours). The weekly-rest conjunct is about the stricter per-week reading of 156(1) kept in "
+            "the encoding, not about the 14-day average of 156(3).\n\n"
+            "What this shows: the encoding, as read, has no floor-above-ceiling clash on the stated "
+            "domain. It does not show that the articles are free of conflict: the encoding is a reading, "
+            "it leaves out every out-of-model site (`wt-out-of-model`), and nothing is claimed for "
+            "situations with a deviation. Quoted below: 144(4), where the guard on consent keeps the "
+            "170-hour and 230-hour yearly ceilings apart.\n\n"
+            + WEEKLY_REST_SPLIT + "\n\n" + _wt_caveats()
+        ) + footer("wt-consistent", wt_what),
+    )
+
+    # --- wt-coherent
+    coherent = Finding(
+        id="wt-coherent",
+        title="Working-time rules as encoded: the rest floors fit into 24 hours and 7 days",
+        basis="reading",
+        basis_note=WT_BASIS_NOTE,
+        site=f"ZDR-1 Arts. 143–156, couplings from 155(1) and 156(1) ({n_coup} couplings)",
+        quote=_para_text(act, "156", 1),
+        source=SOURCE,
+        status=status("wt-coherent"),
+        body=(
+            "The encoding adds three couplings, each a bound on a sum of quantities in minutes, from the "
+            "quoted words and the facts that a day has 1440 minutes and seven days 10080:\n\n"
+            "- 155(1) \"v obdobju 24 ur\": working day + daily rest ≤ 1440 minutes.\n"
+            "- 156(1), even distribution: full time + weekly overtime + complementary work (hours × 60) "
+            "+ weekly rest + six daily rests ≤ 10080 minutes.\n"
+            "- 156(1), uneven distribution: working time in the week + complementary work (hours × 60) "
+            "+ weekly rest + six daily rests ≤ 10080 minutes.\n\n"
+            "Proved over the encoding, in every well-formed situation with no deviation flag set:\n\n"
+            "- `wt_coherent`: whatever the employer picks within the encoded ceilings, the encoded "
+            "floors on daily and weekly rest can still be given so that all three couplings hold. For "
+            "example, a 10-hour day and 12 hours of daily rest give 600 + 720 = 1320 ≤ 1440; 40 hours of "
+            "full time, 8 of overtime and 8 of complementary work with 24 hours of weekly rest and six "
+            "12-hour daily rests give 3360 + 1440 + 4320 = 9120 ≤ 10080.\n"
+            "- `wt_compliable` (a weaker sanity check): some choice of all quantities meets every "
+            "encoded limit and every coupling.\n\n"
+            "What this shows: the encoded figures, as read, do not squeeze the encoded rest floors out "
+            "of a day or a week. It is not a statement that the articles are coherent. The break floor "
+            "(154(1)) and the minimum of four working days (148(5)) are not in any coupling, so the "
+            "theorem says nothing about them fitting. A quantity with no limit in a situation is set to "
+            "0 in the check (`wt-unlimited`). The even-week coupling uses the full time in force (up to "
+            "40 hours) also for a part-time worker, which can only make it harder to meet.\n\n"
+            + WEEKLY_REST_SPLIT + " Coherence holds a fortiori for the averaged rule of 156(3), as a "
+            "reading: a 14-day average of 24 hours asks no more of a given week than a 24-hour floor in "
+            "every week, and a stricter floor only makes coherence harder. The averaged rule itself is "
+            "not encoded.\n\n" + _wt_caveats()
+        ) + footer("wt-coherent", wt_what),
+    )
+
+    # --- wt-out-of-model
+    oom = [e for e in load_inventory(WT_INVENTORY)["reconciled"] if e["kind"] == "out-of-model"]
+    split = []
+    for e in oom:
+        m = _PROV.search(e.get("notes", ""))
+        if m and m.group(1) != m.group(2):
+            split.append(e["site"])
+    by_reason: dict[str, int] = {}
+    for e in oom:
+        k = e["reason"].split(":")[0]
+        by_reason[k] = by_reason.get(k, 0) + 1
+    rows = "\n".join(
+        f"| {e['site']} | {_cell(_reason(e['reason']))} | {_cell(e['quote'])} | {_cell(_figures(e.get('notes', '')))} |"
+        for e in oom)
+    q1563 = next(e for e in oom if e["site"] == "156(3)")
+    out_of_model = Finding(
+        id="wt-out-of-model",
+        title="Working-time and leave rules left out of the encoding (Arts. 142–165)",
+        basis="reading",
+        basis_note=WT_INVENTORY_BASIS_NOTE,
+        site=f"ZDR-1 Arts. 142–165 ({len(oom)} out-of-model entries)",
+        quote=q1563["quote"],
+        source=SOURCE,
+        status=status("wt-out-of-model", extra_ok=not split),
+        body=(
+            "The reconciled inventory of Arts. 142–165 (`data/reading/working-time/inventory.jsonl`, "
+            f"reader `reconciled`) marks {len(oom)} entries as out of model: rules that cannot be stated "
+            "as a fixed limit on totals in a case. They are not in the encoding, so no theorem in the "
+            "other `wt-*` findings covers them. Reasons: "
+            + ", ".join(f"{k} {v}" for k, v in sorted(by_reason.items(), key=lambda kv: (-kv[1], kv[0])))
+            + ". `deviation`: a law, collective agreement or contract may provide otherwise; `average`: "
+            "stated as an average over a reference period; `schedule`: a time window or order; "
+            "`open-standard`: an open-textured standard; `procedural`: a duty of procedure or form; "
+            "`other`: as stated.\n\n"
+            "The inventory was read twice, independently. For "
+            f"{len(split)} of these entries the two readings classified the site differently (sites "
+            f"{', '.join(dict.fromkeys(split))}); the project owner reconciled them by recorded rulings. "
+            "The `agree` record on `wt-inventory` accepts the reconciled list; it is not a further "
+            "independent reading. So this finding stays `candidate` while the two readings differ on any "
+            "listed entry, although that record is agreed.\n\n"
+            "Figures in the last column are the ones the reconciled entry's notes state; where the column "
+            "is empty, any figure is in the quote.\n\n"
+            "| Site | Reason | Quote | Figure stated in the reading's notes |\n|---|---|---|---|\n" + rows
+        ) + _wt_reading_summary(wt_readings, rest["wt-out-of-model"],
+                                "the inventory record `wt-inventory`"),
+    )
+
+    # --- wt-unlimited
+    unlimited = Finding(
+        id="wt-unlimited",
+        title="Two quantities in the weekly couplings have no encoded limit in some situations",
+        basis="reading",
+        basis_note=WT_BASIS_NOTE,
+        site="ZDR-1 Arts. 147(1), 148(6), 156(1)",
+        quote=wt_rows["wt.147-1.complementary.atMost8"][2],
+        source=SOURCE,
+        status=status("wt-unlimited"),
+        body=(
+            "Proved over the encoding (`wt_uncapped`, and `wt_uncapped_iff` for every situation): of the "
+            "seven quantities that enter a coupling, exactly two have, in some well-formed, "
+            "deviation-free situation, neither a ceiling nor a floor in force:\n\n"
+            "- `complementary` (147(1), work for another employer): capped at 8 hours a week only for a "
+            "worker who works full time; nothing in the encoding limits it for a part-time worker.\n"
+            "- `weekWork` (148(6), working time in a week): capped at 56 hours only under uneven "
+            "distribution or temporary redistribution; nothing in the encoding limits it under even "
+            "distribution.\n\n"
+            "In those situations `wt_coherent` sets the quantity to 0, so the weekly couplings are checked "
+            "without it (see `wt-coherent`).\n\n"
+            "Both were put to a second reading (records `wt-fault-1` and `wt-fault-2` in "
+            "`data/reading/working-time/faults.jsonl`, questions in `data/reading/questions/`). Both were "
+            "read as encoding gaps:\n\n"
+            "- `complementary`: a part-time worker's work for several employers falls under Art. 66, "
+            "outside Arts. 142–165, not under 147(1). The second reading takes 66(1), \"Delavec lahko "
+            "sklene pogodbo o zaposlitvi za krajši delovni čas z več delodajalci in tako doseže polni "
+            "delovni čas, določen z zakonom.\", as the likely bound: the contracts together reach the "
+            "statutory full time (at most 40 hours, 143(1)). It notes that the words are a permission "
+            "(\"lahko … doseže\"), not an express prohibition, and that whether rest is counted across "
+            "employers may depend on case law. Art. 66 is outside the pilot and is not encoded.\n"
+            "- `weekWork`: under even distribution the week is full time (at most 40 hours, 143(1)) plus "
+            "overtime (at most 8 hours a week, 144(3)), both capped, and the coupling "
+            "`wt.c.156-1.weekFullTime` already covers that case; `weekWork` is meaningful only under "
+            "uneven distribution. The second reading adds that the weekly overtime limit may be averaged "
+            "over up to six months (a deviation, out of model) and that Art. 145 work has no numeric "
+            "limit.\n\n"
+            "No conflict in the law is claimed. Both points are gaps of the encoding, recorded as checks "
+            "to review.\n\n" + WEEKLY_REST_SPLIT + "\n\n"
+            "Caveats: Art. 145 (disaster work, no numeric limit) and the conditions of 147(1) are outside "
+            "the model, as in `wt-coherent`. " + WT_DOMAIN
+        ) + footer("wt-unlimited", wt_what + " and the two second readings `wt-fault-1`, `wt-fault-2`, "
+                   "whose verdict (`encoding-gap`) is not an agreement"),
+    )
+
+    # --- wt-leave-floor
+    leave_floor = Finding(
+        id="wt-leave-floor",
+        title="Annual leave as encoded: at least 20 working days, with room for a two-week part",
+        basis="reading",
+        basis_note=WT_BASIS_NOTE,
+        site="ZDR-1 Arts. 159(2)–(4), 160(4)–(5), 162(1)",
+        quote=leave_rows["leave.159-2.fourWeeks"][2],
+        source=SOURCE,
+        status=status("wt-leave-floor"),
+        body=(
+            "Leave is encoded as functions in working days (`SlLaw/Rules/ZDR1/Leave.lean`), not as grid "
+            "rules. Proved over the encoding, for a worker with a 5-day week:\n\n"
+            "- `leave_floor_ge_20`: the encoded minimum annual leave is at least 20 working days (159(2), "
+            "four weeks), whatever the 159(3) category and the number of children under 15 (159(4)).\n"
+            "- `leave_parts_fit`: the encoded minimum annual leave always has room for one part of at "
+            "least two weeks, 10 working days (162(1)).\n\n"
+            "Figures as encoded, checked by `decide` examples: four weeks are 20 working days for a "
+            "5-day week and 24 for a 6-day week (159(2), 160(4), 160(5)); the 159(3) categories add 3 "
+            "days once, even if several apply (as read: the text does not add them up); each child under "
+            "15 adds 1 day (159(4)); proportional leave is 1/12 per month of employment, half a day or "
+            "more rounded up (161(1), 161(3)), so 6 months of a 20-day leave give 10 days and 3 months "
+            "give 5.\n\n"
+            "Limits: the two theorems are for a 5-day week (a 6-day week only has examples). Leave has "
+            "floors only; 160(1) lets a collective agreement or contract set longer leave. "
+            "`leave_parts_fit` is about full-year leave; proportional leave under 161(1) is outside it "
+            "(see `wt-fault-4`)."
+        ) + footer("wt-leave-floor", "the rows of `leaveQuotes` the two theorems use: "
+                   + ", ".join(f"`{i}`" for i in rest["wt-leave-floor"])),
+    )
+
+    # --- wt-fault-3
+    f3 = Finding(
+        id="wt-fault-3",
+        title="Art. 165: seven-day yearly total of paid personal absence against at least one day per event",
+        basis="reading",
+        basis_note=WT_FAULT_BASIS_NOTE,
+        site="ZDR-1 Art. 165",
+        quote=_para_text(act, "165", None),
+        source=SOURCE,
+        status=status("wt-fault-3"),
+        body=(
+            "Art. 165 gives a yearly total, \"" + leave_rows["leave.165.maxPaidAbsence"][2] + "\", and, "
+            "\"" + leave_rows["leave.165.eachEvent"][2] + "\" of the listed personal circumstances, a "
+            "minimum: \"" + leave_rows["leave.165.perEvent"][2] + "\". Encoded as "
+            "`maxPaidAbsenceDays = 7` and `minPaidAbsencePerEvent = 1`. A Lean example in "
+            "`SlLaw/Rules/ZDR1/Leave.lean`, proved by `decide`, shows 8 × 1 = 8 > 7: with eight "
+            "qualifying events in one calendar year, the per-event minimums add up to more than the "
+            "yearly total. The encoding does not say which figure governs.\n\n"
+            "Second reading (record `wt-fault-3` in `data/reading/working-time/faults.jsonl`, verdict "
+            "`candidate`): the situation is real, though rare, since the listed events can repeat in one "
+            "year (for example several deaths in the family, or several children starting the first "
+            "grade). The text does not say which figure governs when the per-event minimums add up to "
+            "more than seven days. The order of the sentences suggests that the per-event right works "
+            "inside the yearly total, but the text does not say so, and no other article of ZDR-1 settles "
+            "it. 9(2) lets a contract or collective agreement grant more, but does not settle the "
+            "statutory default.\n\n"
+            "This is a candidate for legal review, not an established conflict. How it resolves may "
+            "depend on collective agreements or case law outside ZDR-1."
+        ) + footer("wt-fault-3", "the three 165 rows of `leaveQuotes` and the second reading "
+                   "`wt-fault-3`, whose verdict (`candidate`) is not an agreement"),
+    )
+
+    # --- wt-fault-4
+    f4 = Finding(
+        id="wt-fault-4",
+        title="Proportional leave under two weeks against \"izrabiti najmanj dva tedna\" (Arts. 161, 162)",
+        basis="reading",
+        basis_note=WT_FAULT_BASIS_NOTE,
+        site="ZDR-1 Arts. 161(1), 161(3), 162(1), 162(3)",
+        quote=_para_text(act, "162", 3),
+        source=SOURCE,
+        status=status("wt-fault-4"),
+        body=(
+            "Under 161(1), a worker employed for part of a calendar year has a right to \"1/12 letnega "
+            "dopusta za vsak mesec zaposlitve\", rounded under 161(3). 162(1) says \""
+            + leave_rows["leave.162-1.longestPart"][2] + "\" and 162(3): \"…"
+            + leave_rows["leave.162-3.usedByYearEnd"][2] + "\". A Lean example in "
+            "`SlLaw/Rules/ZDR1/Leave.lean`, proved by `decide`, shows that three months of a 20-day "
+            "leave give 5 days (`proRataDays 20 3 = 5`), fewer than the 10 working days of two weeks for "
+            "a 5-day week.\n\n"
+            "Second reading (record `wt-fault-4` in `data/reading/working-time/faults.jsonl`, verdict "
+            "`candidate`): the situation is real. 162(1) and 162(3) are stated for \"letni dopust\" in "
+            "general, and the text does not exclude proportional leave from them; 162(6) and 131(4) deal "
+            "with proportional leave without adjusting the two-week figures. For 162(1) the question may "
+            "not arise: the two-week part applies when leave is used \"v več delih\", so a 5-day "
+            "entitlement used at once may fall outside it (a reading, not express text). For 162(3) the "
+            "text does not resolve it: the duty to use at least two weeks by the end of the year cannot "
+            "be met when the whole entitlement is shorter, and nothing in ZDR-1 scales the figure. The "
+            "natural answer (use the whole entitlement) rests on general principles, not on the text.\n\n"
+            "This is a candidate for legal review, not an established conflict."
+        ) + footer("wt-fault-4", "the 159(2), 161 and 162 rows of `leaveQuotes` that the example uses "
+                   "and the second reading `wt-fault-4`, whose verdict (`candidate`) is not an agreement"),
+    )
+
+    return [consistent, coherent, out_of_model, unlimited, leave_floor, f3, f4]
 
 
 def render_md(findings: list[Finding]) -> str:
@@ -349,6 +798,10 @@ def render_md(findings: list[Finding]) -> str:
         "An automated check of the unofficial consolidated text of the Employment Relationships Act "
         "(Zakon o delovnih razmerjih, ZDR-1). The text was parsed from the PIS JSON, internal references "
         "were extracted with Python, and facts about the extracted data were checked in Lean 4.",
+        "",
+        "A pilot also encodes Arts. 142–165 (working time, rest and leave) as typed rules and proves "
+        "facts about that encoding in Lean 4 (findings `wt-*`). The encoding is a reading of the text, so "
+        "every `wt-*` finding has basis `reading`, even where its core is a theorem.",
         "",
         f"Source: {SOURCE}.",
         "",
@@ -400,6 +853,8 @@ def render_md(findings: list[Finding]) -> str:
         "št. 21/13 with amendments), PZ-F (Uradni list RS, št. 33/16) and ZDR-1A (Uradni list RS, "
         "št. 52/16).",
         "- [ ] Lawyer review of every finding whose basis is `reading` or that relies on a reading.",
+        "- [ ] Owner choice on the weekly rest of 156(1): keep the stricter per-week floor, or model the "
+        "14-day average of 156(3) (`wt-consistent`, `wt-coherent`, `wt-unlimited`).",
     ]
     return "\n".join(out) + "\n"
 
