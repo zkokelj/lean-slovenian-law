@@ -51,3 +51,27 @@ def test_npb_files_parse():
     for f in NPB_FILES:
         d = json.loads((RAW / "npb" / f).read_text(encoding="utf-8"))
         assert isinstance(d["data"], list) and len(d["data"]) > 1000, f
+
+
+# Current texts of further acts, saved on 2026-12-11 (see data/README.md).
+ACTS = {
+    # file: (register file, register title, NPB label)
+    "zvpot1_osnovni_10337714.json": ("zvpot1_register.json", "Zakon o varstvu potrošnikov (ZVPot-1)", "Osnovni"),
+    "zvpot1_npb01_662020552.json": ("zvpot1_register.json", "Zakon o varstvu potrošnikov (ZVPot-1)", "NPB 1"),
+    "zgd1_npb24_603422892.json": ("zgd1_register.json", "Zakon o gospodarskih družbah (ZGD-1)", "NPB 24"),
+    "zpp_npb30_161587001.json": ("zpp_register.json", "Zakon o pravdnem postopku (ZPP)", "NPB 30"),
+    "oz_npb04_4903572.json": ("oz_register.json", "Obligacijski zakonik (OZ)", "NPB 4"),
+}
+
+
+def test_acts_pinned_and_listed_in_register():
+    sums = _sums()
+    for f, (reg, title, label) in ACTS.items():
+        assert f in sums and reg in sums, f
+        r = json.loads((RAW / reg).read_text(encoding="utf-8"))["data"]
+        assert r["evidencniPodatki"]["naslov"] == title, reg
+        text_id = int(f.rsplit("_", 1)[1].removesuffix(".json"))
+        versions = {v["id"]: v["naziv"] for v in r["besedilo"]["npbVerzije"]}
+        assert versions.get(text_id) == label, f
+        d = json.loads((RAW / f).read_text(encoding="utf-8"))
+        assert isinstance(d["data"], list) and len(d["data"]) > 1000, f
