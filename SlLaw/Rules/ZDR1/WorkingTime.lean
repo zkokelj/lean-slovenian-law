@@ -232,9 +232,11 @@ def r152_2 : GRule (Nat × Limit) :=
   { cite := "wt.152-2.day.atMost480", cond := allOf [is1 nightWorker, is1 riskyPost, no157]
     out := (Q.day.idx, .atMost 480) }
 
-/-- 154(1): a full-time worker's break is at least 30 min. -/
+/-- 154(1): a full-time worker's break is at least 30 min. Guard: `uneven = 0`, because 154(3)
+sets the break proportional to the day's length under uneven or redistributed working time (that
+proportional length is out of model). -/
 def r154_1 : GRule (Nat × Limit) :=
-  { cite := "wt.154-1.breakTime.atLeast30", cond := allOf [is1 fullTimeWorker, no157]
+  { cite := "wt.154-1.breakTime.atLeast30", cond := allOf [is1 fullTimeWorker, is0 uneven, no157]
     out := (Q.breakTime.idx, .atLeast 30) }
 
 /-- 155(1): daily rest at least 12 h (720 min). Guard: `uneven = 0`, because 155(2) sets 11 h for
@@ -354,6 +356,8 @@ def wtQuotes : List (String × String × String) := [
    "pravico do počitka v trajanju najmanj 24 neprekinjenih ur"),
   -- exception guards
   ("wt.guard.144-3.otYear.consent0", "144(4)", "s soglasjem delavca"),
+  ("wt.guard.154-1.uneven0", "154(3)",
+   "Dolžina odmora se v primeru neenakomerne razporeditve ali začasne prerazporeditve delovnega časa določi sorazmerno dolžini dnevnega delovnega časa."),
   ("wt.guard.155-1.uneven0", "155(2)",
    "Delavec, ki mu je delovni čas neenakomerno razporejen ali začasno prerazporejen"),
   -- situation measures
@@ -436,6 +440,9 @@ example :
     (Q.day.idx, Limit.atMost 480) ∈ wtLimits (sit [nightWorker, riskyPost]) ∧
     (Q.day.idx, Limit.atMost 600) ∈ wtLimits (sit [nightWorker, riskyPost]) := by
   decide
+
+/-- Uneven working time: the 30-min break floor is not in force (154(3) guard). -/
+example : (Q.breakTime.idx, Limit.atLeast 30) ∉ wtLimits (sit [fullTimeWorker, uneven]) := by decide
 
 /-- A night worker on an ordinary post has no 480 ceiling. -/
 example : (Q.day.idx, Limit.atMost 480) ∉ wtLimits (sit [nightWorker]) := by decide

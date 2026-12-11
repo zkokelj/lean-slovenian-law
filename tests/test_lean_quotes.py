@@ -17,15 +17,6 @@ LEAVE = ROOT / "SlLaw" / "Rules" / "ZDR1" / "Leave.lean"
 WT_DIR = ROOT / "data" / "reading" / "working-time"
 ENCODED_KINDS = {"floor", "ceiling", "coupling", "exception", "definition"}
 
-# Ruling R4: reconciled-inventory definitions that the encoding does not use. The implementer
-# may not relabel them; they are listed in the Task 5 report as "unused definition, relabel
-# non-numeric" and skipped here until the controller rules. Each entry is (site, kind).
-UNUSED_DEFINITIONS = {
-    ("142(2)", "definition"),  # "Efektivni delovni čas ...": no quantity measures effective time
-    ("160(3)", "definition"),  # days not counted as leave days: the floor function does not deduct days
-}
-
-
 @pytest.fixture(scope="module")
 def act():
     return parse_act(load_elements(RAW))
@@ -98,19 +89,9 @@ def test_every_encoded_inventory_entry_has_rule(all_quotes):
     missing = [
         (e["site"], e["kind"], e["quote"][:60])
         for e in reconciled
-        if e["kind"] in ENCODED_KINDS and (e["site"], e["kind"]) not in UNUSED_DEFINITIONS and e["site"] not in sites
+        if e["kind"] in ENCODED_KINDS and e["site"] not in sites
     ]
     assert missing == []
-
-
-def test_unused_definitions_are_inventory_definitions(all_quotes):
-    """The allowlist names real reconciled definitions that no row uses (keeps it from rotting)."""
-    reconciled = load_inventory(WT_DIR / "inventory.jsonl")["reconciled"]
-    defs = {(e["site"], e["kind"]) for e in reconciled if e["kind"] == "definition"}
-    sites = {site for _, site, _ in all_quotes}
-    for site, kind in UNUSED_DEFINITIONS:
-        assert (site, kind) in defs
-        assert site not in sites, site
 
 
 def _q_constructors() -> list[str]:
