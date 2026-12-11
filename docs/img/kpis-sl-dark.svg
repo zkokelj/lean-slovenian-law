@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="132" viewBox="0 0 900 132" role="img" aria-label="62 zakonov v Lean, 16.000 členov, 49.288 odstavkov, 27.560 preverjenih sklicev, 1.129 izrekov v Lean" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>62 zakonov v Lean, 16.000 členov, 49.288 odstavkov, 27.560 preverjenih sklicev, 1.129 izrekov v Lean</title>
+<rect width="900" height="132" rx="14" fill="#0d1117"/>
+<rect x="16.0" y="16" width="164.0" height="100" rx="10" fill="#161b22" />
+<text x="98.0" y="70" font-size="34" font-weight="700" fill="#efefef" text-anchor="middle">62</text>
+<text x="98.0" y="98" font-size="14" font-weight="400" fill="#9c9c9c" text-anchor="middle">zakonov v Lean</text>
+<rect x="192.0" y="16" width="164.0" height="100" rx="10" fill="#161b22" />
+<text x="274.0" y="70" font-size="34" font-weight="700" fill="#efefef" text-anchor="middle">16.000</text>
+<text x="274.0" y="98" font-size="14" font-weight="400" fill="#9c9c9c" text-anchor="middle">členov</text>
+<rect x="368.0" y="16" width="164.0" height="100" rx="10" fill="#161b22" />
+<text x="450.0" y="70" font-size="34" font-weight="700" fill="#efefef" text-anchor="middle">49.288</text>
+<text x="450.0" y="98" font-size="14" font-weight="400" fill="#9c9c9c" text-anchor="middle">odstavkov</text>
+<rect x="544.0" y="16" width="164.0" height="100" rx="10" fill="#161b22" />
+<text x="626.0" y="70" font-size="34" font-weight="700" fill="#efefef" text-anchor="middle">27.560</text>
+<text x="626.0" y="98" font-size="14" font-weight="400" fill="#9c9c9c" text-anchor="middle">preverjenih sklicev</text>
+<rect x="720.0" y="16" width="164.0" height="100" rx="10" fill="#161b22" />
+<text x="802.0" y="70" font-size="34" font-weight="700" fill="#efefef" text-anchor="middle">1.129</text>
+<text x="802.0" y="98" font-size="14" font-weight="400" fill="#9c9c9c" text-anchor="middle">izrekov v Lean</text>
+</svg>

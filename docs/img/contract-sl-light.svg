@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="368" viewBox="0 0 900 368" role="img" aria-label="Primer pogodbe s podtaknjenimi napakami: odločitev Lean" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Primer pogodbe s podtaknjenimi napakami: odločitev Lean</title>
+<rect width="900" height="368" rx="14" fill="#ffffff"/>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Primer pogodbe s podtaknjenimi napakami: odločitev Lean</text>
+<text x="28" y="63" font-size="13.5" font-weight="400" fill="#666666" text-anchor="start">Vsaka kontrola navede določbo pogodbe in odstavek ZDR-1, na katerem temelji</text>
+<rect x="28" y="84" width="844" height="38" rx="10" fill="#e9edf3" />
+<circle cx="50" cy="103" r="11" fill="#dc3c3d"/><path d="M46,99 l8,8 M54,99 l-8,8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="108" font-size="12" font-weight="600" fill="#666666" text-anchor="start">ne ustreza</text>
+<text x="160" y="108" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Odpovedni rok delavca je največ 60 dni</text>
+<text x="612" y="108" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(1): 90 dni</text>
+<text x="862" y="108" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">ZDR-1 94(2)</text>
+<rect x="28" y="128" width="844" height="38" rx="10" fill="#e9edf3" />
+<circle cx="50" cy="147" r="11" fill="#dc3c3d"/><path d="M46,143 l8,8 M54,143 l-8,8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="152" font-size="12" font-weight="600" fill="#666666" text-anchor="start">ne ustreza</text>
+<text x="160" y="152" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Odpovedni rok delodajalca dosega minimum za 10 let (46 dni)</text>
+<text x="612" y="152" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(2): 30 dni</text>
+<text x="862" y="152" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">ZDR-1 94(3)</text>
+<rect x="28" y="172" width="844" height="38" rx="10" fill="#e9edf3" />
+<circle cx="50" cy="191" r="11" fill="#dc3c3d"/><path d="M46,187 l8,8 M54,187 l-8,8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+<text x="70" y="196" font-size="12" font-weight="600" fill="#666666" text-anchor="start">ne ustreza</text>
+<text x="160" y="196" font-size="13.5" font-weight="600" fill="#191919" text-anchor="start">Določbe se ujemajo glede odpovednega roka delavca</text>
+<text x="612" y="196" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(1): 90 · 8(1): 45</text>
+<text x="862" y="196" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">pogodba</text>
+<rect x="28" y="216" width="844" height="38" rx="10" fill="#f4f6f9" />
+<circle cx="50" cy="235" r="11" fill="#0aac23"/><path d="M45,235 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="240" font-size="12" font-weight="600" fill="#666666" text-anchor="start">ustreza</text>
+<text x="160" y="240" font-size="13.5" font-weight="400" fill="#191919" text-anchor="start">Odpovedni rok delavca dosega zakonski minimum</text>
+<text x="612" y="240" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>7(1), 8(1)</text>
+<text x="862" y="240" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">ZDR-1 94(2)</text>
+<rect x="28" y="260" width="844" height="38" rx="10" fill="#f4f6f9" />
+<circle cx="50" cy="279" r="11" fill="#0aac23"/><path d="M45,279 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="284" font-size="12" font-weight="600" fill="#666666" text-anchor="start">ustreza</text>
+<text x="160" y="284" font-size="13.5" font-weight="400" fill="#191919" text-anchor="start">Dan izplačila plače je veljaven dan v mesecu</text>
+<text x="612" y="284" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>5(1): 18. dan</text>
+<text x="862" y="284" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">pogodba</text>
+<rect x="28" y="304" width="844" height="38" rx="10" fill="#f4f6f9" />
+<circle cx="50" cy="323" r="11" fill="#0aac23"/><path d="M45,323 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="70" y="328" font-size="12" font-weight="600" fill="#666666" text-anchor="start">ustreza</text>
+<text x="160" y="328" font-size="13.5" font-weight="400" fill="#191919" text-anchor="start">Datum nastopa dela je veljaven</text>
+<text x="612" y="328" font-size="12.5" font-weight="400" fill="#666666" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>2(1): 1. 2. 2027</text>
+<text x="862" y="328" font-size="12.5" font-weight="400" fill="#666666" text-anchor="end">pogodba</text>
+</svg>

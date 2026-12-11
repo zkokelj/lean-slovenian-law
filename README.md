@@ -1,101 +1,103 @@
+<div align="center">
+
 # Slovenian law in Lean 4
+
+### Slovensko pravo v Lean 4
 
 **Every article, paragraph and cross-reference of 62 Slovenian acts, as data a proof assistant can check.**
 
-Slovenian statutes are long, heavily amended and full of references to each other: "*prvega odstavka 31. člena tega zakona*", "*iz prejšnjega odstavka*", "*14. člena Zakona o delovnih razmerjih*". After decades of amendments, some of those references point at paragraphs that were repealed, annulled by the Constitutional Court, or never existed. Nobody checks them systematically.
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Lean 4.36](https://img.shields.io/badge/Lean-4.36-informational)](https://lean-lang.org)
+![No sorry](https://img.shields.io/badge/sorry-0-success)
+![Acts](https://img.shields.io/badge/acts-62-blue)
+![Articles](https://img.shields.io/badge/articles-16%2C000-blue)
 
-This project turns the law into [Lean 4](https://lean-lang.org) data and lets the Lean kernel check every reference. It also uses the same machinery to check employment contracts against the Employment Relationships Act (ZDR-1).
+**English** · [Slovenščina ↓](#slovenscina)
+
+</div>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-dark.svg">
-  <img alt="62 acts in Lean, 16,000 articles, 49,288 paragraphs, 27,560 references checked, 1,129 Lean theorems" src="docs/img/kpis-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-en-dark.svg">
+  <img alt="62 acts in Lean, 16,000 articles, 49,288 paragraphs, 27,560 references checked, 1,129 Lean theorems" src="docs/img/kpis-en-light.svg">
+</picture>
+
+## The idea
+
+Slovenian statutes are long, heavily amended and full of references to each other: *"prvega odstavka 31. člena tega zakona"*, *"iz prejšnjega odstavka"*, *"14. člena Zakona o delovnih razmerjih"*. After decades of amendments, some of those references point at paragraphs that were repealed, annulled by the Constitutional Court, or never existed. Nobody checks them systematically.
+
+This project turns the law into [Lean 4](https://lean-lang.org) data, so a machine can check every reference, and every check can be traced back to the exact words of the official text.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-en-dark.svg">
+  <img alt="ZDR-1 Article 94(2) in Slovenian next to the same rule as a Lean function: 15 days, 30 days, at most 60 days" src="docs/img/hero-en-light.svg">
 </picture>
 
 > [!IMPORTANT]
-> This is a research project, not legal advice. It works on the consolidated texts (NPB) from the state's legal information system PIS, which are informational only. Only the *Uradni list RS* is authoritative. Findings below are **candidates to review**; none has been checked by a lawyer.
-
----
-
-## What is in it
-
-| | |
-|---|---|
-| **The corpus** | 62 acts, including the codes of obligations (OZ), companies (ZGD-1), civil and criminal procedure (ZPP, ZKP), the criminal code (KZ-1), employment (ZDR-1), tax, insolvency, banking, insurance, pensions, public administration and more. Every article, paragraph, point and status ("*(črtan)*", "*(prenehal veljati)*", "*(razveljavljen)*") is Lean data. |
-| **The references** | 20,060 internal references ("*… člena tega zakona*"), 512 references between acts, and 6,988 relative references ("*prejšnji člen*", "*prejšnjega odstavka*"). The Lean kernel checks that each one lands on an article and a paragraph that exist, and flags those that land on text no longer in force. |
-| **The findings** | 69 suspicious references, each read twice, separately. Both readings agree that **16 point at law that no longer exists**. Another 26 references cite a paragraph that is missing or no longer in force, still waiting for their second reading. |
-| **A rule in Lean** | ZDR-1 Art. 94 (minimum notice periods) as a Lean function, with the verbatim Slovenian text it rests on and theorems about it. |
-| **A contract checker** | An employment contract read into a fixed schema, where every value quotes its clause. Lean decides whether the notice periods meet Art. 94 and whether the contract contradicts itself. |
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/acts-dark.svg">
-  <img alt="Bar chart of articles per act. Largest: OZ 1,060, ZGD-1 843, ZZavar-1 692, ZKP 669, ZDavP-2 628; 42 smaller acts hold 6,065 articles" src="docs/img/acts-light.svg">
-</picture>
+> This is a research project, not legal advice. It works on the consolidated texts (NPB) from PIS, which are informational only. Only the *Uradni list RS* is authoritative. Findings are **candidates to review**; none has been checked by a lawyer.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["PIS<br/>consolidated text<br/>(JSON, pinned + sha256)"] --> B["Parser<br/>(Python)"]
-    B --> C["Articles, paragraphs,<br/>points, statuses"]
-    B --> D["References:<br/>internal, between acts,<br/>relative"]
-    C --> E["Generated Lean<br/>SlLaw/Gen/…"]
-    D --> E
-    E --> F{"Lean kernel<br/>decide"}
-    F -->|proved| G["Every reference resolves,<br/>or the exact list<br/>of the ones that don't"]
-    G --> H["Two separate<br/>readings"]
-    H -->|both agree| I["Finding<br/>(to review)"]
-```
-
-1. **Pin the source.** Each act's consolidated text is downloaded once from PIS and stored with its sha256 and the NPB version id, so every result can be traced back to exact bytes.
-2. **Parse.** Python turns PIS elements into a tree: article → paragraph → point/indent. It keeps the awkward parts: lettered articles (`217.č`), text PIS tags as `napaka` ("error") that is really operative law, unclosed quotation marks, and status markers.
-3. **Extract references.** Regular expressions find every "*N. člen… tega zakona*", every reference to another act by its title in the genitive or its abbreviation, and every "*prejšnji člen / odstavek*". Relative references are resolved by position, with care for articles inserted later.
-4. **Generate Lean.** Each act becomes Lean modules under `SlLaw/Gen/<act>/`: the list of articles, the status of every paragraph, the references and a certificate for each one. Generated files are never edited by hand, and regenerating gives byte-identical output.
-5. **Prove.** A small hand-written kernel (`SlLaw/Kernel/`) defines what it means for a reference to resolve. For each act, theorems proved by `decide` state that every reference resolves, and list exactly which ones cite something missing or not in force. No `sorry`, no custom axioms, no `native_decide`.
-6. **Read twice.** A proof can say *"Art. 88(5) refers to the paragraph before it, and that paragraph is annulled"*. Whether that is a drafting error or an intended transitional rule takes reading. Each candidate gets two separate LLM readings against the pinned text, and a verdict counts only when both agree.
-
-### What Lean proves, and what it doesn't
-
-```mermaid
-flowchart TB
-    subgraph P["proved: checked by the Lean kernel"]
-        P1["Reference X cites article Y, paragraph k"]
-        P2["Y exists / Y(k) exists / Y(k) is marked annulled"]
-    end
-    subgraph M["mechanical: Python, tested"]
-        M1["The parser read the PIS text correctly"]
-        M2["The regex found the reference"]
-    end
-    subgraph R["reading: two agreeing readings"]
-        R1["This is a drafting error,<br/>not an intended transitional rule"]
-    end
-    M --> P --> R
-```
-
-Every finding carries one of these three labels, plus its site, the verbatim Slovenian words and the source hash. A proof is a proof about the extracted data. It says nothing about the law's meaning, and the project never presents a reading as proved.
-
-## Findings so far
-
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-dark.svg">
-  <img alt="Second readings of 69 suspicious references: 16 dangling, 48 intended, 3 unclear, 2 where the readings differ" src="docs/img/verdicts-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-en-dark.svg">
+  <img alt="Pipeline: 1 Pin the PIS text, 2 Parse, 3 Extract 27,560 references, 4 Prove with the Lean kernel, 5 Read twice" src="docs/img/pipeline-en-light.svg">
 </picture>
 
-Most references to repealed text are fine: transitional provisions that cite the old wording on purpose. Some are not. A few of the 16 where both readings agree:
+1. **Pin.** Each act's consolidated text is downloaded once from PIS and stored with its sha256 and version id. Every result traces back to exact bytes.
+2. **Parse.** Python turns the text into a tree: article → paragraph → point. It keeps lettered articles (`217.č`), statuses such as *"(črtan)"*, and text that PIS tags as an "error" but is really operative law.
+3. **Extract.** It finds every internal reference (*"… člena tega zakona"*), every reference to another act (by title or abbreviation), and every *"prejšnji člen / odstavek"*.
+4. **Prove.** Each act becomes generated Lean code. Theorems checked by the Lean kernel state that every reference resolves, or list exactly the ones that don't. No `sorry`, no custom axioms, no `native_decide`.
+5. **Read twice.** A proof can say *"this cites an annulled paragraph"*. Whether that is a drafting error or an intended transitional rule takes reading. Each candidate gets two separate readings, and a verdict counts only when both agree.
 
-| Where | What it says | What it points at |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/layers-en-dark.svg">
+  <img alt="Three labels: mechanical (Python, tested), proved (checked by the Lean kernel), reading (two separate readings agree)" src="docs/img/layers-en-light.svg">
+</picture>
+
+## The corpus
+
+The civil code of obligations (OZ), companies (ZGD-1), civil and criminal procedure (ZPP, ZKP), the criminal code (KZ-1), employment (ZDR-1), and tax, insolvency, banking, insurance, pensions and public administration law: **62 acts**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/acts-en-dark.svg">
+  <img alt="Articles per act: OZ 1,060, ZGD-1 843, ZZavar-1 692, ZKP 669, ZDavP-2 628 and more; 42 smaller acts hold 6,065 articles" src="docs/img/acts-en-light.svg">
+</picture>
+
+| References checked | Count |
+|---|---:|
+| Internal (*"… člena tega zakona"*) | 20,060 |
+| Between acts (*"… člena Zakona o …"*, *"(… člen KZ-1)"*) | 512 |
+| Relative (*"prejšnji člen"*, *"prejšnjega odstavka"*) | 6,988 |
+| **Total** | **27,560** |
+
+## What it found
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/finding-en-dark.svg">
+  <img alt="ZDR-1 Article 88(5) refers twice to 'the address from the previous paragraph'; 88(4) was annulled by the Constitutional Court; Lean proves the reference, two readings agree it is dangling" src="docs/img/finding-en-light.svg">
+</picture>
+
+Most references to repealed text are fine: transitional provisions cite the old wording on purpose. **69** suspicious references were read twice:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-en-dark.svg">
+  <img alt="Second readings: 16 dangling, 48 intended, 3 unclear, 2 where the readings differ" src="docs/img/verdicts-en-light.svg">
+</picture>
+
+A few of the **16** where both readings agree:
+
+| Where | It says | It points at |
 |---|---|---|
-| **ZDR-1 88(5)** | delivery to "*naslov iz prejšnjega odstavka*", twice | 88(4), annulled by the Constitutional Court in 2017 (Uradni list RS, št. 15/17) |
-| **ZTFI-1 332(9)** | "*šesti odstavek 257.a člena tega zakona*" | Art. 257.a, which does not exist in the text |
-| **ZTFI-1 476(5), 494(2), 520(1)** | supervisory measures "*iz drugega odstavka 118. člena*" | Art. 118, struck; the same leftover appears in three articles |
-| **GZ-1 11(3)** | requests "*iz 146. in 150. člena tega zakona*" | Art. 146, annulled (Uradni list RS, št. 47/25) |
-| **ZZVZZ 95(1)** | a fine (400 to 12,000 €) for breaching a duty "*iz 9. člena*" | Art. 9, repealed |
+| **ZDR-1 88(5)** | *"naslovu iz prejšnjega odstavka"*, twice | 88(4), annulled by the Constitutional Court (Uradni list RS, št. 15/17) |
+| **ZTFI-1 332(9)** | *"šesti odstavek 257.a člena tega zakona"* | Art. 257.a, which does not exist in the text |
+| **ZTFI-1 476, 494, 520** | *"iz drugega odstavka 118. člena"* | Art. 118, struck; the same leftover in three articles |
+| **GZ-1 11(3)** | *"iz 146. in 150. člena tega zakona"* | Art. 146, annulled (Uradni list RS, št. 47/25) |
+| **ZZVZZ 95(1)** | a fine (400 to 12,000 €) for a duty *"iz 9. člena"* | Art. 9, repealed |
 
-The full list with quotes and both readings is in [`results/second_readings.md`](results/second_readings.md). Paragraph-level findings (e.g. ZZK-1 249 citing "*petega odstavka 12. člena*", while Art. 12 has one paragraph) are in [`docs/STATUS.md`](docs/STATUS.md#paragraphs).
+Full list with quotes and both readings: [`results/second_readings.md`](results/second_readings.md). Lean also found 26 references to a paragraph that is missing or no longer in force (e.g. ZZK-1 249 cites *"petega odstavka 12. člena"*, but Art. 12 has one paragraph). They are waiting for their second reading: [`docs/STATUS.md`](docs/STATUS.md#paragraphs).
 
-Here is how one of them looks in Lean. The theorem is generated, and the kernel checks it:
+The theorem behind one of them, generated and checked by the kernel:
 
 ```lean
-/-- References to a paragraph not in force, as (citing, cited, paragraph). -/
 theorem zdr1_refs_par_not_in_force :
     ((zdr1Refs.zip zdr1ParTargets).filter (citesParNotInForce zdr1Articles zdr1Paragraphs)).map
       (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = [("217", "89", 3)] := by
@@ -104,71 +106,39 @@ theorem zdr1_refs_par_not_in_force :
 
 ## The contract checker
 
-The law in Lean is the reference. A contract is the thing being checked.
+The law in Lean is the reference; a contract is what gets checked. Each value in the contract is read into a fixed schema **with its clause id and a verbatim quote**. Quotes are checked word for word, and Lean decides the rest. On a [made-up contract with planted problems](docs/examples/contracts/planted.md), Lean finds exactly the three that were planted:
 
-```mermaid
-flowchart LR
-    K["Employment contract"] --> L["Read into a fixed schema<br/>each value + clause id<br/>+ verbatim quote"]
-    L --> Q{"Quote check:<br/>words really in<br/>that clause?"}
-    Q -->|yes| N["Lean instance"]
-    Q -->|no| X["rejected"]
-    N --> J{"Lean decides<br/>ZDR-1 Art. 94<br/>+ consistency"}
-    J --> O["Report: each failure →<br/>contract clause +<br/>ZDR-1 paragraph"]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/contract-en-dark.svg">
+  <img alt="Contract checks: three fail (employee notice 90 days over the 60-day cap; employer notice 30 days below the 46-day minimum; clauses disagree), three pass" src="docs/img/contract-en-light.svg">
+</picture>
 
-The statutory minimum notice is a plain Lean function. The sectoral collective agreement is an explicit parameter, not a hidden default:
+A field the contract does not state is never guessed: its checks come out *not stated*, never *passed*. **In progress:** reading real contracts (`.docx`, `.txt`) with two different LLMs. Only fields both models agree on, with quotes that check, reach Lean.
 
-```lean
-def minNotice (r : Reason) (years : Nat) (over : Bool) (sectoral : Option Nat := none) : Nat :=
-  match r with
-  | .probation => 7                                   -- 94(1)
-  | .fault => 15                                      -- 94(4)
-  | .byEmployee => if years = 0 then 15 else 30       -- 94(2)
-  | .businessOrIncapacity =>                          -- 94(3)
-    if years = 0 then 15
-    else if years = 1 ∨ (years = 2 ∧ over = false) then 30
-    else if years > 25 ∨ (years = 25 ∧ over = true) then
-      match sectoral with
-      | none => 80
-      | some s => max 60 s
-    else min 60 (30 + 2 * (years - 2))
-```
+## Why it matters
 
-On a [made-up contract with planted problems](docs/examples/contracts/planted.md), Lean finds exactly the three that were planted ([full report](results/contract_planted.md)):
+- 🏛️ **Better legislation.** A ready list of references to repealed, annulled or non-existent provisions, for whoever drafts the next amendment.
+- 📑 **Checking consolidated texts.** Successive NPB versions in Lean can be compared with each other and with the amending acts.
+- 📝 **Contract review.** Statutory floors, caps and internal contradictions found mechanically, each traced to a clause and a paragraph of law. Employment contracts first, then consumer contracts and obligations.
+- ⚙️ **Compliance as code.** Typed rules that payroll and HR software can query: *"what is the minimum notice for this employee today?"*, answered with its legal source.
+- 🤖 **Grounding for AI.** An LLM answering questions about Slovenian law can be checked against a structure it cannot hallucinate: an article either exists in the corpus or it doesn't.
+- 🎓 **Teaching and research.** A machine-checkable map of how 62 Slovenian acts refer to each other.
 
-| Check | Clause | Basis | |
-|---|---|---|---|
-| Employee notice is at most 60 days | 7(1): "*… odpovedni rok 90 dni.*" | ZDR-1 94(2) | ❌ fails |
-| Employer notice meets the minimum for 10 years of service (46 days) | 7(2): "*… odpovedni rok 30 dni.*" | ZDR-1 94(3) | ❌ fails |
-| All clauses agree on the employee's notice | 7(1) says 90 days, 8(1) says 45 | the contract itself | ❌ fails |
+## Run it
 
-A field the contract does not state is never guessed. Its checks come out as *not stated*, never as *passed*.
-
-**In progress:** reading real contracts (`.docx`, `.txt`) with two different LLMs through OpenRouter. Only the fields both models agree on, with quotes that check, reach Lean. Everything else is reported as disputed.
-
-## Why this matters: use cases
-
-- **Legislative quality.** A list of references that point at repealed, annulled or non-existent provisions, ready for whoever drafts the next amendment. Today these are found by accident.
-- **Consolidation checks.** With successive NPB versions in Lean, each new consolidated text could be checked against the previous one and against the amending acts. ZDR-1 already has its earlier versions pinned for this.
-- **Contract review.** Employment contracts first, then consumer contracts (ZVPot-1) and obligations (OZ): statutory floors, caps and internal contradictions found mechanically, each traced to a clause and a paragraph of law.
-- **Compliance as code.** Typed rules (duties, prohibitions, minimums, deadlines) that software can query: a payroll or HR system asking "what is the minimum notice for this employee today?" and getting an answer with its legal source.
-- **Grounding for AI.** Language models answering questions about Slovenian law can be held to a structure they cannot hallucinate: an article either exists in the Lean corpus or it doesn't.
-- **Teaching and research.** A machine-checkable map of how Slovenian statutes refer to each other, across 62 acts and 27,000+ references.
-
-## Run it yourself
-
-Requirements: [elan](https://github.com/leanprover/elan) (Lean 4.36, no Mathlib) and [uv](https://docs.astral.sh/uv/).
+Needs [elan](https://github.com/leanprover/elan) (Lean 4.36, no Mathlib) and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-lake build                                   # builds the Lean corpus and checks every theorem
-uv run pytest -q                             # parser, extractors, golden counts, generated-file checks
-uv run python -m sltools.gen_lean            # regenerate SlLaw/Gen/ from data/raw/ (byte-identical)
-uv run python -m sltools.show ZDR1 94        # print an article as parsed, with PIS element indexes
-uv run python -m sltools.contract            # contract checks on the example contracts
-uv run python -m sltools.readme_charts       # regenerate the charts in this README
+lake build                               # build the corpus and check every theorem
+uv run pytest -q                         # parser, extractors, golden counts
+uv run python -m sltools.gen_lean        # regenerate SlLaw/Gen/ from data/raw/ (byte-identical)
+uv run python -m sltools.show ZDR1 94    # print an article as parsed
+uv run python -m sltools.contract        # contract checks on the example contracts
+uv run python -m sltools.readme_charts   # regenerate the graphics in this README
 ```
 
-## Repository map
+<details>
+<summary><b>Repository map</b></summary>
 
 ```
 SlLaw/Kernel/      hand-written: what an article, a reference and a resolved reference are
@@ -179,18 +149,161 @@ SlLaw/Logic/       logic kernel vendored from lexifina/lean-us-law (CC0)
 tools/sltools/     Python: parse PIS JSON, extract references, generate Lean, reports
 data/raw/          pinned PIS texts + SHA256SUMS
 data/reading/      the readings behind every reading-based finding
-results/           generated reports (findings, second readings, contract checks)
+results/           generated reports: findings, second readings, contract checks
 docs/STATUS.md     detailed status, data quirks, open questions
 ```
 
-## Sources and credits
+</details>
 
-- **Texts:** [PIS, Pravno-informacijski sistem RS](https://pisrs.si). Official texts in the legislative, administrative and judicial field are not protected by copyright in Slovenia (Art. 9(1)(2) ZASP). PIS open data is published under CC BY 4.0. Consolidated texts are informational only; cite the *Uradni list RS*.
-- **Inspiration and logic kernel:** [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law), which does this for US law (CC0, see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
-- **Lean:** [lean-lang.org](https://lean-lang.org).
+## Sources, credits, license
 
-## License
+- **Texts:** [PIS, Pravno-informacijski sistem RS](https://pisrs.si). Official legislative texts are not protected by copyright in Slovenia (Art. 9(1)(2) ZASP). PIS open data is CC BY 4.0. Cite the *Uradni list RS*.
+- **Inspiration and logic kernel:** [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law), the same idea for US law (CC0, see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
+- **License:** code, generated Lean and documentation under [Apache 2.0](LICENSE); attributions in [`NOTICE`](NOTICE).
 
-The code, the generated Lean and the documentation are licensed under the [Apache License 2.0](LICENSE); see [`NOTICE`](NOTICE) for attributions. The texts of the law come from PIS (CC BY 4.0) and are not protected by copyright in Slovenia. The vendored logic kernel is CC0.
+<br>
 
-Nothing here is legal advice. Findings are checks to review, and they are only as good as the consolidated text they were computed from.
+<!-- ─────────────────────────────── SLOVENŠČINA ─────────────────────────────── -->
+
+---
+
+---
+
+<a id="slovenscina"></a>
+
+<div align="center">
+
+# 🇸🇮 Slovenska različica
+
+**Vsak člen, odstavek in sklic 62 slovenskih zakonov kot podatki, ki jih preveri dokazovalni pomočnik.**
+
+[English ↑](#slovenian-law-in-lean-4) · **Slovenščina**
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-sl-dark.svg">
+  <img alt="62 zakonov v Lean, 16.000 členov, 49.288 odstavkov, 27.560 preverjenih sklicev, 1.129 izrekov v Lean" src="docs/img/kpis-sl-light.svg">
+</picture>
+
+## Zamisel
+
+Slovenski zakoni so dolgi, velikokrat spremenjeni in polni medsebojnih sklicev: *»prvega odstavka 31. člena tega zakona«*, *»iz prejšnjega odstavka«*, *»14. člena Zakona o delovnih razmerjih«*. Po desetletjih sprememb nekateri sklici kažejo na odstavke, ki so prenehali veljati, ki jih je razveljavilo Ustavno sodišče ali ki jih nikoli ni bilo. Sistematično jih ne preverja nihče.
+
+Projekt pretvori pravo v podatke v jeziku [Lean 4](https://lean-lang.org), tako da lahko stroj preveri vsak sklic, vsako preverjanje pa je mogoče izslediti do točnih besed uradnega besedila.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-sl-dark.svg">
+  <img alt="Drugi odstavek 94. člena ZDR-1 ob istem pravilu kot funkciji v Lean: 15 dni, 30 dni, največ 60 dni" src="docs/img/hero-sl-light.svg">
+</picture>
+
+> [!IMPORTANT]
+> To je raziskovalni projekt, ne pravni nasvet. Temelji na prečiščenih besedilih (NPB) iz PIS, ki so le informativna. Verodostojen je samo *Uradni list RS*. Ugotovitve so **kandidati za pregled**; nobene ni preveril pravnik.
+
+## Kako deluje
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-sl-dark.svg">
+  <img alt="Postopek: 1 shrani besedilo iz PIS, 2 razčleni, 3 poišči 27.560 sklicev, 4 dokaži z jedrom Lean, 5 dvojno branje" src="docs/img/pipeline-sl-light.svg">
+</picture>
+
+1. **Shrani.** Prečiščeno besedilo vsakega zakona se iz PIS prenese enkrat in shrani z vrednostjo sha256 in oznako različice. Vsak rezultat je mogoče izslediti do točnih bajtov.
+2. **Razčleni.** Python besedilo pretvori v drevo: člen → odstavek → točka. Ohrani člene s črko (`217.č`), statuse, kot je *»(črtan)«*, in besedilo, ki ga PIS označi kot »napako«, čeprav je v resnici veljavno pravo.
+3. **Poišči sklice.** Poišče vsak notranji sklic (*»… člena tega zakona«*), vsak sklic na drug zakon (po naslovu ali kratici) in vsak *»prejšnji člen / odstavek«*.
+4. **Dokaži.** Iz vsakega zakona nastane koda v Lean. Izreki, ki jih preveri jedro Lean, potrdijo, da vsak sklic kaže na obstoječ člen, ali pa naštejejo točno tiste, ki ne. Brez `sorry`, brez lastnih aksiomov, brez `native_decide`.
+5. **Dvojno branje.** Dokaz lahko pove, da se *»ta sklic nanaša na razveljavljen odstavek«*. Ali gre za napako ali za namerno prehodno določbo, pa pokaže šele branje. Vsak kandidat dobi dve ločeni branji, ocena pa velja le, če se ujemata.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/layers-sl-dark.svg">
+  <img alt="Tri oznake: mehansko (Python, preverjeno s testi), dokazano (preveri jedro Lean), branje (dve ločeni branji se ujemata)" src="docs/img/layers-sl-light.svg">
+</picture>
+
+## Zbirka zakonov
+
+Obligacijski zakonik (OZ), gospodarske družbe (ZGD-1), pravdni in kazenski postopek (ZPP, ZKP), kazenski zakonik (KZ-1), delovna razmerja (ZDR-1) ter davki, insolventnost, bančništvo, zavarovalništvo, pokojnine in javna uprava: **62 zakonov**.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/acts-sl-dark.svg">
+  <img alt="Členi po zakonih: OZ 1.060, ZGD-1 843, ZZavar-1 692, ZKP 669, ZDavP-2 628 in drugi; 42 manjših zakonov ima 6.065 členov" src="docs/img/acts-sl-light.svg">
+</picture>
+
+| Preverjeni sklici | Število |
+|---|---:|
+| Notranji (*»… člena tega zakona«*) | 20.060 |
+| Med zakoni (*»… člena Zakona o …«*, *»(… člen KZ-1)«*) | 512 |
+| Relativni (*»prejšnji člen«*, *»prejšnjega odstavka«*) | 6.988 |
+| **Skupaj** | **27.560** |
+
+## Kaj je projekt našel
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/finding-sl-dark.svg">
+  <img alt="Peti odstavek 88. člena ZDR-1 se dvakrat sklicuje na »naslov iz prejšnjega odstavka«; četrti odstavek je razveljavilo Ustavno sodišče; Lean sklic dokaže, obe branji ga ocenita kot visečega" src="docs/img/finding-sl-light.svg">
+</picture>
+
+Večina sklicev na razveljavljeno besedilo je v redu: prehodne določbe se na staro besedilo sklicujejo namenoma. **69** sumljivih sklicev je bilo prebranih dvakrat:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-sl-dark.svg">
+  <img alt="Drugo branje: 16 visečih, 48 namernih, 3 nejasni, 2, pri katerih se branji razlikujeta" src="docs/img/verdicts-sl-light.svg">
+</picture>
+
+Nekaj od **16**, pri katerih se obe branji ujemata:
+
+| Kje | Besedilo | Kaže na |
+|---|---|---|
+| **ZDR-1 88(5)** | *»naslovu iz prejšnjega odstavka«*, dvakrat | 88(4), razveljavilo Ustavno sodišče (Uradni list RS, št. 15/17) |
+| **ZTFI-1 332(9)** | *»šesti odstavek 257.a člena tega zakona«* | 257.a člen, ki ga v besedilu ni |
+| **ZTFI-1 476, 494, 520** | *»iz drugega odstavka 118. člena«* | 118. člen, črtan; isti ostanek v treh členih |
+| **GZ-1 11(3)** | *»iz 146. in 150. člena tega zakona«* | 146. člen, razveljavljen (Uradni list RS, št. 47/25) |
+| **ZZVZZ 95(1)** | globa (od 400 do 12.000 €) za obveznost *»iz 9. člena«* | 9. člen, prenehal veljati |
+
+Celoten seznam z navedki in obema branjema: [`results/second_readings.md`](results/second_readings.md). Lean je našel še 26 sklicev na odstavek, ki ga ni ali ne velja več (npr. ZZK-1 249 navaja *»petega odstavka 12. člena«*, 12. člen pa ima en odstavek). Ti še čakajo na drugo branje: [`docs/STATUS.md`](docs/STATUS.md#paragraphs).
+
+Izrek za enega od njih, ki ga ustvari generator in preveri jedro Lean:
+
+```lean
+theorem zdr1_refs_par_not_in_force :
+    ((zdr1Refs.zip zdr1ParTargets).filter (citesParNotInForce zdr1Articles zdr1Paragraphs)).map
+      (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = [("217", "89", 3)] := by
+  decide +kernel
+```
+
+## Preverjanje pogodb
+
+Pravo v Lean je merilo, pogodba pa je tisto, kar se preverja. Vsaka vrednost iz pogodbe se prenese v vnaprej določeno shemo **skupaj z oznako določbe in dobesednim navedkom**. Navedki se preverijo dobesedno, o ostalem odloči Lean. Na [izmišljeni pogodbi s podtaknjenimi napakami](docs/examples/contracts/planted.md) Lean najde natanko tri podtaknjene napake:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/contract-sl-dark.svg">
+  <img alt="Kontrole pogodbe: tri ne ustrezajo (odpovedni rok delavca 90 dni nad mejo 60 dni; odpovedni rok delodajalca 30 dni pod minimumom 46 dni; določbi si nasprotujeta), tri ustrezajo" src="docs/img/contract-sl-light.svg">
+</picture>
+
+Podatka, ki ga pogodba ne navaja, sistem nikoli ne ugiba: kontrola je takrat *ni navedeno*, nikoli *ustreza*. **V delu:** branje resničnih pogodb (`.docx`, `.txt`) z dvema različnima jezikovnima modeloma. V Lean pridejo le podatki, o katerih se modela strinjata in katerih navedki se preverijo.
+
+## Zakaj je to pomembno
+
+- 🏛️ **Boljša zakonodaja.** Seznam sklicev na črtane, razveljavljene ali neobstoječe določbe, pripravljen za pripravljavca naslednje novele.
+- 📑 **Preverjanje prečiščenih besedil.** Zaporedne različice NPB v Lean je mogoče primerjati med seboj in s spreminjevalnimi zakoni.
+- 📝 **Pregled pogodb.** Zakonski minimumi, zgornje meje in notranja nasprotja, najdeni strojno in vsak povezan z določbo pogodbe ter odstavkom zakona. Najprej pogodbe o zaposlitvi, nato potrošniške pogodbe in obligacije.
+- ⚙️ **Skladnost kot koda.** Tipizirana pravila, ki jih lahko vpraša programska oprema za plače in kadre: *»kakšen je danes najkrajši odpovedni rok za tega delavca?«*, z odgovorom in pravno podlago.
+- 🤖 **Opora za umetno inteligenco.** Odgovore jezikovnega modela o slovenskem pravu je mogoče preveriti ob strukturi, ki si je ne more izmisliti: člen v zbirki obstaja ali pa ne.
+- 🎓 **Poučevanje in raziskovanje.** Strojno preverljiv zemljevid tega, kako se 62 slovenskih zakonov sklicuje drug na drugega.
+
+## Zagon
+
+Potrebujete [elan](https://github.com/leanprover/elan) (Lean 4.36, brez Mathlib) in [uv](https://docs.astral.sh/uv/).
+
+```bash
+lake build                               # zgradi zbirko in preveri vse izreke
+uv run pytest -q                         # razčlenjevalnik, iskanje sklicev, zlate vrednosti
+uv run python -m sltools.gen_lean        # ponovno ustvari SlLaw/Gen/ iz data/raw/ (bajtno enako)
+uv run python -m sltools.show ZDR1 94    # izpiše razčlenjen člen
+uv run python -m sltools.contract        # kontrole na primerih pogodb
+uv run python -m sltools.readme_charts   # ponovno ustvari slike v tem dokumentu
+```
+
+## Viri, zahvale, licenca
+
+- **Besedila:** [PIS, Pravno-informacijski sistem RS](https://pisrs.si). Uradna besedila s področja zakonodaje niso avtorskopravno varovana (2. točka prvega odstavka 9. člena ZASP). Odprti podatki PIS so pod licenco CC BY 4.0. Navajajte *Uradni list RS*.
+- **Navdih in logično jedro:** [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law), ista zamisel za pravo ZDA (CC0, glej [`THIRD_PARTY.md`](THIRD_PARTY.md)).
+- **Licenca:** koda, ustvarjena koda Lean in dokumentacija pod licenco [Apache 2.0](LICENSE); navedbe virov v [`NOTICE`](NOTICE).
