@@ -1,250 +1,192 @@
-# Slovenian law in Lean 4 — project starter
+# Slovenian law in Lean 4
 
-Starter kit for a project that (1) formalises Slovenian law in Lean 4, in the spirit of `lexifina/lean-us-law`, and (2) builds a contract-to-Lean checker that tests a contract's invariants against the law and against itself.
+**Every article, paragraph and cross-reference of 62 Slovenian acts, as data a proof assistant can check.**
 
-Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for the contract checker on two example contracts (M3), for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and internal references of 61 more acts (ZVPot-1, ZGD-1, ZPP, OZ and 57 acts in `data/acts.json`). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
+Slovenian statutes are long, heavily amended and full of references to each other: "*prvega odstavka 31. člena tega zakona*", "*iz prejšnjega odstavka*", "*14. člena Zakona o delovnih razmerjih*". After decades of amendments, some of those references point at paragraphs that were repealed, annulled by the Constitutional Court, or never existed. Nobody checks them systematically.
 
-## Contents
+This project turns the law into [Lean 4](https://lean-lang.org) data and lets the Lean kernel check every reference. It also uses the same machinery to check employment contracts against the Employment Relationships Act (ZDR-1).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-dark.svg">
+  <img alt="62 acts in Lean, 16,000 articles, 49,288 paragraphs, 27,560 references checked, 1,129 Lean theorems" src="docs/img/kpis-light.svg">
+</picture>
+
+> [!IMPORTANT]
+> This is a research project, not legal advice. It works on the consolidated texts (NPB) from the state's legal information system PIS, which are informational only. Only the *Uradni list RS* is authoritative. Findings below are **candidates to review**; none has been checked by a lawyer.
+
+---
+
+## What is in it
+
+| | |
+|---|---|
+| **The corpus** | 62 acts, including the codes of obligations (OZ), companies (ZGD-1), civil and criminal procedure (ZPP, ZKP), the criminal code (KZ-1), employment (ZDR-1), tax, insolvency, banking, insurance, pensions, public administration and more. Every article, paragraph, point and status ("*(črtan)*", "*(prenehal veljati)*", "*(razveljavljen)*") is Lean data. |
+| **The references** | 20,060 internal references ("*… člena tega zakona*"), 512 references between acts, and 6,988 relative references ("*prejšnji člen*", "*prejšnjega odstavka*"). The Lean kernel checks that each one lands on an article and a paragraph that exist, and flags those that land on text no longer in force. |
+| **The findings** | 69 suspicious references, each read twice, separately. Both readings agree that **16 point at law that no longer exists**. Another 26 references cite a paragraph that is missing or no longer in force, still waiting for their second reading. |
+| **A rule in Lean** | ZDR-1 Art. 94 (minimum notice periods) as a Lean function, with the verbatim Slovenian text it rests on and theorems about it. |
+| **A contract checker** | An employment contract read into a fixed schema, where every value quotes its clause. Lean decides whether the notice periods meet Art. 94 and whether the contract contradicts itself. |
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/acts-dark.svg">
+  <img alt="Bar chart of articles per act. Largest: OZ 1,060, ZGD-1 843, ZZavar-1 692, ZKP 669, ZDavP-2 628; 42 smaller acts hold 6,065 articles" src="docs/img/acts-light.svg">
+</picture>
+
+## How it works
+
+```mermaid
+flowchart LR
+    A["PIS<br/>consolidated text<br/>(JSON, pinned + sha256)"] --> B["Parser<br/>(Python)"]
+    B --> C["Articles, paragraphs,<br/>points, statuses"]
+    B --> D["References:<br/>internal, between acts,<br/>relative"]
+    C --> E["Generated Lean<br/>SlLaw/Gen/…"]
+    D --> E
+    E --> F{"Lean kernel<br/>decide"}
+    F -->|proved| G["Every reference resolves,<br/>or the exact list<br/>of the ones that don't"]
+    G --> H["Two separate<br/>readings"]
+    H -->|both agree| I["Finding<br/>(to review)"]
 ```
-CLAUDE.md              project brief: goals, decisions, data quirks, milestones
-tools/sltools/         Python: parse PIS JSON, extract references, generate Lean, build the report
-SlLaw/                 Lean 4: generated data per act (Gen/), audit theorems (Audit/), Art. 94 and
-                       working-time/leave rules (Rules/), vendored logic kernel and coupled limits (Logic/)
-tests/                 pytest suite for the Python tooling and the committed outputs
-results/               findings.md and findings.csv (generated)
-data/
-  README.md            what each raw file is, how it was fetched, counting rules
-  raw/zdr1_npb14.json  ZDR-1 NPB 14 consolidated text as PIS JSON elements (pinned input)
-  raw/<act>_*.json     register entry and current text of ZVPot-1, ZGD-1, ZPP and OZ
-  raw/npb/             earlier consolidated texts (Osnovni, NPB 1–13) for the history check
-  raw/SHA256SUMS       checksums of the pinned inputs
-  reading/             independent reading records per finding; working-time/ for the pilot
-docs/                  research notes, Lean sketches, design and plan
-THIRD_PARTY.md         vendored code and its licence
+
+1. **Pin the source.** Each act's consolidated text is downloaded once from PIS and stored with its sha256 and the NPB version id, so every result can be traced back to exact bytes.
+2. **Parse.** Python turns PIS elements into a tree: article → paragraph → point/indent. It keeps the awkward parts: lettered articles (`217.č`), text PIS tags as `napaka` ("error") that is really operative law, unclosed quotation marks, and status markers.
+3. **Extract references.** Regular expressions find every "*N. člen… tega zakona*", every reference to another act by its title in the genitive or its abbreviation, and every "*prejšnji člen / odstavek*". Relative references are resolved by position, with care for articles inserted later.
+4. **Generate Lean.** Each act becomes Lean modules under `SlLaw/Gen/<act>/`: the list of articles, the status of every paragraph, the references and a certificate for each one. Generated files are never edited by hand, and regenerating gives byte-identical output.
+5. **Prove.** A small hand-written kernel (`SlLaw/Kernel/`) defines what it means for a reference to resolve. For each act, theorems proved by `decide` state that every reference resolves, and list exactly which ones cite something missing or not in force. No `sorry`, no custom axioms, no `native_decide`.
+6. **Read twice.** A proof can say *"Art. 88(5) refers to the paragraph before it, and that paragraph is annulled"*. Whether that is a drafting error or an intended transitional rule takes reading. Each candidate gets two separate LLM readings against the pinned text, and a verdict counts only when both agree.
+
+### What Lean proves, and what it doesn't
+
+```mermaid
+flowchart TB
+    subgraph P["proved: checked by the Lean kernel"]
+        P1["Reference X cites article Y, paragraph k"]
+        P2["Y exists / Y(k) exists / Y(k) is marked annulled"]
+    end
+    subgraph M["mechanical: Python, tested"]
+        M1["The parser read the PIS text correctly"]
+        M2["The regex found the reference"]
+    end
+    subgraph R["reading: two agreeing readings"]
+        R1["This is a drafting error,<br/>not an intended transitional rule"]
+    end
+    M --> P --> R
 ```
 
-Counts (NPB 14): 243 article headers; 229 internal references (198 explicit + 31 parenthetical), all resolving to existing articles.
+Every finding carries one of these three labels, plus its site, the verbatim Slovenian words and the source hash. A proof is a proof about the extracted data. It says nothing about the law's meaning, and the project never presents a reading as proved.
 
-## Further acts
+## Findings so far
 
-Generated by the same parser and proved in `SlLaw/Audit/<act>.lean`; every internal reference resolves to an existing article in each act.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-dark.svg">
+  <img alt="Second readings of 69 suspicious references: 16 dangling, 48 intended, 3 unclear, 2 where the readings differ" src="docs/img/verdicts-light.svg">
+</picture>
 
-| Act | Text | Articles (lettered) | Not in force | Internal references (explicit + parenthetical) | Cite an article not in force |
-|---|---|---|---|---|---|
-| ZVPot-1 | NPB 1 | 266 (17) | 1 | 538 (437 + 101) | none |
-| ZGD-1 | NPB 24 | 843 (134) | 24 | 1,582 (1,419 + 163) | 695(6) → 244 (struck); 281.b → 579.a only via the range "579. do 673.a" |
-| ZPP | NPB 30 | 554 (51) | 62 | 301 (214 + 87) | none |
-| OZ | NPB 4 | 1,060 (1) | 2 (184 annulled, 376 struck) | 0 | none |
+Most references to repealed text are fine: transitional provisions that cite the old wording on purpose. Some are not. A few of the 16 where both readings agree:
 
-OZ refers to its own articles only with relative phrases ("prejšnji člen"), which are counted but not resolved yet. The ZGD-1 hit has had no second reading and is not in the findings report.
+| Where | What it says | What it points at |
+|---|---|---|
+| **ZDR-1 88(5)** | delivery to "*naslov iz prejšnjega odstavka*", twice | 88(4), annulled by the Constitutional Court in 2017 (Uradni list RS, št. 15/17) |
+| **ZTFI-1 332(9)** | "*šesti odstavek 257.a člena tega zakona*" | Art. 257.a, which does not exist in the text |
+| **ZTFI-1 476(5), 494(2), 520(1)** | supervisory measures "*iz drugega odstavka 118. člena*" | Art. 118, struck; the same leftover appears in three articles |
+| **GZ-1 11(3)** | requests "*iz 146. in 150. člena tega zakona*" | Art. 146, annulled (Uradni list RS, št. 47/25) |
+| **ZZVZZ 95(1)** | a fine (400 to 12,000 €) for breaching a duty "*iz 9. člena*" | Art. 9, repealed |
 
-### Core acts (data/acts.json)
+The full list with quotes and both readings is in [`results/second_readings.md`](results/second_readings.md). Paragraph-level findings (e.g. ZZK-1 249 citing "*petega odstavka 12. člena*", while Art. 12 has one paragraph) are in [`docs/STATUS.md`](docs/STATUS.md#paragraphs).
 
-57 more acts (13,034 articles, 17,410 internal references), listed with their PIS id and pinned text in `data/acts.json`. The generator writes `SlLaw/Gen/<act>/{Articles,Refs,Facts}.lean`; `Facts.lean` states the article count, the articles not in force, the references that cite a missing article (`<act>_refs_unresolved`) and those that cite an article not in force (`<act>_refs_to_not_in_force`). The values are what the Python extractor found; the kernel checks them against the generated data (`decide +kernel`, through the index certificates in `SlLaw/Kernel/Refs.lean`). In every act the article numbers run without gaps.
+Here is how one of them looks in Lean. The theorem is generated, and the kernel checks it:
 
-| Act | Text | Articles | Not in force | Internal references | Cite an article not in force: directly | only via a range ("N. do M.") | Cite an article found only in the notes | Cite a missing article |
-|---|---|---|---|---|---|---|---|---|
-| ZIZ | NPB 37 | 381 | 8 | 237 | 142 → 140 | 148 → 140 | – | – |
-| ZUP | NPB 14 | 361 | 15 | 130 | – | – | – | – |
-| ZUS-1 | NPB 6 | 104 | 8 | 40 | – | – | – | – |
-| KZ-1 | NPB 14 | 400 | 3 | 188 | – | – | – | – |
-| ZKP | NPB 46 | 669 | 51 | 932 | – | 429 → 438 | – | – |
-| ZP-1 | NPB 28 | 274 | 10 | 146 | 221 → 19 | – | – | – |
-| ZDDV-1 | NPB 20 | 251 | 5 | 655 | – | – | – | – |
-| ZDoh-2 | NPB 36 | 178 | 1 | 291 | – | – | – | – |
-| ZDavP-2 | NPB 32 | 628 | 50 | 823 | 241 → 222, 413 → 347, 414 → 347 | 171 → 169 | – | – |
-| ZPIZ-2 | NPB 27 | 506 | 4 | 862 | – | – | – | – |
-| ZVOP-2 | NPB 2 | 127 | 2 | 113 | – | – | – | – |
-| SPZ | NPB 2 | 272 | 9 | 32 | – | – | – | – |
-| ZFPPIPP | NPB 27 | 611 | 14 | 1446 | 305 → 307 | 313 → 307 | – | – |
-| ZJN-3 | NPB 8 | 123 | 1 | 383 | – | – | – | – |
-| ZVZD-1 | Osnovni | 85 | 0 | 70 | – | – | – | – |
-| ZUTD | NPB 18 | 226 | 4 | 165 | – | – | – | – |
-| ZLS | NPB 36 | 155 | 33 | 17 | – | – | – | – |
-| DZ | NPB 8 | 306 | 0 | 86 | – | – | – | – |
-| ZPOmK-2 | NPB 2 | 148 | 0 | 221 | – | – | – | – |
-| ZTFI-1 | NPB 5 | 588 | 64 | 1024 | 365 → 338, 476 → 118, 494 → 118, 520 → 118, 550 → 226, 551 → 226, 552 → 226, 557 → 64 | 561 → 535 | – | 332 → 257.a |
-| ZZK-1 | NPB 10 | 267 | 45 | 264 | 246 → 180, 246 → 181, 249 → 179, 249 → 183, 249 → 44 | – | – | – |
-| ZASP | NPB 14 | 240 | 32 | 119 | – | – | – | – |
-| ZIL-1 | NPB 10 | 173 | 3 | 279 | – | – | – | – |
-| ZPPDFT-2 | NPB 5 | 209 | 3 | 849 | 189 → 5 | – | – | – |
-| ZZavar-1 | NPB 6 | 692 | 31 | 1502 | – | 536 → 60 | – | – |
-| ZSReg | NPB 14 | 76 | 6 | 97 | – | – | – | – |
-| ZNP-1 | Osnovni | 224 | 0 | 37 | – | – | – | – |
-| ZD | NPB 10 | 256 | 21 | 23 | – | – | – | – |
-| ZST-1 | NPB 9 | 48 | 1 | 57 | – | 30 → 21 | – | – |
-| ZOdv | NPB 10 | 115 | 18 | 42 | 73 → 28, 74 → 28 | – | – | – |
-| ZDSS-1 | NPB 6 | 82 | 9 | 7 | – | – | – | – |
-| ZUstS | NPB 8 | 97 | 1 | 25 | – | – | – | – |
-| ZDIJZ | NPB 14 | 69 | 5 | 105 | – | – | – | – |
-| ZDDPO-2 | NPB 23 | 128 | 10 | 218 | 81 → 32 | – | – | – |
-| ZTro-1 | NPB 5 | 126 | 3 | 288 | 103 → 33 | – | – | – |
-| ZZVZZ | NPB 42 | 147 | 25 | 150 | 56 → 9, 95 → 9, 103 → 24, 103 → 25 | – | – | – |
-| ZSDP-1 | NPB 9 | 125 | 0 | 113 | – | – | – | – |
-| ZMinP | NPB 2 | 8 | 0 | 8 | – | – | 8 → 9, 8 → 10 | – |
-| ZKolP | NPB 1 | 31 | 0 | 4 | – | – | – | – |
-| ZSDU | NPB 4 | 114 | 1 | 54 | – | – | – | – |
-| ZJF | NPB 22 | 173 | 32 | 78 | 111 → 78, 111 → 79 | 107 → 80.i, 107 → 80.j | – | – |
-| GZ-1 | NPB 5 | 160 | 1 | 248 | 11 → 146 | – | – | – |
-| ZUreP-3 | NPB 9 | 357 | 5 | 381 | 339 → 40 | – | – | – |
-| ZVO-2 | NPB 6 | 321 | 71 | 1122 | 264 → 183, 264 → 145 | – | – | – |
-| ZEKom-2 | NPB 2 | 323 | 5 | 853 | – | – | – | – |
-| ZTuj-2 | NPB 20 | 209 | 2 | 537 | – | 10.a → 10.b | – | – |
-| ZDru-1 | NPB 4 | 54 | 8 | 42 | – | – | – | – |
-| ZPacP | NPB 3 | 95 | 0 | 142 | – | – | – | – |
-| ZSPJS | NPB 42 | 94 | 70 | 45 | 45 → 40, 46 → 13, 46 → 12, 47 → 2, 47 → 7, 47 → 10, 47 → 11, 47 → 13, 47 → 17, 47 → 21, 47 → 24, 47 → 38, 50 → 5, 51 → 34 | – | – | – |
-| ZUJF | NPB 27 | 254 | 42 | 13 | – | – | – | – |
-| ZPrCP | NPB 14 | 121 | 0 | 27 | – | – | – | – |
-| ZPreZP-1 | NPB 1 | 58 | 0 | 24 | – | – | – | – |
-| ZBan-4 | Osnovni | 522 | 0 | 943 | – | – | – | – |
-| ZMed-1 | Osnovni | 116 | 0 | 281 | – | – | – | – |
-| ZJU-1 | NPB 1 | 191 | 5 | 175 | 172 → 151, 187 → 151 | – | – | – |
-| ZN | NPB 18 | 164 | 1 | 143 | – | – | – | – |
-| ZViS-1 | Osnovni | 202 | 0 | 254 | – | – | – | – |
+```lean
+/-- References to a paragraph not in force, as (citing, cited, paragraph). -/
+theorem zdr1_refs_par_not_in_force :
+    ((zdr1Refs.zip zdr1ParTargets).filter (citesParNotInForce zdr1Articles zdr1Paragraphs)).map
+      (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = [("217", "89", 3)] := by
+  decide +kernel
+```
 
-None of these hits has had a second reading or a check against the Uradni list. Many sit in transitional provisions, which often cite the earlier wording on purpose; a hit "only via a range" comes from a range such as "136. do 147. člena" that happens to include an article not in force. "Only in the notes" means the cited article is one of the original transitional provisions that the NPB reproduces in its notes, not in the body (ZMinP Art. 8 → Arts. 9 and 10). ZSPJS was largely replaced by ZSTSPJS in 2024, so 70 of its 94 articles are marked as no longer in force. ZTFI-1 Art. 332(9) cites "šesti odstavek 257.a člena tega zakona", and the act has no Art. 257.a.
+## The contract checker
 
-### References between acts
+The law in Lean is the reference. A contract is the thing being checked.
 
-`tools/sltools/xrefs.py` finds references from one act of the corpus to an article of another: "<list> člen…" followed by the other act's title in the genitive ("14. člena Zakona o delovnih razmerjih", "kazenskega zakonika") or its abbreviation ("(157. člen KZ-1)"). An amending act is not the act ("ZDR-1A", "Zakona o spremembah … Zakona o …"). When a Uradni list citation follows the title and its first number is not one of the act's own (from the register and the list of component acts at the head of the NPB), the reference is to an older act with the same title (the 2002 ZDR, ZDoh-1, ZUreP-1) and is not resolved. Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
+```mermaid
+flowchart LR
+    K["Employment contract"] --> L["Read into a fixed schema<br/>each value + clause id<br/>+ verbatim quote"]
+    L --> Q{"Quote check:<br/>words really in<br/>that clause?"}
+    Q -->|yes| N["Lean instance"]
+    Q -->|no| X["rejected"]
+    N --> J{"Lean decides<br/>ZDR-1 Art. 94<br/>+ consistency"}
+    J --> O["Report: each failure →<br/>contract clause +<br/>ZDR-1 paragraph"]
+```
 
-`SlLaw/Gen/CrossRefs.lean` holds the references per cited act; the kernel checks which cite a missing article (none) and which an article not in force. `results/crossrefs.csv` lists every match with its result.
+The statutory minimum notice is a plain Lean function. The sectoral collective agreement is an explicit parameter, not a hidden default:
 
-- 512 references from 26 acts to 28 others (most cited: ZGD-1 151, KZ-1 121, ZDDPO-2 59); 16 more go to older acts with the same title.
-- Every one cites an existing article.
-- Eleven cite an article not in force: ZPIZ-2 333.c → ZZavar-1 604 (struck); ZPIZ-2 429 → ZUJF 179(3) (repealed); ZZVZZ 79.b → ZSReg 50 and 52 (struck); ZUJF 159, 162, 163 → ZSPJS 5, 16, 17 (repealed); ZN 129 → ZD 107 and 117 (repealed). Several sit in transitional or amending provisions; none has had a second reading.
+```lean
+def minNotice (r : Reason) (years : Nat) (over : Bool) (sectoral : Option Nat := none) : Nat :=
+  match r with
+  | .probation => 7                                   -- 94(1)
+  | .fault => 15                                      -- 94(4)
+  | .byEmployee => if years = 0 then 15 else 30       -- 94(2)
+  | .businessOrIncapacity =>                          -- 94(3)
+    if years = 0 then 15
+    else if years = 1 ∨ (years = 2 ∧ over = false) then 30
+    else if years > 25 ∨ (years = 25 ∧ over = true) then
+      match sectoral with
+      | none => 80
+      | some s => max 60 s
+    else min 60 (30 + 2 * (years - 2))
+```
 
-### Relative references
+On a [made-up contract with planted problems](docs/examples/contracts/planted.md), Lean finds exactly the three that were planted ([full report](results/contract_planted.md)):
 
-`tools/sltools/relrefs.py` resolves "prejšnji člen", "prejšnjega odstavka", "prejšnjih dveh odstavkov" and the like: an article reference cites the article(s) right before the citing one in document order (from an unlettered article, skipping articles inserted later: in ZTuj-2 Art. 11, "prejšnji člen" is Art. 10, not 10.a or 10.b), a paragraph reference the paragraph(s) before the one it stands in. A plural without a number ("prejšnjih odstavkov") cites all earlier paragraphs; for articles it is left out. In the 62 acts: 6,988 relative references (1,129 to articles, 5,859 to paragraphs).
-
-`SlLaw/Gen/Relative.lean` holds the article references; the kernel checks that each cited article stands before the citing one (`prevOk`, with `cited_before_of_prevOk` in `SlLaw/Kernel/Relative.lean`) and which are not in force. Paragraph references are checked in `Paragraphs.lean` (see Paragraphs). `results/relative.csv` lists the five with something to look at:
-
-| Act | Article | Words | Check |
+| Check | Clause | Basis | |
 |---|---|---|---|
-| ZDR-1 | 88(5) | "na naslovu iz prejšnjega odstavka" | 88(4) is "(razveljavljen)" |
-| ZVO-2 | 233(13) | "prejšnjega odstavka" | 233(12) is "(prenehal veljati)" |
-| ZUTD | 161(1) | "v postopku preverjanja iz prejšnjega odstavka" | first paragraph: there is no paragraph before |
-| ZDru-1 | 49(2) | "evidenčno knjigo iz prejšnjega člena" | Art. 48 is struck |
+| Employee notice is at most 60 days | 7(1): "*… odpovedni rok 90 dni.*" | ZDR-1 94(2) | ❌ fails |
+| Employer notice meets the minimum for 10 years of service (46 days) | 7(2): "*… odpovedni rok 30 dni.*" | ZDR-1 94(3) | ❌ fails |
+| All clauses agree on the employee's notice | 7(1) says 90 days, 8(1) says 45 | the contract itself | ❌ fails |
 
-None has had a second reading; a reference may have been left on purpose, or mean an article other than the one before (ZUTD 161 may mean Art. 160).
+A field the contract does not state is never guessed. Its checks come out as *not stated*, never as *passed*.
 
-### Paragraphs
+**In progress:** reading real contracts (`.docx`, `.txt`) with two different LLMs through OpenRouter. Only the fields both models agree on, with quotes that check, reach Lean. Everything else is reported as disputed.
 
-Each act now has `SlLaw/Gen/<act>/Paragraphs.lean`: the status of every paragraph of every article (49,288 paragraphs in the 62 acts; "(črtan)", "(prenehal veljati)" and "(razveljavljen)" as a paragraph's whole text give its status). With it the kernel checks references to paragraphs (`SlLaw/Kernel/Paragraphs.lean`):
+## Why this matters: use cases
 
-- **Explicit references with a paragraph** ("tretjega odstavka 59. člena tega zakona", 7,586 of them): 18 cite a paragraph that the cited article, in force, does not have; 8 cite a paragraph that is not in force.
-  - Missing paragraph: ZGD-1 346 → 345.a(4), 626 → 636(5), 686 → 294(5); ZP-1 221 → 203(3) and 204(2), 223 → 52(4); ZDavP-2 241 → 234(9), 366 → 365(5), 409 → 51(5); ZPIZ-2 156 → 29(2), 422 → 334(3); ZFPPIPP 372 → 281(3); DZ 301 → 281(4); ZTFI-1 543 → 442(5); ZZK-1 249 → 12(5); ZUreP-3 97 and 108 → 125(6); ZTuj-2 151 → 20(5).
-  - Paragraph not in force: ZDR-1 217 → 89(3) (annulled); ZDavP-2 114 and 117.a → 111(2); ZFPPIPP 443 → 442(6); ZPacP 87 → 15(9); ZSPJS 52 → 49(1); ZUJF 250 → 143(6).
-- **Relative references to paragraphs** (6,443, one per cited paragraph): `relParOk` checks that each cited paragraph comes before the citing one (`relParOk_cited_before`); one "prejšnjega odstavka" stands in a first paragraph (ZUTD 161(1)); two cite a paragraph not in force (ZDR-1 88(5) → 88(4), ZVO-2 233(13) → 233(12)).
+- **Legislative quality.** A list of references that point at repealed, annulled or non-existent provisions, ready for whoever drafts the next amendment. Today these are found by accident.
+- **Consolidation checks.** With successive NPB versions in Lean, each new consolidated text could be checked against the previous one and against the amending acts. ZDR-1 already has its earlier versions pinned for this.
+- **Contract review.** Employment contracts first, then consumer contracts (ZVPot-1) and obligations (OZ): statutory floors, caps and internal contradictions found mechanically, each traced to a clause and a paragraph of law.
+- **Compliance as code.** Typed rules (duties, prohibitions, minimums, deadlines) that software can query: a payroll or HR system asking "what is the minimum notice for this employee today?" and getting an answer with its legal source.
+- **Grounding for AI.** Language models answering questions about Slovenian law can be held to a structure they cannot hallucinate: an article either exists in the Lean corpus or it doesn't.
+- **Teaching and research.** A machine-checkable map of how Slovenian statutes refer to each other, across 62 acts and 27,000+ references.
 
-A paragraph count can be off where PIS splits or joins paragraphs differently from the Uradni list; none of these has had a second reading yet.
+## Run it yourself
 
-### Second readings of reference candidates
+Requirements: [elan](https://github.com/leanprover/elan) (Lean 4.36, no Mathlib) and [uv](https://docs.astral.sh/uv/).
 
-`uv run python -m sltools.candidates` collects the reference candidates with verbatim quotes and PIS element indexes (`data/reading/refs/candidates.jsonl`): internal references to an article not in force (by number, not only through a range) or to a missing one, references between acts to an article not in force, and relative references with nothing or something not in force before them. Two readers checked each one separately against the pinned texts (`reading-1-*.jsonl`, `reading-2-*.jsonl`); `uv run python -m sltools.refreadings` compares them into `results/second_readings.md`. `uv run python -m sltools.show <act> <article>` prints an article with its element indexes.
-
-Of 69 candidates, the two readings agree on 67:
-- **16 dangling** (an operative provision points at content that no longer exists), among them ZDR-1 88(5) → 88(4), annulled in 2017 (Uradni list RS, št. 15/17); ZTFI-1 332(9) → 257.a, which never existed in the text; ZTFI-1 476, 494 and 520 → struck 118(2); GZ-1 11(3) → 146, annulled (Uradni list RS, št. 47/25); ZZVZZ 56(3) and 95(1) → repealed 9; ZIZ 142(3) → 140; ZFPPIPP 305(1) → 307; ZTro-1 103(1) → 33(2); ZVO-2 233(13) → 233(12); ZDru-1 49(2) → 48; ZZVZZ 79.b(8) → ZSReg 50 and 52.
-- **48 intended**: transitional, time-limited or end-of-validity provisions (e.g. ZGD-1 695(6), the euro changeover; all of ZSPJS 45–51).
-- **3 unclear**: ZDavP-2 241 (headed "(črtan)" but still with text), ZTFI-1 552 and 557.
-- They differ on ZJU-1 172 and ZUTD 161.
-
-One reading found an extraction error (ZTuj-2 11 "prejšnjem členu" means Art. 10, not the later-inserted 10.b); the extractor was fixed. These are readings, not proofs; nothing has been checked against the Uradni list or by a lawyer. The paragraph findings (see Paragraphs) have not been read yet.
-
-## Contract checker (M3)
-
-A made-up example employment contract and a variant with planted problems are in `docs/examples/contracts/` (both marked EXAMPLE ONLY). The extraction is a reading of each contract into a closed schema (`data/contracts/<name>.json`). For each field, it gives the statements the contract makes, each with its clause id ("7(1)"), the verbatim words and the value. An empty list means the contract does not say it. Here the extraction was done by hand (no API run).
-
-- `SlLaw/Contract/Schema.lean` defines `EmploymentContract` and the checks:
-  - notice by the employee is at least the Art. 94(2) minimum and at most 60 days (94(2), trailing sentence);
-  - notice by the employer for a business reason or incapacity is at least the Art. 94(3) minimum;
-  - the pay day and start date are valid;
-  - no two clauses give different values for the same field.
-
-  The minimums come from `SlLaw.ZDR1.Art94.minNotice`. A check that needs a field the contract does not state is `notStated`, never passed.
-- `uv run python -m sltools.contract` does four things:
-  1. validates each JSON;
-  2. checks that every quote occurs verbatim in the clause it names;
-  3. writes `SlLaw/Gen/Contract/<Name>.lean`, the contract as Lean data plus theorems listing the failed and the not-stated checks, which the kernel decides `by decide`;
-  4. writes `results/contract_<name>.md`, mapping each failed check to the contract clauses and the ZDR-1 paragraph.
-- Results: the clean example passes every check. The planted one fails exactly three:
-  - `employeeNoticeCap`: clause 7(1) sets 90 days, over the 60-day cap in 94(2);
-  - `employerNoticeMin`: clause 7(2) sets 30 days, while 94(3) gives 46 days for the 10 completed years stated in clause 6(1);
-  - `consistentEmployeeNotice`: clause 7(1) says 90 days and clause 8(1) says 45.
-
-Limits:
-- Years of service are those stated for the day of signing. The minimum grows with service, so a notice that passes now may later fall short.
-- No sectoral collective agreement is assumed. `outcomes` takes it as an explicit parameter.
-- Probation length is extracted but not checked against the law.
-
-These are checks to review, not legal advice.
-
-## Working-time pilot (ZDR-1 Arts. 142–165)
-
-The pilot encodes the working-time, rest and leave articles as typed rules and proves facts about that encoding:
-
-- `SlLaw/Rules/ZDR1/WorkingTime.lean`: 18 rules (floors and ceilings on full time, overtime, the working day, breaks, daily and weekly rest, complementary work, working days a week, working time in a week), with guards for exceptions and deviation flags, and three couplings that make the working day and its rest fit into 24 hours and the week's work and rests into 7 days. Each rule, guard and measure quotes its Slovenian words (`wtQuotes`).
-- `SlLaw/Rules/ZDR1/Leave.lean`: annual leave and paid personal absence as functions in working days (`leaveQuotes`).
-- `SlLaw/Audit/ZDR1WorkingTime.lean`: on well-formed situations with no deviation flag set, the encoded rules never put a floor above a ceiling (`wt_consistent`), every rule applies somewhere (`wt_no_dead_rules`), the rest floors always fit the couplings (`wt_coherent`), the core limits are always in force (`wt_complete`), and exactly two coupling quantities can be unlimited (`wt_uncapped`); for leave, `leave_floor_ge_20` and `leave_parts_fit`. In the encoding only full time carries both a floor and a ceiling (`wt_two_sided`), so `wt_consistent` bears on that quantity only; the other results are `wt_coherent` and `wt_complete`.
-- `data/reading/working-time/`: the inventory of every paragraph of Arts. 142–165, the reading of each encoded row and the readings of candidate interactions (see `data/README.md`).
-
-These theorems are about the encoding, and the encoding is a reading of the text. The report lists them as `wt-*` findings with basis `reading`. Rules the encoding leaves out (averages, deviations, schedules, open standards, procedural duties) are listed in `wt-out-of-model`.
-
-The pilot builds on the logic kernel of [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) (`Logic/Kernel/`, CC0-1.0), vendored under `SlLaw/Logic/Kernel/` from commit `07d1dc154aefdea4e156a0fdb794ed8ac71d43cc` with only a provenance comment added and import paths rewritten; see `THIRD_PARTY.md`. `SlLaw/Logic/Coupled.lean` (limits on sums of quantities) is this project's extension.
-
-## Reproduce
-
-```
-uv run python -m sltools.gen_lean
-uv run python -m sltools.contract
-source ~/.elan/env && lake build
-uv run pytest -q
-uv run python -m sltools.report
+```bash
+lake build                                   # builds the Lean corpus and checks every theorem
+uv run pytest -q                             # parser, extractors, golden counts, generated-file checks
+uv run python -m sltools.gen_lean            # regenerate SlLaw/Gen/ from data/raw/ (byte-identical)
+uv run python -m sltools.show ZDR1 94        # print an article as parsed, with PIS element indexes
+uv run python -m sltools.contract            # contract checks on the example contracts
+uv run python -m sltools.readme_charts       # regenerate the charts in this README
 ```
 
-## Milestones at a glance
+## Repository map
 
-- **M0** Setup, pin data.
-- **M1** Ingest ZDR-1 NPB 14 into Lean; theorem that all extracted internal references resolve (243 article headers).
-- **M2** Encode ZDR-1 Art. 94 notice periods.
-- **M3** Contract checker on a sample employment contract (clean and planted-problem variants): done.
-- **M4+** Cross-act references (title and abbreviation forms: done), relative references (articles and paragraphs: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
+```
+SlLaw/Kernel/      hand-written: what an article, a reference and a resolved reference are
+SlLaw/Gen/<act>/   generated: articles, paragraphs, references, certificates, theorems
+SlLaw/Rules/       ZDR-1 rules in Lean (Art. 94 notice periods, working time, leave)
+SlLaw/Contract/    the contract schema and its checks
+SlLaw/Logic/       logic kernel vendored from lexifina/lean-us-law (CC0)
+tools/sltools/     Python: parse PIS JSON, extract references, generate Lean, reports
+data/raw/          pinned PIS texts + SHA256SUMS
+data/reading/      the readings behind every reading-based finding
+results/           generated reports (findings, second readings, contract checks)
+docs/STATUS.md     detailed status, data quirks, open questions
+```
 
-## Open questions
+## Sources and credits
 
-Decisions taken provisionally; each says what was chosen, so it can be confirmed or changed.
+- **Texts:** [PIS, Pravno-informacijski sistem RS](https://pisrs.si). Official texts in the legislative, administrative and judicial field are not protected by copyright in Slovenia (Art. 9(1)(2) ZASP). PIS open data is published under CC BY 4.0. Consolidated texts are informational only; cite the *Uradni list RS*.
+- **Inspiration and logic kernel:** [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law), which does this for US law (CC0, see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
+- **Lean:** [lean-lang.org](https://lean-lang.org).
 
-**Data and versions**
-
-1. **Which text to pin when a newer NPB is not yet in use.** Chosen: the highest-numbered NPB in the register entry. ZVPot-1 NPB 1 is in use from 2026-12-12 (the original text is pinned too); ZKP NPB 46 from 2027-01-01. Alternative: the text in use on the day of saving.
-2. **Official PISRS API token.** Requested by the owner via `https://pisrs.si/swagger` ("Pridobivanje pravic za dostop do API-ja"). Until it arrives, texts are fetched in the owner's Chrome session, because pisrs.si answers `curl` with HTTP 407.
-3. **Where raw texts live for the full corpus.** At about 0.5 MB per act, all acts in force would be roughly 1 GB. Chosen for now: raw JSON in git under `data/raw/`. Options: Git LFS, a GitHub release asset, or only checksums in git.
-
-**Parsing**
-
-4. **Notes after the last article.** NPB texts end with notes on amending acts. Text in »…« is excluded; other note text is still attached to the last article, so a reference in a note counts as one from that article. Measured over all 62 acts: 2 references come from such text, both from the ZST-1 tariff (an annex of the act). Option: detect where the notes start and keep them apart.
-5. **Transitional provisions reproduced in the notes** (ZUS-1, SPZ, OZ, ZPIZ-2, …) are quoted, so they are not counted as articles (OZ: 1,060 articles, Arts. 1060–1062 only in the notes). Confirm that the body of the NPB, not the original act, is what we count.
-6. **Ranges and lettered articles.** "65. do 67. člena" is expanded numerically (65.a, 66.a are not included); a range ending in a lettered article ("579. do 673.a") follows document order and includes them. Confirm, or switch all ranges to document order (this would change the ZDR-1 reference counts).
-7. **Status marker as title.** A marker on its own line ("(črtan)") is kept as the title (ZDR-1 Art. 181) unless the article already has one (OZ Art. 184); a marker on the header line is not. Kept for byte-identical ZDR-1 output; could be made uniform.
-8. **References in parentheses that name another act** are recognised by a heuristic (the group continues after "… člen…", or an abbreviation such as "ZBan-3", or "Zakona", "Uredbe", "Uradnega lista" follows). Misses are possible; cross-act references are not extracted yet.
-
-**Findings to review** (second readings of the reference candidates: see Second readings)
-
-9. **ZGD-1 Art. 695(6) → Art. 244 (struck)**, and the direct hits in the core-acts table above (ZIZ, ZP-1, ZDavP-2, ZFPPIPP, ZTFI-1, ZZK-1). Many are in transitional provisions that cite earlier wording on purpose. Which should get a second reading and a history check?
-10. **ZTFI-1 Art. 332(9)** cites "šesti odstavek 257.a člena tega zakona"; the act has no Art. 257.a.
-11. **ZDR-1 Art. 156(1), weekly rest**: the encoding keeps a 24-hour floor in every week; both readings see a 14-day average. Follow-up: model the average.
-
-**Added with the second batch of acts**
-
-12. **Acts with a newer version not yet in use.** ZPotK-3 and ZS-1 are valid but not yet applied, while ZPotK-2 and ZS are no longer valid but still applied; ZBan-3 and ZPlaSS are no longer valid. Chosen: none of the six added for now (ZBan-4 is in). Options: add the version in use, the new one, or both.
-13. **References to articles found only in the notes** (ZMinP Art. 8 → Arts. 9, 10) count as unresolved in `Facts.lean`. Option: give such articles their own status (e.g. "only in the notes of the original act") so they resolve.
-14. **Kinds of PIS elements.** Points and indents at every level (`crkovna_tocka_za_odstavkom`, `alinea_za_stevilcno_tocko`, …) are kept as items; `rocni_vnos`, `opombe` and `priloga` as text of the current paragraph; signature lines (`podpisnik`, `evidencna_stevilka`, `kraj_datum_sprejetja`) are skipped. Before this, unknown kinds were dropped, so ZDoh-2, ZFPPIPP, ZJN-3, ZPIZ-2 and ZZK-1 gained references. Confirm the skipped kinds.
-15. **References between acts.** Only title-in-genitive and abbreviation forms are recognised; "zakon, ki ureja …" and local abbreviations ("v nadaljnjem besedilu: ZDR") are not. A title without a Uradni list citation is taken as the current act, though some old texts may mean an older act with the same title. Option: a lookup for "ki ureja …" phrases.
-16. **Unclosed quotation marks.** A » now carries over to the next element only if the element starts with it. Before, one unclosed » in ZTuj-2 Art. 31(2) hid 157 articles, and one in ZPIZ-2's notes hid Arts. 430, 430.a and 431.
-
-**Next steps**
-
-17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked by the kernel too (see Paragraphs).
-18. Which acts to add next. The contract checker (M3) is done for the two example contracts; next would be an extraction step run by an LLM API, and more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.
+Nothing here is legal advice. Findings are checks to review, and they are only as good as the consolidated text they were computed from.
