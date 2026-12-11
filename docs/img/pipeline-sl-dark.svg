@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="Od uradnega besedila do preverjenih ugotovitev" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Od uradnega besedila do preverjenih ugotovitev</title>
+<rect width="900" height="210" rx="14" fill="#0d1117"/>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#efefef" text-anchor="start">Od uradnega besedila do preverjenih ugotovitev</text>
+<text x="28" y="63" font-size="13.5" font-weight="400" fill="#9c9c9c" text-anchor="start">Pet korakov, vsi ponovljivi iz zaklenjenih vhodnih podatkov</text>
+<rect x="28.0" y="88" width="156.0" height="96" rx="10" fill="#161b22" />
+<circle cx="52.0" cy="114" r="13" fill="#338ced"/>
+<text x="52.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="72.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Shrani</text>
+<text x="44.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">besedilo iz PIS,</text>
+<text x="44.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">sha256 + oznaka NPB</text>
+<line x1="187.0" y1="136" x2="190.0" y2="136" stroke="#474747" stroke-width="2"/>
+<path d="M188.0,131 L197.0,136 L188.0,141 z" fill="#474747"/>
+<rect x="200.0" y="88" width="156.0" height="96" rx="10" fill="#161b22" />
+<circle cx="224.0" cy="114" r="13" fill="#338ced"/>
+<text x="224.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="244.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Razčleni</text>
+<text x="216.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">členi, odstavki,</text>
+<text x="216.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">točke, statusi</text>
+<line x1="359.0" y1="136" x2="362.0" y2="136" stroke="#474747" stroke-width="2"/>
+<path d="M360.0,131 L369.0,136 L360.0,141 z" fill="#474747"/>
+<rect x="372.0" y="88" width="156.0" height="96" rx="10" fill="#161b22" />
+<circle cx="396.0" cy="114" r="13" fill="#338ced"/>
+<text x="396.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="416.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Poišči sklice</text>
+<text x="388.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">27.560 sklicev,</text>
+<text x="388.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">tri vrste</text>
+<line x1="531.0" y1="136" x2="534.0" y2="136" stroke="#474747" stroke-width="2"/>
+<path d="M532.0,131 L541.0,136 L532.0,141 z" fill="#474747"/>
+<rect x="544.0" y="88" width="156.0" height="96" rx="10" fill="#161b22" />
+<circle cx="568.0" cy="114" r="13" fill="#338ced"/>
+<text x="568.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="588.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Dokaži</text>
+<text x="560.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">jedro Lean,</text>
+<text x="560.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">1.129 izrekov</text>
+<line x1="703.0" y1="136" x2="706.0" y2="136" stroke="#474747" stroke-width="2"/>
+<path d="M704.0,131 L713.0,136 L704.0,141 z" fill="#474747"/>
+<rect x="716.0" y="88" width="156.0" height="96" rx="10" fill="#161b22" />
+<circle cx="740.0" cy="114" r="13" fill="#338ced"/>
+<text x="740.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="760.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Dvojno branje</text>
+<text x="732.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">dve ločeni branji</text>
+<text x="732.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">→ ugotovitve</text>
+</svg>

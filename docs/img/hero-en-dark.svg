@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="262" viewBox="0 0 900 262" role="img" aria-label="ZDR-1, Article 94(2), as published → SlLaw/Rules/ZDR1/Art94.lean" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>ZDR-1, Article 94(2), as published → SlLaw/Rules/ZDR1/Art94.lean</title>
+<rect width="900" height="262" rx="14" fill="#0d1117"/>
+<rect x="24" y="24" width="392" height="214" rx="10" fill="#161b22" />
+<text x="44" y="54" font-size="12.5" font-weight="600" fill="#9c9c9c" text-anchor="start">ZDR-1, Article 94(2), as published</text>
+<text x="44" y="84" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">V primeru redne odpovedi pogodbe o zaposlitvi</text>
+<text x="44" y="106" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">s strani delavca je odpovedni rok:</text>
+<text x="44" y="128" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">- do enega leta zaposlitve pri delodajalcu <tspan font-weight="700" fill="#338ced">15 dni</tspan></text>
+<text x="44" y="150" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">- od enega leta zaposlitve pri delodajalcu <tspan font-weight="700" fill="#338ced">30 dni</tspan></text>
+<text x="44" y="172" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">S pogodbo o zaposlitvi … je lahko dogovorjen</text>
+<text x="44" y="194" font-size="13.5" font-weight="400" fill="#efefef" text-anchor="start">daljši odpovedni rok, vendar ne daljši kot <tspan font-weight="700" fill="#338ced">60 dni</tspan></text>
+<line x1="424" y1="125" x2="467" y2="125" stroke="#9c9c9c" stroke-width="2"/>
+<path d="M465,120 L474,125 L465,130 z" fill="#9c9c9c"/>
+<text x="449" y="113" font-size="12" font-weight="600" fill="#9c9c9c" text-anchor="middle">Lean</text>
+<rect x="484" y="24" width="392" height="214" rx="10" fill="#161b22" stroke="#1f2630"/>
+<text x="504" y="54" font-size="12.5" font-weight="600" fill="#9c9c9c" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>SlLaw/Rules/ZDR1/Art94.lean</text>
+<text xml:space="preserve" x="504" y="84" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>match r with</text>
+<text xml:space="preserve" x="504" y="106" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>| .byEmployee =&gt;</text>
+<text xml:space="preserve" x="504" y="128" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>    if years = 0 then <tspan font-weight="700" fill="#338ced">15</tspan> else <tspan font-weight="700" fill="#338ced">30</tspan></text>
+<text xml:space="preserve" x="504" y="150" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>def maxAgreedByEmployee : Nat := <tspan font-weight="700" fill="#338ced">60</tspan></text>
+<text xml:space="preserve" x="504" y="172" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'></text>
+<text xml:space="preserve" x="504" y="194" font-size="13" font-weight="400" fill="#efefef" text-anchor="start" font-family='ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'>theorem employee_le_cap : … := by decide</text>
+<circle cx="515" cy="214" r="11" fill="#0aac23"/><path d="M510,214 l3.5,3.5 l6.5,-7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="534" y="219" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">checked by the Lean kernel</text>
+</svg>
