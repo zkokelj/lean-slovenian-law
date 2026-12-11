@@ -104,6 +104,16 @@ OZ refers to its own articles only with relative phrases ("prejšnji člen"), wh
 
 None of these hits has had a second reading or a check against the Uradni list. Many sit in transitional provisions, which often cite the earlier wording on purpose; a hit "only via a range" comes from a range such as "136. do 147. člena" that happens to include an article not in force. "Only in the notes" means the cited article is one of the original transitional provisions that the NPB reproduces in its notes, not in the body (ZMinP Art. 8 → Arts. 9 and 10). ZSPJS was largely replaced by ZSTSPJS in 2024, so 70 of its 94 articles are marked as no longer in force. ZTFI-1 Art. 332(9) cites "šesti odstavek 257.a člena tega zakona", and the act has no Art. 257.a.
 
+### References between acts
+
+`tools/sltools/xrefs.py` finds references from one act of the corpus to an article of another: "<list> člen…" followed by the other act's title in the genitive ("14. člena Zakona o delovnih razmerjih", "kazenskega zakonika") or its abbreviation ("(157. člen KZ-1)"). An amending act is not the act ("ZDR-1A", "Zakona o spremembah … Zakona o …"). When a Uradni list citation follows the title and its first number is not one of the act's own (from the register and the list of component acts at the head of the NPB), the reference is to an older act with the same title (the 2002 ZDR, ZDoh-1, ZUreP-1) and is not resolved. Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
+
+`SlLaw/Gen/CrossRefs.lean` holds the references per cited act; the kernel checks which cite a missing article (none) and which an article not in force. `results/crossrefs.csv` lists every match with its result.
+
+- 512 references from 26 acts to 28 others (most cited: ZGD-1 151, KZ-1 121, ZDDPO-2 59); 16 more go to older acts with the same title.
+- Every one cites an existing article.
+- Eleven cite an article not in force: ZPIZ-2 333.c → ZZavar-1 604 (struck); ZPIZ-2 429 → ZUJF 179(3) (repealed); ZZVZZ 79.b → ZSReg 50 and 52 (struck); ZUJF 159, 162, 163 → ZSPJS 5, 16, 17 (repealed); ZN 129 → ZD 107 and 117 (repealed). Several sit in transitional or amending provisions; none has had a second reading.
+
 ## Working-time pilot (ZDR-1 Arts. 142–165)
 
 The pilot encodes the working-time, rest and leave articles as typed rules and proves facts about that encoding:
@@ -132,7 +142,7 @@ uv run python -m sltools.report
 - **M1** Ingest ZDR-1 NPB 14 into Lean; theorem that all extracted internal references resolve (243 article headers).
 - **M2** Encode ZDR-1 Art. 94 notice periods.
 - **M3** Contract checker on a sample employment contract (clean and planted-problem variants).
-- **M4+** Cross-act references, core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
+- **M4+** Cross-act references (title and abbreviation forms: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
 
 ## Open questions
 
@@ -163,8 +173,9 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 12. **Acts with a newer version not yet in use.** ZPotK-3 and ZS-1 are valid but not yet applied, while ZPotK-2 and ZS are no longer valid but still applied; ZBan-3 and ZPlaSS are no longer valid. Chosen: none of the six added for now (ZBan-4 is in). Options: add the version in use, the new one, or both.
 13. **References to articles found only in the notes** (ZMinP Art. 8 → Arts. 9, 10) count as unresolved in `Facts.lean`. Option: give such articles their own status (e.g. "only in the notes of the original act") so they resolve.
 14. **Kinds of PIS elements.** Points and indents at every level (`crkovna_tocka_za_odstavkom`, `alinea_za_stevilcno_tocko`, …) are kept as items; `rocni_vnos`, `opombe` and `priloga` as text of the current paragraph; signature lines (`podpisnik`, `evidencna_stevilka`, `kraj_datum_sprejetja`) are skipped. Before this, unknown kinds were dropped, so ZDoh-2, ZFPPIPP, ZJN-3, ZPIZ-2 and ZZK-1 gained references. Confirm the skipped kinds.
-15. **Unclosed quotation marks.** A » now carries over to the next element only if the element starts with it. Before, one unclosed » in ZTuj-2 Art. 31(2) hid 157 articles, and one in ZPIZ-2's notes hid Arts. 430, 430.a and 431.
+15. **References between acts.** Only title-in-genitive and abbreviation forms are recognised; "zakon, ki ureja …" and local abbreviations ("v nadaljnjem besedilu: ZDR") are not. A title without a Uradni list citation is taken as the current act, though some old texts may mean an older act with the same title. Option: a lookup for "ki ureja …" phrases.
+16. **Unclosed quotation marks.** A » now carries over to the next element only if the element starts with it. Before, one unclosed » in ZTuj-2 Art. 31(2) hid 157 articles, and one in ZPIZ-2's notes hid Arts. 430, 430.a and 431.
 
 **Next steps**
 
-16. Which acts to add next, and when to move on to cross-act references (e.g. ZPP → OZ) and to the contract checker (M3).
+17. Which acts to add next, and when to move on to the contract checker (M3). References between acts are in (see above); second readings of the candidate findings are not done yet.
