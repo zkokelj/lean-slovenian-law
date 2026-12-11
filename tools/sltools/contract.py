@@ -327,6 +327,19 @@ def render_report(doc: dict) -> str:
                     continue  # a statement that satisfies the check (another one fails it)
                 lines.append(f"- clause {s['clause']} ({key}): »{_ws(s['quote'])}«")
         lines.append("")
+    disputed = doc.get("disputed") or {}
+    if disputed:
+        lines += ["## Disputed fields", "",
+                  "The two readings differ here, or a quote did not check, so these fields are treated as not "
+                  "stated. Read the clauses yourself.", ""]
+        for key, d in disputed.items():
+            lines.append(f"### {key}")
+            for r in ("reading_1", "reading_2"):
+                got = "; ".join(f"clause {s['clause']}: {json.dumps(s['value'], ensure_ascii=False)} "
+                                f"(»{_ws(s['quote'])}«)" for s in d[r]["statements"]) or "nothing stated"
+                errs = f" Problems: {'; '.join(d[r]['errors'])}." if d[r]["errors"] else ""
+                lines.append(f"- {r.replace('_', ' ')} ({d[r]['model']}): {got}.{errs}")
+            lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
 
