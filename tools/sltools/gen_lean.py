@@ -36,7 +36,9 @@ class ActSpec:
 ZDR1 = ActSpec(RAW, "ZDR1", "zdr1", "ZDR-1 (NPB 14)")
 ZVPOT1 = ActSpec(ROOT / "data" / "raw" / "zvpot1_npb01_662020552.json", "ZVPot1", "zvpot1", "ZVPot-1 (NPB 1)")
 ZGD1 = ActSpec(ROOT / "data" / "raw" / "zgd1_npb24_603422892.json", "ZGD1", "zgd1", "ZGD-1 (NPB 24)", targets=True)
-ACTS = [ZDR1, ZVPOT1, ZGD1]
+ZPP = ActSpec(ROOT / "data" / "raw" / "zpp_npb30_161587001.json", "ZPP", "zpp", "ZPP (NPB 30)", targets=True)
+OZ = ActSpec(ROOT / "data" / "raw" / "oz_npb04_4903572.json", "OZ", "oz", "OZ (NPB 4)", targets=True)
+ACTS = [ZDR1, ZVPOT1, ZGD1, ZPP, OZ]
 _KIND = {"explicit": ".explicit", "parenthetical": ".parenthetical"}
 
 
