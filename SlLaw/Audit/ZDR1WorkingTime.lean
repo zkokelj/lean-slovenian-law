@@ -106,7 +106,11 @@ theorem wt_search_each :
 
 /-- **Consistency (proved over the encoding).** In no well-formed, deviation-free situation do two
 working-time rules, as encoded, set a floor and a ceiling on the same quantity with the floor above
-the ceiling. -/
+the ceiling.
+
+In the encoding only full time carries both a floor (143(4), 40 h) and a ceiling (143(1), 40 h)
+(`wt_two_sided`); every other quantity has floors only or ceilings only. So this theorem bears on
+full time only; the other results are `wt_coherent` and `wt_complete`. -/
 theorem wt_consistent : wtLawOn.toLaw.Consistent := by
   apply consistent_of_each
   intro q
@@ -128,8 +132,9 @@ theorem Kmeas_scoped : ∀ p ∈ Kmeas, p.1 < nSituation := by decide
 /-- The grid points in `dom`: one representative for each well-formed, deviation-free situation. -/
 def domGrid : List (List Nat) := (grid Kmeas nSituation).filter fun v => dom.eval (vecFun v)
 
-/-- The five deviation flags are 0 on `dom` and one point is not well-formed, so `dom` keeps
-2⁷ − 2⁵ = 96 grid points. -/
+/-- The five deviation flags are 0 on `dom`, leaving 2⁷ = 128 deviation-free grid points. `WellFormed`
+excludes the combination `shorterTimeByRegs = fullTimeWorker = 1`, which is 2⁵ = 32 of them, so
+`dom` keeps 128 − 32 = 96 grid points. -/
 theorem domGrid_length : domGrid.length = 96 := by decide
 
 /-- The limits in force depend on the situation only through the rule conditions. -/
@@ -179,9 +184,11 @@ theorem wt_coherent_grid :
       coherentB (wtLimits (vecFun v)) wtCouplings = true)) = true := by decide
 
 /-- **Coherence (proved over the encoding).** In every well-formed, deviation-free situation,
-whatever the employer picks within the encoded ceilings, the encoded protective floors (daily rest,
-weekly rest, break, minimum working days) can still be given so that the working day and its daily
-rest fit into 24 hours and the week's work and rests fit into 7 days (`wtCouplings`).
+whatever the employer picks within the encoded ceilings, the encoded floors on daily rest and weekly
+rest can still be given so that the working day and its daily rest fit into 24 hours and the week's
+work and rests fit into 7 days (`wtCouplings`). The break floor (154(1)) and the minimum of working
+days (148(5)) are met as well (`meets`), but they are in no coupling, so nothing is said about them
+fitting.
 
 A quantity with no ceiling and no floor in the situation is set to 0 by `extreme`, so this theorem
 does not bound it; `wt_uncapped` lists those quantities. -/
@@ -268,10 +275,12 @@ floor on daily rest (155(1) 720 min, or 155(2) 660 min under uneven working time
 weekly rest (156(1) 1440 min).
 
 The domain is `dom`. `WellFormed` excludes only a worker under the sixth case of 146(2) who works
-full time ("dela krajši delovni čas"). The deviation flags are excluded because each displaces one of
-these rules: `devAverage` the day ceiling (144(3), third sentence), `devDailyRest` the daily rest
-floors and `devWeeklyRest` the weekly rest floor (158(2), 158(3)), `devContract` all of them (157). What a deviation puts in their place is out of
-model. -/
+full time ("dela krajši delovni čas"). `devAverage`, `devDailyRest`, `devWeeklyRest` and
+`devContract` each displace one of these rules: `devAverage` the day ceiling (144(3), third
+sentence), `devDailyRest` the daily rest floors and `devWeeklyRest` the weekly rest floor (158(2),
+158(3)), `devContract` all of them (157). `devFullTime` is excluded with the other flags for a
+uniform domain; it displaces 143(4), which is not among these rules. What a deviation puts in their
+place is out of model. -/
 theorem wt_complete : ∀ s, dom.eval s = true →
     (∃ k, (Q.otYear.idx, Limit.atMost k) ∈ wtLimits s) ∧ (∃ k, (Q.day.idx, Limit.atMost k) ∈ wtLimits s) ∧
     (∃ k, (Q.dailyRest.idx, Limit.atLeast k) ∈ wtLimits s) ∧
@@ -282,6 +291,19 @@ theorem wt_complete : ∀ s, dom.eval s = true →
   simp only [Bool.and_eq_true] at h
   exact ⟨(ceilOn_iff _ _).1 h.1.1.1, (ceilOn_iff _ _).1 h.1.1.2, (floorOn_iff _ _).1 h.1.2,
     (floorOn_iff _ _).1 h.2⟩
+
+/-! ## Two-sided quantities -/
+
+/-- The quantities on which some rule of `wtLawOn` sets a floor and some rule sets a ceiling, in
+`Q.all` order. Only on such a quantity can a floor be above a ceiling. -/
+def twoSidedQs : List Q :=
+  Q.all.filter fun q => (wtLawOnOf q).rules.any (fun r => !isCeil r.out.2) &&
+    (wtLawOnOf q).rules.any (fun r => isCeil r.out.2)
+
+/-- **Two-sided quantities (proved over the encoding).** Full time is the only quantity that the
+encoded rules give both a floor (143(4)) and a ceiling (143(1)); every other quantity has floors only
+or ceilings only. So `wt_consistent` can only bite on full time. -/
+theorem wt_two_sided : twoSidedQs = [Q.fullTime] := by decide
 
 /-! ## Unlimited quantities in the couplings -/
 
