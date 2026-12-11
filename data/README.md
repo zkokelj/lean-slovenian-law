@@ -61,7 +61,15 @@ The register entry and the latest consolidated text of four more acts. On 11 Dec
 
 ZVPot-1 NPB 1 (with ZVPot-1A) applies from 12 Dec 2026, so the original text, in force on the day of saving, is kept as well. Older versions are not saved; fetch them only when a finding needs the history. Uradni list citations are in each register entry (`evidencniPodatki.citat`).
 
-First look, not yet checked by a parser: these texts use element kinds that ZDR-1 NPB 14 does not (`alinea`, `crkovna_tocka`, `del`, `naslov`), and in ZPP most article numbers are not followed by a title line (567 `clen` elements, 554 of them article numbers).
+Parser quirks found in these texts (handled in `tools/sltools/parse.py`, tested in `tests/test_parse.py`):
+
+- The title can stand on the header line ("14. člen (označevanje in upoštevanje cen)", ZVPot-1), in the next element tagged `clen`, `del` or `napaka`, or, in OZ, in a `clen` element without parentheses *before* the header ("Uporaba tega zakonika", then "1. člen"). ZPP articles mostly have no title.
+- Status markers: "(prenehal veljati)", "(črtan)" (also inside a `napaka` element, ZPP Art. 121) and "(razveljavljen)" (OZ Art. 184, annulled by the Ustavno sodišče; Lean status `annulled`).
+- Two-letter suffixes: ZGD-1 Art. 70.da. A reference range may end in a lettered article ("579. do 673.a", ZGD-1 Art. 281.b); it is expanded in document order.
+- Items also come as `alinea` and `crkovna_tocka`; `tabela` text is kept as trailing text.
+- OZ calls itself "zakonik": internal references end in "tega zakonika". OZ has almost no numbered internal references (1 found); it uses relative ones ("prejšnji člen").
+
+Article counts: ZVPot-1 NPB 1 266, ZGD-1 NPB 24 843, ZPP NPB 30 554, OZ NPB 4 1,063. Lean data is generated for ZVPot-1 so far (`SlLaw/Gen/ZVPot1/`, theorems in `SlLaw/Audit/ZVPot1.lean`).
 
 ## NPB history (data/raw/npb/)
 

@@ -6,6 +6,8 @@ inductive Status where
   | inForce
   | repealed
   | struck
+  /-- annulled by the Ustavno sodišče, "(razveljavljen)" -/
+  | annulled
   deriving DecidableEq, Repr
 
 structure Article where

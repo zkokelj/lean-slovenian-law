@@ -84,3 +84,15 @@ def test_counts_golden(refs, act):
     assert len([x for x in refs if x.kind == "explicit"]) == EXPLICIT_N
     assert len([x for x in refs if x.kind == "parenthetical"]) == PAREN_N
     assert count_relative(act) == RELATIVE_N
+
+
+def test_lettered_range_follows_document_order():
+    from sltools.parse import load_elements, parse_act
+    act = parse_act(load_elements(Path(__file__).resolve().parent.parent / "data" / "raw" / "zgd1_npb24_603422892.json"))
+    refs = [r for r in extract_refs(act) if r.citing == "281.b" and r.quote.startswith("579. do 673.a")]
+    cited = [r.cited for r in refs]
+    assert cited[0] == "579" and cited[-1] == "673.a" and "579.a" in cited
+
+
+def test_two_letter_number():
+    assert parse_number_list("70.da") == ["70.da"]
