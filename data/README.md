@@ -69,7 +69,7 @@ Parser quirks found in these texts (handled in `tools/sltools/parse.py`, tested 
 - Items also come as `alinea` and `crkovna_tocka`; `tabela` text is kept as trailing text.
 - OZ calls itself "zakonik": internal references end in "tega zakonika". OZ has almost no numbered internal references (1 found); it uses relative ones ("prejšnji člen").
 
-Article counts: ZVPot-1 NPB 1 266, ZGD-1 NPB 24 843, ZPP NPB 30 554, OZ NPB 4 1,063. Lean data is generated for ZVPot-1 so far (`SlLaw/Gen/ZVPot1/`, theorems in `SlLaw/Audit/ZVPot1.lean`).
+Article counts: ZVPot-1 NPB 1 266, ZGD-1 NPB 24 843, ZPP NPB 30 554, OZ NPB 4 1,063. Lean data is generated for ZVPot-1 and ZGD-1 so far (`SlLaw/Gen/<act>/`, theorems in `SlLaw/Audit/<act>.lean`). For ZGD-1 the generator also writes the index of each cited article (`zgd1RefTargets`), so the kernel checks one lookup per reference (`SlLaw/Kernel/Refs.lean`). Not yet reviewed: ZGD-1 Art. 695(6) cites Art. 244, which is struck (`zgd1_refs_to_not_in_force`); the other hit, 281.b → 579.a, comes only from the range "579. do 673.a".
 
 ## NPB history (data/raw/npb/)
 
