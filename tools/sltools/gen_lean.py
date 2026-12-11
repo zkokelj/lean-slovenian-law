@@ -12,7 +12,7 @@ from pathlib import Path
 
 from sltools.parse import Article, load_elements, parse_act
 from sltools.refs import PyRef, extract_refs
-from sltools.relrefs import RelRef, extract_relative
+from sltools.relrefs import _PAR_STATUS, RelRef, extract_relative
 from sltools.xrefs import XRef, act_name, extract_xrefs
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -300,6 +300,108 @@ def render_crossrefs_csv(found: list[XRef], other: list[XRef], acts: dict[str, l
     return buf.getvalue()
 
 
+PARAGRAPHS_ALL = ROOT / "SlLaw" / "Gen" / "Paragraphs.lean"
+_PAR_KIND = {"prenehal": ".repealed", "črtan": ".struck", "razveljavljen": ".annulled"}
+
+
+def par_status(text: str) -> str:
+    """Lean status of a paragraph from its text: "(črtan)" and the like, else in force."""
+    m = _PAR_STATUS.match(text.strip())
+    if not m:
+        return ".inForce"
+    return next(v for k, v in _PAR_KIND.items() if m.group(1).startswith(k))
+
+
+def paragraph_facts(act: list[Article], refs: list[PyRef], rel: list[RelRef]) -> dict:
+    """What the Lean functions in SlLaw.Kernel.Paragraphs compute, done in Python: the values
+    the generated theorems state."""
+    pos = {a.id: i for i, a in reversed(list(enumerate(act)))}
+    pars = [[par_status(p.text) for p in a.paragraphs] for a in act]
+    targets = [pos.get(r.cited) for r in refs]
+    missing, dead = [], []
+    for r, t in zip(refs, targets):
+        if t is None or r.cited_par is None or act[t].status != "in_force":
+            continue
+        n = r.cited_par
+        if len(pars[t]) < n:
+            missing.append((r.citing, r.cited, n))
+        elif n >= 1 and pars[t][n - 1] != ".inForce":
+            dead.append((r.citing, r.cited, n))
+    rel_refs, certs = [], []
+    for r in rel:
+        if r.unit != "paragraph":
+            continue
+        if not r.targets:
+            if r.citing_par == 0:
+                rel_refs.append((r.citing, 1, None))
+                certs.append(pos[r.citing])
+            continue
+        for c in r.targets:
+            rel_refs.append((r.citing, r.citing_par + 1, c + 1))
+            certs.append(pos[r.citing])
+    none_before = [(a, k) for a, k, c in rel_refs if c is None]
+    rel_dead = [(a, k, c) for (a, k, c), t in zip(rel_refs, certs)
+                if c is not None and pars[t][c - 1] != ".inForce"]
+    return {"pars": pars, "targets": targets, "missing": missing, "dead": dead, "rel": rel_refs,
+            "certs": certs, "none_before": none_before, "rel_dead": rel_dead}
+
+
+def _rows(items: list[str], per_line: int) -> str:
+    if not items:
+        return "[]"
+    return "[\n" + ",\n".join("  " + ", ".join(items[i:i + per_line]) for i in range(0, len(items), per_line)) + "\n]"
+
+
+def _triple_list(xs: list[tuple]) -> str:
+    return "[" + ", ".join(f"({lean_str(a)}, {lean_str(b)}, {c})" if isinstance(b, str)
+                           else f"({lean_str(a)}, {b}, {c})" for a, b, c in xs) + "]"
+
+
+def render_paragraphs(act: list[Article], refs: list[PyRef], rel: list[RelRef], src: Path, spec: ActSpec) -> str:
+    n, x = spec.module, spec.prefix
+    f = paragraph_facts(act, refs, rel)
+    pars = [("[" + ", ".join(ps) + "]") for ps in f["pars"]]
+    targets = [("none" if t is None else f"some {t}") for t in f["targets"]]
+    rel_entries = [f"{{ art := {lean_str(a)}, citing := {k}, cited := {_opt_nat(c)} }}" for a, k, c in f["rel"]]
+    pair_list = "[" + ", ".join(f"({lean_str(a)}, {k})" for a, k in f["none_before"]) + "]"
+    return (
+        header(src)
+        + f"import SlLaw.Gen.{n}.Articles\nimport SlLaw.Gen.{n}.Refs\nimport SlLaw.Kernel.Refs\n"
+        + "import SlLaw.Kernel.Paragraphs\n\n"
+        + f"/-! Paragraphs of {spec.label}: the status of each paragraph of each article, and the checks of\n"
+        + "references to paragraphs (`SlLaw.Kernel.Paragraphs`). Values found by the Python extractor,\n"
+        + "checked by the kernel (`decide +kernel`). -/\n\n"
+        + f"namespace SlLaw.{n}\n\nset_option maxRecDepth 100000\n\n"
+        + f"/-- Status of each paragraph of each article, in the order of `{x}Articles`. -/\n"
+        + f"def {x}Paragraphs : List (List Status) := {_rows(pars, 4)}\n\n"
+        + f"theorem {x}_paragraphs_aligned : {x}Paragraphs.length = {x}Articles.length := by decide +kernel\n\n"
+        + f"/-- For each internal reference, the index of its cited article (`none`: no such article). -/\n"
+        + f"def {x}ParTargets : List (Option Nat) := {_rows(targets, 12)}\n\n"
+        + f"theorem {x}_par_targets_ok : targetsOkOpt {x}ArticleIds {x}Refs {x}ParTargets = true := by\n  decide +kernel\n\n"
+        + "/-- References to a paragraph the cited article (in force) does not have, as (citing, cited, paragraph). -/\n"
+        + f"theorem {x}_refs_par_missing :\n    (({x}Refs.zip {x}ParTargets).filter (citesMissingPar {x}Articles {x}Paragraphs)).map\n"
+        + f"      (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = {_triple_list(f['missing'])} := by\n  decide +kernel\n\n"
+        + "/-- References to a paragraph not in force, as (citing, cited, paragraph). -/\n"
+        + f"theorem {x}_refs_par_not_in_force :\n    (({x}Refs.zip {x}ParTargets).filter (citesParNotInForce {x}Articles {x}Paragraphs)).map\n"
+        + f"      (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = {_triple_list(f['dead'])} := by\n  decide +kernel\n\n"
+        + "/-- Relative references to paragraphs (\"prejšnjega odstavka\"), one per cited paragraph. -/\n"
+        + f"def {x}RelParRefs : List RelParRef := {_list(rel_entries)}\n\n"
+        + f"def {x}RelParCerts : List Nat := {_nat_list(f['certs'])}\n\n"
+        + f"theorem {x}_rel_par_ok : relParOk {x}Articles {x}Paragraphs {x}RelParRefs {x}RelParCerts = true := by\n  decide +kernel\n\n"
+        + "/-- \"prejšnji odstavek\" in a first paragraph, as (article, paragraph). -/\n"
+        + f"theorem {x}_rel_par_none_before :\n    ({x}RelParRefs.filter (·.cited.isNone)).map (fun r => (r.art, r.citing)) = {pair_list} := by\n  decide +kernel\n\n"
+        + "/-- Relative references to a paragraph not in force, as (article, paragraph, cited paragraph). -/\n"
+        + f"theorem {x}_rel_par_not_in_force :\n    (({x}RelParRefs.zip {x}RelParCerts).filter (relParNotInForce {x}Paragraphs)).map\n"
+        + f"      (fun p => (p.1.art, p.1.citing, p.1.cited.getD 0)) = {_triple_list(f['rel_dead'])} := by\n  decide +kernel\n\n"
+        + f"end SlLaw.{n}\n"
+    )
+
+
+def render_paragraphs_all(specs: list[ActSpec]) -> str:
+    return (f"-- GENERATED by tools/sltools/gen_lean.py for {len(specs)} acts. Do not edit.\n"
+            + "".join(f"import SlLaw.Gen.{s.module}.Paragraphs\n" for s in specs))
+
+
 RELATIVE_OUT = ROOT / "SlLaw" / "Gen" / "Relative.lean"
 RELATIVE_CSV = ROOT / "results" / "relative.csv"
 
@@ -392,6 +494,12 @@ def main() -> None:
     CROSSREFS_CSV.write_text(render_crossrefs_csv(found, other, acts), encoding="utf-8")
     print(f"wrote {CROSSREFS_OUT.relative_to(ROOT)} ({len(found)} refs between acts; {len(other)} to other acts)")
     rel = {m: extract_relative(act) for m, act in acts.items()}
+    for spec in ACTS:
+        out = spec.gen_dir / "Paragraphs.lean"
+        act = acts[spec.module]
+        out.write_text(render_paragraphs(act, extract_refs(act), rel[spec.module], spec.raw, spec), encoding="utf-8")
+    PARAGRAPHS_ALL.write_text(render_paragraphs_all(ACTS), encoding="utf-8")
+    print(f"wrote {PARAGRAPHS_ALL.relative_to(ROOT)} and Paragraphs.lean for {len(ACTS)} acts")
     RELATIVE_OUT.write_text(render_relative(rel, ACTS, acts), encoding="utf-8")
     RELATIVE_CSV.write_text(render_relative_csv(rel), encoding="utf-8")
     print(f"wrote {RELATIVE_OUT.relative_to(ROOT)} ({sum(len(v) for v in rel.values())} relative refs)")

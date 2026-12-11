@@ -30,3 +30,9 @@ def test_lettered_article_cites_the_one_before():
 def test_quoted_text_is_not_a_reference():
     act = [art("1", ["a"]), art("2", ["Besedilo »iz prejšnjega člena« se črta."])]
     assert extract_relative(act) == []
+
+
+def test_unlettered_article_skips_inserted_articles():
+    act = [art("10", ["a"]), art("10.a", ["kot v prejšnjem členu"]), art("10.b", ["b"], status="annulled"),
+           art("11", ["po prejšnjem členu"])]
+    assert [(r.citing, r.targets, r.problem) for r in extract_relative(act)] == [("10.a", ["10"], ""), ("11", ["10"], "")]
