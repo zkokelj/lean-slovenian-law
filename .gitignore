@@ -13,3 +13,9 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# Secrets
+.env
+
+# Real contracts (personal data) and their extractions
+private/

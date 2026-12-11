@@ -174,6 +174,17 @@ A made-up example employment contract and a variant with planted problems are in
   - `employerNoticeMin`: clause 7(2) sets 30 days, while 94(3) gives 46 days for the 10 completed years stated in clause 6(1);
   - `consistentEmployeeNotice`: clause 7(1) says 90 days and clause 8(1) says 45.
 
+### Extraction with an LLM (OpenRouter)
+
+`uv run python -m sltools.extract <contract.md|.txt|.docx> --name <name>` reads a contract with two different models through OpenRouter and writes the extraction, the Lean module and the report.
+
+- **Input.** The contract is split into clauses "N(k)". Article headings may be "7. člen", "7. ČLEN" or "Člen 7". In an article without numbered paragraphs, each line is a paragraph.
+- **Two readings.** Each model (`OPENROUTER_MODEL_1`, default `anthropic/claude-sonnet-5.5`; `OPENROUTER_MODEL_2`, default `google/gemini-3.8-flash`) fills the closed schema at temperature 0 with a strict JSON schema. Every value carries its clause id and a verbatim quote. A reading with a quote that is not in the named clause is sent back once with the errors.
+- **Only agreed fields reach Lean.** A field is kept only when both readings give the same (clause, value) statements and all their quotes check. Otherwise it is left empty, so its checks are `notStated`, never passed, and the report lists both readings under "Disputed fields".
+- **Where the output goes.** By default to `private/contracts/` (gitignored: real contracts hold personal data); there Lean decides the checks with `lake env lean`. With `--out data/contracts` it writes the committed example outputs instead (`SlLaw/Gen/Contract/`, `results/`; then `lake build`).
+- **Key and data.** `OPENROUTER_API_KEY` goes in `.env` (gitignored). Requests ask OpenRouter for providers that do not collect data (`data_collection: deny`). Even so, the contract text leaves your machine; don't send real contracts without the consent of the people in them.
+- **Not handled yet:** PDF; periods not stated in days (or probation not in months) are left empty rather than converted.
+
 Limits:
 - Years of service are those stated for the day of signing. The minimum grows with service, so a notice that passes now may later fall short.
 - No sectoral collective agreement is assumed. `outcomes` takes it as an explicit parameter.
