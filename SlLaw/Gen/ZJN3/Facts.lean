@@ -15,7 +15,7 @@ theorem zjn3_article_count : zjn3Articles.length = 123 := by decide +kernel
 theorem zjn3_not_in_force_ids :
     zjn3NotInForceIds = ["47.a"] := by decide +kernel
 
-theorem zjn3_ref_count : zjn3Refs.length = 320 := by decide +kernel
+theorem zjn3_ref_count : zjn3Refs.length = 383 := by decide +kernel
 
 theorem zjn3_ref_targets_ok : targetsOkOpt zjn3ArticleIds zjn3Refs zjn3RefTargets = true := by
   decide +kernel

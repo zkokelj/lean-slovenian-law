@@ -14,7 +14,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Literal
 
-from sltools.parse import Article
+from sltools.parse import Article, quote_depth
 
 _ORDINALS = ["prv", "drug", "tretj", "četrt", "pet", "šest", "sedm", "osm", "devet", "deset"]
 # ordinal adjective in genitive/nominative/instrumental/locative: prvega, prvi, prvim, prvem
@@ -90,15 +90,22 @@ def _texts(a: Article) -> Iterator[tuple[int | None, str]]:
 
 def _unquoted(text: str, depth: int) -> tuple[str, int]:
     """Blank out »…« with "#" (same length, so no match can join text around a quote).
-    Quotes nest, so `depth` counts open ones."""
+    Quotes nest, so `depth` counts open ones; what carries over to the next text follows
+    `quote_depth` (only a text that starts with » leaves a quote open)."""
     out = []
+    d = depth
     for ch in text:
         if ch == "»":
-            depth += 1
-        out.append("#" if depth > 0 else ch)
+            d += 1
+        out.append("#" if d > 0 else ch)
         if ch == "«":
-            depth = max(0, depth - 1)
-    return "".join(out), depth
+            d = max(0, d - 1)
+    return "".join(out), quote_depth(text, depth)
+
+
+# An item that lists another document's article ("- 80.g člen (povečanje dodatka iz 80.e
+# člena)", ZSPJS Art. 49.b): its parentheses describe that article, not this act.
+_LISTED_ARTICLE = re.compile(r"^\s*[-–]?\s*\d+\.\s*(?:[a-zčšž]{1,2}\.?\s*)?člen\b(?!.*tega zakon)")
 
 
 def _names_other_act(group: str) -> bool:
@@ -120,7 +127,8 @@ def _refs_in_text(citing: str, par: int | None, text: str,
     groups = [g for g in _PAREN.finditer(text)
               if "člen" in g.group() and "tega zakon" not in g.group()
               and not re.search(r"Zakona|zakona o|Uradn\w* list", g.group())
-              and not _names_other_act(g.group())]
+              and not _names_other_act(g.group())
+              and not _LISTED_ARTICLE.match(text)]
 
     def in_group(m: re.Match) -> re.Match | None:
         return next((g for g in groups if g.start() <= m.start() and m.end() <= g.end()), None)

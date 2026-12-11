@@ -96,3 +96,11 @@ def test_lettered_range_follows_document_order():
 
 def test_two_letter_number():
     assert parse_number_list("70.da") == ["70.da"]
+
+
+def test_listed_article_of_other_document_is_not_internal():
+    # ZSPJS Art. 49.b lists articles of a collective agreement: "- 80.g člen (povečanje dodatka iz 80.e člena)"
+    from sltools.refs import _LISTED_ARTICLE
+    assert _LISTED_ARTICLE.match("- 80.g člen (povečanje dodatka iz 80.e člena),")
+    assert not _LISTED_ARTICLE.match("- 80.g člen tega zakona (povečanje dodatka iz 80.e člena),")
+    assert not _LISTED_ARTICLE.match("Za plačilo (iz 80. člena) se uporablja …")
