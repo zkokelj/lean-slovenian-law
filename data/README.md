@@ -85,6 +85,24 @@ How checked (10 Dec 2026): every `N. člen…` segment in the normalised text wa
 
 One explicit ref targets a repealed article: Art. 9(3) cites 222. (Art. 222 is "prenehal veljati"). No ref targets the struck Art. 181 or a non-existent article.
 
+## Working-time readings (reading/working-time/)
+
+Readings for the pilot on ZDR-1 Arts. 142–165 (working time, rest, leave), from NPB 14. Each record is one JSON line with a `finding` id and a `reader`. The questions put to the second reader are in `reading/questions/wt-*.md`; the second reader saw only the question file and `raw/zdr1_npb14.json`, not the first reading.
+
+| File | Lines | What they are |
+|---|---|---|
+| `inventory.jsonl` | 4 | id `wt-inventory`. `reading-1` and `reading-2`: two independent inventories of every paragraph of Arts. 142–165 (85 sites), each entry with `site`, `kind` (floor, ceiling, coupling, exception, definition, out-of-model, non-numeric), verbatim `quote`, and for out-of-model a `reason` (average, schedule, open-standard, procedural, deviation, or `other:<text>`). `reconciled`: the inventory the encoding uses (106 entries), reading-1 with the owner's rulings applied; entries at sites where the two readings differ carry a `provenance:` note, and out-of-model entries state their figures in `notes`. Last line: a `reading-2` verdict `agree` that accepts the reconciled list; it is not a further independent reading. |
+| `rules.jsonl` | 135 | One id per row of `wtQuotes` (`SlLaw/Rules/ZDR1/WorkingTime.lean`) and `leaveQuotes` (`SlLaw/Rules/ZDR1/Leave.lean`). `reading-1`: `site`, verbatim `quote`, the `encoding` in words, `notes`. `reading-2`: `verdict` `agree` or `disagree` with `notes` (60 ids, `reading/questions/wt-rules.md`). After the rest-deviation split, the changed rows were read again (9 ids, `reading/questions/wt-rules-delta.md`); those later `reading-2` lines are appended and are the ones that judged the current encoding. |
+| `faults.jsonl` | 8 | ids `wt-fault-1` to `wt-fault-4`, one candidate interaction each (`reading/questions/wt-fault-<n>.md`). `reading-1`: the observation from the encoding side, with `verdict` the kind of observation (`unlimited-quantity`, `figure-interaction`), `site`, `quotes`, `observation`. `reading-2`: `verdict` one of `not-a-fault`, `encoding-gap`, `candidate`, `unclear`, with `quotes` and `notes`. |
+
+Readers: `reading-1` is the reading the encoding was built from; `reading-2` is the separate, blind reading; `reconciled` is the owner-approved merge of the two inventories. Neither reading is a legal review.
+
+Agreement (`tools/sltools/readings.py`, `agreed()`): an id is agreed when it has a `reading-1` record and at least one `reading-2` record with a `verdict`, every such verdict is `agree`, and no record says `disagree`. A `reading-2` line without a verdict (an inventory) is evidence only. Fault verdicts are never `agree`, so a fault id is never agreed.
+
+Retired ids. Four ids still have records in `rules.jsonl` but are no longer rows of the Lean tables: `wt.dev.rest.158-2` and `wt.dev.rest.158-3` (split into `wt.dev.dailyRest.*` and `wt.dev.weeklyRest.*`), `wt.m.overtimeBan.protection` and `wt.m.overtimeBan.older` (replaced by `wt.m.overtimeBan.protection185` and `wt.m.overtimeBan.older199`). The report reads the current ids from the Lean tables, so retired records never affect a status.
+
+Open split: `wt.156-1.weeklyRest.atLeast1440.perWeek` has two `disagree` verdicts. 156(3) takes the 24-hour weekly rest as an average over 14 consecutive days; the encoding keeps a stricter floor in every 7-day period by an owner decision. Findings that rest on it are `candidate`.
+
 ## Reference READMEs (not tracked; local copies live in the ignored handoff folder)
 
 Copies of project READMEs used as research sources:

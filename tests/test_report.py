@@ -22,6 +22,8 @@ RAW = ROOT / "data" / "raw" / "zdr1_npb14.json"
 READINGS = ROOT / "data" / "reading"
 
 IDS = ["refs-resolve", "art9-ref-222", "napaka-operative-text", "pis-npb-222-lag", "art94-curve", "counts"]
+WT_IDS = ["wt-consistent", "wt-coherent", "wt-out-of-model", "wt-unlimited", "wt-leave-floor",
+          "wt-fault-3", "wt-fault-4"]
 
 
 @pytest.fixture(scope="module")
@@ -44,7 +46,7 @@ def by_id(findings, fid):
 
 
 def test_ids(findings):
-    assert [f.id for f in findings] == IDS
+    assert [f.id for f in findings] == IDS + WT_IDS
 
 
 def test_quote_and_source(findings):
@@ -58,6 +60,8 @@ def test_quote_and_source(findings):
 
 def test_status_follows_readings(findings, readings):
     for f in findings:
+        if f.id.startswith("wt-"):
+            continue
         if f.basis == "reading" and f.status == "agreed":
             assert agreed(readings, READING_IDS[f.id]), f.id
         assert f.status == ("agreed" if agreed(readings, READING_IDS[f.id]) else "candidate"), f.id
@@ -212,7 +216,7 @@ def test_md(findings):
     assert "the amendment that repealed it" not in md
     assert "confirmed by a lawyer" in md
     assert "comes from the Python extraction, not from Lean" in md
-    for fid in IDS:
+    for fid in IDS + WT_IDS:
         assert f"`{fid}`" in md
 
 
@@ -234,3 +238,209 @@ def test_deterministic(findings):
 def test_up_to_date(findings):
     assert MD_OUT.read_text(encoding="utf-8") == render_md(findings)
     assert CSV_OUT.read_text(encoding="utf-8") == render_csv(findings)
+
+
+# ---- working-time pilot findings (wt-*) ---------------------------------------------------------
+
+from sltools.inventory import load_inventory  # noqa: E402
+from sltools.lean_quotes import read_table  # noqa: E402
+from sltools.report import (  # noqa: E402
+    WT_BASIS_NOTE,
+    WT_FAULT_BASIS_NOTE,
+    WT_INVENTORY_BASIS_NOTE,
+    WT_READINGS,
+    wt_rest_on,
+)
+
+WT_LEAN = ROOT / "SlLaw" / "Rules" / "ZDR1" / "WorkingTime.lean"
+LEAVE_LEAN = ROOT / "SlLaw" / "Rules" / "ZDR1" / "Leave.lean"
+WT_AUDIT = ROOT / "SlLaw" / "Audit" / "ZDR1WorkingTime.lean"
+INVENTORY = ROOT / "data" / "reading" / "working-time" / "inventory.jsonl"
+RETIRED = ["wt.dev.rest.158-2", "wt.dev.rest.158-3", "wt.m.overtimeBan.protection", "wt.m.overtimeBan.older"]
+WEEKLY = "wt.156-1.weeklyRest.atLeast1440.perWeek"
+
+
+def current_ids():
+    return ([r[0] for r in read_table(WT_LEAN, "wtQuotes")]
+            + [r[0] for r in read_table(LEAVE_LEAN, "leaveQuotes")])
+
+
+def all_agreed(ids):
+    out = {}
+    for i in ids:
+        out[i] = [{"finding": i, "reader": "reading-1"}, {"finding": i, "reader": "reading-2", "verdict": "agree"}]
+    return out
+
+
+@pytest.fixture(scope="module")
+def wt_readings():
+    return load_readings(WT_READINGS)
+
+
+def test_wt_findings_present(findings):
+    ids = [f.id for f in findings]
+    for fid in WT_IDS:
+        assert fid in ids
+    for f in findings:
+        if f.id in WT_IDS:
+            assert f.quote.strip() and f.body.strip(), f.id
+            assert f.source == SOURCE, f.id
+
+
+def test_wt_basis_is_reading(findings):
+    for f in findings:
+        if f.id in WT_IDS:
+            assert f.basis == "reading", f.id
+    assert WT_BASIS_NOTE == "proved over the encoding; the encoding is a reading"
+    for fid in ("wt-consistent", "wt-coherent", "wt-unlimited", "wt-leave-floor"):
+        assert by_id(findings, fid).basis_note == WT_BASIS_NOTE
+    # nothing is proved about the out-of-model list: its note must not say "proved"
+    assert by_id(findings, "wt-out-of-model").basis_note == WT_INVENTORY_BASIS_NOTE
+    assert "nothing in it is proved" in WT_INVENTORY_BASIS_NOTE
+    for fid in ("wt-fault-3", "wt-fault-4"):
+        assert by_id(findings, fid).basis_note == WT_FAULT_BASIS_NOTE
+        assert "Lean example" in WT_FAULT_BASIS_NOTE and "reading" in WT_FAULT_BASIS_NOTE
+
+
+def test_wt_rest_on_current_ids_only():
+    rest = wt_rest_on()
+    cur = set(current_ids())
+    wt = [r[0] for r in read_table(WT_LEAN, "wtQuotes")]
+    assert set(rest) == set(WT_IDS)
+    assert rest["wt-consistent"] == wt and rest["wt-coherent"] == wt
+    for fid, ids in rest.items():
+        for i in ids:
+            assert i in cur or i == "wt-inventory" or i.startswith("wt-fault-"), (fid, i)
+            assert i not in RETIRED, (fid, i)
+    assert WEEKLY in rest["wt-unlimited"]
+    assert all(i.startswith("leave.") for i in rest["wt-leave-floor"])
+    assert "wt-fault-3" in rest["wt-fault-3"] and "wt-fault-4" in rest["wt-fault-4"]
+    assert "wt-fault-1" in rest["wt-unlimited"] and "wt-fault-2" in rest["wt-unlimited"]
+
+
+def test_wt_status_requires_all_rules_agreed(elements):
+    ids = current_ids()
+    fake = all_agreed(ids)
+    fs = build_findings(elements, {}, wt_readings=fake)
+    assert by_id(fs, "wt-consistent").status == "agreed"
+    assert by_id(fs, "wt-coherent").status == "agreed"
+    assert by_id(fs, "wt-leave-floor").status == "agreed"
+    # one rule without a reading-2 verdict: candidate
+    fake2 = dict(fake)
+    fake2["wt.144-3.day.atMost600"] = [{"finding": "wt.144-3.day.atMost600", "reader": "reading-1"}]
+    fs2 = build_findings(elements, {}, wt_readings=fake2)
+    assert by_id(fs2, "wt-consistent").status == "candidate"
+    assert by_id(fs2, "wt-coherent").status == "candidate"
+    assert by_id(fs2, "wt-leave-floor").status == "agreed"
+    # fault findings stay candidates: their own record never says "agree"
+    assert by_id(fs, "wt-fault-3").status == "candidate"
+    assert by_id(fs, "wt-fault-4").status == "candidate"
+
+
+def test_wt_retired_ids_do_not_influence_status(elements):
+    fake = all_agreed(current_ids())
+    for i in RETIRED:
+        fake[i] = [{"finding": i, "reader": "reading-1"}, {"finding": i, "reader": "reading-2", "verdict": "disagree"}]
+    fs = build_findings(elements, {}, wt_readings=fake)
+    assert by_id(fs, "wt-consistent").status == "agreed"
+    assert by_id(fs, "wt-coherent").status == "agreed"
+    for f in fs:
+        for i in RETIRED:
+            assert i not in f.body, (f.id, i)
+
+
+def test_wt_real_status(findings, wt_readings):
+    # the weekly-rest rule has two disagreeing reading-2 records (156(3) average): candidate
+    assert not agreed(wt_readings, WEEKLY)
+    for fid in ("wt-consistent", "wt-coherent", "wt-unlimited", "wt-fault-3", "wt-fault-4"):
+        assert by_id(findings, fid).status == "candidate", fid
+    assert by_id(findings, "wt-leave-floor").status == "agreed"
+    # reading-1 and reading-2 gave different kinds at some out-of-model sites
+    assert by_id(findings, "wt-out-of-model").status == "candidate"
+    for fid in ("wt-consistent", "wt-coherent", "wt-unlimited"):
+        body = by_id(findings, fid).body
+        assert f"`{WEEKLY}`" in body, fid
+        assert "14 zaporednih dni" in body, fid
+
+
+def test_wt_delta_record_cited(findings):
+    body = by_id(findings, "wt-consistent").body
+    assert "wt-rules-delta.md" in body
+    for i in ("wt.155-1.dailyRest.atLeast720", "wt.155-2.dailyRest.atLeast660", WEEKLY):
+        assert f"`{i}`" in body
+    assert "later reading-2 record" in body
+
+
+def test_out_of_model_lists_sites(findings):
+    f = by_id(findings, "wt-out-of-model")
+    oom = [e for e in load_inventory(INVENTORY)["reconciled"] if e["kind"] == "out-of-model"]
+    assert len(oom) == 51
+    for e in oom:
+        assert f"| {e['site']} |" in f.body, e["site"]
+        assert e["quote"] in f.body, e["site"]
+    assert f.body.count("\n| ") == len(oom) + 1  # header row + one row per entry
+    for fig in ("≥ 36 h/week", "≥ 1 day", "≤ 12 months", "> 4 and ≤ 6 months", "≤ 12 months per calendar year",
+                "notice to employer ≥ 3 days"):
+        assert fig in f.body, fig
+    for reason in ("deviation", "average", "schedule", "open-standard", "procedural",
+                   "other (proportional entitlement, base not stated)"):
+        assert reason in f.body, reason
+    assert "provenance" not in f.body
+    assert "reconciled" in f.body
+
+
+def test_wt_coherent_caveats(findings):
+    body = by_id(findings, "wt-coherent").body
+    assert "a fortiori" in body
+    assert "stricter floor only makes coherence harder" in body
+    for art in ("Art. 145", "147(1)", "158(1)", "154(2)", "six daily rests", "lower bound"):
+        assert art in body, art
+    assert "well-formed and no deviation flag" in body
+    assert "148(5)" in body and "154(1)" in body  # floors outside the couplings named
+
+
+def test_wt_consistent_completeness(findings):
+    body = by_id(findings, "wt-consistent").body
+    assert "`wt_complete`" in body and "`wt_no_dead_rules`" in body
+    assert "stricter per-week reading" in body
+
+
+def test_wt_unlimited(findings):
+    f = by_id(findings, "wt-unlimited")
+    assert "`complementary`" in f.body and "`weekWork`" in f.body
+    assert "66(1)" in f.body and "Art. 66" in f.body
+    assert "encoding gap" in f.body
+    assert "No conflict in the law is claimed" in f.body
+
+
+def test_wt_faults_are_candidates_for_review(findings):
+    f3, f4 = by_id(findings, "wt-fault-3"), by_id(findings, "wt-fault-4")
+    assert "največ sedem delovnih dni" in f3.quote and "najmanj en delovni dan" in f3.quote
+    assert "izrabiti najmanj dva tedna" in f4.quote
+    for f in (f3, f4):
+        assert "candidate for legal review" in f.body
+        assert "faults.jsonl" in f.body
+        assert f"`{f.id}`" in f.body
+
+
+def test_wt_theorems_exist(findings):
+    lean = WT_AUDIT.read_text(encoding="utf-8")
+    names = set()
+    for f in findings:
+        if f.id in WT_IDS:
+            names |= set(re.findall(r"`((?:wt|leave)_[A-Za-z0-9_]+)`", f.body))
+    assert {"wt_consistent", "wt_coherent", "wt_compliable", "wt_no_dead_rules", "wt_complete",
+            "wt_uncapped", "wt_uncapped_iff", "leave_floor_ge_20", "leave_parts_fit"} <= names
+    for n in names:
+        assert re.search(rf"^theorem {n}\b", lean, re.M), n
+
+
+def test_wt_no_overclaim(findings):
+    md = render_md(findings)
+    wt = md[md.index("## `wt-consistent`"):md.index("## Before publishing")]
+    low = wt.lower()
+    for bad in ("the law is consistent", "zdr-1 is consistent", "error in the law", "errors in the law",
+                "fault in the law", "proves that the law", "the law has an error", "mistake"):
+        assert bad not in low, bad
+    assert "not about the law itself" in md
+    assert "keep the stricter per-week floor" in md[md.index("## Before publishing"):]
