@@ -81,7 +81,8 @@ def test_corpus_manifest():
     """data/acts.json: each act's text is pinned and is the listed version in its register entry."""
     sums = _sums()
     rows = json.loads((ROOT / "data" / "acts.json").read_text(encoding="utf-8"))
-    assert len(rows) == 21 and len({r["key"] for r in rows}) == 21
+    assert len({r["key"] for r in rows}) == len(rows) == len({r["module"] for r in rows})
+    assert len({r["pis_id"] for r in rows}) == len(rows)
     for r in rows:
         assert r["register"] in sums and r["text"] in sums, r["key"]
         reg = json.loads((RAW / r["register"]).read_text(encoding="utf-8"))["data"]
