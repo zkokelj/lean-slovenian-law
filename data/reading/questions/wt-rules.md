@@ -96,7 +96,7 @@
 
 - **Site:** 154(1)
 - **Quote:** Med dnevnim delom ima delavec, ki dela polni delovni čas, pravico do odmora, ki traja 30 minut.
-- **Encoding:** Rule: break during daily work (minutes) at least 30. Condition: fullTimeWorker = 1 and no 157 contract (devContract = 0).
+- **Encoding:** Rule: break during daily work (minutes) at least 30. Condition: fullTimeWorker = 1, uneven = 0 and no 157 contract (devContract = 0).
 
 ## `wt.155-1.dailyRest.atLeast720`
 
@@ -122,6 +122,12 @@
 - **Quote:** s soglasjem delavca
 - **Encoding:** Guard: the 170 h yearly overtime ceiling of 144(3) covers only consent = 0; the case consent = 1 is the exception of 144(4) (230 h).
 
+## `wt.guard.154-1.uneven0`
+
+- **Site:** 154(3)
+- **Quote:** Dolžina odmora se v primeru neenakomerne razporeditve ali začasne prerazporeditve delovnega časa določi sorazmerno dolžini dnevnega delovnega časa.
+- **Encoding:** Guard: the 30 min break floor of 154(1) covers only uneven = 0; under uneven = 1 the break length is set by 154(3) and is not encoded.
+
 ## `wt.guard.155-1.uneven0`
 
 - **Site:** 155(2)
@@ -138,7 +144,7 @@
 
 - **Site:** 148(6)
 - **Quote:** Pri neenakomerni razporeditvi ter začasni prerazporeditvi polnega delovnega časa
-- **Encoding:** Situation measure uneven (0/1): working time is unevenly distributed or temporarily redistributed. Read by 148(5), 148(6), 155(1) and 155(2).
+- **Encoding:** Situation measure uneven (0/1): working time is unevenly distributed or temporarily redistributed. Read by 148(5), 148(6), 154(1), 155(1) and 155(2).
 
 ## `wt.m.nightWorker`
 
