@@ -61,3 +61,11 @@ def test_cited_par_option(refs):
     assert "citedPar := none" in out
     if any(r.cited_par is not None for r in refs):
         assert "citedPar := some " in out
+
+
+def test_all_acts_up_to_date():
+    from sltools.gen_lean import ACTS
+    for spec in ACTS:
+        act = parse_act(load_elements(spec.raw))
+        assert (spec.gen_dir / "Articles.lean").read_text(encoding="utf-8") == render_articles(act, spec.raw, spec)
+        assert (spec.gen_dir / "Refs.lean").read_text(encoding="utf-8") == render_refs(extract_refs(act), spec.raw, spec)

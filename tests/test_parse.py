@@ -58,3 +58,47 @@ def test_chapter(act):
 
 def test_normalize():
     assert normalize("94. člen<div>(prenehal veljati)</div>") == "94. člen (prenehal veljati)"
+
+
+DATA = Path(__file__).resolve().parent.parent / "data" / "raw"
+
+
+@pytest.fixture(scope="module")
+def acts():
+    files = {"zvpot1": "zvpot1_npb01_662020552.json", "zgd1": "zgd1_npb24_603422892.json",
+             "zpp": "zpp_npb30_161587001.json", "oz": "oz_npb04_4903572.json"}
+    return {k: {a.id: a for a in parse_act(load_elements(DATA / f))} for k, f in files.items()}
+
+
+def test_header_counts(acts):
+    # article-number lines counted by a plain regex over the raw elements
+    assert {k: len(v) for k, v in acts.items()} == {"zvpot1": 266, "zgd1": 843, "zpp": 554, "oz": 1063}
+
+
+def test_title_on_header_line(acts):
+    assert acts["zvpot1"]["14"].title == "(označevanje in upoštevanje cen)"
+
+
+def test_title_in_del_element(acts):
+    assert acts["zvpot1"]["6"].title == "(prodajni pogoji)"
+
+
+def test_two_letter_suffix(acts):
+    assert acts["zgd1"]["70.da"].title == "(predložitev informacij na evropsko enotno točko dostopa)"
+
+
+def test_title_before_header(acts):
+    assert acts["oz"]["1"].title == "Uporaba tega zakonika"
+    assert acts["oz"]["185"].title == "Deljena odgovornost in zmanjšanje odškodnine"
+
+
+def test_status_markers(acts):
+    assert acts["zvpot1"]["158"].status == "struck"  # "158. člen (črtan)"
+    assert acts["zpp"]["121"].status == "struck"  # "(črtan)" in a napaka element
+    assert acts["oz"]["376"].status == "struck"
+    a184 = acts["oz"]["184"]
+    assert a184.status == "annulled" and a184.title == "Dedovanje in odstop terjatve za povrnitev nepremoženjske škode"
+
+
+def test_alinea_items_kept(acts):
+    assert sum(len(p.items) for a in acts["zvpot1"].values() for p in a.paragraphs) == 724

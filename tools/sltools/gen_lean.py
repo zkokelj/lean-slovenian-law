@@ -1,9 +1,10 @@
-"""Generate Lean data for ZDR-1 from the pinned PIS JSON.
+"""Generate Lean data (articles and internal references) for each act from its pinned PIS JSON.
 
 CLI: uv run python -m sltools.gen_lean
 """
 import hashlib
 from collections.abc import Iterable
+from dataclasses import dataclass
 from pathlib import Path
 
 from sltools.parse import Article, load_elements, parse_act
@@ -15,7 +16,25 @@ GEN_DIR = ROOT / "SlLaw" / "Gen" / "ZDR1"
 ARTICLES_OUT = GEN_DIR / "Articles.lean"
 REFS_OUT = GEN_DIR / "Refs.lean"
 
-_STATUS = {"in_force": ".inForce", "repealed": ".repealed", "struck": ".struck"}
+_STATUS = {"in_force": ".inForce", "repealed": ".repealed", "struck": ".struck", "annulled": ".annulled"}
+
+
+@dataclass(frozen=True)
+class ActSpec:
+    """One act: its pinned input and the Lean module, namespace and names it generates."""
+    raw: Path
+    module: str  # folder under SlLaw/Gen/ and namespace suffix, e.g. "ZDR1"
+    prefix: str  # Lean name prefix, e.g. "zdr1" gives zdr1Articles
+    label: str  # e.g. "ZDR-1 (NPB 14)"
+
+    @property
+    def gen_dir(self) -> Path:
+        return ROOT / "SlLaw" / "Gen" / self.module
+
+
+ZDR1 = ActSpec(RAW, "ZDR1", "zdr1", "ZDR-1 (NPB 14)")
+ZVPOT1 = ActSpec(ROOT / "data" / "raw" / "zvpot1_npb01_662020552.json", "ZVPot1", "zvpot1", "ZVPot-1 (NPB 1)")
+ACTS = [ZDR1, ZVPOT1]
 _KIND = {"explicit": ".explicit", "parenthetical": ".parenthetical"}
 
 
@@ -38,7 +57,12 @@ def _list(items: Iterable[str]) -> str:
     return "[\n" + ",\n".join(f"  {x}" for x in lines) + "\n]"
 
 
-def render_articles(act: list[Article], src: Path = RAW) -> str:
+def render_articles(act: list[Article], src: Path = RAW, spec: ActSpec = ZDR1) -> str:
+    n, x = spec.module, spec.prefix
+    kinds = ["repealed", "struck (\"(črtan)\")"]
+    if any(a.status == "annulled" for a in act):
+        kinds.append("annulled (\"(razveljavljen)\")")
+    not_in_force_doc = f"/-- Articles not in force: {', '.join(kinds[:-1])} or {kinds[-1]}. -/\n"
     entries = (
         f"{{ id := {lean_str(a.id)}, title := {lean_str(a.title)}, status := {_STATUS[a.status]} }}"
         for a in act
@@ -46,17 +70,17 @@ def render_articles(act: list[Article], src: Path = RAW) -> str:
     return (
         header(src)
         + "import SlLaw.Kernel.Basic\n\n"
-        + "namespace SlLaw.ZDR1\n\n"
-        + "/-- Articles of ZDR-1 (NPB 14) in document order. -/\n"
-        + f"def zdr1Articles : List Article := {_list(entries)}\n\n"
-        + "def zdr1ArticleIds : List ArtId := zdr1Articles.map (·.id)\n\n"
+        + f"namespace SlLaw.{n}\n\n"
+        + f"/-- Articles of {spec.label} in document order. -/\n"
+        + f"def {x}Articles : List Article := {_list(entries)}\n\n"
+        + f"def {x}ArticleIds : List ArtId := {x}Articles.map (·.id)\n\n"
         + "/-- Articles marked \"(prenehal veljati)\". -/\n"
-        + "def zdr1RepealedIds : List ArtId :=\n"
-        + "  (zdr1Articles.filter (·.status == .repealed)).map (·.id)\n\n"
-        + "/-- Articles not in force: repealed or struck (\"(črtan)\"). -/\n"
-        + "def zdr1NotInForceIds : List ArtId :=\n"
-        + "  (zdr1Articles.filter (·.status != .inForce)).map (·.id)\n\n"
-        + "end SlLaw.ZDR1\n"
+        + f"def {x}RepealedIds : List ArtId :=\n"
+        + f"  ({x}Articles.filter (·.status == .repealed)).map (·.id)\n\n"
+        + not_in_force_doc
+        + f"def {x}NotInForceIds : List ArtId :=\n"
+        + f"  ({x}Articles.filter (·.status != .inForce)).map (·.id)\n\n"
+        + f"end SlLaw.{n}\n"
     )
 
 
@@ -64,7 +88,8 @@ def _opt_nat(n: int | None) -> str:
     return "none" if n is None else f"some {n}"
 
 
-def render_refs(refs: list[PyRef], src: Path = RAW) -> str:
+def render_refs(refs: list[PyRef], src: Path = RAW, spec: ActSpec = ZDR1) -> str:
+    n, x = spec.module, spec.prefix
     entries = (
         f"{{ citing := {lean_str(r.citing)}, cited := {lean_str(r.cited)}, "
         f"citedPar := {_opt_nat(r.cited_par)}, kind := {_KIND[r.kind]} }}"
@@ -73,21 +98,23 @@ def render_refs(refs: list[PyRef], src: Path = RAW) -> str:
     return (
         header(src)
         + "import SlLaw.Kernel.Basic\n\n"
-        + "namespace SlLaw.ZDR1\n\n"
-        + "/-- Internal references of ZDR-1 (explicit and parenthetical), in extraction order. -/\n"
-        + f"def zdr1Refs : List Ref := {_list(entries)}\n\n"
-        + "end SlLaw.ZDR1\n"
+        + f"namespace SlLaw.{n}\n\n"
+        + f"/-- Internal references of {spec.label.split(' (')[0]} (explicit and parenthetical), in extraction order. -/\n"
+        + f"def {x}Refs : List Ref := {_list(entries)}\n\n"
+        + f"end SlLaw.{n}\n"
     )
 
 
 def main() -> None:
-    act = parse_act(load_elements(RAW))
-    refs = extract_refs(act)
-    GEN_DIR.mkdir(parents=True, exist_ok=True)
-    ARTICLES_OUT.write_text(render_articles(act), encoding="utf-8")
-    REFS_OUT.write_text(render_refs(refs), encoding="utf-8")
-    print(f"wrote {ARTICLES_OUT.relative_to(ROOT)} ({len(act)} articles)")
-    print(f"wrote {REFS_OUT.relative_to(ROOT)} ({len(refs)} refs)")
+    for spec in ACTS:
+        act = parse_act(load_elements(spec.raw))
+        refs = extract_refs(act)
+        spec.gen_dir.mkdir(parents=True, exist_ok=True)
+        arts_out, refs_out = spec.gen_dir / "Articles.lean", spec.gen_dir / "Refs.lean"
+        arts_out.write_text(render_articles(act, spec.raw, spec), encoding="utf-8")
+        refs_out.write_text(render_refs(refs, spec.raw, spec), encoding="utf-8")
+        print(f"wrote {arts_out.relative_to(ROOT)} ({len(act)} articles)")
+        print(f"wrote {refs_out.relative_to(ROOT)} ({len(refs)} refs)")
 
 
 if __name__ == "__main__":
