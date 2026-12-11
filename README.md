@@ -141,6 +141,18 @@ Each act now has `SlLaw/Gen/<act>/Paragraphs.lean`: the status of every paragrap
 
 A paragraph count can be off where PIS splits or joins paragraphs differently from the Uradni list; none of these has had a second reading yet.
 
+### Second readings of reference candidates
+
+`uv run python -m sltools.candidates` collects the reference candidates with verbatim quotes and PIS element indexes (`data/reading/refs/candidates.jsonl`): internal references to an article not in force (by number, not only through a range) or to a missing one, references between acts to an article not in force, and relative references with nothing or something not in force before them. Two readers checked each one separately against the pinned texts (`reading-1-*.jsonl`, `reading-2-*.jsonl`); `uv run python -m sltools.refreadings` compares them into `results/second_readings.md`. `uv run python -m sltools.show <act> <article>` prints an article with its element indexes.
+
+Of 69 candidates, the two readings agree on 67:
+- **16 dangling** (an operative provision points at content that no longer exists), among them ZDR-1 88(5) → 88(4), annulled in 2017 (Uradni list RS, št. 15/17); ZTFI-1 332(9) → 257.a, which never existed in the text; ZTFI-1 476, 494 and 520 → struck 118(2); GZ-1 11(3) → 146, annulled (Uradni list RS, št. 47/25); ZZVZZ 56(3) and 95(1) → repealed 9; ZIZ 142(3) → 140; ZFPPIPP 305(1) → 307; ZTro-1 103(1) → 33(2); ZVO-2 233(13) → 233(12); ZDru-1 49(2) → 48; ZZVZZ 79.b(8) → ZSReg 50 and 52.
+- **48 intended**: transitional, time-limited or end-of-validity provisions (e.g. ZGD-1 695(6), the euro changeover; all of ZSPJS 45–51).
+- **3 unclear**: ZDavP-2 241 (headed "(črtan)" but still with text), ZTFI-1 552 and 557.
+- They differ on ZJU-1 172 and ZUTD 161.
+
+One reading found an extraction error (ZTuj-2 11 "prejšnjem členu" means Art. 10, not the later-inserted 10.b); the extractor was fixed. These are readings, not proofs; nothing has been checked against the Uradni list or by a lawyer. The paragraph findings (see Paragraphs) have not been read yet.
+
 ## Contract checker (M3)
 
 A made-up example employment contract and a variant with planted problems are in `docs/examples/contracts/` (both marked EXAMPLE ONLY). The extraction is a reading of each contract into a closed schema (`data/contracts/<name>.json`). For each field, it gives the statements the contract makes, each with its clause id ("7(1)"), the verbatim words and the value. An empty list means the contract does not say it. Here the extraction was done by hand (no API run).
@@ -218,7 +230,7 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 7. **Status marker as title.** A marker on its own line ("(črtan)") is kept as the title (ZDR-1 Art. 181) unless the article already has one (OZ Art. 184); a marker on the header line is not. Kept for byte-identical ZDR-1 output; could be made uniform.
 8. **References in parentheses that name another act** are recognised by a heuristic (the group continues after "… člen…", or an abbreviation such as "ZBan-3", or "Zakona", "Uredbe", "Uradnega lista" follows). Misses are possible; cross-act references are not extracted yet.
 
-**Findings to review** (none has had a second reading)
+**Findings to review** (second readings of the reference candidates: see Second readings)
 
 9. **ZGD-1 Art. 695(6) → Art. 244 (struck)**, and the direct hits in the core-acts table above (ZIZ, ZP-1, ZDavP-2, ZFPPIPP, ZTFI-1, ZZK-1). Many are in transitional provisions that cite earlier wording on purpose. Which should get a second reading and a history check?
 10. **ZTFI-1 Art. 332(9)** cites "šesti odstavek 257.a člena tega zakona"; the act has no Art. 257.a.
