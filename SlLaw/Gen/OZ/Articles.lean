@@ -1064,10 +1064,7 @@ def ozArticles : List Article := [
   { id := "1056", title := "Učinek poravnave nasproti porokom in zastaviteljem", status := .inForce },
   { id := "1057", title := "Poravnava o poslu, ki ga je mogoče razveljaviti", status := .inForce },
   { id := "1058", title := "Ničnost poravnave", status := .inForce },
-  { id := "1059", title := "Ničnost določila poravnave", status := .inForce },
-  { id := "1060", title := "Uporaba tega zakonika", status := .inForce },
-  { id := "1061", title := "Prenehanje veljavnosti in uporabe drugih predpisov", status := .inForce },
-  { id := "1062", title := "Uveljavitev tega zakonika", status := .inForce }
+  { id := "1059", title := "Ničnost določila poravnave", status := .inForce }
 ]
 
 def ozArticleIds : List ArtId := ozArticles.map (·.id)

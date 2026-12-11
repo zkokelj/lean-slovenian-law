@@ -4,13 +4,9 @@ import SlLaw.Kernel.Basic
 namespace SlLaw.OZ
 
 /-- Internal references of OZ (explicit and parenthetical), in extraction order. -/
-def ozRefs : List Ref := [
-  { citing := "1061", cited := "378", citedPar := some 2, kind := .explicit }
-]
+def ozRefs : List Ref := []
 
 /-- For each reference, the index of its cited article in the article list. -/
-def ozRefTargets : List Nat := [
-  377
-]
+def ozRefTargets : List Nat := []
 
 end SlLaw.OZ

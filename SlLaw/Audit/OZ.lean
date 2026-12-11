@@ -6,15 +6,17 @@ import SlLaw.Kernel.Refs
 # OZ audit theorems
 
 Facts about the generated OZ data (NPB 4), checked by the Lean kernel via `decide`
-(`decide +kernel` where the elaborator would time out). OZ has almost no numbered internal
-references ("… člena tega zakonika"); it refers back with "prejšnji člen/odstavek", which
-are not extracted yet.
+(`decide +kernel` where the elaborator would time out). The body of OZ has no numbered
+internal reference ("… člena tega zakonika"); it refers back with "prejšnji člen/odstavek",
+which are not extracted yet.
 -/
 
 namespace SlLaw.OZ
 
 set_option maxRecDepth 20000 in
-theorem oz_article_count : ozArticles.length = 1063 := by decide +kernel
+/-- Arts. 1–1059 and 382.a. The notes at the end quote the original transitional and final
+provisions (Arts. 1060–1062) inside »…«; quoted text is not taken for articles. -/
+theorem oz_article_count : ozArticles.length = 1060 := by decide +kernel
 
 set_option maxRecDepth 20000 in
 theorem oz_lettered_ids :
@@ -37,7 +39,7 @@ theorem oz_refs_resolve :
     ozRefs.all (fun r => ozArticleIds.contains r.cited) = true :=
   refs_resolve_of_targets _ _ _ oz_ref_targets_ok
 
-/-- The only numbered internal reference: Art. 1061 cites Art. 378. -/
-theorem oz_refs : ozRefs.map (fun r => (r.citing, r.cited)) = [("1061", "378")] := by decide
+/-- The body has no numbered internal reference ("… člena tega zakonika"). -/
+theorem oz_refs : ozRefs = [] := by decide
 
 end SlLaw.OZ
