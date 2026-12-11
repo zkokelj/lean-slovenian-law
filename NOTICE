@@ -1,0 +1,15 @@
+Slovenian law in Lean 4
+Copyright 2026 Žiga Kokelj
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes or is derived from:
+
+- Texts of Slovenian legislation from PIS, Pravno-informacijski sistem RS (https://pisrs.si).
+  Official legislative texts are not protected by copyright in Slovenia (Art. 9(1)(2) ZASP);
+  PIS open data is published under CC BY 4.0. Consolidated texts (NPB) are informational only;
+  the Uradni list RS is authoritative.
+
+- A logic kernel from lexifina/lean-us-law (https://github.com/lexifina/lean-us-law),
+  commit 07d1dc154aefdea4e156a0fdb794ed8ac71d43cc, dedicated to the public domain under CC0 1.0,
+  in SlLaw/Logic/Kernel/. See THIRD_PARTY.md.

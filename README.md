@@ -189,4 +189,8 @@ docs/STATUS.md     detailed status, data quirks, open questions
 - **Inspiration and logic kernel:** [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law), which does this for US law (CC0, see [`THIRD_PARTY.md`](THIRD_PARTY.md)).
 - **Lean:** [lean-lang.org](https://lean-lang.org).
 
+## License
+
+The code, the generated Lean and the documentation are licensed under the [Apache License 2.0](LICENSE); see [`NOTICE`](NOTICE) for attributions. The texts of the law come from PIS (CC BY 4.0) and are not protected by copyright in Slovenia. The vendored logic kernel is CC0.
+
 Nothing here is legal advice. Findings are checks to review, and they are only as good as the consolidated text they were computed from.
