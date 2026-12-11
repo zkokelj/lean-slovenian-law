@@ -20,11 +20,12 @@ def load_readings(dir: Path) -> dict[str, list[dict]]:
 
 
 def agreed(readings: dict[str, list[dict]], finding_id: str) -> bool:
-    """True iff reading-1 exists, at least one reading-2 exists, every reading-2 says "agree",
-    and nobody says "disagree"."""
+    """True iff reading-1 exists, at least one reading-2 verdict exists, every reading-2 verdict
+    says "agree", and nobody says "disagree". A reading-2 record without a verdict (a bare
+    reading, e.g. an inventory line carrying entries) is evidence only and does not count."""
     recs = readings.get(finding_id, [])
     if any(r.get("verdict") == "disagree" for r in recs):
         return False
     has1 = any(r.get("reader") == "reading-1" for r in recs)
-    r2 = [r for r in recs if r.get("reader") == "reading-2"]
-    return has1 and bool(r2) and all(r.get("verdict") == "agree" for r in r2)
+    r2 = [r for r in recs if r.get("reader") == "reading-2" and "verdict" in r]
+    return has1 and bool(r2) and all(r["verdict"] == "agree" for r in r2)
