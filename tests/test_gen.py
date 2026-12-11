@@ -104,3 +104,30 @@ def test_relative_up_to_date():
     assert RELATIVE_OUT.read_text(encoding="utf-8") == render_relative(rel, ACTS, acts)
     assert RELATIVE_CSV.read_text(encoding="utf-8") == render_relative_csv(rel)
     assert sum(len(v) for v in rel.values()) == 6988
+
+
+def test_paragraphs_up_to_date():
+    from sltools.gen_lean import ACTS, PARAGRAPHS_ALL, render_paragraphs, render_paragraphs_all
+    from sltools.relrefs import extract_relative
+    for spec in ACTS:
+        act = parse_act(load_elements(spec.raw))
+        got = (spec.gen_dir / "Paragraphs.lean").read_text(encoding="utf-8")
+        assert got == render_paragraphs(act, extract_refs(act), extract_relative(act), spec.raw, spec), spec.module
+    assert PARAGRAPHS_ALL.read_text(encoding="utf-8") == render_paragraphs_all(ACTS)
+
+
+def test_paragraph_facts():
+    from sltools.gen_lean import par_status, paragraph_facts
+    from sltools.parse import Article, Paragraph
+    from sltools.refs import PyRef
+    from sltools.relrefs import extract_relative
+    assert [par_status(t) for t in ["(črtan)", "(prenehal veljati)", "(razveljavljen)", "Besedilo."]] == [
+        ".struck", ".repealed", ".annulled", ".inForce"]
+    act = [Article("1", "", "in_force", "", [Paragraph(1, "a"), Paragraph(2, "(črtan)"),
+                                              Paragraph(3, "iz prejšnjega odstavka")]),
+           Article("2", "", "in_force", "", [Paragraph(None, "prejšnji odstavek")])]
+    refs = [PyRef("2", None, "1", 2, "explicit", ""), PyRef("2", None, "1", 4, "explicit", ""),
+            PyRef("2", None, "1", None, "explicit", "")]
+    f = paragraph_facts(act, refs, [r for a in [act] for r in extract_relative(a)])
+    assert f["missing"] == [("2", "1", 4)] and f["dead"] == [("2", "1", 2)]
+    assert f["none_before"] == [("2", 1)] and f["rel_dead"] == [("1", 3, 2)]
