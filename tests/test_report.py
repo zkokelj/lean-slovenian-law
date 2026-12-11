@@ -403,6 +403,20 @@ def test_wt_consistent_completeness(findings):
     body = by_id(findings, "wt-consistent").body
     assert "`wt_complete`" in body and "`wt_no_dead_rules`" in body
     assert "stricter per-week reading" in body
+    # the clash check can only bite on full time; the body says so and cites the theorem
+    assert "`wt_two_sided`" in body and "only full time carries both a floor" in body
+    assert "or 11 under uneven distribution or temporary redistribution" in body
+
+
+def test_wt_weekly_rest_ruling_matches_before_publishing(findings):
+    md = render_md(findings)
+    before = md[md.index("## Before publishing"):]
+    assert "Owner to revisit the pilot ruling on the weekly rest of 156(1)" in before
+    for fid in ("wt-consistent", "wt-coherent", "wt-unlimited"):
+        body = by_id(findings, fid).body
+        assert "kept for this pilot by an owner ruling" in body, fid
+        assert "(see Before publishing)" in body, fid
+        assert "approved by the project owner" not in body, fid
 
 
 def test_wt_unlimited(findings):
@@ -430,7 +444,7 @@ def test_wt_theorems_exist(findings):
         if f.id in WT_IDS:
             names |= set(re.findall(r"`((?:wt|leave)_[A-Za-z0-9_]+)`", f.body))
     assert {"wt_consistent", "wt_coherent", "wt_compliable", "wt_no_dead_rules", "wt_complete",
-            "wt_uncapped", "wt_uncapped_iff", "leave_floor_ge_20", "leave_parts_fit"} <= names
+            "wt_uncapped", "wt_uncapped_iff", "wt_two_sided", "leave_floor_ge_20", "leave_parts_fit"} <= names
     for n in names:
         assert re.search(rf"^theorem {n}\b", lean, re.M), n
 

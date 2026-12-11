@@ -353,7 +353,7 @@ def build_findings(elements: list[dict], readings: dict[str, list[dict]],
 # --- working-time pilot (ZDR-1 Arts. 142-165) ------------------------------------------------
 
 WT_BASIS_NOTE = "proved over the encoding; the encoding is a reading"
-WT_INVENTORY_BASIS_NOTE = "a reading of the text (the reconciled inventory); nothing in it is proved"
+WT_INVENTORY_BASIS_NOTE = "a reading of the text, the reconciled inventory; nothing in it is proved"
 WT_FAULT_BASIS_NOTE = ("the figures are encoded and their interaction is shown by a Lean example; "
                        "whether it is a real conflict is a reading")
 WEEKLY_REST = "wt.156-1.weeklyRest.atLeast1440.perWeek"
@@ -461,9 +461,10 @@ WEEKLY_REST_SPLIT = (
     "reading-2 records that disagree. Art. 156(3) says the minimum length of the weekly rest \"se "
     "upošteva kot povprečje v obdobju 14 zaporednih dni\" (is taken as an average over 14 consecutive "
     "days), so a single 7-day period may have less than 24 hours if the 14-day average reaches it. The "
-    "encoding keeps a floor of 24 hours in every 7-day period, a stricter reading chosen deliberately "
-    "and approved by the project owner. The two readings are kept as a genuine interpretive split, so "
-    "this finding is `candidate`.")
+    "encoding keeps a floor of 24 hours in every 7-day period, a stricter reading kept for this pilot "
+    "by an owner ruling; it is open for the owner to revisit after the two disagreeing second readings "
+    "(see Before publishing). Until then the two readings stand as an interpretive split, so this "
+    "finding is `candidate`.")
 
 WT_DOMAIN = (
     "The domain of the working-time theorems is \"well-formed and no deviation flag set\" (`dom`). "
@@ -526,8 +527,10 @@ def build_wt_findings(act: list[Article], wt_readings: dict[str, list[dict]]) ->
         "distribution or temporary redistribution. Every rule, guard and measure quotes its words "
         "(`wtQuotes`), checked against NPB 14 by `tests/test_lean_quotes.py`. The theorems are in "
         "`SlLaw/Audit/ZDR1WorkingTime.lean`. The rule conditions read the facts of the case only "
-        "through 0/1 thresholds, so `decide` checks the 96 well-formed, deviation-free points of a "
-        "finite grid, and a lemma carries the result to every such situation.")
+        "through 0/1 thresholds, so `decide` checks finite grids of 0/1 points and a lemma carries "
+        "the result to every well-formed, deviation-free situation. For `wt_consistent` the grid is "
+        "built per quantity from the thresholds of the rules on that quantity; the other theorems use "
+        "the 96 well-formed, deviation-free points of one grid over all the facts of the case.")
 
     # --- wt-consistent
     consistent = Finding(
@@ -543,13 +546,15 @@ def build_wt_findings(act: list[Article], wt_readings: dict[str, list[dict]]) ->
             model + "\n\n"
             "Proved over the encoding, in every well-formed situation with no deviation flag set:\n\n"
             "- `wt_consistent`: no two encoded rules set a floor and a ceiling on the same quantity with "
-            "the floor above the ceiling.\n"
+            "the floor above the ceiling. In the encoding only full time carries both a floor (143(4)) "
+            "and a ceiling (143(1)), as `wt_two_sided` shows, so this check bears on that quantity "
+            "only; the other results are `wt_coherent` and `wt_complete`.\n"
             "- `wt_no_dead_rules`: every encoded rule applies in at least one such situation, so the "
             "result does not come from rules that never apply.\n"
             "- `wt_complete`: the encoded rules always put in force a ceiling on yearly overtime (170 "
             "hours, 230 with consent, or 0 under 146(2)), a ceiling on the working day (10 hours), a floor "
-            "on daily rest (12 hours, or 11 under uneven distribution) and a floor on weekly rest (24 "
-            "hours). The weekly-rest conjunct is about the stricter per-week reading of 156(1) kept in "
+            "on daily rest (12 hours, or 11 under uneven distribution or temporary redistribution) and "
+            "a floor on weekly rest (24 hours). The weekly-rest conjunct is about the stricter per-week reading of 156(1) kept in "
             "the encoding, not about the 14-day average of 156(3).\n\n"
             "What this shows: the encoding, as read, has no floor-above-ceiling clash on the stated "
             "domain. It does not show that the articles are free of conflict: the encoding is a reading, "
@@ -625,8 +630,8 @@ def build_wt_findings(act: list[Article], wt_readings: dict[str, list[dict]]) ->
         status=status("wt-out-of-model", extra_ok=not split),
         body=(
             "The reconciled inventory of Arts. 142–165 (`data/reading/working-time/inventory.jsonl`, "
-            f"reader `reconciled`) marks {len(oom)} entries as out of model: rules that cannot be stated "
-            "as a fixed limit on totals in a case. They are not in the encoding, so no theorem in the "
+            f"reader `reconciled`) marks {len(oom)} entries as out of model: rules this pilot does not "
+            "encode as a fixed limit on totals in a case (see the Reason column). They are not in the encoding, so no theorem in the "
             "other `wt-*` findings covers them. Reasons: "
             + ", ".join(f"{k} {v}" for k, v in sorted(by_reason.items(), key=lambda kv: (-kv[1], kv[0])))
             + ". `deviation`: a law, collective agreement or contract may provide otherwise; `average`: "
@@ -853,8 +858,9 @@ def render_md(findings: list[Finding]) -> str:
         "št. 21/13 with amendments), PZ-F (Uradni list RS, št. 33/16) and ZDR-1A (Uradni list RS, "
         "št. 52/16).",
         "- [ ] Lawyer review of every finding whose basis is `reading` or that relies on a reading.",
-        "- [ ] Owner choice on the weekly rest of 156(1): keep the stricter per-week floor, or model the "
-        "14-day average of 156(3) (`wt-consistent`, `wt-coherent`, `wt-unlimited`).",
+        "- [ ] Owner to revisit the pilot ruling on the weekly rest of 156(1) after the two disagreeing "
+        "second readings: keep the stricter per-week floor, or model the 14-day average of 156(3) "
+        "(`wt-consistent`, `wt-coherent`, `wt-unlimited`).",
     ]
     return "\n".join(out) + "\n"
 
