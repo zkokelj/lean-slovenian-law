@@ -26,6 +26,7 @@ class ActSpec:
     module: str  # folder under SlLaw/Gen/ and namespace suffix, e.g. "ZDR1"
     prefix: str  # Lean name prefix, e.g. "zdr1" gives zdr1Articles
     label: str  # e.g. "ZDR-1 (NPB 14)"
+    targets: bool = False  # also write <prefix>RefTargets (for acts too large for List.contains)
 
     @property
     def gen_dir(self) -> Path:
@@ -34,7 +35,8 @@ class ActSpec:
 
 ZDR1 = ActSpec(RAW, "ZDR1", "zdr1", "ZDR-1 (NPB 14)")
 ZVPOT1 = ActSpec(ROOT / "data" / "raw" / "zvpot1_npb01_662020552.json", "ZVPot1", "zvpot1", "ZVPot-1 (NPB 1)")
-ACTS = [ZDR1, ZVPOT1]
+ZGD1 = ActSpec(ROOT / "data" / "raw" / "zgd1_npb24_603422892.json", "ZGD1", "zgd1", "ZGD-1 (NPB 24)", targets=True)
+ACTS = [ZDR1, ZVPOT1, ZGD1]
 _KIND = {"explicit": ".explicit", "parenthetical": ".parenthetical"}
 
 
@@ -88,8 +90,24 @@ def _opt_nat(n: int | None) -> str:
     return "none" if n is None else f"some {n}"
 
 
-def render_refs(refs: list[PyRef], src: Path = RAW, spec: ActSpec = ZDR1) -> str:
+def _nat_list(xs: list[int], per_line: int = 20) -> str:
+    if not xs:
+        return "[]"
+    rows = [", ".join(str(v) for v in xs[i:i + per_line]) for i in range(0, len(xs), per_line)]
+    return "[\n" + ",\n".join(f"  {r}" for r in rows) + "\n]"
+
+
+def render_refs(refs: list[PyRef], src: Path = RAW, spec: ActSpec = ZDR1,
+                order: list[str] | None = None) -> str:
+    """With `order` (the act's article ids), also write `<prefix>RefTargets`: for each
+    reference the index of its cited article, a certificate for `targetsOk`."""
     n, x = spec.module, spec.prefix
+    targets = ""
+    if order is not None:
+        idx = {a: i for i, a in reversed(list(enumerate(order)))}  # first occurrence
+        ts = [idx[r.cited] for r in refs]
+        targets = ("/-- For each reference, the index of its cited article in the article list. -/\n"
+                   f"def {x}RefTargets : List Nat := {_nat_list(ts)}\n\n")
     entries = (
         f"{{ citing := {lean_str(r.citing)}, cited := {lean_str(r.cited)}, "
         f"citedPar := {_opt_nat(r.cited_par)}, kind := {_KIND[r.kind]} }}"
@@ -101,6 +119,7 @@ def render_refs(refs: list[PyRef], src: Path = RAW, spec: ActSpec = ZDR1) -> str
         + f"namespace SlLaw.{n}\n\n"
         + f"/-- Internal references of {spec.label.split(' (')[0]} (explicit and parenthetical), in extraction order. -/\n"
         + f"def {x}Refs : List Ref := {_list(entries)}\n\n"
+        + targets
         + f"end SlLaw.{n}\n"
     )
 
@@ -112,7 +131,8 @@ def main() -> None:
         spec.gen_dir.mkdir(parents=True, exist_ok=True)
         arts_out, refs_out = spec.gen_dir / "Articles.lean", spec.gen_dir / "Refs.lean"
         arts_out.write_text(render_articles(act, spec.raw, spec), encoding="utf-8")
-        refs_out.write_text(render_refs(refs, spec.raw, spec), encoding="utf-8")
+        order = [a.id for a in act] if spec.targets else None
+        refs_out.write_text(render_refs(refs, spec.raw, spec, order), encoding="utf-8")
         print(f"wrote {arts_out.relative_to(ROOT)} ({len(act)} articles)")
         print(f"wrote {refs_out.relative_to(ROOT)} ({len(refs)} refs)")
 

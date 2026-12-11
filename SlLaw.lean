@@ -1,10 +1,14 @@
 import SlLaw.Kernel.Basic
+import SlLaw.Kernel.Refs
 import SlLaw.Gen.ZDR1.Articles
 import SlLaw.Gen.ZDR1.Refs
 import SlLaw.Audit.ZDR1
 import SlLaw.Gen.ZVPot1.Articles
 import SlLaw.Gen.ZVPot1.Refs
 import SlLaw.Audit.ZVPot1
+import SlLaw.Gen.ZGD1.Articles
+import SlLaw.Gen.ZGD1.Refs
+import SlLaw.Audit.ZGD1
 import SlLaw.Rules.ZDR1.Art94
 import SlLaw.Rules.ZDR1.WorkingTime
 import SlLaw.Rules.ZDR1.Leave

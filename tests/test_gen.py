@@ -68,4 +68,5 @@ def test_all_acts_up_to_date():
     for spec in ACTS:
         act = parse_act(load_elements(spec.raw))
         assert (spec.gen_dir / "Articles.lean").read_text(encoding="utf-8") == render_articles(act, spec.raw, spec)
-        assert (spec.gen_dir / "Refs.lean").read_text(encoding="utf-8") == render_refs(extract_refs(act), spec.raw, spec)
+        order = [a.id for a in act] if spec.targets else None
+        assert (spec.gen_dir / "Refs.lean").read_text(encoding="utf-8") == render_refs(extract_refs(act), spec.raw, spec, order)
