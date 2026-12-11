@@ -1,0 +1,25 @@
+{
+  "name": "clean",
+  "contract": "docs/examples/contracts/clean.md",
+  "extracted_by": "reading (Claude, by hand; no API run)",
+  "fields": {
+    "employee_notice": [
+      {"clause": "7(1)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delavca je odpovedni rok 30 dni.", "value": 30}
+    ],
+    "employer_notice": [
+      {"clause": "7(2)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delodajalca iz poslovnega razloga ali iz razloga nesposobnosti je odpovedni rok 60 dni.", "value": 60}
+    ],
+    "service": [
+      {"clause": "6(1)", "quote": "doba zaposlitve delavca pri delodajalcu, vključno z dobo pri njegovih pravnih prednikih, na dan podpisa te pogodbe znaša 3 leta in 2 meseca", "value": {"years": 3, "over": true}}
+    ],
+    "probation_months": [
+      {"clause": "3(1)", "quote": "Poskusno delo traja 6 mesecev.", "value": 6}
+    ],
+    "pay_day": [
+      {"clause": "5(1)", "quote": "Plača se izplača najkasneje do 18. dne v mesecu za pretekli mesec.", "value": 18}
+    ],
+    "start_date": [
+      {"clause": "2(1)", "quote": "Delavec nastopi delo dne 1. 2. 2027.", "value": {"year": 2027, "month": 2, "day": 1}}
+    ]
+  }
+}

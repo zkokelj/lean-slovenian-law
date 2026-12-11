@@ -20,9 +20,14 @@ import SlLaw.Kernel.XRefs
 import SlLaw.Gen.CrossRefs
 import SlLaw.Kernel.Relative
 import SlLaw.Gen.Relative
+import SlLaw.Kernel.Paragraphs
+import SlLaw.Gen.Paragraphs
 import SlLaw.Rules.ZDR1.Art94
 import SlLaw.Rules.ZDR1.WorkingTime
 import SlLaw.Rules.ZDR1.Leave
+import SlLaw.Contract.Schema
+import SlLaw.Gen.Contract.Clean
+import SlLaw.Gen.Contract.Planted
 import SlLaw.Logic.Kernel.Law
 import SlLaw.Logic.Kernel.Norm
 import SlLaw.Logic.Kernel.Comply
