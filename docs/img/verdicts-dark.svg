@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" role="img" aria-label="Second-reading verdicts: 16 Dangling: points at law that no longer exists, 48 Intended: transitional or time-limited, 3 Unclear from the text, 2 The two readings differ" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Second-reading verdicts: 16 Dangling: points at law that no longer exists, 48 Intended: transitional or time-limited, 3 Unclear from the text, 2 The two readings differ</title>
+<rect width="900" height="214" rx="12" fill="#0d1117"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#efefef">Second readings of 69 suspicious references</text>
+<text x="24" y="56" font-size="13" fill="#9c9c9c">Two separate LLM readings per candidate; a verdict counts only when both agree</text>
+<rect x="24.0" y="76" width="195.6" height="56" rx="4" fill="#338ced"/>
+<text x="122.8" y="111.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">16</text>
+<rect x="221.6" y="76" width="590.7" height="56" rx="4" fill="#e76624"/>
+<text x="517.9" y="111.0" text-anchor="middle" font-size="20" font-weight="700" fill="#ffffff">48</text>
+<rect x="814.3" y="76" width="35.0" height="56" rx="4" fill="#00a888"/>
+<rect x="851.3" y="76" width="24.7" height="56" rx="4" fill="#d28e05"/>
+<rect x="24" y="151" width="12" height="12" rx="3" fill="#338ced"/>
+<text x="42" y="162" font-size="13" fill="#efefef">16 · Dangling: points at law that no longer exists</text>
+<rect x="454" y="151" width="12" height="12" rx="3" fill="#e76624"/>
+<text x="472" y="162" font-size="13" fill="#efefef">48 · Intended: transitional or time-limited</text>
+<rect x="24" y="175" width="12" height="12" rx="3" fill="#00a888"/>
+<text x="42" y="186" font-size="13" fill="#efefef">3 · Unclear from the text</text>
+<rect x="454" y="175" width="12" height="12" rx="3" fill="#d28e05"/>
+<text x="472" y="186" font-size="13" fill="#efefef">2 · The two readings differ</text>
+</svg>
