@@ -114,6 +114,22 @@ None of these hits has had a second reading or a check against the Uradni list. 
 - Every one cites an existing article.
 - Eleven cite an article not in force: ZPIZ-2 333.c → ZZavar-1 604 (struck); ZPIZ-2 429 → ZUJF 179(3) (repealed); ZZVZZ 79.b → ZSReg 50 and 52 (struck); ZUJF 159, 162, 163 → ZSPJS 5, 16, 17 (repealed); ZN 129 → ZD 107 and 117 (repealed). Several sit in transitional or amending provisions; none has had a second reading.
 
+### Relative references
+
+`tools/sltools/relrefs.py` resolves "prejšnji člen", "prejšnjega odstavka", "prejšnjih dveh odstavkov" and the like: an article reference cites the article(s) right before the citing one in document order, a paragraph reference the paragraph(s) before the one it stands in. A plural without a number ("prejšnjih odstavkov") cites all earlier paragraphs; for articles it is left out. In the 62 acts: 6,988 relative references (1,129 to articles, 5,859 to paragraphs).
+
+`SlLaw/Gen/Relative.lean` holds the article references; the kernel checks that each cited article stands before the citing one (`prevOk`, with `cited_before_of_prevOk` in `SlLaw/Kernel/Relative.lean`) and which are not in force. Paragraphs are not in the Lean data yet, so paragraph references are checked in Python only. `results/relative.csv` lists the six with something to look at:
+
+| Act | Article | Words | Check |
+|---|---|---|---|
+| ZDR-1 | 88(5) | "na naslovu iz prejšnjega odstavka" | 88(4) is "(razveljavljen)" |
+| ZVO-2 | 233(13) | "prejšnjega odstavka" | 233(12) is "(prenehal veljati)" |
+| ZUTD | 161(1) | "v postopku preverjanja iz prejšnjega odstavka" | first paragraph: there is no paragraph before |
+| ZTuj-2 | 11(2) | "prejšnjem členu" | Art. 10.b is annulled |
+| ZDru-1 | 49(2) | "evidenčno knjigo iz prejšnjega člena" | Art. 48 is struck |
+
+None has had a second reading; a reference may have been left on purpose, or mean an article other than the one before (ZUTD 161 may mean Art. 160).
+
 ## Working-time pilot (ZDR-1 Arts. 142–165)
 
 The pilot encodes the working-time, rest and leave articles as typed rules and proves facts about that encoding:
@@ -142,7 +158,7 @@ uv run python -m sltools.report
 - **M1** Ingest ZDR-1 NPB 14 into Lean; theorem that all extracted internal references resolve (243 article headers).
 - **M2** Encode ZDR-1 Art. 94 notice periods.
 - **M3** Contract checker on a sample employment contract (clean and planted-problem variants).
-- **M4+** Cross-act references (title and abbreviation forms: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
+- **M4+** Cross-act references (title and abbreviation forms: done), relative references (articles and paragraphs: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
 
 ## Open questions
 
@@ -178,4 +194,5 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 
 **Next steps**
 
-17. Which acts to add next, and when to move on to the contract checker (M3). References between acts are done (see above); second readings of the candidate findings are not done yet.
+17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked in Python only; adding paragraphs to the Lean data would let the kernel check them too.
+18. Which acts to add next, and when to move on to the contract checker (M3). References between acts are done (see above); second readings of the candidate findings are not done yet.
