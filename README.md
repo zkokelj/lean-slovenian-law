@@ -97,3 +97,31 @@ uv run python -m sltools.report
 - **M2** Encode ZDR-1 Art. 94 notice periods.
 - **M3** Contract checker on a sample employment contract (clean and planted-problem variants).
 - **M4+** Cross-act references, core acts (structure and internal references of 25 acts: done), full corpus, "errors in law" report, EU layer.
+
+## Open questions
+
+Decisions taken provisionally; each says what was chosen, so it can be confirmed or changed.
+
+**Data and versions**
+
+1. **Which text to pin when a newer NPB is not yet in use.** Chosen: the highest-numbered NPB in the register entry. ZVPot-1 NPB 1 is in use from 2026-12-12 (the original text is pinned too); ZKP NPB 46 from 2027-01-01. Alternative: the text in use on the day of saving.
+2. **Official PISRS API token.** Requested by the owner via `https://pisrs.si/swagger` ("Pridobivanje pravic za dostop do API-ja"). Until it arrives, texts are fetched in the owner's Chrome session, because pisrs.si answers `curl` with HTTP 407.
+3. **Where raw texts live for the full corpus.** At about 0.5 MB per act, all acts in force would be roughly 1 GB. Chosen for now: raw JSON in git under `data/raw/`. Options: Git LFS, a GitHub release asset, or only checksums in git.
+
+**Parsing**
+
+4. **Notes after the last article.** NPB texts end with notes on amending acts. Text in »…« is excluded; other note text is still attached to the last article, so a reference in a note counts as one from that article. Option: detect where the notes start and drop or keep them separately.
+5. **Transitional provisions reproduced in the notes** (ZUS-1, SPZ, OZ, ZPIZ-2, …) are quoted, so they are not counted as articles (OZ: 1,060 articles, Arts. 1060–1062 only in the notes). Confirm that the body of the NPB, not the original act, is what we count.
+6. **Ranges and lettered articles.** "65. do 67. člena" is expanded numerically (65.a, 66.a are not included); a range ending in a lettered article ("579. do 673.a") follows document order and includes them. Confirm, or switch all ranges to document order (this would change the ZDR-1 reference counts).
+7. **Status marker as title.** A marker on its own line ("(črtan)") is kept as the title (ZDR-1 Art. 181) unless the article already has one (OZ Art. 184); a marker on the header line is not. Kept for byte-identical ZDR-1 output; could be made uniform.
+8. **References in parentheses that name another act** are recognised by a heuristic (the group continues after "… člen…", or an abbreviation such as "ZBan-3", or "Zakona", "Uredbe", "Uradnega lista" follows). Misses are possible; cross-act references are not extracted yet.
+
+**Findings to review** (none has had a second reading)
+
+9. **ZGD-1 Art. 695(6) → Art. 244 (struck)**, and the direct hits in the core-acts table above (ZIZ, ZP-1, ZDavP-2, ZFPPIPP, ZTFI-1, ZZK-1). Many are in transitional provisions that cite earlier wording on purpose. Which should get a second reading and a history check?
+10. **ZTFI-1 Art. 332(9)** cites "šesti odstavek 257.a člena tega zakona"; the act has no Art. 257.a.
+11. **ZDR-1 Art. 156(1), weekly rest**: the encoding keeps a 24-hour floor in every week; both readings see a 14-day average. Follow-up: model the average.
+
+**Next steps**
+
+12. Which acts to add next, and when to move on to cross-act references (e.g. ZPP → OZ) and to the contract checker (M3).
