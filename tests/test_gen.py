@@ -94,3 +94,13 @@ def test_crossrefs_up_to_date():
     # golden counts: matches to an act of the corpus, and to an older act with the same title
     assert (len(found), len(other)) == (512, 16)
     assert all(r.cited in {a.id for a in acts[r.cited_act]} for r in found)
+
+
+def test_relative_up_to_date():
+    from sltools.gen_lean import ACTS, RELATIVE_CSV, RELATIVE_OUT, render_relative, render_relative_csv
+    from sltools.relrefs import extract_relative
+    acts = {s.module: parse_act(load_elements(s.raw)) for s in ACTS}
+    rel = {m: extract_relative(a) for m, a in acts.items()}
+    assert RELATIVE_OUT.read_text(encoding="utf-8") == render_relative(rel, ACTS, acts)
+    assert RELATIVE_CSV.read_text(encoding="utf-8") == render_relative_csv(rel)
+    assert sum(len(v) for v in rel.values()) == 6988
