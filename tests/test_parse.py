@@ -102,3 +102,13 @@ def test_status_markers(acts):
 
 def test_alinea_items_kept(acts):
     assert sum(len(p.items) for a in acts["zvpot1"].values() for p in a.paragraphs) == 724
+
+
+def test_numbering_has_no_gaps(acts):
+    # article numbers run 1..max without gaps and never go back; letters only add articles
+    for name, arts in acts.items():
+        nums = [int(i.split(".")[0]) for i in arts]
+        assert nums == sorted(nums), name
+        assert set(nums) == set(range(1, max(nums) + 1)), name
+    assert {k: max(int(i.split(".")[0]) for i in v) for k, v in acts.items()} == {
+        "zvpot1": 249, "zgd1": 709, "zpp": 503, "oz": 1062}
