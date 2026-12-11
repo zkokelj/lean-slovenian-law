@@ -34,6 +34,8 @@ _GAP = re.compile(r"(?:,\s*|\s+(?:in|ali|ter|oziroma)\s+)(?:(?:v skladu (?:s|z)|
 _TEGA_ZAKONA = re.compile(r"\s+tega zakon(?:a|ika)\b")
 _EXTERNAL = re.compile(r"\s+(?:Zakona\b|zakona o\b)[^,;()]*")
 _PAREN = re.compile(r"\([^()]*\)")
+# an act's abbreviation ("ZBan-3", "OZ", "KZ-1") or name right after "… člen…"
+_ACT_NAME = re.compile(r"\s+(?:[A-ZČŠŽ][A-Za-zČŠŽčšž]*[A-ZČŠŽ][\w-]*|[Zz]akon\w*|Uredb\w*|Direktiv\w*)\b")
 _RELATIVE = re.compile(r"\b[Pp]rejšnj\w+ (?:odstav\w*|člen\w*)")
 
 _NUM_TOKEN = re.compile(r"(\d+)\.(?:([a-zčšž]{1,2})(?!\w))?")
@@ -79,23 +81,24 @@ def _texts(a: Article) -> Iterator[tuple[int | None, str]]:
 
     Text between »…« (blanked with "#") is new wording for another act (ZPOmK-2 Art. 143 amends the Zakon o
     kmetijstvu), so its "tega zakona" is that act's; a quote may run over several elements."""
-    quoted = False
+    depth = 0
     for p in a.paragraphs:
         for t in [p.text, *p.items, *p.trailing]:
-            out, quoted = _unquoted(t, quoted)
+            out, depth = _unquoted(t, depth)
             yield p.num, out
 
 
-def _unquoted(text: str, quoted: bool) -> tuple[str, bool]:
-    """Blank out »…« with "#" (same length, so no match can join text around a quote)."""
+def _unquoted(text: str, depth: int) -> tuple[str, int]:
+    """Blank out »…« with "#" (same length, so no match can join text around a quote).
+    Quotes nest, so `depth` counts open ones."""
     out = []
     for ch in text:
         if ch == "»":
-            quoted = True
-        out.append("#" if quoted else ch)
+            depth += 1
+        out.append("#" if depth > 0 else ch)
         if ch == "«":
-            quoted = False
-    return "".join(out), quoted
+            depth = max(0, depth - 1)
+    return "".join(out), depth
 
 
 def _names_other_act(group: str) -> bool:
@@ -103,7 +106,12 @@ def _names_other_act(group: str) -> bool:
     "(75., 77.a in 77.b člen kazenskega zakonika)", "(… 805. členom OZ)", "(157. člen KZ-1)",
     "(… 11.a člena Uredbe 600/2014/EU)". An internal one ends right after it: "(151. in 152. člen)"."""
     segs = list(_SEG.finditer(group))
-    return bool(segs) and group[segs[-1].end():].strip() != ")"
+    if not segs:
+        return False
+    if group[segs[-1].end():].strip() != ")":
+        return True
+    # an act named after an earlier segment: "(… 336. člena ZBan-3 v zvezi s … 347. člena)"
+    return any(_ACT_NAME.match(group, m.end()) for m in segs)
 
 
 def _refs_in_text(citing: str, par: int | None, text: str,
