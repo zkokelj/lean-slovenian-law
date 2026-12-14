@@ -166,3 +166,7 @@ Two lists were used:
 The cache now holds 2,093 acts: all 2,065 laws in PIS's search, the Constitution, and 27 acts on list 1 that the search leaves out (17 government decrees, 9 official consolidated texts such as ZKP-UPB1, and ZZSISZ, no longer in force since 1 Dec 2026). By PIS status: 2,039 in force, 11 in force but not yet applied, 40 no longer in force but still applied, 2 published without a start date, 1 no longer in force. Three have no text in PIS (ODLU215; ZAKO6728 and ZAKO8488, ratifications whose text is only in the Uradni list PDF).
 
 `uv run python -m sltools.pisbundle <bundles>` checks the sha256 of every file (computed in the browser) before writing `pis/<PIS id>/register.json` and `pis/<PIS id>/<label>_<text id>.json`, plus `pis/index.json` (acts by PIS id, with title, abbreviation, texts and bundle) and `pis/SHA256SUMS` (4,194 files). The cache is not tracked because of its size; acts move into `data/raw/` and `data/acts.json` batch by batch as they are parsed.
+
+### From the cache into the corpus
+
+`uv run python -m sltools.add_acts --count 100` lists the next batch (largest laws in force first, no ratifications, no UPB texts, nothing already in the corpus); `--write` copies each act's register entry and latest text from `data/pis/` into `data/raw/`, adds them to `SHA256SUMS` and appends them to `data/acts.json`. Then regenerate with `uv run python -m sltools.gen_lean` and `uv run python -m sltools.candidates`. Batch 1 (14 Dec 2026): 100 acts.

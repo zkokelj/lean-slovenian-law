@@ -104,14 +104,21 @@ OZ refers to its own articles only with relative phrases ("prejšnji člen"), wh
 
 None of these hits has had a second reading or a check against the Uradni list. Many sit in transitional provisions, which often cite the earlier wording on purpose; a hit "only via a range" comes from a range such as "136. do 147. člena" that happens to include an article not in force. "Only in the notes" means the cited article is one of the original transitional provisions that the NPB reproduces in its notes, not in the body (ZMinP Art. 8 → Arts. 9 and 10). ZSPJS was largely replaced by ZSTSPJS in 2024, so 70 of its 94 articles are marked as no longer in force. ZTFI-1 Art. 332(9) cites "šesti odstavek 257.a člena tega zakona", and the act has no Art. 257.a.
 
+### Batch 1 of the full corpus (100 acts from data/pis/)
+
+`tools/sltools/add_acts.py` takes the next laws from the local PIS cache (`data/pis/`, every law in force): not ratifications, not official consolidated texts (UPB), not already in the corpus, largest first. It pins each register entry and latest text in `data/raw/` and appends them to `data/acts.json`. Batch 1 added the 100 largest: 17,700 articles, from PZ (1,031) down to ZDLov-1 (95). The corpus is now 162 acts, 33,693 articles, 99,042 paragraphs, 54,036 references and 2,821 theorems; `lake build` passes.
+
+- Two parser fixes, both tested: an article header with »…« in its inline title was taken for quoted text and its article lost (ZPotK-3 Art. 38); a header without the dot ("244 člen", ZPlaSSIED NPB 3) was not recognised. No act already in the corpus changed.
+- Three titles are now shared by two acts of the corpus (Zakon o varstvu okolja: ZVO-1 and ZVO-2; Zakon o trgu finančnih instrumentov: ZTFI and ZTFI-1; Zakon o veterinarstvu: ZVet and ZVet-1). A reference by title is resolved only when its Uradni list citation names one of them; otherwise it is left unresolved as ambiguous (11, all in older acts citing the 1993 ZVO or the old ZVet).
+- 371 new reference candidates (citing an article not in force or missing) wait in `data/reading/refs/pending.jsonl`; none has had a reading. `candidates.jsonl` keeps the 69 read twice.
+
 ### References between acts
 
 `tools/sltools/xrefs.py` finds references from one act of the corpus to an article of another: "<list> člen…" followed by the other act's title in the genitive ("14. člena Zakona o delovnih razmerjih", "kazenskega zakonika") or its abbreviation ("(157. člen KZ-1)"). An amending act is not the act ("ZDR-1A", "Zakona o spremembah … Zakona o …"). When a Uradni list citation follows the title and its first number is not one of the act's own (from the register and the list of component acts at the head of the NPB), the reference is to an older act with the same title (the 2002 ZDR, ZDoh-1, ZUreP-1) and is not resolved. Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
 
 `SlLaw/Gen/CrossRefs.lean` holds the references per cited act; the kernel checks which cite a missing article (none) and which an article not in force. `results/crossrefs.csv` lists every match with its result.
 
-- 512 references from 26 acts to 28 others (most cited: ZGD-1 151, KZ-1 121, ZDDPO-2 59); 16 more go to older acts with the same title.
-- Every one cites an existing article.
+- Before batch 1: 512 references from 26 acts to 28 others (most cited: ZGD-1 151, KZ-1 121, ZDDPO-2 59); 16 more went to older acts with the same title, and every one cited an existing article. After batch 1: 2,030 references; 146 go to an older act with the same title or are ambiguous; four cite a missing article (PoZ 127 → ZVO-1 184; ZPOmK-2 144 → ZKme-2 177.a; ZURE 94 → EZ-2 316; ZVO-1 167 → ZVO-1 172, its own 2006 consolidated text).
 - Eleven cite an article not in force: ZPIZ-2 333.c → ZZavar-1 604 (struck); ZPIZ-2 429 → ZUJF 179(3) (repealed); ZZVZZ 79.b → ZSReg 50 and 52 (struck); ZUJF 159, 162, 163 → ZSPJS 5, 16, 17 (repealed); ZN 129 → ZD 107 and 117 (repealed). Several sit in transitional or amending provisions; none has had a second reading.
 
 ### Relative references

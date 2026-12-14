@@ -296,7 +296,7 @@ def render_crossrefs_csv(found: list[XRef], other: list[XRef], acts: dict[str, l
         w.writerow([r.citing_act, r.citing, r.cited_act, r.cited, r.cited_par or "", res, r.quote])
     for r in other:
         w.writerow([r.citing_act, r.citing, r.cited_act, r.cited, r.cited_par or "",
-                    "other act with the same title (Uradni list citation)", r.quote])
+                    r.why or "other act with the same title (Uradni list citation)", r.quote])
     return buf.getvalue()
 
 
