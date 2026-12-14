@@ -153,3 +153,11 @@ Fetched with `curl -s https://raw.githubusercontent.com/<owner>/<repo>/<branch>/
 ## Licence of the law text
 
 Official texts in the legislative, administrative and judicial field are not protected by copyright in Slovenia (Art. 9(1)(2) ZASP), per lexifina/slovenia-law `LICENSE`. PIS consolidated texts carry an "informational only" warning; only the Uradni list RS is authoritative.
+
+## `pis/` — every act in force (local cache, not tracked)
+
+All 1,973 acts on the in-force list of lexifina/slovenia-law (`data/veljavni-predpisi.csv`: the Constitution and 1,972 laws), downloaded from PIS on 13–14 Dec 2026 in the owner's Chrome session (pisrs.si answers `curl` with HTTP 407). For each act the register entry (`/api/rezultat/zbirka/id/<id>`) and its current text (`/api/rezultat/neuradno-precisceno-besedilo/<text id>`): the newest NPB, or the original text ("Osnovni") when PIS has none; when the newest NPB starts later than the day of download, the NPB before it as well (11 acts). 2,079 requests, 1.5 s apart, no failures.
+
+The texts were saved in 11 gzipped bundles with the sha256 of every response computed in the browser; `uv run python -m sltools.pisbundle <bundles>` checks each digest before writing `pis/<PIS id>/register.json` and `pis/<PIS id>/<label>_<text id>.json`, plus `pis/index.json` (acts by PIS id, with title, abbreviation, texts and bundle) and `pis/SHA256SUMS` (3,957 files, 205 MB).
+
+Of the 1,973: 1,257 ratify an international treaty, 715 are other laws, 1 is the Constitution; 1,524 have only the original text, 449 an NPB. At download, PIS marked 9 as in force but not yet applied (ZSod, ZS-1, ZPRS-2, ZIERDED, ZPtD, ZKOM, ZUJG, ZINUNPS, ZSOKOK) and 1 as no longer in force (ZZSISZ, since 1 Dec 2026). The cache is not tracked because of its size; acts move into `data/raw/` and `data/acts.json` batch by batch as they are parsed.
