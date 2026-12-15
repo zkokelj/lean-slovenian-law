@@ -15,7 +15,8 @@ def test_every_candidate_read_twice_with_known_verdicts():
 
 
 def test_candidates_up_to_date():
-    import json
-
-    from sltools.candidates import OUT as COUT, collect
-    assert COUT.read_text(encoding="utf-8") == "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in collect())
+    from sltools.candidates import OUT as COUT, PENDING, collect, jsonl, split
+    done, pending = split(collect())
+    assert COUT.read_text(encoding="utf-8") == jsonl(done)
+    assert PENDING.read_text(encoding="utf-8") == jsonl(pending)
+    assert len(done) == 69  # the candidates read twice so far

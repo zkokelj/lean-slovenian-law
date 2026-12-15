@@ -43,3 +43,26 @@ def test_older_act_with_same_title():
     assert found == [] and [(r.cited_act, r.cited) for r in other] == [("ZDR1", "97")]
     found, _ = refs("97. členom Zakona o delovnih razmerjih (Uradni list RS, št. 21/13 in 78/13 – popr.)")
     assert [(r.cited_act, r.cited) for r in found] == [("ZDR1", "97")]
+
+
+def test_two_acts_with_the_same_title():
+    old = ActName("ZVO1", "ZVO-1", "Zakon o varstvu okolja", frozenset({"41/04", "39/06"}))
+    new = ActName("ZVO2", "ZVO-2", "Zakon o varstvu okolja", frozenset({"44/22"}))
+    orders = {m: [str(i) for i in range(1, 300)] for m in ("ZVO1", "ZVO2")}
+
+    def xrefs(text):
+        act = [Article("1", "", "in_force", "", [Paragraph(None, text)])]
+        return extract_xrefs("X", act, [new, old], orders)
+
+    # the citation picks the act, whichever is listed first
+    found, _ = xrefs("172. člena Zakona o varstvu okolja (Uradni list RS, št. 39/06 – uradno prečiščeno besedilo)")
+    assert [(r.cited_act, r.cited) for r in found] == [("ZVO1", "172")]
+    found, _ = xrefs("23. člena Zakona o varstvu okolja (Uradni list RS, št. 44/22)")
+    assert [(r.cited_act, r.cited) for r in found] == [("ZVO2", "23")]
+    # no citation, or one naming neither: left unresolved as ambiguous
+    for text in ("22. člena zakona o varstvu okolja", "22. člena Zakona o varstvu okolja (Uradni list RS, št. 32/93)"):
+        found, other = xrefs(text)
+        assert found == [] and [r.why for r in other] == ["ambiguous: several acts of the corpus have this title"]
+    # the abbreviation is not ambiguous
+    found, _ = xrefs("22. člena ZVO-1")
+    assert [(r.cited_act, r.cited) for r in found] == [("ZVO1", "22")]

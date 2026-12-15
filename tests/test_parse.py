@@ -161,3 +161,11 @@ def test_nested_items_kept(corpus):
 def test_rocni_vnos_kept(corpus):
     texts = [t for a in corpus["zvis1"] for p in a.paragraphs for t in p.trailing]
     assert any("kot njena članica pripojijo javni univerzi" in t for t in texts)
+
+
+def test_header_quirks_from_batch_01(corpus):
+    # ZPotK-3 Art. 38: »…« in the inline title does not swallow the article
+    zpotk3 = {a.id: a for a in corpus["zpotk3"]}
+    assert zpotk3["38"].title.startswith("(uporaba izrazov »neodvisno svetovanje«")
+    # ZPlaSSIED NPB 3: header "244 člen" without the dot
+    assert "244" in {a.id for a in corpus["zplassied"]}

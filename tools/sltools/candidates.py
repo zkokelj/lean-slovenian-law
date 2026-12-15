@@ -1,6 +1,10 @@
 """Collect reference candidates for a second reading, with verbatim quotes.
 
-CLI: uv run python -m sltools.candidates   (writes data/reading/refs/candidates.jsonl)
+CLI: uv run python -m sltools.candidates
+(writes data/reading/refs/candidates.jsonl and data/reading/refs/pending.jsonl)
+
+Candidates that have readings in data/reading/refs/reading-*.jsonl go to candidates.jsonl,
+which the second-readings report covers; the rest (acts added since) wait in pending.jsonl.
 
 A candidate is a reference that the mechanical layer flags:
 - internal: cites an article not in force by number (not only via a range "N. do M."),
@@ -20,6 +24,7 @@ from sltools.refs import extract_refs
 from sltools.relrefs import extract_relative
 
 OUT = ROOT / "data" / "reading" / "refs" / "candidates.jsonl"
+PENDING = OUT.parent / "pending.jsonl"
 # already read twice: data/reading/art9.jsonl
 DONE = {("ZDR1", "9", "222")}
 
@@ -151,11 +156,24 @@ def collect() -> list[dict]:
     return out
 
 
+def split(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(candidates with readings, candidates still waiting for a reading)."""
+    read = {json.loads(line)["finding"] for f in OUT.parent.glob("reading-*.jsonl")
+            for line in f.read_text(encoding="utf-8").splitlines()}
+    return [r for r in rows if r["finding"] in read], [r for r in rows if r["finding"] not in read]
+
+
+def jsonl(rows: list[dict]) -> str:
+    return "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+
+
 def main() -> None:
-    rows = collect()
+    done, pending = split(collect())
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
-    print(f"wrote {OUT.relative_to(ROOT)} ({len(rows)} candidates)")
+    OUT.write_text(jsonl(done), encoding="utf-8")
+    PENDING.write_text(jsonl(pending), encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)} ({len(done)} candidates with readings)")
+    print(f"wrote {PENDING.relative_to(ROOT)} ({len(pending)} candidates waiting for a reading)")
 
 
 if __name__ == "__main__":

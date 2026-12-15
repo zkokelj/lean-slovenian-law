@@ -13,3 +13,6 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# Local cache of every act in force (unpacked PIS bundles; large, not tracked yet)
+data/pis/

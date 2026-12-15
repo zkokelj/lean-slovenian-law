@@ -10,6 +10,10 @@ The act's own numbers come from the PIS register citation and from the list of c
 acts at the head of the NPB (its own abbreviation and its amendments: ZDavP-2, ZDavP-2A, …).
 Later numbers of a citation can belong to other acts ("… 103/07 in 21/13 – ZDR-1").
 
+When two acts of the corpus share a title (ZVO-1 and ZVO-2, ZTFI and ZTFI-1), the citation
+picks the one whose numbers it names; a reference by title with no citation, or a citation
+that names neither, is left unresolved as ambiguous.
+
 Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
 """
 import json
@@ -98,6 +102,7 @@ class XRef:
     cited: str
     cited_par: int | None
     quote: str
+    why: str = ""  # for a reference not resolved: the reason (CSV only)
 
 
 def act_name(module: str, register: Path, elements: list[dict]) -> ActName:
@@ -128,11 +133,19 @@ def extract_xrefs(citing_act: str, act: list[Article], names: list[ActName],
                     quote = text[chain[0].start():h.end()]
                     cit = _CITATION.match(text, h.end()) if h.group("name") else None
                     first = _UL_NUM.search(cit.group("nums")) if cit else None
-                    same = first is None or first.group() in n.numbers
+                    twins = [t for t in names if t.title == n.title] if h.group("name") else [n]
+                    why = ""
+                    if len(twins) > 1:
+                        pick = [t for t in twins if first and first.group() in t.numbers]
+                        n, same = (pick[0], True) if len(pick) == 1 else (n, False)
+                        if not same:
+                            why = "ambiguous: several acts of the corpus have this title"
+                    else:
+                        same = first is None or first.group() in n.numbers
                     for c in chain:
                         for cited, cited_par in _targets(c.group("list"), orders[n.module]):
                             (found if same else other).append(
-                                XRef(citing_act, a.id, par, n.module, cited, cited_par, quote))
+                                XRef(citing_act, a.id, par, n.module, cited, cited_par, quote, why))
                     chain = []
                 elif not (i + 1 < len(segs) and _GAP.fullmatch(text, m.end(), segs[i + 1].start())):
                     chain = []
