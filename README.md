@@ -4,13 +4,13 @@
 
 ### Slovensko pravo v Lean 4
 
-**Every article, paragraph and cross-reference of 461 Slovenian acts, as data a proof assistant can check.**
+**Every article, paragraph and cross-reference of 747 Slovenian acts, as data a proof assistant can check.**
 
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Lean 4.36](https://img.shields.io/badge/Lean-4.36-informational)](https://lean-lang.org)
 ![No sorry](https://img.shields.io/badge/sorry-0-success)
-![Acts](https://img.shields.io/badge/acts-461-blue)
-![Articles](https://img.shields.io/badge/articles-49%2C200-blue)
+![Acts](https://img.shields.io/badge/acts-747-blue)
+![Articles](https://img.shields.io/badge/articles-53%2C100-blue)
 
 **English** · [Slovenščina ↓](#slovenscina)
 
@@ -18,7 +18,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-en-dark.svg">
-  <img alt="461 acts in Lean, 49,192 articles, 144,319 paragraphs, 77,285 references checked, 7,588 Lean theorems" src="docs/img/kpis-en-light.svg">
+  <img alt="747 acts in Lean, 53,086 articles, 160,141 paragraphs, 81,123 references checked, 11,711 Lean theorems" src="docs/img/kpis-en-light.svg">
 </picture>
 
 ## The idea
@@ -39,7 +39,7 @@ This project turns the law into [Lean 4](https://lean-lang.org) data, so a machi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-en-dark.svg">
-  <img alt="Pipeline: 1 Pin the PIS text, 2 Parse, 3 Extract 77,285 references, 4 Prove with the Lean kernel, 5 Read twice" src="docs/img/pipeline-en-light.svg">
+  <img alt="Pipeline: 1 Pin the PIS text, 2 Parse, 3 Extract 81,123 references, 4 Prove with the Lean kernel, 5 Read twice" src="docs/img/pipeline-en-light.svg">
 </picture>
 
 1. **Pin.** Each act's consolidated text is downloaded once from PIS and stored with its sha256 and version id. Every result traces back to exact bytes.
@@ -55,19 +55,19 @@ This project turns the law into [Lean 4](https://lean-lang.org) data, so a machi
 
 ## The corpus
 
-The civil code of obligations (OZ), companies (ZGD-1), civil and criminal procedure (ZPP, ZKP), the criminal code (KZ-1), employment (ZDR-1), and tax, insolvency, banking, insurance, pensions and public administration law, and 400 further laws in force, from maritime law (PZ) and capital markets to police, schools, energy, the environment and local government: **461 acts**, about 60% of Slovenia's laws in force other than treaty ratifications.
+The civil code of obligations (OZ), companies (ZGD-1), civil and criminal procedure (ZPP, ZKP), the criminal code (KZ-1), employment (ZDR-1), and tax, insolvency, banking, insurance, pensions and public administration law, and every other law in force, from maritime law (PZ) and capital markets to police, schools, energy, the environment and local government: **747 acts**, all of Slovenia's laws in force except treaty ratifications (one act, ZVRS, is left out because its PIS text repeats four articles; see `data/excluded.json`).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/acts-en-dark.svg">
-  <img alt="Articles per act: OZ 1,060, PZ 1,031, ZGD-1 843, ZZavar-1 692, ZKP 669 and more; 441 smaller acts hold 37,753 articles" src="docs/img/acts-en-light.svg">
+  <img alt="Articles per act: OZ 1,060, PZ 1,031, ZGD-1 843, ZZavar-1 692, ZKP 669 and more; 727 smaller acts hold 41,647 articles" src="docs/img/acts-en-light.svg">
 </picture>
 
 | References checked | Count |
 |---|---:|
-| Internal (*"… člena tega zakona"*) | 50,293 |
-| Between acts (*"… člena Zakona o …"*, *"(… člen KZ-1)"*) | 4,041 |
-| Relative (*"prejšnji člen"*, *"prejšnjega odstavka"*) | 22,951 |
-| **Total** | **77,285** |
+| Internal (*"… člena tega zakona"*) | 52,041 |
+| Between acts (*"… člena Zakona o …"*, *"(… člen KZ-1)"*) | 4,809 |
+| Relative (*"prejšnji člen"*, *"prejšnjega odstavka"*) | 24,273 |
+| **Total** | **81,123** |
 
 ## What it found
 
@@ -122,7 +122,7 @@ A field the contract does not state is never guessed: its checks come out *not s
 - 📝 **Contract review.** Statutory floors, caps and internal contradictions found mechanically, each traced to a clause and a paragraph of law. Employment contracts first, then consumer contracts and obligations.
 - ⚙️ **Compliance as code.** Typed rules that payroll and HR software can query: *"what is the minimum notice for this employee today?"*, answered with its legal source.
 - 🤖 **Grounding for AI.** An LLM answering questions about Slovenian law can be checked against a structure it cannot hallucinate: an article either exists in the corpus or it doesn't.
-- 🎓 **Teaching and research.** A machine-checkable map of how 461 Slovenian acts refer to each other.
+- 🎓 **Teaching and research.** A machine-checkable map of how 747 Slovenian acts refer to each other.
 
 ## Run it
 
@@ -175,7 +175,7 @@ docs/STATUS.md     detailed status, data quirks, open questions
 
 # 🇸🇮 Slovenska različica
 
-**Vsak člen, odstavek in sklic 461 slovenskih zakonov kot podatki, ki jih preveri dokazovalni pomočnik.**
+**Vsak člen, odstavek in sklic 747 slovenskih zakonov kot podatki, ki jih preveri dokazovalni pomočnik.**
 
 [English ↑](#slovenian-law-in-lean-4) · **Slovenščina**
 
@@ -183,7 +183,7 @@ docs/STATUS.md     detailed status, data quirks, open questions
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-sl-dark.svg">
-  <img alt="461 zakonov v Lean, 49.192 členov, 144.319 odstavkov, 77.285 preverjenih sklicev, 7.588 izrekov v Lean" src="docs/img/kpis-sl-light.svg">
+  <img alt="747 zakonov v Lean, 53.086 členov, 160.141 odstavkov, 81.123 preverjenih sklicev, 11.711 izrekov v Lean" src="docs/img/kpis-sl-light.svg">
 </picture>
 
 ## Zamisel
@@ -204,7 +204,7 @@ Projekt pretvori pravo v podatke v jeziku [Lean 4](https://lean-lang.org), tako 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/pipeline-sl-dark.svg">
-  <img alt="Postopek: 1 shrani besedilo iz PIS, 2 razčleni, 3 poišči 77.285 sklicev, 4 dokaži z jedrom Lean, 5 dvojno branje" src="docs/img/pipeline-sl-light.svg">
+  <img alt="Postopek: 1 shrani besedilo iz PIS, 2 razčleni, 3 poišči 81.123 sklicev, 4 dokaži z jedrom Lean, 5 dvojno branje" src="docs/img/pipeline-sl-light.svg">
 </picture>
 
 1. **Shrani.** Prečiščeno besedilo vsakega zakona se iz PIS prenese enkrat in shrani z vrednostjo sha256 in oznako različice. Vsak rezultat je mogoče izslediti do točnih bajtov.
@@ -220,19 +220,19 @@ Projekt pretvori pravo v podatke v jeziku [Lean 4](https://lean-lang.org), tako 
 
 ## Zbirka zakonov
 
-Obligacijski zakonik (OZ), gospodarske družbe (ZGD-1), pravdni in kazenski postopek (ZPP, ZKP), kazenski zakonik (KZ-1), delovna razmerja (ZDR-1) ter davki, insolventnost, bančništvo, zavarovalništvo, pokojnine in javna uprava ter 400 drugih veljavnih zakonov, od pomorskega prava (PZ) in kapitalskega trga do policije, šol, energije, okolja in lokalne samouprave: **461 zakonov**, približno 60 % veljavnih slovenskih zakonov brez ratifikacij mednarodnih pogodb.
+Obligacijski zakonik (OZ), gospodarske družbe (ZGD-1), pravdni in kazenski postopek (ZPP, ZKP), kazenski zakonik (KZ-1), delovna razmerja (ZDR-1) ter davki, insolventnost, bančništvo, zavarovalništvo, pokojnine in javna uprava ter vsi drugi veljavni zakoni, od pomorskega prava (PZ) in kapitalskega trga do policije, šol, energije, okolja in lokalne samouprave: **747 zakonov**, vsi veljavni slovenski zakoni razen ratifikacij mednarodnih pogodb (en zakon, ZVRS, je izpuščen, ker njegovo besedilo v PIS štiri člene ponovi; glej `data/excluded.json`).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/acts-sl-dark.svg">
-  <img alt="Členi po zakonih: OZ 1.060, PZ 1.031, ZGD-1 843, ZZavar-1 692, ZKP 669 in drugi; 441 manjših zakonov ima 37.753 členov" src="docs/img/acts-sl-light.svg">
+  <img alt="Členi po zakonih: OZ 1.060, PZ 1.031, ZGD-1 843, ZZavar-1 692, ZKP 669 in drugi; 727 manjših zakonov ima 41.647 členov" src="docs/img/acts-sl-light.svg">
 </picture>
 
 | Preverjeni sklici | Število |
 |---|---:|
-| Notranji (*»… člena tega zakona«*) | 50.293 |
-| Med zakoni (*»… člena Zakona o …«*, *»(… člen KZ-1)«*) | 4.041 |
-| Relativni (*»prejšnji člen«*, *»prejšnjega odstavka«*) | 22.951 |
-| **Skupaj** | **77.285** |
+| Notranji (*»… člena tega zakona«*) | 52.041 |
+| Med zakoni (*»… člena Zakona o …«*, *»(… člen KZ-1)«*) | 4.809 |
+| Relativni (*»prejšnji člen«*, *»prejšnjega odstavka«*) | 24.273 |
+| **Skupaj** | **81.123** |
 
 ## Kaj je projekt našel
 
@@ -287,7 +287,7 @@ Podatka, ki ga pogodba ne navaja, sistem nikoli ne ugiba: kontrola je takrat *ni
 - 📝 **Pregled pogodb.** Zakonski minimumi, zgornje meje in notranja nasprotja, najdeni strojno in vsak povezan z določbo pogodbe ter odstavkom zakona. Najprej pogodbe o zaposlitvi, nato potrošniške pogodbe in obligacije.
 - ⚙️ **Skladnost kot koda.** Tipizirana pravila, ki jih lahko vpraša programska oprema za plače in kadre: *»kakšen je danes najkrajši odpovedni rok za tega delavca?«*, z odgovorom in pravno podlago.
 - 🤖 **Opora za umetno inteligenco.** Odgovore jezikovnega modela o slovenskem pravu je mogoče preveriti ob strukturi, ki si je ne more izmisliti: člen v zbirki obstaja ali pa ne.
-- 🎓 **Poučevanje in raziskovanje.** Strojno preverljiv zemljevid tega, kako se 461 slovenskih zakonov sklicuje drug na drugega.
+- 🎓 **Poučevanje in raziskovanje.** Strojno preverljiv zemljevid tega, kako se 747 slovenskih zakonov sklicuje drug na drugega.
 
 ## Zagon
 

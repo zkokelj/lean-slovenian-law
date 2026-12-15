@@ -112,6 +112,17 @@ None of these hits has had a second reading or a check against the Uradni list. 
 - Three titles are now shared by two acts of the corpus (Zakon o varstvu okolja: ZVO-1 and ZVO-2; Zakon o trgu finančnih instrumentov: ZTFI and ZTFI-1; Zakon o veterinarstvu: ZVet and ZVet-1). A reference by title is resolved only when its Uradni list citation names one of them; otherwise it is left unresolved as ambiguous (11, all in older acts citing the 1993 ZVO or the old ZVet).
 - 371 new reference candidates (citing an article not in force or missing) wait in `data/reading/refs/pending.jsonl`; none has had a reading. `candidates.jsonl` keeps the 69 read twice.
 
+### Batches 5-6: every law in force (747 acts)
+
+Batch 5 (100 acts) and a last batch (186 small acts) complete the laws in force from the PIS cache, except treaty ratifications, official consolidated texts (UPB) and ZVRS (excluded). The corpus is 747 acts: 53,086 articles, 160,141 paragraphs, 81,123 references (52,041 internal, 4,809 between acts, 24,273 relative) and 11,711 theorems; `lake build` passes (6,030 jobs).
+
+- ZDVP NPB 3 tags the header "6. člen" as npb; such an element is read as a header.
+- A quote opened by a paragraph and left unclosed by PIS now ends at the act's own next article ("N. člen" with no », N one more than the last). This recovered ZIUOPDVE after Art. 21 and ZOAIS Arts. 190-240, which batch 1 had silently lost; the no-gaps test could not see it because the lost articles were at the end. A scan of all 747 acts for plain next-article headers outside the notes found no other act cut short (ZIntPK's notes lack their heading line but close properly).
+- 47 references between acts cite an article missing from the cited act's text (27 of them transitional provisions kept only in the notes: ZSDH-1 Art. 79, ZGJS); 627 reference candidates wait for a reading.
+- Finding references between acts took 140 s with 461 acts because each act's pattern was recompiled for every lookup; it is compiled once now (10 s). The Python suite runs in about 1.5 minutes.
+
+Not yet in the corpus: 1,285 treaty ratifications, and the 40 laws PIS marks as no longer in force but still applied.
+
 ### Batches 2-4 (299 more acts)
 
 Batches 2-4 added 299 more laws (7,500, 4,800 and 3,300 articles; smaller acts as the batches go on). The corpus is now 461 acts: 49,192 articles, 144,319 paragraphs, 77,285 references and 7,588 theorems; `lake build` passes (3,742 jobs, about a minute when only the new acts build). 286 laws in force remain (3,721 articles), not counting treaty ratifications.

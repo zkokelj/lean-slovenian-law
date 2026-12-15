@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="616" viewBox="0 0 900 616" role="img" aria-label="Členi po zakonih: 20 največjih od 461" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
-<title>Členi po zakonih: 20 največjih od 461</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="616" viewBox="0 0 900 616" role="img" aria-label="Členi po zakonih: 20 največjih od 747" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Členi po zakonih: 20 največjih od 747</title>
 <rect width="900" height="616" rx="14" fill="#ffffff"/>
-<text x="28" y="40" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Členi po zakonih: 20 največjih od 461</text>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#191919" text-anchor="start">Členi po zakonih: 20 največjih od 747</text>
 <text x="28" y="63" font-size="13.5" font-weight="400" fill="#666666" text-anchor="start">Razčlenjeno iz zaklenjenih prečiščenih besedil PIS; vsak člen, odstavek in status je podatek v Lean</text>
 <text x="90" y="99" font-size="13" font-weight="400" fill="#191919" text-anchor="end">OZ</text>
 <path d="M100,87 h726.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-726.0 z" fill="#257de0"/>
@@ -63,7 +63,7 @@
 <text x="90" y="555" font-size="13" font-weight="400" fill="#191919" text-anchor="end">ZIKS-1</text>
 <path d="M100,543 h231.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-231.5 z" fill="#257de0"/>
 <text x="343.5" y="555" font-size="12" font-weight="400" fill="#666666" text-anchor="start">342</text>
-<text x="90" y="579" font-size="13" font-weight="400" fill="#666666" text-anchor="end">+441 drugih</text>
-<text x="108" y="579" font-size="13" font-weight="400" fill="#666666" text-anchor="start">37.753 členov v 441 manjših zakonih</text>
+<text x="90" y="579" font-size="13" font-weight="400" fill="#666666" text-anchor="end">+727 drugih</text>
+<text x="108" y="579" font-size="13" font-weight="400" fill="#666666" text-anchor="start">41.647 členov v 727 manjših zakonih</text>
 <line x1="100" y1="80" x2="100" y2="562" stroke="#c2c2c2" stroke-width="1"/>
 </svg>
