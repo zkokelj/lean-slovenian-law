@@ -66,3 +66,10 @@ def test_two_acts_with_the_same_title():
     # the abbreviation is not ambiguous
     found, _ = xrefs("22. člena ZVO-1")
     assert [(r.cited_act, r.cited) for r in found] == [("ZVO1", "22")]
+
+
+def test_act_without_abbreviation_is_found_by_title():
+    decree = ActName("Uredba", "", "Zakon o luki", frozenset())
+    act = [Article("1", "", "in_force", "", [Paragraph(None, "po 5. členu Zakona o luki in 3. členu ZL")])]
+    found, _ = extract_xrefs("X", act, [decree], {"Uredba": [str(i) for i in range(1, 20)]})
+    assert [(r.cited_act, r.cited) for r in found] == [("Uredba", "5")]

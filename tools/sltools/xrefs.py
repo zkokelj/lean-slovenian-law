@@ -89,6 +89,8 @@ class ActName:
         gen = genitive(self.title)
         name = rf"[{gen[0].upper()}{gen[0].lower()}]" + r"\s+".join(map(re.escape, gen[1:].split(" ")))
         # an abbreviation followed by a letter or "-letter" is an amending act: "ZDR-1A", "ZPP-E"
+        if not self.abbr:
+            return re.compile(rf"\s+(?P<name>{name})\b(?P<abbr>(?!))?")
         abbr = re.escape(self.abbr) + r"(?![\w-]|-[A-ZČŠŽ])"
         return re.compile(rf"\s+(?:(?P<name>{name})\b|(?P<abbr>{abbr}))")
 
@@ -107,11 +109,11 @@ class XRef:
 
 def act_name(module: str, register: Path, elements: list[dict]) -> ActName:
     ev = json.loads(register.read_text(encoding="utf-8"))["data"]["evidencniPodatki"]
+    # most titles end in "(ABBR)"; a few acts have none (a decree with the force of a law, ZAKO4611)
     m = re.fullmatch(r"(.*?)\s*\(([^()]+)\)", ev["naslov"].strip())
-    assert m, ev["naslov"]
-    abbr = m.group(2)
-    return ActName(module, abbr, m.group(1),
-                   frozenset(own_numbers(ev["citat"]) | head_numbers(abbr, elements)))
+    title, abbr = (m.group(1), m.group(2)) if m else (ev["naslov"].strip(), "")
+    own = own_numbers(ev["citat"]) | (head_numbers(abbr, elements) if abbr else set())
+    return ActName(module, abbr, title, frozenset(own))
 
 
 def extract_xrefs(citing_act: str, act: list[Article], names: list[ActName],

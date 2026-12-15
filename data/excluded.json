@@ -1,0 +1,7 @@
+{
+ "ZAKO242": {
+  "abbr": "ZVRS",
+  "text": "NPB 19 (556147920)",
+  "reason": "PIS text lists Arts. 34-37 twice: '(prenehal veljati)' copies between Arts. 28 and 29, and again in place; the parser does not guess which copy is right"
+ }
+}
