@@ -177,3 +177,10 @@ def test_header_quirks_from_batch_02(corpus):
     # ZZLPPO NPB 5: "66. člen" after "… spreminja 66. člen zakona tako, da se glasi:" is quoted
     # new wording in a note, not an article; the act ends at Art. 62
     assert [a.id for a in corpus["zzlppo"]][-1] == "62"
+
+
+def test_missing_first_header(corpus):
+    # ZFZ NPB 6: no "1. člen" line; the paragraphs after the act's title are Art. 1
+    a1 = corpus["zfz"][0]
+    assert a1.id == "1" and len(a1.paragraphs) == 3
+    assert a1.paragraphs[0].text.startswith("Ta zakon v skladu z Direktivo 2002/47/ES")

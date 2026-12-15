@@ -107,6 +107,10 @@ def parse_act(elements: list[dict]) -> list[Article]:
                 return
         a.title = text
 
+    # paragraphs after the act's title but before any header: Art. 1 if the first header is
+    # "2. člen" (ZFZ NPB 6 has no "1. člen" line); otherwise dropped
+    titled = False
+    lead: Article | None = None
     depth = 0  # nesting depth of »…«: quoted text is kept as text, never a new article
     prev = ""  # the last non-empty element's text
     for el in elements:
@@ -131,6 +135,9 @@ def parse_act(elements: list[dict]) -> list[Article]:
             m = _HEADER.match(text)
             if m:
                 art_id = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
+                if not articles and lead is not None and art_id == "2":
+                    articles.append(lead)
+                lead = None
                 cur = Article(art_id, "", "in_force", chapter)
                 articles.append(cur)
                 para = None
@@ -150,6 +157,13 @@ def parse_act(elements: list[dict]) -> list[Article]:
                 set_title(cur, text)
                 expect_title = False
         elif cur is None:
+            if kind in ("naslov", "npb"):
+                titled = True
+            elif kind == "odstavek" and titled and not articles:
+                if lead is None:
+                    lead = Article("1", "", "in_force", chapter)
+                m = _PARA_NUM.match(text)
+                lead.paragraphs.append(Paragraph(int(m.group(1)) if m else None, text[m.end():] if m else text))
             continue
         elif kind in ("del", "napaka") and expect_title and _is_paren(text):
             set_title(cur, text)
