@@ -61,7 +61,20 @@ def zoaisParagraphs : List (List Status) := [
   [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
   [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
   [.inForce, .inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce, .inForce, .inForce]
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce]
 ]
 
 theorem zoais_paragraphs_aligned : zoaisParagraphs.length = zoaisArticles.length := by decide +kernel
@@ -75,9 +88,10 @@ def zoaisParTargets : List (Option Nat) := [
   some 114, some 119, some 119, some 30, some 7, some 118, some 118, some 113, some 146, some 113, some 60, some 62,
   some 148, some 97, some 133, some 146, some 148, some 154, some 4, some 5, some 5, some 11, some 13, some 17,
   some 19, some 20, some 26, some 27, some 45, some 49, some 65, some 66, some 70, some 110, some 113, some 157,
-  none, none, none, some 79, some 80, some 81, some 82, some 84, some 86, some 90, some 96, some 97,
+  some 235, some 235, some 235, some 79, some 80, some 81, some 82, some 84, some 86, some 90, some 96, some 97,
   some 98, some 111, some 117, some 114, some 117, some 118, some 120, some 121, some 121, some 121, some 123, some 124,
-  some 127, some 128, some 130, some 133, some 141, some 144, some 37, some 61, some 3, some 157
+  some 127, some 128, some 130, some 133, some 141, some 144, some 37, some 61, some 3, some 157, some 5, some 5,
+  some 5, some 20, some 76, some 106, some 126
 ]
 
 theorem zoais_par_targets_ok : targetsOkOpt zoaisArticleIds zoaisRefs zoaisParTargets = true := by
@@ -146,13 +160,16 @@ def zoaisRelParRefs : List RelParRef := [
   { art := "163", citing := 2, cited := some 1 },
   { art := "164", citing := 2, cited := some 1 },
   { art := "165", citing := 2, cited := some 1 },
-  { art := "166", citing := 2, cited := some 1 }
+  { art := "166", citing := 2, cited := some 1 },
+  { art := "235", citing := 2, cited := some 1 },
+  { art := "235", citing := 2, cited := some 1 },
+  { art := "237", citing := 2, cited := some 1 }
 ]
 
 def zoaisRelParCerts : List Nat := [
   5, 11, 13, 14, 22, 23, 25, 27, 31, 32, 37, 60, 76, 82, 82, 83, 88, 97, 97, 100,
   100, 102, 102, 104, 109, 111, 113, 117, 117, 117, 121, 124, 127, 133, 134, 140, 141, 144, 149, 150,
-  156, 158, 159, 159, 159, 162, 163, 164, 165, 166
+  156, 158, 159, 159, 159, 162, 163, 164, 165, 166, 235, 235, 237
 ]
 
 theorem zoais_rel_par_ok : relParOk zoaisArticles zoaisParagraphs zoaisRelParRefs zoaisRelParCerts = true := by

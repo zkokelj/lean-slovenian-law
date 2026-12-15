@@ -122,7 +122,14 @@ def zoaisRefs : List Ref := [
   { citing := "165", cited := "38", citedPar := some 1, kind := .explicit },
   { citing := "165", cited := "62", citedPar := some 1, kind := .explicit },
   { citing := "166", cited := "4", citedPar := some 3, kind := .explicit },
-  { citing := "166", cited := "157", citedPar := some 2, kind := .parenthetical }
+  { citing := "166", cited := "157", citedPar := some 2, kind := .parenthetical },
+  { citing := "236", cited := "6", citedPar := none, kind := .explicit },
+  { citing := "236", cited := "6", citedPar := none, kind := .explicit },
+  { citing := "236", cited := "6", citedPar := none, kind := .explicit },
+  { citing := "237", cited := "21", citedPar := some 2, kind := .explicit },
+  { citing := "237", cited := "77", citedPar := none, kind := .explicit },
+  { citing := "237", cited := "106", citedPar := none, kind := .explicit },
+  { citing := "237", cited := "126", citedPar := none, kind := .explicit }
 ]
 
 /-- For each reference, the index of its cited article in the article list, or
@@ -135,9 +142,10 @@ def zoaisRefTargets : List (Option Nat) := [
   some 114, some 119, some 119, some 30, some 7, some 118, some 118, some 113, some 146, some 113, some 60, some 62,
   some 148, some 97, some 133, some 146, some 148, some 154, some 4, some 5, some 5, some 11, some 13, some 17,
   some 19, some 20, some 26, some 27, some 45, some 49, some 65, some 66, some 70, some 110, some 113, some 157,
-  none, none, none, some 79, some 80, some 81, some 82, some 84, some 86, some 90, some 96, some 97,
+  some 235, some 235, some 235, some 79, some 80, some 81, some 82, some 84, some 86, some 90, some 96, some 97,
   some 98, some 111, some 117, some 114, some 117, some 118, some 120, some 121, some 121, some 121, some 123, some 124,
-  some 127, some 128, some 130, some 133, some 141, some 144, some 37, some 61, some 3, some 157
+  some 127, some 128, some 130, some 133, some 141, some 144, some 37, some 61, some 3, some 157, some 5, some 5,
+  some 5, some 20, some 76, some 106, some 126
 ]
 
 end SlLaw.ZOAIS
