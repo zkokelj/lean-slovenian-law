@@ -8,8 +8,10 @@ from typing import Literal
 from sltools.normalize import normalize
 
 # "94. člen", "217.č člen", "70.da člen" (ZGD-1), optionally followed by "(title)" or a status;
-# the dot may be missing ("244 člen", ZPlaSSIED NPB 3)
-_HEADER = re.compile(r"^(\d+)(?:\.(?:([a-zčšž]{1,2})\.?)?)?\s*člen\b\s*(.*)$")
+# the dot may be missing ("244 člen", ZPlaSSIED NPB 3); a bare "35. člena" is a typo (ZAgrS NPB 2)
+_HEADER = re.compile(r"^(\d+)(?:\.(?:([a-zčšž]{1,2})\.?)?)?\s*člen(?:a(?=\s*$))?\b\s*(.*)$")
+# an amending instruction: the next element is the new wording, quoted even if PIS left out the »
+_GLASI = re.compile(r"tako,? da se glasi:?$")
 # status markers that stand where a title would be
 _STATUS_MARKS = {
     "(prenehal veljati)": "repealed",  # repealed by a later act
@@ -106,14 +108,18 @@ def parse_act(elements: list[dict]) -> list[Article]:
         a.title = text
 
     depth = 0  # nesting depth of »…«: quoted text is kept as text, never a new article
+    prev = ""  # the last non-empty element's text
     for el in elements:
         kind = el["struktura"]
         text = normalize(el["vsebina"])
         was_quoted = depth > 0
-        depth = quote_depth(text, depth)
+        # "spreminja 66. člen zakona tako, da se glasi:" then "66. člen" with no » (ZZLPPO NPB 5)
+        forced = depth == 0 and kind == "clen" and bool(_GLASI.search(prev)) and bool(_HEADER.match(text))
+        depth = quote_depth("»" + text if forced else text, depth)
+        prev = text or prev
         # an article header never opens a quote, even with »…« in its inline title (ZPotK-3 Art. 38)
-        opens_quote = ("»" in text and kind != "odstavek" and kind not in _TRAILING_KINDS
-                       and not _is_item(kind) and not (kind == "clen" and _HEADER.match(text)))
+        opens_quote = forced or ("»" in text and kind != "odstavek" and kind not in _TRAILING_KINDS
+                                 and not _is_item(kind) and not (kind == "clen" and _HEADER.match(text)))
         if cur is not None and (was_quoted or opens_quote):
             if text:
                 expect_title = False

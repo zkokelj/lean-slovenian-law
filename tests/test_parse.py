@@ -169,3 +169,11 @@ def test_header_quirks_from_batch_01(corpus):
     assert zpotk3["38"].title.startswith("(uporaba izrazov »neodvisno svetovanje«")
     # ZPlaSSIED NPB 3: header "244 člen" without the dot
     assert "244" in {a.id for a in corpus["zplassied"]}
+
+
+def test_header_quirks_from_batch_02(corpus):
+    # ZAgrS NPB 2: a bare "35. člena" is the header of Art. 35
+    assert "35" in {a.id for a in corpus["zagrs"]}
+    # ZZLPPO NPB 5: "66. člen" after "… spreminja 66. člen zakona tako, da se glasi:" is quoted
+    # new wording in a note, not an article; the act ends at Art. 62
+    assert [a.id for a in corpus["zzlppo"]][-1] == "62"
