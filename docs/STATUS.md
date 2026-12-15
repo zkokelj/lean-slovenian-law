@@ -122,7 +122,7 @@ Batches 2-4 added 299 more laws (7,500, 4,800 and 3,300 articles; smaller acts a
 - Another title is shared: Zakon o financiranju občin (ZFO and ZFO-1).
 - 36 references between acts cite an article missing from the cited act's text. 27 of them cite transitional provisions that PIS keeps only in the notes after the consolidated text: ZSDH-1 Art. 79 (24, from the yearly budget implementation acts ZIPRS) and ZGJS Arts. 69, 73, 76 (3, from ZZLPPO). The rest are listed in `results/crossrefs.csv`.
 - 564 reference candidates wait for a reading in `data/reading/refs/pending.jsonl`.
-- The Python test suite now takes about 5 minutes, most of it re-parsing every act for the up-to-date checks.
+- The Python test suite takes about 1.5 minutes (it took 5 before each act's cross-reference pattern was compiled only once).
 
 ### References between acts
 
