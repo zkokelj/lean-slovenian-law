@@ -112,6 +112,18 @@ None of these hits has had a second reading or a check against the Uradni list. 
 - Three titles are now shared by two acts of the corpus (Zakon o varstvu okolja: ZVO-1 and ZVO-2; Zakon o trgu finančnih instrumentov: ZTFI and ZTFI-1; Zakon o veterinarstvu: ZVet and ZVet-1). A reference by title is resolved only when its Uradni list citation names one of them; otherwise it is left unresolved as ambiguous (11, all in older acts citing the 1993 ZVO or the old ZVet).
 - 371 new reference candidates (citing an article not in force or missing) wait in `data/reading/refs/pending.jsonl`; none has had a reading. `candidates.jsonl` keeps the 69 read twice.
 
+### Batches 2-4 (299 more acts)
+
+Batches 2-4 added 299 more laws (7,500, 4,800 and 3,300 articles; smaller acts as the batches go on). The corpus is now 461 acts: 49,192 articles, 144,319 paragraphs, 77,285 references and 7,588 theorems; `lake build` passes (3,742 jobs, about a minute when only the new acts build). 286 laws in force remain (3,721 articles), not counting treaty ratifications.
+
+- More PIS quirks, each handled narrowly and tested: a bare "35. člena" header (ZAgrS); "66. člen" after "… tako, da se glasi:" without its » (ZZLPPO, where a note's article had been added to the act); a missing "1. člen" line (ZFZ, whose first paragraphs are now Art. 1). No act already in the corpus changed.
+- ZVRS is left out (`data/excluded.json`): its PIS text lists Arts. 34-37 twice, and the parser does not guess which copy is right.
+- A decree with the force of a law and no abbreviation in its title (ZAKO4611) is found by its title.
+- Another title is shared: Zakon o financiranju občin (ZFO and ZFO-1).
+- 36 references between acts cite an article missing from the cited act's text. 27 of them cite transitional provisions that PIS keeps only in the notes after the consolidated text: ZSDH-1 Art. 79 (24, from the yearly budget implementation acts ZIPRS) and ZGJS Arts. 69, 73, 76 (3, from ZZLPPO). The rest are listed in `results/crossrefs.csv`.
+- 564 reference candidates wait for a reading in `data/reading/refs/pending.jsonl`.
+- The Python test suite now takes about 5 minutes, most of it re-parsing every act for the up-to-date checks.
+
 ### References between acts
 
 `tools/sltools/xrefs.py` finds references from one act of the corpus to an article of another: "<list> člen…" followed by the other act's title in the genitive ("14. člena Zakona o delovnih razmerjih", "kazenskega zakonika") or its abbreviation ("(157. člen KZ-1)"). An amending act is not the act ("ZDR-1A", "Zakona o spremembah … Zakona o …"). When a Uradni list citation follows the title and its first number is not one of the act's own (from the register and the list of component acts at the head of the NPB), the reference is to an older act with the same title (the 2002 ZDR, ZDoh-1, ZUreP-1) and is not resolved. Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
