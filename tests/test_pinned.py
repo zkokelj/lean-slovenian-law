@@ -90,3 +90,11 @@ def test_corpus_manifest():
         versions = {v["id"]: v["naziv"] for v in reg["besedilo"]["npbVerzije"]}
         assert versions.get(r["text_id"]) == r["label"], r["key"]
         assert r["text"].endswith(f"_{r['text_id']}.json"), r["key"]
+
+
+def test_excluded_acts_stay_out():
+    """data/excluded.json: acts left out of the corpus, each with a reason."""
+    excluded = json.loads((ROOT / "data" / "excluded.json").read_text(encoding="utf-8"))
+    rows = json.loads((ROOT / "data" / "acts.json").read_text(encoding="utf-8"))
+    assert all(e["reason"] for e in excluded.values())
+    assert not set(excluded) & {r["pis_id"] for r in rows}

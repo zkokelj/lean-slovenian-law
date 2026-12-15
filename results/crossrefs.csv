@@ -17,6 +17,7 @@ ZUS1,75,ZPP,339,2,resolved,drugega odstavka 339. člena Zakona o pravdnem postop
 ZUS1,93,ZPP,339,2,resolved,drugega odstavka 339. člena Zakona o pravdnem postopku
 ZKP,65,KZ1,113,,resolved,113. členu Kazenskega zakonika
 ZKP,129,KZ1,79,1,resolved,prvi odstavek 79. člena Kazenskega zakonika
+ZKP,129,ZOPOKD,21,,resolved,21. člen Zakona o odgovornosti pravnih oseb za kazniva dejanja
 ZKP,129.a,KZ1,47,5,resolved,peti odstavek 47. člena Kazenskega zakonika
 ZKP,141.a,KZ1,294,3,resolved,tretji odstavek 294. člena Kazenskega zakonika
 ZKP,148.b,KZ1,191,,resolved,191. člena Kazenskega zakonika
@@ -101,6 +102,7 @@ ZDDV1,86.a,ZPlaSSIED,7,3,resolved,tretjega odstavka 7. člena ZPlaSSIED
 ZDDV1,86.a,ZPlaSSIED,12,1,resolved,prvega odstavka 12. člena ZPlaSSIED
 ZDDV1,141.a,ZDavP2,140.a,,resolved,140.a členom Zakona o davčnem postopku
 ZDoh2,127,ZDavP2,286,,resolved,286. člena Zakona o davčnem postopku
+ZDoh2,156,ZZPric,44,,missing,44. člen Zakona o zaščiti prič
 ZDavP2,14.a,ZDDPO2,16,,resolved,16. členu Zakona o davku od dohodkov pravnih oseb
 ZDavP2,148,ZDoh2,47,2,resolved,drugim odstavkom 47. člena ZDoh-2
 ZDavP2,148,ZDoh2,69,,resolved,69. členom ZDoh-2
@@ -191,6 +193,7 @@ ZDavP2,383,ZDDPO2,66,,resolved,66. in 67. členu ZDDPO-2
 ZDavP2,383,ZDDPO2,67,,resolved,66. in 67. členu ZDDPO-2
 ZDavP2,392,ZRTVS1,31,,resolved,31. člena ZRTVS-1
 ZDavP2,392,ZRTVS1,32,,resolved,32. členom ZRTVS-1
+ZDavP2,419,ObrZ,39,5,resolved,peti odstavek 39. člena Obrtnega zakona
 ZDavP2,422,ZDIJZ,6,2,resolved,drugega odstavka 6. člena Zakona o dostopu do informacij javnega značaja
 ZPIZ2,134.a,ZDR1,217,1,resolved,prvega odstavka 217. člena Zakona o delovnih razmerjih
 ZPIZ2,161,ZZRZI,74,,resolved,74. členu Zakona o zaposlitveni rehabilitaciji in zaposlovanju invalidov
@@ -357,6 +360,7 @@ ZUTD,176.b,ZDavP2,54,,resolved,"53., 54. in 55. členom Zakona o davčnem postop
 ZUTD,176.b,ZDavP2,55,,resolved,"53., 54. in 55. členom Zakona o davčnem postopku"
 ZUTD,191,ZZZ1,51,1,resolved,prvega odstavka 51. člena Zakona o zunanjih zadevah
 ZLS,100,ZPP,70,,resolved,70. člena zakona o pravdnem postopku
+DZ,302,ZZNPOB,42,,not in force (repealed),42. člen Zakona o zdravljenju neplodnosti in postopkih oploditve z biomedicinsko pomočjo
 DZ,302,ZSV,88,,not in force (repealed),88. člen Zakona o socialnem varstvu
 ZPOmK2,138,ZP1,26,6,resolved,šesti odstavek 26. člena Zakona o prekrških
 ZPOmK2,144,ZKme2,172,7,resolved,sedmi odstavek 172. člena in 177.a člen Zakona o kmetijstvu
@@ -407,9 +411,12 @@ ZTFI1,480,ZUS1,27,3,resolved,tretjega odstavka 27. člena ZUS-1
 ZTFI1,483,ZPre1,32,,resolved,32. člen ZPre-1
 ZTFI1,483,ZPre1,56,,resolved,56. člena ZPre-1
 ZTFI1,487,ZUS1,65,,resolved,65. členu ZUS-1
+ZTFI1,488,ZIN,20,3,resolved,tretji odstavek 20. člena ter drugi in tretji odstavek 23. člena ZIN
+ZTFI1,488,ZIN,23,,resolved,tretji odstavek 20. člena ter drugi in tretji odstavek 23. člena ZIN
 ZTFI1,489,ZGD1,39,,resolved,39. členom ZGD-1
 ZTFI1,516,ZTFI,488,1,resolved,prvi odstavek 488. člena ZTFI
 ZTFI1,518,ZP1,202,,resolved,202. člena Zakona o prekrških
+ZTFI1,520,ZIN,35,,resolved,35. člen ZIN
 ZTFI1,522,ZPre1,32,,resolved,32. člena ZPre-1
 ZTFI1,522,ZPre1,27,,resolved,27. člena ZPre-1
 ZTFI1,522,ZPre1,56,,resolved,56. člena ZPre-1
@@ -427,6 +434,10 @@ ZASP,47.b,ZKUASP,31,,resolved,30. člena in 31. člen Zakona o kolektivnem uprav
 ZASP,47.b,ZKUASP,44,,resolved,44. člena Zakona o kolektivnem upravljanju avtorske in sorodnih pravic
 ZPPDFT2,3,ZPlaSSIED,4,1,resolved,"prvega odstavka 4. člena Zakona o plačilnih storitvah, storitvah izdajanja elektronskega denarja in plačilnih sistemih"
 ZPPDFT2,96,ZVOP2,8,1,resolved,prvim odstavkom 8. člena Zakona o varstvu osebnih podatkov
+ZZavar1,606,ZPSPID,21,6,resolved,šestem odstavku 21. člena ZPSPID
+ZZavar1,606,ZPSPID,21,1,resolved,prvega odstavka 21. člena ZPSPID
+ZZavar1,606,ZPSPID,21,1,resolved,prvega odstavka 21. člena ZPSPID
+ZZavar1,606,ZPSPID,32,,resolved,32. člena ZPSPID
 ZSReg,1.a,ZGD1,674,1,resolved,prvem odstavku 674. člena Zakona o gospodarskih družbah
 ZSReg,1.a,ZGD1,3,8,resolved,osmega odstavka 3. člena ZGD-1
 ZSReg,3,ZGD1,31,,resolved,31. člena ZGD-1
@@ -511,6 +522,8 @@ ZSDP1,116,ZUJF,147,,resolved,145. do 149. člena in 151. člena Zakona za uravno
 ZSDP1,116,ZUJF,148,,resolved,145. do 149. člena in 151. člena Zakona za uravnoteženje javnih financ
 ZSDP1,116,ZUJF,149,,resolved,145. do 149. člena in 151. člena Zakona za uravnoteženje javnih financ
 ZSDP1,116,ZUJF,151,,resolved,145. do 149. člena in 151. člena Zakona za uravnoteženje javnih financ
+GZ1,57.a,ZSInv,4,,resolved,4. členom Zakona o spodbujanju investicij
+GZ1,57.a,ZSInv,6,,resolved,6. členom ZSInv
 GZ1,128,ZVO1,61.a,,not in force (repealed),61.a in 62. člen ZVO-1
 GZ1,128,ZVO1,62,,not in force (repealed),61.a in 62. člen ZVO-1
 GZ1,133,ZVO1,59,,not in force (repealed),59. člena ZVO-1
@@ -536,6 +549,7 @@ GZ1,141,ZDLov1,30,,resolved,30. člena Zakona o divjadi in lovstvu
 GZ1,141,ZNDM2,25,,resolved,25. člena Zakona o nadzoru državne meje
 GZ1,141,ZICZEU,38,,resolved,38. člena Zakona o izvajanju carinske zakonodaje Evropske unije
 GZ1,141,ZObr,28,,resolved,28. člena Zakona o obrambi
+GZ1,141,ZPCV,10,,resolved,10. člena Zakona o plovbi po celinskih vodah
 GZ1,141,PZ,64,,resolved,64. člena Pomorskega zakonika
 GZ1,141,ZRud1,65,,resolved,65. člena Zakona o rudarstvu
 GZ1,141,ZZNPO,61,3,resolved,tretjega odstavka 61. člena Zakona o žičniških napravah za prevoz oseb
@@ -645,6 +659,7 @@ ZEKom2,249,KZ1,261,,resolved,"257., 257.a, 261. ali 263. člena Kazenskega zakon
 ZEKom2,249,KZ1,263,,resolved,"257., 257.a, 261. ali 263. člena Kazenskega zakonika"
 ZUJF,141,ZUPJS,25,1,resolved,prvi odstavek 25. člena Zakona o uveljavljanju pravic iz javnih sredstev
 ZUJF,142,ZFO1,21,2,resolved,drugi odstavek 21. člena Zakona o financiranju občin
+ZUJF,142,ZFO,21,1,not in force (repealed),prvega odstavka 21. člena ZFO
 ZUJF,148,ZUPJS,49,,resolved,49. člena ZUPJS
 ZUJF,149,ZUPJS,49,,resolved,49. člena ZUPJS
 ZUJF,159,ZSPJS,5,,not in force (repealed),5. člena Zakona o sistemu plač v javnem sektorju
@@ -732,6 +747,8 @@ ZBan4,454,ZUP,44,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,454,ZUP,45,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,454,ZUP,142,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,454,ZUP,143,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
+ZBan4,461,ZIN,20,3,resolved,tretji odstavek 20. člena ter drugi in tretji odstavek 23. člena ZIN
+ZBan4,461,ZIN,23,,resolved,tretji odstavek 20. člena ter drugi in tretji odstavek 23. člena ZIN
 ZBan4,462,ZUP,43,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,462,ZUP,44,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,462,ZUP,45,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
@@ -739,6 +756,7 @@ ZBan4,462,ZUP,142,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,462,ZUP,143,,resolved,"43., 44., 45., 142. in 143. člena ZUP"
 ZBan4,504,ZP1,55,4,resolved,četrti odstavek 55. člena Zakona o prekrških
 ZBan4,506,ZP1,42,3,resolved,tretjem odstavku 42. člena ZP-1
+ZBan4,508,ZCKR1,42,2,resolved,drugim odstavkom 42. člena Zakona o centralnem kreditnem registru
 ZMed1,14,KZ1,297,,resolved,297. člena Kazenskega zakonika
 ZMed1,90,ZKUASP,68,,resolved,68. člen Zakona o kolektivnem upravljanju avtorske in sorodnih pravic
 ZJU1,188,ZUJF,171,,resolved,171. člen Zakona za uravnoteženje javnih financ
@@ -1012,6 +1030,7 @@ ZDT1,245,ZKP,162,,resolved,162. člena Zakona o kazenskem postopku
 ZDT1,246,ZKP,161.a,7,resolved,sedmi odstavek 161.a člena in šesti odstavek 162. člena Zakona o kazenskem postopku
 ZDT1,246,ZKP,162,6,resolved,sedmi odstavek 161.a člena in šesti odstavek 162. člena Zakona o kazenskem postopku
 ZDT1,246,ZPol,6.b,3,not in force (repealed),tretjega odstavka 6.b člena Zakona o policiji
+ZV1,214,ZSZ,10,2,resolved,drugega odstavka 10. člena zakona o stavbnih zemljiščih
 ZVO1,167,ZVO1,68,,not in force (repealed),68. člena Zakona o varstvu okolja
 ZVO1,167,ZVO1,77,,not in force (repealed),77. člena Zakona o varstvu okolja
 ZVO1,167,ZVO1,72,,not in force (repealed),72. člena Zakona o varstvu okolja
@@ -1049,6 +1068,7 @@ ZKme2,224,ZZiv,23,,not in force (repealed),"12., 15., 17., 18., 20., 21., 23., 2
 ZKme2,224,ZZiv,24,,not in force (repealed),"12., 15., 17., 18., 20., 21., 23., 24., 25. in 26. člen Zakona o živinoreji"
 ZKme2,224,ZZiv,25,,not in force (repealed),"12., 15., 17., 18., 20., 21., 23., 24., 25. in 26. člen Zakona o živinoreji"
 ZKme2,224,ZZiv,26,,not in force (repealed),"12., 15., 17., 18., 20., 21., 23., 24., 25. in 26. člen Zakona o živinoreji"
+ZZdr2,205,ZPKrv1,7,,resolved,7. člena Zakona o preskrbi s krvjo
 ZIUOPZP,17,ZFO1,10.b,,resolved,10.b člena ZFO-1
 ZIUOPZP,17,ZOPNN,15,,resolved,15. členom ZOPNN
 ZIUOPZP,18,ZFO1,10.a,5,resolved,peti odstavek 10.a člena ZFO-1
@@ -1315,6 +1335,7 @@ ZOAIS,158,ZTFI1,497,,resolved,496. do 500. člen ZTFI-1
 ZOAIS,158,ZTFI1,498,,resolved,496. do 500. člen ZTFI-1
 ZOAIS,158,ZTFI1,499,,resolved,496. do 500. člen ZTFI-1
 ZOAIS,158,ZTFI1,500,,resolved,496. do 500. člen ZTFI-1
+EZ2,57,ZIN,38,,resolved,38. člen Zakona o inšpekcijskem nadzoru
 EZ2,70,ZOEE,113,,resolved,113. členom Zakona o oskrbi z električno energijo
 EZ2,70,ZOP,109,,resolved,109. členom Zakona o oskrbi s plini
 EZ2,70,ZOEE,113,,resolved,113. členom ZOEE
@@ -1426,6 +1447,8 @@ ZZDej,8,ZSV,50,,resolved,50. člena Zakona o socialnem varstvu
 ZZDej,8,ZSV,51,,resolved,51. člena ZSV
 ZZDej,8,ZSV,54,,resolved,54. člena ZSV
 ZZDej,8,ZSV,52,,resolved,52. člena ZSV
+ZZDej,8,ZUOPP1,18,,resolved,18. člena Zakona o usmerjanju otrok s posebnimi potrebami
+ZZDej,8,ZUOPP1,20,,resolved,20. člena ZUOPP-1
 ZZDej,53.d,ZDR1,147,1,resolved,prvi odstavek 147. člena Zakona o delovnih razmerjih
 ZZDej,53.e,ZSTSPJS,29,,resolved,29. člena Zakona o skupnih temeljih sistema plač v javnem sektorju
 ZZDej,92,ZZ,66,,resolved,66. člena zakona o zavodih
@@ -1463,6 +1486,7 @@ ZDOsk1,146,ZZVZZ,55,,resolved,"23., 54., 55. in 79.b člen ZZVZZ"
 ZDOsk1,146,ZZVZZ,79.b,,resolved,"23., 54., 55. in 79.b člen ZZVZZ"
 ZDOsk1,146,ZDSS1,7,1,resolved,prvega odstavka 7. člena Zakona o delovnih in socialnih sodiščih
 ZDOsk1,146,ZDDV1,42,1,resolved,prvi odstavek 42. člena Zakona o davku na dodano vrednost
+ZDOsk1,146,ZPND,1,,resolved,1. člen Zakona o preprečevanju nasilja v družini
 ZORZFS,4,ZIUOPZP,151.c,,resolved,151.c člena ZIUOPZP
 ZORZFS,9,ZUreP3,3,1,resolved,prvega odstavka 3. člena ZUreP-3
 ZORZFS,10,ZUreP3,130,1,resolved,prvega odstavka 130. člena ZUreP-3
@@ -1587,6 +1611,8 @@ ZORZFS,61,ZRud1,101,5,resolved,petim odstavkom 101. člena ZRud-1
 ZORZFS,62,ZVZelP1,25,,resolved,25. člen ZVZelP-1
 ZORZFS,64,ZDDPO2,60,,resolved,60. člen ZDDPO-2
 ZORZFS,64,ZDDPO2,60,,resolved,60. člena ZDDPO-2
+ZORZFS,66,ZSInv,4,2,resolved,drugi odstavek 4. člena ZSInv
+ZORZFS,66,ZSInv,4,2,resolved,drugega odstavka 4. člena ZSInv
 ZORZFS,67,ZSPDSLS1,56,,resolved,56. člen ZSPDSLS-1
 ZORZFS,67,SZ1,154,,resolved,154. člen SZ-1
 ZORZFS,68,ZVO2,217,1,not in force (repealed),prvi odstavek 217. člena ZVO-2
@@ -1738,6 +1764,7 @@ ZIUPOPDVE,32,ZSV,49,3,resolved,tretjega odstavka 49. člena ZSV
 ZIUPOPDVE,32,ZZUOOP,55,9,resolved,devetega odstavka 55. člena ZZUOOP
 ZIUPOPDVE,33,ZZUOOP,56,1,resolved,prvi odstavek 56. člena ZZUOOP
 ZIUPOPDVE,33,ZSV,18.s,,resolved,18.s člena ZSV
+ZIUPOPDVE,33,ZUOPP1,18,,resolved,18. člena Zakona o usmerjanju otrok s posebnimi potrebami
 ZIUPOPDVE,33,ZZUOOP,56,,resolved,56. člena ZZUOOP
 ZIUPOPDVE,33,ZZUOOP,56,1,resolved,prvega odstavka 56. člena ZZUOOP
 ZIUPOPDVE,33,ZZUOOP,56,1,resolved,prvega odstavka 56. člena ZZUOOP
@@ -1754,6 +1781,7 @@ ZIUPOPDVE,39,ZZUOOP,120,1,resolved,prvi odstavek 120. člena ZZUOOP
 ZIUPOPDVE,39,ZZUOOP,120,2,resolved,drugi odstavek 120. člena ZZUOOP
 ZIUPOPDVE,39,ZZUOOP,120,3,resolved,tretji odstavek 120. člena ZZUOOP
 ZIUPOPDVE,40,ZZUOOP,123,2,resolved,drugi odstavek 123. člena ZZUOOP
+ZIUPOPDVE,41,ZIUPDV,36,,resolved,36. člen Zakona o interventnih ukrepih za pripravo na drugi val COVID-19
 ZIUPOPDVE,42,ZZDej,24.a,4,resolved,četrtega odstavka 24.a člena Zakona o zdravstveni dejavnosti
 ZIUPOPDVE,42,ZZDej,63,,resolved,63. člena ZZDej
 ZIUPOPDVE,43,ZZDej,64,7,resolved,sedmi odstavek 64. člena ZZDej
@@ -1772,6 +1800,7 @@ ZIUPOPDVE,47,ZDDV1,42,1,resolved,prvega odstavka 42. člena ter drugi odstavek 6
 ZIUPOPDVE,47,ZDDV1,63,2,resolved,prvega odstavka 42. člena ter drugi odstavek 63. člena ZDDV-1
 ZIUPOPDVE,48,SZ1,36,3,resolved,tretji odstavek 36. člena Stanovanjskega zakona
 ZIUPOPDVE,50,ZDLov1,21,1,resolved,prvega odstavka 21. člena Zakona o divjadi in lovstvu
+ZIUPOPDVE,52,ZSInv,14,1,resolved,prvega odstavka 14. člena Zakona o spodbujanju investicij
 ZIUPOPDVE,53,ZPIZ2,15,,resolved,15. člena Zakona o pokojninskem in invalidskem zavarovanju
 ZIUPOPDVE,53,ZPIZ2,16,,resolved,16. člena ZPIZ-2
 ZIUPOPDVE,54,ZDR1,162,3,resolved,tretji odstavek 162. člena ZDR-1
@@ -1939,6 +1968,7 @@ ZIUZEOP,96,ZFPPIPP,221.l,,resolved,221.l člen ZFPPIPP
 ZIUZEOP,97,ZFPPIPP,236,,resolved,"236., 237. in 238. člen ZFPPIPP"
 ZIUZEOP,97,ZFPPIPP,237,,resolved,"236., 237. in 238. člen ZFPPIPP"
 ZIUZEOP,97,ZFPPIPP,238,,resolved,"236., 237. in 238. člen ZFPPIPP"
+ZIUZEOP,98,ZJSRS,18,,resolved,"18. člen Zakona o Javnem štipendijskem, razvojnem, invalidskem in preživninskem skladu Republike Slovenije"
 ZIUZEOP,100.a,ZVO1,20,,resolved,20. člen ZVO-1
 ZIUZEOP,100.č,ZV1,56,,resolved,56. členu ZV-1
 ZIUZEOP,100.g,ZON,137,3,resolved,tretjega odstavka 137. člena Zakona o ohranjanju narave
@@ -1984,6 +2014,7 @@ ZZUOOP,43,ZNB,18,,resolved,18. členom ZNB
 ZZUOOP,56,ZSV,15,3,resolved,tretjega odstavka 15. člena Zakona o socialnem varstvu
 ZZUOOP,57,ZDR1,137,6,resolved,šestega odstavka 137. člena ZDR-1
 ZZUOOP,70,ZDR1,137,7,resolved,sedmem odstavku 137. člena ZDR-1
+ZZUOOP,79,ZIUPDV,43,1,resolved,prvega odstavka 43. člena ZIUPDV
 ZZUOOP,80,ZStip1,24,2,resolved,drugi odstavek 24. člena Zakona o štipendiranju
 ZZUOOP,82,ZSV,50,,resolved,"50., 51., 52. in 54. členom ZSV"
 ZZUOOP,82,ZSV,51,,resolved,"50., 51., 52. in 54. členom ZSV"
@@ -2027,6 +2058,16 @@ ZZUOOP,114,ZPIZ2,25,5,resolved,17. člena ali petega odstavka 25. člena ZPIZ-2
 ZZUOOP,119,ZPCP2,55,,resolved,55. člena Zakona o prevozih v cestnem prometu
 ZZUOOP,120,ZPCP2,53,6,resolved,šestega odstavka 53. člena ZPCP-2
 ZG,47,ZON,84,,resolved,84. člena Zakona o ohranjanju narave
+ZVHK,126,ZZUZIS,34,,resolved,"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,35,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,36,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,37,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,38,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,39,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,40,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,41,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,42,,not in force (repealed),"34. člena, 35., 36., 37., 38., 39., 40., 41. in 42. člen Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
+ZVHK,126,ZZUZIS,34,,resolved,"drugi in tretji odstavek 34. člena Zakona o zdravstveni ustreznosti živil in izdelkov ter snovi, ki prihajajo v stik z živili"
 ZVHK,126,ZVMS,96,1,resolved,prvega odstavka 96. člena Zakona o veterinarskih merilih skladnosti
 ZStip1,3,ZUJF,129,,resolved,129. člena Zakona za uravnoteženje javnih financ
 ZStip1,123,ZUPJS,12,1,resolved,prvega odstavka 12. člena Zakona o uveljavljanju pravic iz javnih sredstev
@@ -2090,7 +2131,10 @@ ZFU,75.a,ZDavP2,316.č,,resolved,316.č člena Zakona o davčnem postopku
 ZFU,111,ZSPJS,7,1,not in force (repealed),prvem odstavku 7. člena Zakona o sistemu plač v javnem sektorju
 ZVZelP1,114,ZZelP,18,,not in force (struck),18. in 18.c člena Zakona o železniškem prometu
 ZVZelP1,114,ZZelP,18.c,,not in force (struck),18. in 18.c člena Zakona o železniškem prometu
+ZVDZ,17,ZPos,14,2,resolved,drugega odstavka 14. člena Zakona o poslancih
+ZVDZ,37,ZPos,14,2,resolved,drugega odstavka 14. člena Zakona o poslancih
 ZZrID,60,ZSPDSLS1,2,4,resolved,četrtim odstavkom 2. člena Zakona o stvarnem premoženju države in samoupravnih lokalnih skupnosti
+ZSpo1,99,ZPCV,27,2,resolved,drugega odstavka 27. člena Zakona o plovbi po celinskih vodah
 ZVoz1,98,ZVCP1,17.a,,not in force (repealed),17.a člena Zakona o varnosti cestnega prometa
 ZSSloV,3,ZObr,88,10,resolved,desetim odstavkom 88. člena Zakona o obrambi
 ZSSloV,3,ZObr,92,3,resolved,tretjim odstavkom 92. člena Zakona o obrambi
@@ -2242,6 +2286,7 @@ ZSMKR,81,ZZVR1,19,,resolved,19. in 20. členom zakona o zdravstvenem varstvu ras
 ZSMKR,81,ZZVR1,20,,resolved,19. in 20. členom zakona o zdravstvenem varstvu rastlin
 ZZdrZiv,90,ZVMS,11,1,not in force (repealed),prvega odstavka 11. člena Zakona o veterinarskih merilih skladnosti
 ZZdrZiv,90,ZVMS,7,4,resolved,četrtim odstavkom 7. člena Zakona o veterinarskih merilih skladnosti
+ZBS1,52.a,ZRacS1,29,,resolved,29. člena Zakona o računskem sodišču
 ZZelP,11,ZVZelP1,2,1,resolved,prvega odstavka 2. člena Zakona o varnosti v železniškem prometu
 ZZSDT,38,ZDR1,217,1,resolved,prvega odstavka 217. člena Zakona o delovnih razmerjih
 ZZSDT,40,ZDR1,217,1,resolved,prvega odstavka 217. člena ZDR-1
@@ -2330,6 +2375,8 @@ ZIPRS2122,21,ZDoh2,142,1,resolved,prvem odstavku 142. člena Zakona o dohodnini
 ZIPRS2122,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju trga dela
 ZIPRS2122,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2122,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2122,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2122,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2122,21,ZPCP2,52,1,not in force (repealed),prvem odstavku 52. člena Zakona o prevozih v cestnem prometu
 ZIPRS2122,21,ZJF,44,1,resolved,prvi odstavek 44. člena ZJF
 ZIPRS2122,22,ZJF,74,2,resolved,drugega odstavka 74. člena ZJF
@@ -2344,6 +2391,7 @@ ZIPRS2122,32,ZVNDN,75,,resolved,"73., 74. in 75. členu Zakona o varstvu pred na
 ZIPRS2122,32,ZGas,8,,resolved,8. členu Zakona o gasilstvu
 ZIPRS2122,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2122,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2122,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2122,41,ZVO1,128,,not in force (repealed),128. člena Zakona o varstvu okolja
 ZIPRS2122,41,ZV1,162,,resolved,162. člena Zakona o vodah
 ZIPRS2122,41,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
@@ -2354,6 +2402,7 @@ ZIPRS2122,44,ZJF,68,4,resolved,četrti odstavek 68. člena ZJF
 ZIPRS2122,44,ZJF,68,4,resolved,četrti odstavek 68. člena ZJF
 ZIPRS2122,45,ZJF,80.č,1,resolved,prvi odstavek 80.č člena ZJF
 ZIPRS2122,46,ZSDH1,19,2,resolved,drugega odstavka 19. člena ZSDH-1
+ZIPRS2122,46,ZIUGDT,6,1,resolved,prvega odstavka 6. člena ZIUGDT
 ZIPRS2122,48,ZJF,84,,resolved,84. člen ZJF
 ZIPRS2122,48,ZJF,81,3,resolved,tretjim odstavkom 81. člena ZJF
 ZIPRS2122,48,ZJF,81,4,resolved,četrti odstavek 81. člena ZJF
@@ -2414,6 +2463,8 @@ ZIPRS2425,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju
 ZIPRS2425,21,ZKP,162,1,resolved,prvega odstavka 162. člena Zakona o kazenskem postopku
 ZIPRS2425,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2425,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2425,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2425,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2425,21,ZIUOPZP,101,,resolved,101. člena Zakona o interventnih ukrepih za odpravo posledic poplav in zemeljskih plazov iz avgusta 2023
 ZIPRS2425,21,ZORZFS,127,,resolved,"127. člena Zakona o obnovi, razvoju in zagotavljanju finančnih sredstev"
 ZIPRS2425,21,ZORZFS,64,1,resolved,prvega odstavka 64. člena ZORZFS
@@ -2427,6 +2478,7 @@ ZIPRS2425,28,ZJF,42,,resolved,42. členu ZJF
 ZIPRS2425,28,ZJF,48,,resolved,48. členu ZJF
 ZIPRS2425,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2425,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2425,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2425,33,ZFPPIPP,233,,resolved,"233. členu Zakona o finančnem poslovanju, postopkih zaradi insolventnosti in prisilnem prenehanju"
 ZIPRS2425,44,ZVO2,182,,not in force (repealed),182. člena Zakona o varstvu okolja
 ZIPRS2425,44,ZV1,162,,resolved,162. člena Zakona o vodah
@@ -2489,6 +2541,8 @@ ZIPRS2627,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju
 ZIPRS2627,21,ZKP,162,1,resolved,prvega odstavka 162. člena Zakona o kazenskem postopku
 ZIPRS2627,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2627,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2627,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2627,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2627,21,ZORZFS,64,1,resolved,"prvega odstavka 64. člena Zakona o obnovi, razvoju in zagotavljanju finančnih sredstev"
 ZIPRS2627,21,ZDDPO2,60,,resolved,60. člena Zakona o davku od dohodkov pravnih oseb
 ZIPRS2627,21,ZORZFS,65,,resolved,65. členu ZORZFS
@@ -2501,6 +2555,7 @@ ZIPRS2627,28,ZJF,48,,resolved,48. členu ZJF
 ZIPRS2627,30,ZORZFS,51,,resolved,51. členom ZORZFS
 ZIPRS2627,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2627,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2627,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2627,33,ZFPPIPP,233,,resolved,"233. členu Zakona o finančnem poslovanju, postopkih zaradi insolventnosti in prisilnem prenehanju"
 ZIPRS2627,45,PoZ,29,,resolved,29. člena Podnebnega zakona
 ZIPRS2627,45,ZV1,162,,resolved,162. člena Zakona o vodah
@@ -2545,6 +2600,10 @@ ZIUOOPE,2,ZIUZEOP,100.e,,resolved,100.b do 100.h člena ZIUZEOP
 ZIUOOPE,2,ZIUZEOP,100.f,,resolved,100.b do 100.h člena ZIUZEOP
 ZIUOOPE,2,ZIUZEOP,100.g,,resolved,100.b do 100.h člena ZIUZEOP
 ZIUOOPE,2,ZIUZEOP,100.h,,resolved,100.b do 100.h člena ZIUZEOP
+ZIUOOPE,3,ZSInv,4,1,resolved,prvi odstavek 4. člena Zakona o spodbujanju investicij
+ZIUOOPE,3,ZSInv,4,1,resolved,prvega odstavka 4. člena ZSInv
+ZIUOOPE,3,ZSInv,4,2,resolved,drugega odstavka 4. člena ZSInv
+ZIUOOPE,3,ZSInv,4,1,resolved,prvega odstavka 4. člena ZSInv
 ZIUOOPE,4,ZDoh2,69,8,resolved,osmega odstavka 69. člena Zakona o dohodnini
 ZIUOOPE,14,ZDR1,137,7,resolved,sedmem odstavku 137. člena Zakona o delovnih razmerjih
 ZIUOOPE,39,ZJF,106.f,5,resolved,petega odstavka 106.f člena ZJF
@@ -2610,6 +2669,8 @@ ZIPRS2324,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju
 ZIPRS2324,21,ZKP,162,1,resolved,prvega odstavka 162. člena Zakona o kazenskem postopku
 ZIPRS2324,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2324,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2324,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2324,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2324,21,ZPCP2,52,1,not in force (repealed),prvem odstavku 52. člena Zakona o prevozih v cestnem prometu
 ZIPRS2324,21,ZJF,44,1,resolved,prvi odstavek 44. člena ZJF
 ZIPRS2324,22,ZJF,74,2,resolved,drugega odstavka 74. člena ZJF
@@ -2618,6 +2679,7 @@ ZIPRS2324,28,ZJF,42,,resolved,42. členu ZJF
 ZIPRS2324,28,ZJF,48,,resolved,48. členu ZJF
 ZIPRS2324,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2324,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2324,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2324,33,ZFPPIPP,233,,resolved,"233. členu Zakona o finančnem poslovanju, postopkih zaradi insolventnosti in prisilnem prenehanju"
 ZIPRS2324,45,ZVO2,182,,not in force (repealed),182. člena Zakona o varstvu okolja
 ZIPRS2324,45,ZV1,162,,resolved,162. člena Zakona o vodah
@@ -2718,6 +2780,8 @@ ZIPRS2223,21,ZDoh2,142,1,resolved,prvem odstavku 142. člena Zakona o dohodnini
 ZIPRS2223,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju trga dela
 ZIPRS2223,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2223,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2223,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2223,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2223,21,ZPCP2,52,1,not in force (repealed),prvem odstavku 52. člena Zakona o prevozih v cestnem prometu
 ZIPRS2223,21,ZJF,44,1,resolved,prvi odstavek 44. člena ZJF
 ZIPRS2223,22,ZJF,74,2,resolved,drugega odstavka 74. člena ZJF
@@ -2726,6 +2790,7 @@ ZIPRS2223,28,ZJF,42,,resolved,42. členu ZJF
 ZIPRS2223,28,ZJF,48,,resolved,48. členu ZJF
 ZIPRS2223,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2223,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2223,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2223,43,ZVO1,128,,not in force (repealed),128. člena Zakona o varstvu okolja
 ZIPRS2223,43,ZV1,162,,resolved,162. člena Zakona o vodah
 ZIPRS2223,43,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
@@ -2837,6 +2902,8 @@ ZIPRS2526,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju
 ZIPRS2526,21,ZKP,162,1,resolved,prvega odstavka 162. člena Zakona o kazenskem postopku
 ZIPRS2526,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2526,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2526,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2526,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2526,21,ZIUOPZP,101,,resolved,101. člena Zakona o interventnih ukrepih za odpravo posledic poplav in zemeljskih plazov iz avgusta 2023
 ZIPRS2526,21,ZORZFS,127,,resolved,"127. člena Zakona o obnovi, razvoju in zagotavljanju finančnih sredstev"
 ZIPRS2526,21,ZORZFS,64,1,resolved,prvega odstavka 64. člena ZORZFS
@@ -2851,6 +2918,7 @@ ZIPRS2526,28,ZJF,48,,resolved,48. členu ZJF
 ZIPRS2526,30,ZORZFS,51,,resolved,51. členom ZORZFS
 ZIPRS2526,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2526,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2526,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2526,33,ZFPPIPP,233,,resolved,"233. členu Zakona o finančnem poslovanju, postopkih zaradi insolventnosti in prisilnem prenehanju"
 ZIPRS2526,44,ZVO2,182,,not in force (repealed),182. člena Zakona o varstvu okolja
 ZIPRS2526,44,ZV1,162,,resolved,162. člena Zakona o vodah
@@ -2903,6 +2971,8 @@ ZIPRS2021,21,ZDoh2,142,1,resolved,prvem odstavku 142. člena Zakona o dohodnini
 ZIPRS2021,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju trga dela
 ZIPRS2021,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2021,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2021,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2021,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2021,21,ZPCP2,52,1,not in force (repealed),prvem odstavku 52. člena Zakona o prevozih v cestnem prometu
 ZIPRS2021,21,ZJF,44,1,resolved,prvi odstavek 44. člena ZJF
 ZIPRS2021,22,ZJF,74,2,resolved,drugega odstavka 74. člena ZJF
@@ -2917,6 +2987,7 @@ ZIPRS2021,32,ZVNDN,75,,resolved,"73., 74. in 75. členu Zakona o varstvu pred na
 ZIPRS2021,32,ZGas,8,,resolved,8. členu Zakona o gasilstvu
 ZIPRS2021,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2021,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2021,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2021,41,ZVO1,128,,not in force (repealed),128. člena Zakona o varstvu okolja
 ZIPRS2021,41,ZV1,162,,resolved,162. člena Zakona o vodah
 ZIPRS2021,41,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
@@ -2927,6 +2998,7 @@ ZIPRS2021,44,ZJF,68,4,resolved,četrti odstavek 68. člena ZJF
 ZIPRS2021,44,ZJF,68,4,resolved,četrti odstavek 68. člena ZJF
 ZIPRS2021,45,ZJF,80.č,1,resolved,prvi odstavek 80.č člena ZJF
 ZIPRS2021,46,ZSDH1,19,2,resolved,drugega odstavka 19. člena ZSDH-1
+ZIPRS2021,46,ZIUGDT,6,1,resolved,prvega odstavka 6. člena ZIUGDT
 ZIPRS2021,48,ZJF,84,,resolved,84. člen ZJF
 ZIPRS2021,48,ZJF,81,3,resolved,tretjim odstavkom 81. člena ZJF
 ZIPRS2021,48,ZJF,81,4,resolved,četrti odstavek 81. člena ZJF
@@ -2972,6 +3044,8 @@ ZIPRS2728,21,ZUTD,27.f,2,resolved,drugim odstavkom 27.f člena Zakona o urejanju
 ZIPRS2728,21,ZKP,162,1,resolved,prvega odstavka 162. člena Zakona o kazenskem postopku
 ZIPRS2728,21,ZVoz1,77,2,resolved,drugega odstavka 77. člena Zakona o voznikih
 ZIPRS2728,21,ZZDej,60,3,resolved,tretjega odstavka 60. člena Zakona o zdravstveni dejavnosti
+ZIPRS2728,21,ZIUGDT,35,1,resolved,"prvem odstavku 35. člena Zakona o izgradnji, upravljanju in gospodarjenju z drugim tirom železniške proge Divača–Koper"
+ZIPRS2728,21,ZIUGDT,39,,resolved,39. člena ZIUGDT
 ZIPRS2728,21,ZORZFS,64,1,resolved,"prvega odstavka 64. člena Zakona o obnovi, razvoju in zagotavljanju finančnih sredstev"
 ZIPRS2728,21,ZDDPO2,60,,resolved,60. člena Zakona o davku od dohodkov pravnih oseb
 ZIPRS2728,21,ZORZFS,65,,resolved,65. členu ZORZFS
@@ -2986,6 +3060,7 @@ ZIPRS2728,30,ZJN3,10,,resolved,"9., 10. in 27. člena Zakona o javnem naročanju
 ZIPRS2728,30,ZJN3,27,,resolved,"9., 10. in 27. člena Zakona o javnem naročanju"
 ZIPRS2728,33,ZJF,52,2,resolved,drugi odstavek 52. člena ZJF
 ZIPRS2728,33,ZFU,40,,resolved,40. členu Zakona o finančni upravi
+ZIPRS2728,33,ZIN,19,,resolved,19. členu Zakona o inšpekcijskem nadzoru
 ZIPRS2728,33,ZFPPIPP,233,,resolved,"233. členu Zakona o finančnem poslovanju, postopkih zaradi insolventnosti in prisilnem prenehanju"
 ZIPRS2728,44,PoZ,29,,resolved,29. člena Podnebnega zakona
 ZIPRS2728,44,ZV1,162,,resolved,162. člena Zakona o vodah
@@ -3092,6 +3167,8 @@ ZDigZ,54,ZPacP,33,1,resolved,prvega odstavka 33. člena ZPacP
 ZDigZ,54,ZPacP,34,7,resolved,sedmi odstavek 34. člena ZPacP
 ZDigZ,54,ZPacP,34,,resolved,34. členom ZPacP
 ZDigZ,54,ZPacP,42,6,resolved,šesti odstavek 42. člena ZPacP
+ZDigZ,65,ZMedPri1,11,,resolved,11. in 36. člen Zakona o medicinskih pripomočkih
+ZDigZ,65,ZMedPri1,36,,resolved,11. in 36. člen Zakona o medicinskih pripomočkih
 ZDigZ,65,ZZdr2,86.a,,resolved,"86.a, 86.b in 141. člen Zakona o zdravilih"
 ZDigZ,65,ZZdr2,86.b,,resolved,"86.a, 86.b in 141. člen Zakona o zdravilih"
 ZDigZ,65,ZZdr2,141,,resolved,"86.a, 86.b in 141. člen Zakona o zdravilih"
@@ -3190,6 +3267,7 @@ ZIUZDS,63,ZZDej,83.a,,resolved,83.a člena ZZDej
 ZIUZDS,64,ZZdrS,13,,resolved,13. in 14. členom ZZdrS
 ZIUZDS,64,ZZdrS,14,,resolved,13. in 14. členom ZZdrS
 ZIUZDS,64,ZZdrS,44,,not in force (repealed),44. člena ZZdrS
+ZIUZDS,64,ZNUNBZ,35,3,resolved,tretjega odstavka 35. člena ZNUNBZ
 ZIUZDS,64,ZZDej,8,6,resolved,šestega odstavka 8. člena ZZDej
 ZIUZDS,64,ZZDej,53.č,,resolved,53.č člena ZZDej
 ZSICT,46.b,ZZVZZ,17,,resolved,17. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
@@ -3205,7 +3283,9 @@ ZZLPPO,51,ZZad,57,,resolved,57. člena ZZad
 ZICZEU,31,SPZ,50,,resolved,50. členom Stvarnopravnega zakonika
 ZDUOP,19,ZIUOOPE,18,7,resolved,sedmi odstavek 18. člena ZIUOOPE
 ZDUOP,20,ZIUOOPE,79,,resolved,79. člen ZIUOOPE
+ZDUOP,20,ZIUPDV,42,,resolved,42. člen Zakona o interventnih ukrepih za pripravo na drugi val COVID-19
 ZDUOP,21,ZZUOOP,12,2,not in force (repealed),drugi odstavek 12. člena Zakona o začasnih ukrepih za omilitev in odpravo posledic COVID-19
+ZDUOP,21,ZIUPDV,34,2,resolved,drugi odstavek 34. člena ZIUPDV
 ZDUOP,22,ZZUOOP,40,,resolved,40. člen ZZUOOP
 ZDUOP,23,ZZUOOP,82,,resolved,82. člen ZZUOOP
 ZDUOP,23,ZSV,50,,resolved,"50., 51., 52. in 54. členom Zakona o socialnem varstvu"
@@ -3250,6 +3330,9 @@ ZDUOP,61,ZPIZ2,17,,resolved,"14., 15., 16., 17. in 25. člena ZPIZ-2"
 ZDUOP,61,ZPIZ2,25,,resolved,"14., 15., 16., 17. in 25. člena ZPIZ-2"
 ZDUOP,62,ZIUOOPE,66,,not in force (repealed),66. členom ZIUOOPE
 ZFO1,34.a,ZJF,63,,resolved,63. člena Zakona o javnih financah
+ZFO1,41,ZFO,21,,not in force (repealed),21. in 22. člena Zakona o financiranju občin
+ZFO1,41,ZFO,22,,not in force (repealed),21. in 22. člena Zakona o financiranju občin
+ZFO1,41,ZFO,22,,not in force (repealed),22. člena ZFO
 ZFO1,43,ZUJIK,67,,resolved,67. člena Zakona o uresničevanju javnega interesa za kulturo
 ZFO1,46,ZUJIK,128,,not in force (repealed),"128., 129., 130. in 131. člen Zakona o uresničevanju javnega interesa za kulturo"
 ZFO1,46,ZUJIK,129,,not in force (repealed),"128., 129., 130. in 131. člen Zakona o uresničevanju javnega interesa za kulturo"
@@ -3293,6 +3376,294 @@ ZMVN1,57,ZUJF,137,,not in force (repealed),133. do 140. člen Zakona za uravnote
 ZMVN1,57,ZUJF,138,,not in force (repealed),133. do 140. člen Zakona za uravnoteženje javnih financ
 ZMVN1,57,ZUJF,139,,not in force (repealed),133. do 140. člen Zakona za uravnoteženje javnih financ
 ZMVN1,57,ZUJF,140,,not in force (repealed),133. do 140. člen Zakona za uravnoteženje javnih financ
+ZPGOPEK,24,ZDR1,137,7,resolved,sedmem odstavku 137. člena Zakona o delovnih razmerjih
+ZPGOPEK,37,ZDR1,137,7,resolved,sedmem odstavku 137. člena ZDR-1
+ZPGOPEK,50,ZJF,106.f,5,resolved,peti odstavek 106.f člena Zakona o javnih financah
+ZPGOPEK,50,ZJF,106.f,5,resolved,peti odstavek 106.f člena ZJF
+ZPGOPEK,50,ZJF,13,4,resolved,četrti odstavek 13. člena ZJF
+ZPGOPEK,50,ZJF,106.j,,resolved,106.j člena ZJF
+ZPGOPEK,51,ZIUOOPE,39,,resolved,39. člena Zakona o interventnih ukrepih za omilitev in odpravo posledic epidemije COVID-19
+ZPGOPEK,51,ZJF,106.f,5,resolved,peti odstavek 106.f člena ZJF
+ZPro,48,ZP1,192.b,5,not in force (struck),"petega odstavka 192.b člena in četrtega, petega, šestega in sedmega odstavka 202.c člena Zakona o prekrških"
+ZPro,48,ZP1,202.c,,resolved,"petega odstavka 192.b člena in četrtega, petega, šestega in sedmega odstavka 202.c člena Zakona o prekrških"
+ZPro,51,ZDU1,21,,resolved,21. člena Zakona o državni upravi
+ZF,50,ZSTSPJS,101,,resolved,101. in 102. člen ZSTSPJS
+ZF,50,ZSTSPJS,102,,resolved,101. in 102. člen ZSTSPJS
+ZF,50,ZSTSPJS,101,8,resolved,osmi odstavek 101. člena ZSTSPJS
+ZF,55,ZPos,25,2,resolved,"drugi odstavek 25. člena, prvi odstavek 29. člena in peti odstavek 38. člena Zakona o poslancih"
+ZF,55,ZPos,29,1,resolved,"drugi odstavek 25. člena, prvi odstavek 29. člena in peti odstavek 38. člena Zakona o poslancih"
+ZF,55,ZPos,38,5,resolved,"drugi odstavek 25. člena, prvi odstavek 29. člena in peti odstavek 38. člena Zakona o poslancih"
+ZF,55,ZDT1,52,2,resolved,drugi odstavek 52. člena Zakona o državnem tožilstvu
+ZF,55,ZUJF,165,,resolved,165. člen ter 171. člen Zakona za uravnoteženje javnih financ
+ZF,55,ZUJF,171,,resolved,165. člen ter 171. člen Zakona za uravnoteženje javnih financ
+ZLZD,30,ZGD1,494,2,resolved,drugi odstavek 494. člena Zakona o gospodarskih družbah
+ZLZD,42,ZDDPO2,59.a,,resolved,59.a člena Zakona o davku od dohodkov pravnih oseb
+ZLZD,43,ZDDPO2,17,,resolved,17. člena Zakona o davku od dohodkov pravnih oseb
+ZR,54,ZGJS,67,,resolved,67. člena zakona o gospodarskih javnih službah
+ZUOPP1,44,ZIKS1,183,,resolved,183. člena Zakona o izvrševanju kazenskih sankcij
+ZJA,46,ZJF,61,,resolved,61. člena zakona o javnih financah
+ZOUTPI,3,ZTro1,83,,resolved,83. členu Zakona o trošarinah
+ZOUTPI,3,ZTro1,82,,resolved,82. členu Zakona o trošarinah
+ZPSVIKOB1,28,ZKolT,2,,resolved,2. člen Zakona o kolektivnih tožbah
+ZPSVIKOB1,28,ZKolT,30,,resolved,prvi in drugi odstavek 30. člena ZKolT
+ZPSVIKOB1,31,ZKolT,29,4,resolved,četrti odstavek 29. člena ZKolT
+ZArbit,51,ZDSS1,11,,not in force (repealed),11. člen Zakona o delovnih in socialnih sodiščih
+ZArbit,51,ZKolP,20,5,resolved,peti odstavek 20. člena Zakona o kolektivnih pogodbah
+ZArbit,51,ZSDU,105,,not in force (repealed),105. člen Zakona o sodelovanju delavcev pri upravljanju
+ZArbit,51,ZIZ,18,,resolved,18. členu Zakona o izvršbi in zavarovanju
+ZVaj,35,ZPIZ2,20,3,resolved,tretjega odstavka 20. člena Zakona o pokojninskem in invalidskem zavarovanju
+ZVaj,35,ZZVZZ,17,,resolved,17. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZVaj,35,ZPIZ2,20,3,resolved,tretjega odstavka 20. člena ZPIZ-2
+ZVaj,36,ZDR1,137,7,resolved,sedmem odstavku 137. člena Zakona o delovnih razmerjih
+ZNUPZ,13,ZZVZZ,79.b,2,resolved,drugi odstavek 79.b člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZNUPZ,14,ZDUOP,54,1,resolved,prvi odstavek 54. člena Zakona o dodatnih ukrepih za omilitev posledic COVID-19
+ZNUPZ,16,ZZdr2,126,,resolved,126. in 127. členu Zakona o zdravilih
+ZNUPZ,16,ZZdr2,127,,resolved,126. in 127. členu Zakona o zdravilih
+ZNUPZ,18,ZSPJS,23,4,not in force (repealed),četrti odstavek 23. člena Zakona o sistemu plač v javnem sektorju
+ZNUPZ,19,ZStip1,8,1,resolved,prvi odstavek 8. člena Zakona o štipendiranju
+ZNUPZ,25,ZDR1,137,6,resolved,šestega odstavka 137. člena Zakona o delovnih razmerjih
+ZNUPZ,36.a,ZPIZ2,15,,resolved,15. člena Zakona o pokojninskem in invalidskem zavarovanju
+ZNUPZ,36.a,ZPIZ2,16,,resolved,16. člena ZPIZ-2
+ZNUPZ,36.a,ZPIZ2,17,,resolved,17. člena ali petega odstavka 25. člena ZPIZ-2
+ZNUPZ,36.a,ZPIZ2,25,5,resolved,17. člena ali petega odstavka 25. člena ZPIZ-2
+ZNUPZ,39,ZDoh2,23,,resolved,23. člena Zakona o dohodnini
+ZNUPZ,41,ZIUPOPDVE,33,,resolved,33. členom ZIUPOPDVE
+ZNUPZ,41,ZZUOOP,56,,resolved,56. člena ZZUOOP
+ZNUPZ,41,ZZUOOP,56,1,resolved,prvega odstavka 56. člena ZZUOOP
+ZNUPZ,41,ZIUPOPDVE,33,2,resolved,drugega odstavka 33. člena ZIUPOPDVE
+ZNUPZ,43,ZZVZZ,65,,resolved,65. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZNUPZ,43,ZZVZZ,65,,resolved,65. člena ZZVZZ
+ZNUPZ,46,ZZUOOP,34,,not in force (repealed),"34., 35. in 36. člen Zakona o začasnih ukrepih za omilitev in odpravo posledic COVID-19"
+ZNUPZ,46,ZZUOOP,35,,not in force (repealed),"34., 35. in 36. člen Zakona o začasnih ukrepih za omilitev in odpravo posledic COVID-19"
+ZNUPZ,46,ZZUOOP,36,,not in force (repealed),"34., 35. in 36. člen Zakona o začasnih ukrepih za omilitev in odpravo posledic COVID-19"
+ZSOKOK,36,ZDT1,197,2,resolved,drugim odstavkom 197. člena Zakona o državnem tožilstvu
+ZSOKOK,41,ZS1,30,,resolved,30. člen Zakona o sodiščih
+ZSOKOK,41,ZS1,11,,resolved,11. členom Zakona o sodiščih
+ZSOKOK,50,ZS1,8,,resolved,8. člena Zakona o sodiščih
+ZSOKOK,50,ZS1,11,,resolved,11. in 13. členom Zakona o sodiščih
+ZSOKOK,50,ZS1,13,,resolved,11. in 13. členom Zakona o sodiščih
+ZSOKOK,50,ZSod,41,,resolved,41. členom Zakona o sodnikih
+ZSOKOK,50,ZS1,31,,resolved,31. člena Zakona o sodiščih
+ZSOKOK,50,ZS1,11,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,13,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,19,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,48,,resolved,48. člena Zakona o sodiščih
+ZSOKOK,50,ZS1,11,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,13,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,19,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,77,,resolved,77. člena Zakona o sodiščih
+ZSOKOK,50,ZS1,11,,resolved,11. in 13. členom Zakona o sodiščih
+ZSOKOK,50,ZS1,13,,resolved,11. in 13. členom Zakona o sodiščih
+ZSOKOK,50,ZS1,78,,resolved,78. člena Zakona o sodiščih
+ZSOKOK,50,ZS1,11,,resolved,11. in 13. členom Zakona o sodiščih
+ZSOKOK,50,ZS1,13,,resolved,11. in 13. členom Zakona o sodiščih
+ZSOKOK,50,ZS1,104,,resolved,104. člena Zakona o sodiščih
+ZSOKOK,50,ZS1,11,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,13,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZSOKOK,50,ZS1,19,,resolved,"11., 13. in 19. členom Zakona o sodiščih"
+ZIUPDV,34,ZNB,39,,resolved,39. člena ZNB
+ZIUPDV,35,ZNB,39,,resolved,39. člena ZNB
+ZIUPDV,36,ZSV,50,,resolved,"50., 51., 52. in 54. členom Zakona o socialnem varstvu"
+ZIUPDV,36,ZSV,51,,resolved,"50., 51., 52. in 54. členom Zakona o socialnem varstvu"
+ZIUPDV,36,ZSV,52,,resolved,"50., 51., 52. in 54. členom Zakona o socialnem varstvu"
+ZIUPDV,36,ZSV,54,,resolved,"50., 51., 52. in 54. členom Zakona o socialnem varstvu"
+ZIUPDV,38,ZIUOOPE,78,,resolved,78. člena ZIUOOPE
+ZIUPDV,38,ZIUZEOP,71,,resolved,71. členu ZIUZEOP
+ZIUPDV,42,ZIUOOPE,12,3,resolved,tretji odstavek 12. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,12,4,resolved,četrti odstavek 12. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,12,5,resolved,peti odstavek 12. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,14,4,resolved,četrti odstavek 14. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,14,4,resolved,četrti odstavek 14. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,18,1,resolved,prvi odstavek 18. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,18,3,resolved,tretji odstavek 18. člena ZIUOOPE
+ZIUPDV,42,ZIUOOPE,18,5,resolved,peti odstavek 18. člena ZIUOOPE
+ZIUPDV,43,ZStip1,77,1,resolved,prvega odstavka 77. člena Zakona o štipendiranju
+ZPSPID,1,ZZLPPO,24,,resolved,"24., 25. in 26. člena ZZLPPO"
+ZPSPID,1,ZZLPPO,25,,not in force (repealed),"24., 25. in 26. člena ZZLPPO"
+ZPSPID,1,ZZLPPO,26,,resolved,"24., 25. in 26. člena ZZLPPO"
+ZPSPID,1,ZZLPPO,52,,resolved,52. člena ZZLPPO
+ZPSPID,11,ZZLPPO,52,,resolved,52. člena ZZLPPO
+ZPSPID,13,ZZLPPO,53,3,resolved,tretjem odstavku 53. člena ZZLPPO
+ZPSPID,36,ZZLPPO,52,,resolved,52. člena ZZLPPO
+ZPSPID,36,ZZLPPO,24,,resolved,24. in 26. člena ZZLPPO
+ZPSPID,36,ZZLPPO,26,,resolved,24. in 26. člena ZZLPPO
+ZPSPID,36,ZZLPPO,13,1,resolved,prvega odstavka 13. člena ZZLPPO
+ZPSPID,37,ZZLPPO,52,,resolved,52. člena ZZLPPO
+ZPSPID,37,ZZLPPO,52,2,resolved,drugega odstavka 52. člena ZZLPPO
+ZPSPID,41,ZZLPPO,53,,resolved,53. člena ZZLPPO
+ZPSPID,47,ZZLPPO,25,,not in force (repealed),25. člen zakona o zaključku lastninjenja in privatizaciji pravnih oseb v lasti Slovenske razvojne družbe
+ZIUPGT,8,ZIUOOPE,35,6,resolved,šesti odstavek 35. člena Zakona o interventnih ukrepih za omilitev in odpravo posledic epidemije COVID-19
+ZIUPGT,10,ZV1,162,3,resolved,tretji odstavek 162. člena Zakona o vodah
+ZIUPGT,10,ZV1,161,,resolved,161. člena ZV-1
+ZIUPGT,11,ZRud1,50,,resolved,50. člen Zakona o rudarstvu
+ZIUPGT,12,ZDDV1,41,,resolved,41. člen Zakona o davku na dodano vrednost
+ZIUPGT,17,ZDR1,137,7,resolved,sedmem odstavku 137. člena Zakona o delovnih razmerjih
+ZIUPGT,27,ZPIZ2,14,,resolved,14. člena Zakona o pokojninskem in invalidskem zavarovanju
+ZIUPGT,27,ZTro1,77,,resolved,77. členom Zakona o trošarinah
+ZIUPGT,27,ZPIZ2,14,,resolved,14. člena ZPIZ-2
+ZIUPGT,27,ZDR1,131,,resolved,131. členu ZDR-1
+ZZNPOB,47,ZZUUP,31,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZZNPOB,47,ZZUUP,32,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZZNPOB,47,ZZUUP,33,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZZNPOB,47,ZZUUP,34,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZZNPOB,47,ZZUUP,35,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZZNPOB,47,ZZUUP,36,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZZNPOB,47,ZZUUP,37,,not in force (repealed),31. do 37. člena zakona o zdravstvenih ukrepih pri uresničevanju pravice do svobodnega odločanja o rojstvu otrok
+ZRacS1,44,ZIZ,18,1,resolved,prvega odstavka 18. člena zakona o izvršbi in zavarovanju
+ZZKZ,46,ZZDej,80,,resolved,80. člena ZZDej
+ZZKZ,46,ZZDej,82,,resolved,82. člena ZZDej
+ZZKZ,46,ZZDej,80,,resolved,80. člena ZZDej
+ZZKZ,46,ZZDej,82,3,resolved,tretjega odstavka 82. člena ZZDej
+ZZKZ,46,ZZDej,80,,resolved,80. člena in četrtega odstavka 82. člena ZZDej
+ZZKZ,46,ZZDej,82,4,resolved,80. člena in četrtega odstavka 82. člena ZZDej
+Uredba,5,PZ,41,,resolved,41. člena Pomorskega zakonika
+Uredba,5,PZ,44,1,resolved,prvega odstavka 44. člena Pomorskega zakonika
+Uredba,8,PZ,39,,resolved,39. členom Pomorskega zakonika
+Uredba,44,PZ,997,,missing,997. člena Pomorskega zakonika
+ZSRR2,25,ZKme2,12,,resolved,12. členom Zakona o kmetijstvu
+ZSRR2,28,ZDoh2,48,,resolved,"tretjim, četrtim, šestim in sedmim odstavkom 48. člena Zakona o dohodnini"
+ZSRR2,28,ZDDPO2,55.a,,resolved,drugega in tretjega odstavka 55.a člena Zakona o davku od dohodkov pravnih oseb
+ZSRR2,28,ZDoh2,66.a,,resolved,drugega in tretjega odstavka 66.a člena Zakona o dohodnini
+ZSRR2,28,ZDoh2,48,,resolved,"tretjim, četrtim, šestim in sedmim odstavkom 48. člena Zakona o dohodnini"
+ZSRR2,28,ZDDPO2,55.a,,resolved,55.a členu Zakona o davku od dohodkov pravnih oseb
+ZSRR2,28,ZDoh2,66.a,,resolved,66.a členu Zakona o dohodnini
+ZSRR2,28,ZDDPO2,55.b,,resolved,55.b in 56. členu Zakona o davku od dohodkov pravnih oseb
+ZSRR2,28,ZDDPO2,56,,resolved,55.b in 56. členu Zakona o davku od dohodkov pravnih oseb
+ZSRR2,28,ZDoh2,61.a,,resolved,61.a in 62. členu Zakona o dohodnini
+ZSRR2,28,ZDoh2,62,,resolved,61.a in 62. členu Zakona o dohodnini
+ZSRR2,28,ZDDPO2,55.a,,resolved,osmega in devetega odstavka 55.a člena Zakona o davku od dohodkov pravnih oseb
+ZSRR2,28,ZDoh2,66.a,7,resolved,sedmega odstavka 66.a člena Zakona o dohodnini
+ZCPN,42,PZ,33,,resolved,33. člena Pomorskega zakonika
+ZCPN,42,PZ,33,,resolved,33. člena Pomorskega zakonika
+ZCPN,42,ZZelP,13,1,resolved,prvi odstavek 13. člena Zakona o železniškem prometu
+ZPtD,5,ZZDej,63,,resolved,"63., 63.a in 64. člena Zakona o zdravstveni dejavnosti"
+ZPtD,5,ZZDej,63.a,,resolved,"63., 63.a in 64. člena Zakona o zdravstveni dejavnosti"
+ZPtD,5,ZZDej,64,,resolved,"63., 63.a in 64. člena Zakona o zdravstveni dejavnosti"
+ZIN,40,ZVMS,83,2,resolved,drugem odstavku 83. člena Zakona o veterinarskih merilih skladnosti
+ZIN,40,ZZVR1,82,,resolved,prvem in drugem odstavku 82. člena Zakona o zdravstvenem varstvu rastlin
+ZUOPZP,44,ZKZ,11,,not in force (repealed),11. člena zakona o kmetijskih zemljiščih
+ZNUNBZ,17,ZZVZZ,29,,resolved,29. člen Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZNUNBZ,17,ZDR1,137,3,resolved,tretji odstavek 137. člena Zakona o delovnih razmerjih
+ZNUNBZ,17,ZNB,18,1,resolved,prvega odstavka 18. člena Zakona o nalezljivih boleznih
+ZNUNBZ,18,ZZVZZ,80,,resolved,80. in 80.a člen ZZVZZ
+ZNUNBZ,18,ZZVZZ,80.a,,resolved,80. in 80.a člen ZZVZZ
+ZNUNBZ,18,ZZVZZ,80,,resolved,80. členom ZZVZZ
+ZNUNBZ,18,ZZDej,53.c,6,resolved,šesti odstavek 53.c člena Zakona o zdravstveni dejavnosti
+ZNUNBZ,18,ZZdrS,20.a,,resolved,20.a člena Zakona o zdravniški službi
+ZNUNBZ,18,ZZVZZ,63,1,resolved,prvega odstavka 63. člena ZZVZZ
+ZNUNBZ,18,ZZVZZ,65,,resolved,65. člen ZZVZZ
+ZNUNBZ,19,ZZDej,3.a,9,resolved,devetega odstavka 3.a člena ZZDej
+ZNUNBZ,19,ZZDej,3.a,9,resolved,devetega odstavka 3.a člena ZZDej
+ZNUNBZ,20,ZZDej,24.a,4,resolved,četrtega odstavka 24.a člena ZZDej
+ZNUNBZ,20,ZZDej,63,,resolved,63. člena ZZDej
+ZNUNBZ,21,ZZDej,63,3,resolved,tretji odstavek 63. člena Zakona o zdravstveni dejavnosti
+ZNUNBZ,22,ZZdr2,20,,resolved,"prvi, drugi in tretji odstavek 20. in 116. člen Zakona o zdravilih"
+ZNUNBZ,22,ZZdr2,116,,resolved,"prvi, drugi in tretji odstavek 20. in 116. člen Zakona o zdravilih"
+ZNUNBZ,23,ZZdr2,158,1,resolved,prvi odstavek 158. člena ZZdr-2
+ZNUNBZ,24,ZPreZP1,11,1,resolved,prvega odstavka 11. člena Zakona o preprečevanju zamud pri plačilih
+ZNUNBZ,25,ZJN3,100,3,resolved,tretji odstavek 100. člena ZJN-3
+ZNUNBZ,29,ZZDej,3.a,,resolved,3.a člena ZZDej
+ZNUNBZ,29,ZZDej,64,5,resolved,petega odstavka 64. člena ZZDej
+ZNUNBZ,30,ZZDej,8,2,resolved,drugega odstavka 8. člena ZZDej
+ZNUNBZ,33,ZDR1,146,2,resolved,drugega odstavka 146. člena ZDR-1
+ZNUNBZ,34,ZZVZZ,63,,resolved,63. člena ZZVZZ
+ZNUNBZ,35,ZZdrS,18.a,,resolved,18.a člena ZZdrS
+ZNUNBZ,37,ZZDej,23.a,,resolved,23.a člena ZZDej
+ZNUNBZ,39,ZDDV1,51,1,resolved,prvega odstavka 51. člena Zakona o davku na dodano vrednost
+ZNUNBZ,39,ZDDV1,51,1,resolved,prvega odstavka 51. člena ZDDV-1
+ZNUNBZ,40,ZZVZZ,23,,resolved,23. člena ZZVZZ
+ZNUNBZ,40,ZZDej,87.c,,resolved,87.c člena ZZDej
+ZNUNBZ,40,ZZDej,63,,resolved,63. člena ZZDej
+ZNUNBZ,40,ZZDej,63,,resolved,63. členom ZZDej
+ZNUNBZ,41,ZDUPSOP,72,,resolved,"72. člena Zakona o dodatnih ukrepih za preprečevanje širjenja, omilitev, obvladovanje, okrevanje in odpravo posledic COVID-19"
+ZNUNBZ,41,ZDUPSOP,72,,resolved,72. členom ZDUPŠOP
+ZNUNBZ,41,ZZDej,3.a,9,resolved,devetega odstavka 3.a člena ZZDej
+ZNUNBZ,42,ZDUPSOP,72,,resolved,72. člen ZDUPŠOP
+ZNUNBZ,42,ZDUPSOP,70,,resolved,70. člena ZDUPŠOP
+ZNUNBZ,43,ZDUPSOP,36,,not in force (repealed),36. in 50. člen ZDUPŠOP
+ZNUNBZ,43,ZDUPSOP,50,,not in force (repealed),36. in 50. člen ZDUPŠOP
+ZINR,42,ZDoh2,104.č,,resolved,104.č člena Zakona o dohodnini
+ZINR,43,ZDavP2,329.c,,resolved,329.c člena Zakona o davčnem postopku
+ZOPOKD,3,KZ1,12,,resolved,12. in drugem odstavku 13. člena Kazenskega zakonika
+ZOPOKD,3,KZ1,13,2,resolved,12. in drugem odstavku 13. člena Kazenskega zakonika
+ZOPOKD,3,KZ1,14,,resolved,14. člena Kazenskega zakonika
+ZOPOKD,16,KZ1,49,,resolved,49. člena Kazenskega zakonika
+ZOPOKD,18,KZ1,73,,resolved,73. členu Kazenskega zakonika
+ZOPOKD,39,ZKP,364,,resolved,364. členu zakona o kazenskem postopku
+ZOOMTVI,43,ZUOPP1,13,2,resolved,drugi odstavek 13. člena ter 14. in 15. člen Zakona o usmerjanju otrok s posebnimi potrebami
+ZOOMTVI,43,ZUOPP1,14,,not in force (repealed),drugi odstavek 13. člena ter 14. in 15. člen Zakona o usmerjanju otrok s posebnimi potrebami
+ZOOMTVI,43,ZUOPP1,15,,not in force (repealed),drugi odstavek 13. člena ter 14. in 15. člen Zakona o usmerjanju otrok s posebnimi potrebami
+ZZOKPOHO,2,KZ1,131,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,132,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,133,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,134,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,135,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,136,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,137,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,138,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,140,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,143,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,283,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,284,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,286,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,296,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,323,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZZOKPOHO,2,KZ1,324,,resolved,"131. do 138., 140., 143., 283., 284., 286., 296., 323. in 324. člena Kazenskega zakonika"
+ZODPolI,42,ZODPol,37,3,resolved,tretjega odstavka 37. člena Zakona o organiziranosti in delu v policiji
+ZODPolI,43,ZPol,135,,not in force (repealed),135. člen Zakona o policiji
+ZODPolI,43,ZODPol,37,,resolved,37. člena Zakona o organiziranosti in delu v policiji
+ZUDDob1,17,ZGD1,480,,resolved,480. člen Zakona o gospodarskih družbah
+ZUDDob1,17,ZGD1,473,2,resolved,drugega odstavka 473. člena ZGD-1
+ZUDDob1,17,ZGD1,473,3,resolved,tretjega odstavka 473. člena ZGD-1
+ZUDDob1,19,ZGD1,481,4,resolved,četrtega odstavka 481. člena ZGD-1
+ZUDDob1,20,ZGD1,337,,resolved,337. člen ZGD-1
+ZUDDob1,33,ZPIZ2,144,,resolved,144. člen Zakona o pokojninskem in invalidskem zavarovanju
+ZUDDob1,38,ZDavP2,57,,resolved,57. in 140.a členom Zakona o davčnem postopku
+ZUDDob1,38,ZDavP2,140.a,,resolved,57. in 140.a členom Zakona o davčnem postopku
+ZDRS,13,ZORSSZNM,2,,resolved,2. člena Zakona o odnosih Republike Slovenije s Slovenci zunaj njenih meja
+ZOUL,41,ZLS,66,,resolved,66. člen Zakona o lokalni samoupravi
+ZOUL,41,ZDU1,72,,resolved,72. člen Zakona o državni upravi
+ZOUL,41,ZZZ1,77,,not in force (repealed),77. in 83. člen Zakona o zunanjih zadevah
+ZOUL,41,ZZZ1,83,,not in force (repealed),77. in 83. člen Zakona o zunanjih zadevah
+ZOUL,41,ZJN3,2,,resolved,2. in 107. člen Zakona o javnem naročanju
+ZOUL,41,ZJN3,107,,resolved,2. in 107. člen Zakona o javnem naročanju
+ZOUL,41,ZPVPJN,13.a,,resolved,13.a člen Zakona o pravnem varstvu v postopkih javnega naročanja
+ZOUL,41,ZJN3,84,,resolved,84. člen Zakona o javnem naročanju
+ZOUL,41,ZNKP,2,,resolved,2. člen Zakona o nekaterih koncesijskih pogodbah
+ZFRO,33,ZZVZZ,15,1,resolved,prvega odstavka 15. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZFRO,33,ZZVZZ,15,1,resolved,prvega odstavka 15. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZFRO,33,ZZVZZ,15,1,resolved,prvega odstavka 15. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZFRO,34,ZZVZZ,7,1,resolved,prvega odstavka 7. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZFRO,34,ZZVZZ,58,2,resolved,drugega odstavka 58. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
+ZFRO,35,ZUPJS,30.a,,resolved,30.a člena Zakona o uveljavljanju pravic iz javnih sredstev
+ZFRO,35,ZSV,100.b,,resolved,100.b člena Zakona o socialnem varstvu
+ZFRO,36,ZSV,18.a,,not in force (struck),18.a člen Zakona o socialnem varstvu
+ZFRO,36,ZSV,18.a,,not in force (struck),18.a člena Zakona o socialnem varstvu
+ZFRO,37,ZSV,18.a,,not in force (struck),"18.a, 18.f, 98. in 99. členi Zakona o socialnem varstvu"
+ZFRO,37,ZSV,18.f,,not in force (struck),"18.a, 18.f, 98. in 99. členi Zakona o socialnem varstvu"
+ZFRO,37,ZSV,98,,resolved,"18.a, 18.f, 98. in 99. členi Zakona o socialnem varstvu"
+ZFRO,37,ZSV,99,,resolved,"18.a, 18.f, 98. in 99. členi Zakona o socialnem varstvu"
+ZFRO,39,ZGas,8,1,resolved,prvega odstavka 8. člena Zakona o gasilstvu
+ZUJPP,26,ZPCP2,50,,resolved,50. člena Zakona o prevozih v cestnem prometu
+ZUJPP,40,ZPCP2,4,2,resolved,"drugega odstavka 4. člena, 48. člena in 52. člena Zakona o prevozih v cestnem prometu"
+ZUJPP,40,ZPCP2,48,,not in force (repealed),"drugega odstavka 4. člena, 48. člena in 52. člena Zakona o prevozih v cestnem prometu"
+ZUJPP,40,ZPCP2,52,,not in force (repealed),"drugega odstavka 4. člena, 48. člena in 52. člena Zakona o prevozih v cestnem prometu"
+ZUJPP,40,ZZelP,13,4,resolved,četrtega odstavka 13. člena Zakona o železniškem prometu
+ZPPKZD,26,ZZdrS,44,,not in force (repealed),44. člena Zakona o zdravniški službi
+ZPPKZD,26,ZZdrS,10,,resolved,10. člen ZZdrS
+ZPPKZD,26,ZZdrS,61,,resolved,61. členom ZZdrS
+ZPPKZD,26,ZZdrS,61,,resolved,61. členom ZZdrS
+ZPPKZD,26,ZZdrS,44,,not in force (repealed),44. člena ZZdrS
+ZPPKZD,26,ZZdrS,11,,resolved,11. člen ZZdrS
+ZPPKZD,26,ZPacP,19,,resolved,19. člen Zakona o pacientovih pravicah
+ZPPKZD,39,ZZdrS,12,,resolved,"12., 13. in 14. člena Zakona o zdravniški službi"
+ZPPKZD,39,ZZdrS,13,,resolved,"12., 13. in 14. člena Zakona o zdravniški službi"
+ZPPKZD,39,ZZdrS,14,,resolved,"12., 13. in 14. člena Zakona o zdravniški službi"
+ZPPKZD,39,ZZdrS,12.č,,resolved,12.č in 19. člena Zakona o zdravniški službi
+ZPPKZD,39,ZZdrS,19,,resolved,12.č in 19. člena Zakona o zdravniški službi
+ZMPDMA,40,ZZZ1,89,,not in force (repealed),89. člen Zakona o zunanjih zadevah
+ZZPric,3,ZKP,236,1,resolved,prvega odstavka 236. člena Zakona o kazenskem postopku
+ZDZ,36,ZODPol,117,,not in force (repealed),117. člen Zakona o organiziranosti in delu v policiji
 ZGD1,707,ZSReg,41.a,1,other act with the same title (Uradni list citation),prvega odstavka 41.a člena Zakona o sodnem registru
 ZGD1,707,ZRev2,1,,other act with the same title (Uradni list citation),1. členu Zakona o revidiranju
 ZPP,501,ZS1,101,,other act with the same title (Uradni list citation),101. člena zakona o sodiščih
@@ -3301,6 +3672,7 @@ ZDavP2,411,ZDoh2,16,,other act with the same title (Uradni list citation),16. č
 ZPIZ2,377,ZBan4,314,,other act with the same title (Uradni list citation),314. člena Zakona o bančništvu
 ZPIZ2,381,ZISDU3,183,,other act with the same title (Uradni list citation),prvim in petim odstavkom 183. člena Zakona o investicijskih skladih in družbah za upravljanje
 ZPIZ2,394,ZDR1,97,,other act with the same title (Uradni list citation),97. členom Zakona o delovnih razmerjih
+ZFPPIPP,499,ZJS1,38,,other act with the same title (Uradni list citation),38. člen Zakona o javnih skladih
 ZPOmK2,144,ZKme2,172,7,other act with the same title (Uradni list citation),sedmega odstavka 172. člena in 177.a člena Zakona o kmetijstvu
 ZPOmK2,144,ZKme2,177.a,,other act with the same title (Uradni list citation),sedmega odstavka 172. člena in 177.a člena Zakona o kmetijstvu
 ZZK1,247,ZUreP3,85,,other act with the same title (Uradni list citation),85. do 89. člena zakona o urejanju prostora
@@ -3308,6 +3680,7 @@ ZZK1,247,ZUreP3,86,,other act with the same title (Uradni list citation),85. do 
 ZZK1,247,ZUreP3,87,,other act with the same title (Uradni list citation),85. do 89. člena zakona o urejanju prostora
 ZZK1,247,ZUreP3,88,,other act with the same title (Uradni list citation),85. do 89. člena zakona o urejanju prostora
 ZZK1,247,ZUreP3,89,,other act with the same title (Uradni list citation),85. do 89. člena zakona o urejanju prostora
+ZUstS,84,ZPos,8,,other act with the same title (Uradni list citation),8. člen zakona o poslancih
 ZDDPO2,89,ZDavP2,200,,other act with the same title (Uradni list citation),200. členu Zakona o davčnem postopku
 ZZVZZ,48,ZPIZ2,140,,other act with the same title (Uradni list citation),140. členu Zakona o pokojninskem in invalidskem zavarovanju
 ZSDU,12,ZDR1,72,,other act with the same title (Uradni list citation),72. členom Zakona o delovnih razmerjih
@@ -3364,6 +3737,39 @@ ZUJIK,142,ZKnj1,34,,other act with the same title (Uradni list citation),34. čl
 ZDOsk1,131,ZSV,50,,other act with the same title (Uradni list citation),50. člena Zakona o socialnem varstvu
 ZORZFS,63,EZ2,315.a,,other act with the same title (Uradni list citation),315.a člen Energetskega zakona
 PoZ,153,EZ2,24,,other act with the same title (Uradni list citation),24. člen Energetskega zakona
+ZJZP,153,ZSRR2,21,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,39,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,40,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,41,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,42,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,43,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,44,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,45,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,46,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,47,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,48,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,49,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,50,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,51,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,52,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,53,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,54,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,55,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,56,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,57,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,58,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,59,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,60,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,61,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,62,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,63,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,64,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,65,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,66,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,67,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,68,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,69,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
+ZJZP,153,ZSRR2,70,,other act with the same title (Uradni list citation),21. člena ter 39. do 70. člen Zakona o spodbujanju skladnega regionalnega razvoja
 ZOP,91,EZ2,32,,other act with the same title (Uradni list citation),32. člena Energetskega zakona
 ZODPol,113,ZJU1,83,5,other act with the same title (Uradni list citation),petem odstavku 83. člena Zakona o javnih uslužbencih
 ZSROVE1,3,EZ2,64.n,,other act with the same title (Uradni list citation),64.n člena Energetskega zakona
@@ -3508,3 +3914,26 @@ ZPPreb1,57,ZSRT1,30,,other act with the same title (Uradni list citation),30. č
 ZRTVS1,45,ZMed1,82,3,other act with the same title (Uradni list citation),tretji odstavek 82. člena Zakona o medijih
 ZRTVS1,46,ZMed1,98,4,other act with the same title (Uradni list citation),četrti odstavek 98. člena Zakona o medijih
 ZRTVS1,53,ZDavP2,387,4,other act with the same title (Uradni list citation),četrti odstavek 387. člena Zakona o davčnem postopku
+ZJA,50,ZZavar1,259,1,other act with the same title (Uradni list citation),prvem odstavku 259. člena zakona o zavarovalništvu
+ZOUTPI,3,ZEKom2,3,,other act with the same title (Uradni list citation),3. člena Zakona o elektronskih komunikacijah
+ZPSVIKOB1,1,ZBan4,253.a,,other act with the same title (Uradni list citation),253.a in 261.a člena Zakona o bančništvu
+ZPSVIKOB1,1,ZBan4,261.a,,other act with the same title (Uradni list citation),253.a in 261.a člena Zakona o bančništvu
+ZArbit,51,ZDR1,205,3,other act with the same title (Uradni list citation),tretji odstavek 205. člena Zakona o delovnih razmerjih
+ZNUPZ,15,ZMedPri1,25,,other act with the same title (Uradni list citation),25. člen Zakona o medicinskih pripomočkih
+ZNUPZ,16,ZMedPri1,53,1,other act with the same title (Uradni list citation),prvi odstavek 53. člena Zakona o medicinskih pripomočkih
+ZPSPID,2,ZGD1,173,,other act with the same title (Uradni list citation),173. člena zakona o gospodarskih družbah
+ZFO,34.h,ZFO1,24,2,ambiguous: several acts of the corpus have this title,drugega odstavka 24. člena zakona o financiranju občin
+Uredba,35,ZJN3,42,1,other act with the same title (Uradni list citation),prvem odstavku 42. člena Zakona o javnem naročanju
+ZSRR2,24,ZKme2,12,,other act with the same title (Uradni list citation),12. členom Zakona o kmetijstvu
+ZCPN,42,ZCes2,42,,other act with the same title (Uradni list citation),42. člena Zakona o cestah
+ZCPN,42,ZLet1,6,1,other act with the same title (Uradni list citation),prvega odstavka 6. člena Zakona o letalstvu
+ZOTDS,42,EZ2,297,1,other act with the same title (Uradni list citation),prvega odstavka 297. člena Energetskega zakona
+ZSDUEZ,41,ZSDU,67,,other act with the same title (Uradni list citation),67. člen Zakona o sodelovanju delavcev pri upravljanju
+ZSDUEZ,41,ZDR1,113,,other act with the same title (Uradni list citation),113. člen Zakona o delovnih razmerjih
+ZPKrv1,7,ZZdr2,104,,other act with the same title (Uradni list citation),104. člena Zakona o zdravilih
+ZFRO,38,ZFO1,20.a,,ambiguous: several acts of the corpus have this title,20.a člena Zakona o financiranju občin
+ZFRO,40,ZFO1,15.a,,ambiguous: several acts of the corpus have this title,15.a člena Zakona o financiranju občin
+ZFRO,40,ZFO1,15.a,,ambiguous: several acts of the corpus have this title,15.a člena Zakona o financiranju občin
+ZFRO,40,ZFO1,20.a,,ambiguous: several acts of the corpus have this title,20.a člena Zakona o financiranju občin
+ZSDUEDD,37,ZSDU,67,,other act with the same title (Uradni list citation),67. člen Zakona o sodelovanju delavcev pri upravljanju
+ZSDUEDD,37,ZDR1,113,,other act with the same title (Uradni list citation),113. člen Zakona o delovnih razmerjih
