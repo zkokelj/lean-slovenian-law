@@ -70,7 +70,8 @@ def candidates(count: int, no_longer_in_force: bool = False, ratifications: bool
     taken_mods = {r["module"].lower() for r in rows} | {p.name.lower() for p in (ROOT / "SlLaw" / "Gen").iterdir()}
     picked = []
     for pis_id, a in index.items():
-        if not pis_id.startswith("ZAKO") or pis_id in have_ids or pis_id in excluded or not a["texts"]:
+        # any PIS id: most laws are ZAKO…, but the Constitution is USTA1 and some laws are URED…, NAVO…
+        if pis_id in have_ids or pis_id in excluded or not a["texts"]:
             continue
         if bool(_RATIFICATION.search(a["title"])) != ratifications or "UPB" in (a.get("abbr") or ""):
             continue

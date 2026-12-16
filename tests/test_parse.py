@@ -221,3 +221,10 @@ def test_ratification_keeps_only_the_act_own_articles(corpus):
     assert [a.id for a in corpus["uredba_zako4329"]] == ["1", "2", "3", "4"]
     # Art. 1 tagged napaka (ZAKO1039)
     assert [a.id for a in corpus["bhulzo"]] == ["1", "2", "3", "4"]
+
+
+def test_constitution(corpus):
+    # Ustava Republike Slovenije (PIS USTA1): 174 articles and 3.a, 62.a, 70.a, 74.a
+    ids = [a.id for a in corpus["urs"]]
+    assert len(ids) == 178 and ids[-1] == "174"
+    assert [i for i in ids if "." in i] == ["3.a", "62.a", "70.a", "74.a"]

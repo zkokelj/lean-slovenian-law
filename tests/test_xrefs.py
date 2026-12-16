@@ -93,3 +93,10 @@ def test_act_without_abbreviation_is_found_by_title():
     act = [Article("1", "", "in_force", "", [Paragraph(None, "po 5. členu Zakona o luki in 3. členu ZL")])]
     found, _ = extract_xrefs("X", act, [decree], {"Uredba": [str(i) for i in range(1, 20)]})
     assert [(r.cited_act, r.cited) for r in found] == [("Uredba", "5")]
+
+
+def test_constitution_is_found_by_its_genitive():
+    urs = ActName("URS", "URS", "Ustava Republike Slovenije", frozenset())
+    act = [Article("1", "", "in_force", "", [Paragraph(None, "po drugem odstavku 90. člena Ustave Republike Slovenije")])]
+    found, _ = extract_xrefs("X", act, [urs], {"URS": ["89", "90", "91"]})
+    assert [(r.cited_act, r.cited, r.cited_par) for r in found] == [("URS", "90", 2)]

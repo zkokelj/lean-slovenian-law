@@ -2545,6 +2545,9 @@ ZDen,27,ZKZ,22,,resolved,prvega odstavka 21. člena in 22. člena zakona o kmeti
 ZDen,82,ZD,221,1,resolved,prvega odstavka 221. člena zakona o dedovanju
 ZDen,86,SZ1,107,,resolved,107. člen in prvi odstavek 173. člena Stanovanjskega zakona
 ZDen,86,SZ1,173,1,resolved,107. člen in prvi odstavek 173. člena Stanovanjskega zakona
+ZRLI,21,URS,90,2,resolved,drugim odstavkom 90. člena Ustave Republike Slovenije
+ZRLI,21.a,URS,90,2,resolved,drugega odstavka 90. člena Ustave Republike Slovenije
+ZRLI,25.a,URS,3.a,,resolved,3.a člena Ustave Republike Slovenije
 ZBNIP,4,ZTFI1,22,,resolved,22. členu ZTFI-1
 ZBNIP,4,ZTFI1,25,,resolved,25. členu ZTFI-1
 ZBNIP,4,ZTFI1,25,,resolved,25. člena ZTFI-1
@@ -3550,6 +3553,7 @@ ZDigZ,65,ZMedPri1,36,,resolved,11. in 36. člen Zakona o medicinskih pripomočki
 ZDigZ,65,ZZdr2,86.a,,resolved,"86.a, 86.b in 141. člen Zakona o zdravilih"
 ZDigZ,65,ZZdr2,86.b,,resolved,"86.a, 86.b in 141. člen Zakona o zdravilih"
 ZDigZ,65,ZZdr2,141,,resolved,"86.a, 86.b in 141. člen Zakona o zdravilih"
+ZOPVOOV,57,URS,70.a,,resolved,70.a člena Ustave Republike Slovenije
 ZOPVOOV,64,ZVO2,73,,resolved,prvi in drugi odstavek 73. člena Zakona o varstvu okolja
 ZOPVOOV,64,ZVO2,233,,resolved,233. člena ZVO-2
 ZOPVOOV,64,ZVO2,260,1,resolved,prvega odstavka 260. člena ZVO-2
@@ -5281,6 +5285,9 @@ ZPPLPS,10,ZZK,135,,missing; act valid until 2003-09-16,135. člena ZZK
 ZPPLPS,10,ZZK,135,,missing; act valid until 2003-09-16,135. člena ZZK
 ZPPLPS,11,ZZK,136,,missing; act valid until 2003-09-16,prvega in drugega odstavka 136. člena ZZK
 ZZSISZ,2,ZIJZ1,5,1,resolved,"prvega odstavka 5. člena Zakona o investicijah v javne zdravstvene zavode, katerih ustanovitelj je Republika Slovenija"
+MSPP,3,URS,47,,resolved,47. členom Ustave Republike Slovenije
+BATKIZ,3,URS,61,,resolved,61. členu Ustave Republike Slovenije
+MKIDEU,3,URS,47,,resolved,47. členom Ustave Republike Slovenije
 ZDR1,141.a,ZCmIS1,18,,other act with the same title (Uradni list citation),18. člen Zakona o čezmejnem izvajanju storitev
 ZGD1,707,ZSReg,41.a,1,other act with the same title (Uradni list citation),prvega odstavka 41.a člena Zakona o sodnem registru
 ZGD1,707,ZRev2,1,,other act with the same title (Uradni list citation),1. členu Zakona o revidiranju
