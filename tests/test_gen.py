@@ -107,7 +107,7 @@ def test_relative_up_to_date():
     rel = {m: extract_relative(a) for m, a in acts.items()}
     assert RELATIVE_OUT.read_text(encoding="utf-8") == render_relative(rel, ACTS, acts)
     assert RELATIVE_CSV.read_text(encoding="utf-8") == render_relative_csv(rel)
-    assert sum(len(v) for v in rel.values()) == 25549
+    assert sum(len(v) for v in rel.values()) == 25559
 
 
 def test_paragraphs_up_to_date():

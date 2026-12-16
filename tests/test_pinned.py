@@ -108,3 +108,10 @@ def test_valid_until_only_on_acts_no_longer_in_force():
         assert r.get("valid_until") == ev.get("veljaDo"), r["key"]
         assert ev.get("datumKoncaUporabe") is None, r["key"]
     assert sum("valid_until" in r for r in rows) == 42
+
+
+def test_ratifications_are_marked():
+    rows = json.loads((ROOT / "data" / "acts.json").read_text(encoding="utf-8"))
+    rat = [r for r in rows if r.get("ratification")]
+    assert len(rat) == 1270 and all("ratifik" in r["title"].lower() or "potrditvi" in r["title"].lower()
+                                     or "ratific" in r["title"].lower() for r in rat)
