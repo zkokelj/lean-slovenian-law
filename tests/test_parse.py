@@ -206,3 +206,18 @@ def test_unclosed_paragraph_quote_ends_at_next_article(corpus):
     ids = [a.id for a in corpus["ziuopdve"]]
     assert ids[-1] == "137" and "22" in ids
     # quotes in the notes still hold: OZ ends at Art. 1059, its transitional provisions are notes
+
+
+def test_ratification_keeps_only_the_act_own_articles(corpus):
+    # treaty text between Art. 2 ("… se v izvirniku … glasi:") and the act's Arts. 3-4
+    # (ZAKO3029: the treaty numbers its articles 1., 2., … 14. too)
+    bcassv = corpus["bcassv"]
+    assert [a.id for a in bcassv] == ["1", "2", "3", "4"]
+    assert bcassv[1].paragraphs[0].text.endswith("glasijo:*")
+    assert bcassv[3].paragraphs[0].text.startswith("Ta zakon začne veljati")
+    # the whole act first, the treaty after it (ZAKO5839, 52 treaty articles left out)
+    assert [a.id for a in corpus["mkcjve"]] == ["1", "2", "3", "4"]
+    # a government decree ratifying: "Ta uredba začne veljati" (ZAKO4329)
+    assert [a.id for a in corpus["uredba_zako4329"]] == ["1", "2", "3", "4"]
+    # Art. 1 tagged napaka (ZAKO1039)
+    assert [a.id for a in corpus["bhulzo"]] == ["1", "2", "3", "4"]

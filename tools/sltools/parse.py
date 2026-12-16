@@ -84,7 +84,12 @@ def parse_act(elements: list[dict]) -> list[Article]:
     "(črtan)", "(razveljavljen)") in any title position sets the status. Inside »…« (an
     article quoting new wording for another act) every element is kept as text of the
     current paragraph, so a quoted "177.a člen" is not taken for an article.
+
+    For a ratification act only the act's own articles are parsed, not the treaty text
+    (sltools.treaty).
     """
+    from sltools.treaty import ratifying_part
+    elements = ratifying_part(elements)
     articles: list[Article] = []
     chapter = ""
     cur: Article | None = None

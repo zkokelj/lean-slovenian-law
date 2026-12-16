@@ -3,12 +3,15 @@
 Picks laws in force that are not ratifications, not official consolidated texts (UPB) and not
 already in the corpus, largest first. With --no-longer-in-force it picks instead the laws whose
 register entry has a "valid until" date (veljaDo) but no end of use: PIS lists them as no longer in
-force but still applied (or, for a date ahead, in force until then). Their rows carry valid_until. Copies each act's register entry and latest text into
+force but still applied (or, for a date ahead, in force until then). Their rows carry valid_until.
+With --ratifications it picks the ratification acts in force; only the ratifying act's own
+articles are parsed, not the treaty text (sltools.treaty). Their rows carry "ratification": true. Copies each act's register entry and latest text into
 data/raw/, adds them to data/raw/SHA256SUMS and appends a row to data/acts.json.
 
     uv run python -m sltools.add_acts --count 100            # list the batch
     uv run python -m sltools.add_acts --count 100 --write    # pin it
     uv run python -m sltools.add_acts --count 50 --no-longer-in-force
+    uv run python -m sltools.add_acts --count 2000 --ratifications
 """
 from __future__ import annotations
 
@@ -56,7 +59,7 @@ def _still_applied(reg: dict) -> bool:
     return ev.get("veljaDo") is not None and ev.get("datumKoncaUporabe") is None
 
 
-def candidates(count: int, no_longer_in_force: bool = False) -> list[dict]:
+def candidates(count: int, no_longer_in_force: bool = False, ratifications: bool = False) -> list[dict]:
     """The next `count` acts to add, largest first, as manifest rows (plus 'articles')."""
     index = json.loads((PIS / "index.json").read_text(encoding="utf-8"))["acts"]
     rows = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -69,7 +72,7 @@ def candidates(count: int, no_longer_in_force: bool = False) -> list[dict]:
     for pis_id, a in index.items():
         if not pis_id.startswith("ZAKO") or pis_id in have_ids or pis_id in excluded or not a["texts"]:
             continue
-        if _RATIFICATION.search(a["title"]) or "UPB" in (a.get("abbr") or ""):
+        if bool(_RATIFICATION.search(a["title"])) != ratifications or "UPB" in (a.get("abbr") or ""):
             continue
         reg = _register(pis_id)
         if not (_still_applied(reg) if no_longer_in_force else _in_force(reg)):
@@ -96,6 +99,7 @@ def candidates(count: int, no_longer_in_force: bool = False) -> list[dict]:
                     "text": f"{key}_{_label_slug(t['label'])}_{t['text_id']}.json", "label": t["label"],
                     "text_id": t["text_id"], "start_of_use": t["start_of_use"],
                     **({"valid_until": reg["evidencniPodatki"]["veljaDo"]} if no_longer_in_force else {}),
+                    **({"ratification": True} if ratifications else {}),
                     "articles": n, "_src_register": a["register"], "_src_text": t["file"]})
     return out
 
@@ -120,8 +124,10 @@ def main() -> None:
     ap.add_argument("--write", action="store_true", help="pin the batch (default: only list it)")
     ap.add_argument("--no-longer-in-force", action="store_true",
                     help="laws with a 'valid until' date but no end of use (still applied)")
+    ap.add_argument("--ratifications", action="store_true",
+                    help="ratification acts in force (the act's own articles, not the treaty text)")
     args = ap.parse_args()
-    batch = candidates(args.count, args.no_longer_in_force)
+    batch = candidates(args.count, args.no_longer_in_force, args.ratifications)
     for b in batch:
         print(f"{b['pis_id']:10} {b['module']:14} {b['articles']:5}  {b['label']:8}  {b['title'][:70]}")
     print(f"{len(batch)} acts, {sum(b['articles'] for b in batch)} articles")
