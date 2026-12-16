@@ -184,3 +184,17 @@ def test_missing_first_header(corpus):
     a1 = corpus["zfz"][0]
     assert a1.id == "1" and len(a1.paragraphs) == 3
     assert a1.paragraphs[0].text.startswith("Ta zakon v skladu z Direktivo 2002/47/ES")
+
+
+def test_header_tagged_npb(corpus):
+    # ZDVP NPB 3: the header "6. člen" is tagged npb, not clen
+    assert [a.id for a in corpus["zdvp"]][:8] == ["1", "2", "3", "4", "5", "5.a", "6", "7"]
+
+
+def test_unclosed_paragraph_quote_ends_at_next_article(corpus):
+    # PIS leaves out the « after a quoted paragraph wording; the act's own next article ends it.
+    # ZOAIS NPB 1 had lost Arts. 190-240, ZIUOPDVE NPB 5 everything after Art. 21.
+    assert [a.id for a in corpus["zoais"]][-1] == "240" and len(corpus["zoais"]) == 241
+    ids = [a.id for a in corpus["ziuopdve"]]
+    assert ids[-1] == "137" and "22" in ids
+    # quotes in the notes still hold: OZ ends at Art. 1059, its transitional provisions are notes

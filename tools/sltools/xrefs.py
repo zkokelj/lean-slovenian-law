@@ -19,6 +19,7 @@ Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
 import json
 import re
 from dataclasses import dataclass
+from functools import cached_property
 from pathlib import Path
 
 from sltools.normalize import normalize
@@ -84,7 +85,7 @@ class ActName:
     title: str  # without "(abbr)"
     numbers: frozenset[str]
 
-    @property
+    @cached_property  # compiled once per act: hundreds of acts overflow re's own cache
     def pattern(self) -> re.Pattern:
         gen = genitive(self.title)
         name = rf"[{gen[0].upper()}{gen[0].lower()}]" + r"\s+".join(map(re.escape, gen[1:].split(" ")))

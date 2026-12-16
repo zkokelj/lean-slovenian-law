@@ -113,13 +113,26 @@ def parse_act(elements: list[dict]) -> list[Article]:
     lead: Article | None = None
     depth = 0  # nesting depth of »…«: quoted text is kept as text, never a new article
     prev = ""  # the last non-empty element's text
+    opener = ""  # the kind of element that opened the current quote
     for el in elements:
         kind = el["struktura"]
         text = normalize(el["vsebina"])
+        if kind == "npb" and articles and _HEADER.fullmatch(text):
+            kind = "clen"  # ZDVP NPB 3 tags the header "6. člen" as npb
+        # a quote opened by a paragraph (new wording of a paragraph) and left unclosed (PIS left
+        # out the «) ends at the act's own next article: a plain "N. člen" with no », N one more
+        # than the last article (ZIUOPDVE NPB 5, element 138). Quotes in the notes open with a
+        # chapter or article header and are not ended this way.
+        hm = _HEADER.match(text) if depth > 0 and kind == "clen" and opener == "odstavek" else None
+        if (hm and not hm.group(2) and articles and articles[-1].id.isdigit()
+                and int(hm.group(1)) == int(articles[-1].id) + 1):
+            depth = 0
         was_quoted = depth > 0
         # "spreminja 66. člen zakona tako, da se glasi:" then "66. člen" with no » (ZZLPPO NPB 5)
         forced = depth == 0 and kind == "clen" and bool(_GLASI.search(prev)) and bool(_HEADER.match(text))
         depth = quote_depth("»" + text if forced else text, depth)
+        if depth > 0 and not was_quoted:
+            opener = kind
         prev = text or prev
         # an article header never opens a quote, even with »…« in its inline title (ZPotK-3 Art. 38)
         opens_quote = forced or ("»" in text and kind != "odstavek" and kind not in _TRAILING_KINDS

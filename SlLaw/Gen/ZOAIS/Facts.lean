@@ -10,12 +10,12 @@ namespace SlLaw.ZOAIS
 
 set_option maxRecDepth 100000
 
-theorem zoais_article_count : zoaisArticles.length = 189 := by decide +kernel
+theorem zoais_article_count : zoaisArticles.length = 241 := by decide +kernel
 
 theorem zoais_not_in_force_ids :
     zoaisNotInForceIds = [] := by decide +kernel
 
-theorem zoais_ref_count : zoaisRefs.length = 118 := by decide +kernel
+theorem zoais_ref_count : zoaisRefs.length = 125 := by decide +kernel
 
 theorem zoais_ref_targets_ok : targetsOkOpt zoaisArticleIds zoaisRefs zoaisRefTargets = true := by
   decide +kernel
@@ -23,7 +23,7 @@ theorem zoais_ref_targets_ok : targetsOkOpt zoaisArticleIds zoaisRefs zoaisRefTa
 /-- Internal references whose cited article does not exist in the act, as (citing, cited). -/
 theorem zoais_refs_unresolved :
     (zoaisRefs.filter (fun r => !zoaisArticleIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [("162", "235"), ("162", "235"), ("162", "235")] := by
+      (fun r => (r.citing, r.cited)) = [] := by
   rw [unresolved_of_targetsOpt _ _ _ zoais_ref_targets_ok]; decide +kernel
 
 /-- Internal references to an article not in force, as (citing, cited). -/
