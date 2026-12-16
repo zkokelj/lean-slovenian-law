@@ -9,15 +9,18 @@ has been checked against the Uradni list or by a lawyer. Older texts were read o
 - `intended`: a transitional, time-limited or end-of-validity provision that cites the old wording on purpose.
 - `extraction_error`: the script misread the reference.
 - `unclear`: the text does not settle it.
+- `harmless` (set on review only): the reference points at removed text or the wrong place, but no
+  rule loses its object.
 
-Candidates: 69; read twice: 69; same verdict: 67; different verdicts: 2.
+Candidates: 69; read twice: 69; same verdict: 67; different verdicts: 2; changed or settled on review: 3.
 
 | Confirmed verdict | Count |
 |---|---|
-| dangling | 16 |
+| dangling | 14 |
 | unclear | 3 |
 | extraction_error | 0 |
 | intended | 48 |
+| harmless | 3 |
 
 ## Confirmed: dangling
 
@@ -34,8 +37,6 @@ Candidates: 69; read twice: 69; same verdict: 67; different verdicts: 2.
 | ZZVZZ 56 → ZZVZZ 9 | 9. člena tega zakona | cited article is repealed | dangling | dangling | 56(3) is an operative rule letting the Institute set a higher contribution rate for a contributor who does not meet 'obveznosti iz 9. člena'. 9 is marked '(prenehal veljati)', so the trigger refers to obligations that are no longer in the act. |
 | ZZVZZ 95 → ZZVZZ 9 | 9. člena tega zakona | cited article is repealed | dangling | dangling | 95(1) point 1 is an operative misdemeanour ('Z globo od 400 do 12.000 eurov') for an employer who does not carry out the obligations of 9, which has ceased to be valid. Points 2 and 3 of the same paragraph were marked '(prenehala veljati)' but point 1 was not, so it looks like a leftover. |
 | GZ1 11 → GZ1 146 | 146. in 150. člena tega zakona | cited article is annulled | dangling | dangling | 11(3) is an operative rule allowing paper filing for certain requests, including 'zahtevi iz 146. in 150. člena'. 146 was annulled by the Constitutional Court (decision in Uradni list RS, št. 47/25), so the 146 part no longer has an object; the 150 part still works. The cause is an annulment, not an amendment, but the text has not been adjusted. |
-| ZZVZZ 79.b → ZSReg 50 | 50., 51. in 52. člena Zakona o sodnem registru | cited article is struck | dangling | dangling | ZZVZZ 79.b(8) is an operative data-linking rule. It lets the Institute obtain register data "ne glede na določbe 50., 51. in 52. člena Zakona o sodnem registru" (citing 54/07 UPB, 65/08 and 49/09). ZSReg Art. 50 is now "(črtan)" (struck by an amendment after 49/09: ZSReg-F, -G, ZNP-1 or -H). Art. 51, on access rights to founder and representative data, still exists. The carve-out for Art. 50 has nothing left to derogate from: a low-impact leftover. The struck article's former content was not available in the repo. |
-| ZZVZZ 79.b → ZSReg 52 | 50., 51. in 52. člena Zakona o sodnem registru | cited article is struck | dangling | dangling | Same carve-out as for ZSReg Art. 50: the operative ZZVZZ 79.b(8) derogates from ZSReg Arts. 50-52. ZSReg Art. 52 is now "(črtan)", so part of the "ne glede na" reference names removed content, while Art. 51 is still in force. Low impact, but a leftover. The struck text and the amending act were not checked. |
 | ZDR1 88 → ZDR1 88 | prejšnjega odstavka | paragraph before not in force: (razveljavljen) | dangling | dangling | ZDR-1 88(4) set the address for service by registered mail: the employee's residence address in the contract, and the employer's registered seat. The Constitutional Court annulled it (Uradni list RS, št. 15/17). 88(5) is unchanged in NPB 14 and still twice refers to "naslovu iz prejšnjega odstavka". That text is now "(4) (razveljavljen)", so the address the operative 88(5) relies on is no longer defined in Art. 88. History was checked in data/raw/npb (NPB 1-3 hold the original 88(4); NPB 13-14 show it annulled). |
 | ZVO2 233 → ZVO2 233 | prejšnjega odstavka | paragraph before not in force: (prenehal veljati) | dangling | dangling | 233(13) point 4 is operative: it is a ground for terminating a concession. It refers to the deadline "iz prejšnjega odstavka", but 233(12) is "(prenehal veljati)". The remediation deadline now appears in 233(11) ("v določenem roku odpravi nepravilnosti"), and penalty point 66 ties failure to remedy to the eleventh paragraph. The literal reference therefore lands on a repealed paragraph. The original text of 233(12) could not be read: no older ZVO-2 NPB in the repo, and the network fetch failed. |
 | ZDru1 49 → ZDru1 48 | prejšnjega člena | article before not in force: 48 (struck) | dangling | dangling | ZDru-1 49(2) is operative: a minister may decide that "evidenčno knjigo iz prejšnjega člena" is kept only electronically. Art. 48 is "(črtan)". Art. 54 shows the act also kept an "evidence društev v javnem interesu", and 48 was most likely that register's evidenčna knjiga, removed when ZNOrg (Uradni list RS, št. 21/18) took over public-interest status. The pinned notes do not name the striking act, so that link is an inference. Either way, 49(2) now points at struck content. |
@@ -101,12 +102,29 @@ Candidates: 69; read twice: 69; same verdict: 67; different verdicts: 2.
 | ZN 129 → ZD 107 | drugi in tretji odstavek 107. člena, četrti in peti odstavek 117. člena, tretji in četrti odstavek 137. člena zakona o dedovanju | cited article is repealed | intended | intended | ZN 129(2) is an end-of-validity provision: on 1 June 1995 it repeals paragraphs 2 and 3 of ZD Art. 107, citing the 1976/1978 version (Uradni list SRS, št. 15/76 in 23/78). It is expected that the cited content no longer exists. ZD 107 now shows as repealed in full, which may reflect a later repeal. |
 | ZN 129 → ZD 117 | drugi in tretji odstavek 107. člena, četrti in peti odstavek 117. člena, tretji in četrti odstavek 137. člena zakona o dedovanju | cited article is repealed | intended | intended | Same end-of-validity provision: ZN 129(2) repeals paragraphs 4 and 5 of ZD Art. 117 (Uradni list SRS, št. 15/76 in 23/78) from 1 June 1995. The repealed status of the target is expected. |
 
+## Confirmed: harmless
+
+| Reference | Words | Mechanical | Reading 1 | Reading 2 | Reason (reading 1) |
+|---|---|---|---|---|---|
+| ZZVZZ 79.b → ZSReg 50 | 50., 51. in 52. člena Zakona o sodnem registru | cited article is struck | dangling | dangling | ZZVZZ 79.b(8) is an operative data-linking rule. It lets the Institute obtain register data "ne glede na določbe 50., 51. in 52. člena Zakona o sodnem registru" (citing 54/07 UPB, 65/08 and 49/09). ZSReg Art. 50 is now "(črtan)" (struck by an amendment after 49/09: ZSReg-F, -G, ZNP-1 or -H). Art. 51, on access rights to founder and representative data, still exists. The carve-out for Art. 50 has nothing left to derogate from: a low-impact leftover. The struck article's former content was not available in the repo. |
+| ZZVZZ 79.b → ZSReg 52 | 50., 51. in 52. člena Zakona o sodnem registru | cited article is struck | dangling | dangling | Same carve-out as for ZSReg Art. 50: the operative ZZVZZ 79.b(8) derogates from ZSReg Arts. 50-52. ZSReg Art. 52 is now "(črtan)", so part of the "ne glede na" reference names removed content, while Art. 51 is still in force. Low impact, but a leftover. The struck text and the amending act were not checked. |
+| ZUTD 161 → ZUTD - | prejšnjega odstavka | no paragraph before | dangling | unclear | ZUTD 161 "(vrste ukrepov)" has a single paragraph, yet it refers to "postopku preverjanja iz prejšnjega odstavka". The verification procedure it means is in Art. 160(1) "(področje nadzora)" in the same subsection "2.2 Preverjanje namenske porabe sredstev APZ". So the intended target exists, but the wording names a paragraph that does not exist, probably a leftover from splitting one article into two ("prejšnjega člena" would fit). Older ZUTD texts are not in the repo, so the split was not confirmed. |
+
+## Changed on review
+
+A review checked these again against the full text (`data/reading/refs/review.jsonl`); its verdict is final.
+
+| Reference | Words | Before | After | Reason |
+|---|---|---|---|---|
+| ZZVZZ 79.b → ZSReg 50 | 50., 51. in 52. člena Zakona o sodnem registru | dangling | harmless | The reference is a 'ne glede na' clause: the Zavod may get data from the register 'ne glede na določbe 50., 51. in 52. člena Zakona o sodnem registru (Uradni list RS, št. 54/07 – uradno prečiščeno besedilo, 65/08 in 49/09)'. It names a dated version of ZSReg. Setting aside a provision that is now struck has no effect, and no rule depends on Art. 50's content. |
+| ZZVZZ 79.b → ZSReg 52 | 50., 51. in 52. člena Zakona o sodnem registru | dangling | harmless | Same 'ne glede na' clause as for Art. 50: setting aside the struck Art. 52 of a dated ZSReg version has no effect, and no rule depends on its content. |
+| ZUTD 161 → ZUTD - | prejšnjega odstavka | readings differ (dangling, unclear) | harmless | Art. 161 has one paragraph, so 'v postopku preverjanja iz prejšnjega odstavka' has no paragraph before it. The verification procedure is in Art. 160 ('Zavod preverja izpolnjevanje sprejetih pogodbenih obveznosti …'), the article before, so the words mean 'prejšnjega člena'. A wording slip whose target is clear; no rule loses its object. |
+
 ## Readings differ
 
 | Reference | Words | Mechanical | Reading 1 | Reading 2 | Reason (reading 1) |
 |---|---|---|---|---|---|
 | ZJU1 172 → ZJU1 151 | 151. členu tega zakona | cited article is struck | intended | unclear | Art. 172 "(uradniški svet)" is a transitional provision: the council under the old ZJU continues as the council under Art. 151 of ZJU-1 (Uradni list RS, št. 32/25). ZJU-1A (listed as Uradni list RS, št. 1400/26) later struck the whole chapter "XX. poglavje URADNIŠKI SVET (črtano)". The transitional rule has no object left, but it was written for the 2025 transition. The notes in the pinned text do not show ZJU-1A's own transitional provisions, so the fate of the sitting council is not visible here. |
-| ZUTD 161 → ZUTD - | prejšnjega odstavka | no paragraph before | dangling | unclear | ZUTD 161 "(vrste ukrepov)" has a single paragraph, yet it refers to "postopku preverjanja iz prejšnjega odstavka". The verification procedure it means is in Art. 160(1) "(področje nadzora)" in the same subsection "2.2 Preverjanje namenske porabe sredstev APZ". So the intended target exists, but the wording names a paragraph that does not exist, probably a leftover from splitting one article into two ("prejšnjega člena" would fit). Older ZUTD texts are not in the repo, so the split was not confirmed. |
 
 ## No longer a candidate
 

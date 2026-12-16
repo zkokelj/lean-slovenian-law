@@ -44,17 +44,10 @@ def stats() -> dict:
     found, _ = cross_refs(ACTS, elements, acts)
     relative = sum(len(extract_relative(a)) for a in acts.values())
     theorems = sum(f.read_text(encoding="utf-8").count("\ntheorem ") for f in (ROOT / "SlLaw").rglob("*.lean"))
-    verdicts = {"dangling": 0, "intended": 0, "unclear": 0, "extraction_error": 0, "differ": 0}
-    readings: dict[str, dict[str, str]] = {}
-    for f in (ROOT / "data" / "reading" / "refs").glob("reading-*.jsonl"):
-        for line in f.read_text(encoding="utf-8").splitlines():
-            d = json.loads(line)
-            readings.setdefault(d["finding"], {})[d["reader"]] = d["verdict"]
-    cands = {json.loads(x)["finding"] for x in
-             (ROOT / "data" / "reading" / "refs" / "candidates.jsonl").read_text(encoding="utf-8").splitlines()}
-    for k in cands:
-        r = readings[k]
-        verdicts[r["reading-1"] if r["reading-1"] == r["reading-2"] else "differ"] += 1
+    from sltools.refreadings import final_verdicts
+    verdicts = {"dangling": 0, "intended": 0, "harmless": 0, "unclear": 0, "extraction_error": 0, "differ": 0}
+    for v in final_verdicts().values():
+        verdicts[v] += 1
     rows.sort(key=lambda r: -r["articles"])
     return {"acts": rows, "cross": len(found), "relative": relative, "theorems": theorems, "verdicts": verdicts,
             "articles": sum(r["articles"] for r in rows), "paragraphs": sum(r["paragraphs"] for r in rows),
@@ -124,8 +117,8 @@ TXT = {
         "acts_sub": "Parsed from the pinned PIS consolidated texts; every article, paragraph and status is Lean data",
         "acts_more": "+{n} more", "acts_rest": "{a} articles in {n} smaller acts",
         "verd_title": "Second readings of {n} suspicious references",
-        "verd_sub": "Two separate LLM readings per reference; a verdict counts only when both agree",
-        "verd": ["Dangling: points at law that no longer exists", "Intended: transitional or time-limited",
+        "verd_sub": "Two separate LLM readings per reference, then a review; a verdict counts when both agree or on review",
+        "verd": ["Dangling: points at law that no longer exists", "Intended or harmless: no rule loses its object",
                  "Unclear from the text", "The two readings differ"],
         "find_title": "Anatomy of a finding: ZDR-1, Article 88",
         "find_sub": "A provision in force that still points at a paragraph the Constitutional Court annulled",
@@ -168,8 +161,8 @@ TXT = {
         "acts_sub": "Razčlenjeno iz zaklenjenih prečiščenih besedil PIS; vsak člen, odstavek in status je podatek v Lean",
         "acts_more": "+{n} drugih", "acts_rest": "{a} členov v {n} manjših zakonih",
         "verd_title": "Drugo branje {n} sumljivih sklicev",
-        "verd_sub": "Dve ločeni branji LLM za vsak sklic; ocena velja le, če se branji ujemata",
-        "verd": ["Viseči: kaže na pravo, ki ne obstaja več", "Namerni: prehodne ali časovno omejene določbe",
+        "verd_sub": "Dve ločeni branji LLM za vsak sklic in pregled; ocena velja, če se branji ujemata ali po pregledu",
+        "verd": ["Viseči: kaže na pravo, ki ne obstaja več", "Namerni ali neškodljivi: nobeno pravilo ne izgubi predmeta",
                  "Iz besedila ni jasno", "Branji se razlikujeta"],
         "find_title": "Primer ugotovitve: ZDR-1, 88. člen",
         "find_sub": "Veljavna določba se še vedno sklicuje na odstavek, ki ga je razveljavilo Ustavno sodišče",
@@ -284,7 +277,7 @@ def acts_chart(s: dict, t: dict, L: dict, lang: str, top: int = 20) -> str:
 
 def verdicts_chart(s: dict, t: dict, L: dict, lang: str) -> str:
     v = s["verdicts"]
-    counts = [v["dangling"], v["intended"], v["unclear"] + v["extraction_error"], v["differ"]]
+    counts = [v["dangling"], v["intended"] + v["harmless"], v["unclear"] + v["extraction_error"], v["differ"]]
     total = sum(counts)
     w, h, x0, y, bh = 900, 220, 28, 84, 56
     bar = w - 2 * x0
