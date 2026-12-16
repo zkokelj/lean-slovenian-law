@@ -112,6 +112,17 @@ None of these hits has had a second reading or a check against the Uradni list. 
 - Three titles are now shared by two acts of the corpus (Zakon o varstvu okolja: ZVO-1 and ZVO-2; Zakon o trgu finančnih instrumentov: ZTFI and ZTFI-1; Zakon o veterinarstvu: ZVet and ZVet-1). A reference by title is resolved only when its Uradni list citation names one of them; otherwise it is left unresolved as ambiguous (11, all in older acts citing the 1993 ZVO or the old ZVet).
 - 371 new reference candidates (citing an article not in force or missing) wait in `data/reading/refs/pending.jsonl`; none has had a reading. `candidates.jsonl` keeps the 69 read twice.
 
+### Laws no longer in force but still applied (789 acts)
+
+`add_acts --no-longer-in-force` adds the 42 laws whose PIS register entry has a "valid until" date (velja do) and no end of use: PIS lists them as no longer in force but still applied. Among them are the Zakon o obligacijskih razmerjih (ZOR, 1,105 articles, now the largest act), the 1994 criminal code (KZ), ZPIZ and ZPIZ-1, ZS, ZSS, SZ and ZZK. One date is ahead (ZSKREP, valid until 30 June 2029): that act is in force until then. Each row in `data/acts.json` carries `valid_until`; it is in the act's Lean doc comments ("ZOR (NPB 7, valid until 1991-06-25)") and in `results/crossrefs.csv` ("resolved; act valid until …"). The corpus is 789 acts: 57,843 articles, 171,502 paragraphs, 85,606 references (54,775 internal, 5,282 between acts, 25,549 relative) and 12,372 theorems; `lake build` passes (6,366 jobs).
+
+- Same titles again (KZ and KZ-1, ZPIZ, ZPIZ-1 and ZPIZ-2, ZS and ZS-1, SZ and SZ-1, ZZK and ZZK-1, ZVO). A reference by title with no Uradni list citation now goes to the one twin in force, as it did while the older act was not in the corpus, unless the citing act has the title too (KZ-1 Art. 377 cites the old KZ as "Kazenskega zakonika"; it stays ambiguous). With a citation, 60 references that were counted as "other act with the same title" now resolve to the older act they name (28 of them from ZS-1 to articles of the old ZS that are repealed).
+- One more PIS quirk: a header run into the article's first paragraph in one element ("14. člen Sodnik …", ZSS NPB 26; "7 člen Revizijski organ …", ZZPLP). It is taken as the header only for the next article number. No act already in the corpus changed.
+- 94 references between acts cite an article missing from the cited act's text (47 before). 79 of them cite an article that appears in the cited act's PIS text only inside a note: older NPB texts keep the transitional provisions there (ZPIZ-1 Arts. 390-455, ZLPP Arts. 44-50, ZSDH-1 Art. 79). 776 reference candidates wait for a reading.
+- The earlier note below said 40 such laws; the register filter finds 42, counting the two whose date is recent or ahead (ZZSISZ, ZSKREP).
+
+Not yet in the corpus: 1,285 treaty ratifications.
+
 ### Batches 5-6: every law in force (747 acts)
 
 Batch 5 (100 acts) and a last batch (186 small acts) complete the laws in force from the PIS cache, except treaty ratifications, official consolidated texts (UPB) and ZVRS (excluded). The corpus is 747 acts: 53,086 articles, 160,141 paragraphs, 81,123 references (52,041 internal, 4,809 between acts, 24,273 relative) and 11,711 theorems; `lake build` passes (6,030 jobs).

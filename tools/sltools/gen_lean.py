@@ -34,6 +34,7 @@ class ActSpec:
     targets: bool = False  # also write <prefix>RefTargets (for acts too large for List.contains)
     optional: bool = False  # RefTargets as List (Option Nat): none for a reference that does not resolve
     register: str = ""  # PIS register entry in data/raw/ (title, abbreviation, Uradni list citation)
+    valid_until: str = ""  # PIS "velja do" for an act no longer in force but still applied
 
     @property
     def gen_dir(self) -> Path:
@@ -65,8 +66,10 @@ def corpus_acts() -> list[CorpusAct]:
         return []
     out = []
     for e in json.loads(MANIFEST.read_text(encoding="utf-8")):
-        spec = ActSpec(ROOT / "data" / "raw" / e["text"], e["module"], e["key"],
-                       f"{e['abbr']} ({e['label']})", targets=True, optional=True, register=e["register"])
+        until = e.get("valid_until", "")
+        label = f"{e['abbr']} ({e['label']}" + (f", valid until {until})" if until else ")")
+        spec = ActSpec(ROOT / "data" / "raw" / e["text"], e["module"], e["key"], label,
+                       targets=True, optional=True, register=e["register"], valid_until=until)
         out.append(CorpusAct(spec, e["abbr"]))
     return out
 
@@ -287,12 +290,15 @@ def render_crossrefs(found: list[XRef], specs: list[ActSpec], acts: dict[str, li
 def render_crossrefs_csv(found: list[XRef], other: list[XRef], acts: dict[str, list[Article]]) -> str:
     """All matches for review, with what became of each."""
     ids = {m: {a.id: a.status for a in act} for m, act in acts.items()}
+    until = {s.module: s.valid_until for s in ACTS}
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")
     w.writerow(["citing_act", "citing", "cited_act", "cited", "cited_par", "result", "quote"])
     for r in found:
         st = ids[r.cited_act].get(r.cited)
         res = "missing" if st is None else ("resolved" if st == "in_force" else f"not in force ({st})")
+        if until.get(r.cited_act):
+            res += f"; act valid until {until[r.cited_act]}"
         w.writerow([r.citing_act, r.citing, r.cited_act, r.cited, r.cited_par or "", res, r.quote])
     for r in other:
         w.writerow([r.citing_act, r.citing, r.cited_act, r.cited, r.cited_par or "",
