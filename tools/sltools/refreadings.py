@@ -6,6 +6,11 @@ Inputs: data/reading/refs/candidates.jsonl (from sltools.candidates) and the fou
 files reading-{1,2}-{A,B}.jsonl, written by two separate readers who did not see each
 other's verdicts. A verdict counts as confirmed when both readings give the same one.
 A candidate that the extractor no longer produces (fixed after a reading) is listed apart.
+
+A review (review.jsonl, one record per finding: `was`, `verdict`, `reason`) checks a verdict
+again against the full text and may change it; the review's verdict is then final. `harmless`:
+the reference points at removed text or the wrong place, but no rule loses its object (a "ne glede
+na" over struck provisions, a wording slip whose target is clear).
 """
 import json
 from collections import Counter
@@ -14,7 +19,30 @@ from sltools.gen_lean import ROOT
 
 DIR = ROOT / "data" / "reading" / "refs"
 OUT = ROOT / "results" / "second_readings.md"
-VERDICTS = ["dangling", "unclear", "extraction_error", "intended"]
+VERDICTS = ["dangling", "unclear", "extraction_error", "intended", "harmless"]
+REVIEW = DIR / "review.jsonl"
+
+
+def reviews() -> dict[str, dict]:
+    if not REVIEW.exists():
+        return {}
+    return {d["finding"]: d for d in map(json.loads, REVIEW.read_text(encoding="utf-8").splitlines())}
+
+
+def final_verdicts() -> dict[str, str]:
+    """Each candidate's verdict: the review's if there is one, else the two readings' when they
+    agree, else "differ"."""
+    cands, readings = load()
+    rev = reviews()
+    out = {}
+    for k in cands:
+        r = readings.get(k, {})
+        if k in rev:
+            out[k] = rev[k]["verdict"]
+        elif "reading-1" in r and "reading-2" in r:
+            v1, v2 = r["reading-1"]["verdict"], r["reading-2"]["verdict"]
+            out[k] = v1 if v1 == v2 else "differ"
+    return out
 
 
 def load() -> tuple[dict[str, dict], dict[str, dict[str, dict]]]:
@@ -41,8 +69,9 @@ def _row(fid: str, c: dict | None, r: dict[str, dict]) -> str:
 def render() -> str:
     cands, readings = load()
     both = {k: v for k, v in readings.items() if "reading-1" in v and "reading-2" in v}
-    agreed = {k: v["reading-1"]["verdict"] for k, v in both.items()
-              if v["reading-1"]["verdict"] == v["reading-2"]["verdict"]}
+    rev = reviews()
+    agreed = {k: (rev[k]["verdict"] if k in rev else v["reading-1"]["verdict"]) for k, v in both.items()
+              if k in rev or v["reading-1"]["verdict"] == v["reading-2"]["verdict"]}
     disagreed = [k for k in both if k not in agreed]
     gone = [k for k in both if k not in cands]
     counts = Counter(agreed[k] for k in agreed if k in cands)
@@ -60,9 +89,13 @@ def render() -> str:
         "- `intended`: a transitional, time-limited or end-of-validity provision that cites the old wording on purpose.",
         "- `extraction_error`: the script misread the reference.",
         "- `unclear`: the text does not settle it.",
+        "- `harmless` (set on review only): the reference points at removed text or the wrong place, but no",
+        "  rule loses its object.",
         "",
         f"Candidates: {len(cands)}; read twice: {len([k for k in both if k in cands])}; "
-        f"same verdict: {len([k for k in agreed if k in cands])}; different verdicts: {len(disagreed)}.",
+        f"same verdict: {len([k for k in both if k in cands and both[k]['reading-1']['verdict'] == both[k]['reading-2']['verdict']])}; "
+        f"different verdicts: {len([k for k in both if both[k]['reading-1']['verdict'] != both[k]['reading-2']['verdict']])}; "
+        f"changed or settled on review: {len([k for k in rev if k in cands])}.",
         "",
         "| Confirmed verdict | Count |",
         "|---|---|",
@@ -74,6 +107,12 @@ def render() -> str:
         if not ks:
             continue
         out += [f"## Confirmed: {v}", "", *head, *[_row(k, cands[k], readings[k]) for k in ks], ""]
+    if rev:
+        out += ["## Changed on review", "",
+                "A review checked these again against the full text (`data/reading/refs/review.jsonl`); its verdict is final.", "",
+                "| Reference | Words | Before | After | Reason |", "|---|---|---|---|---|",
+                *[f"| {cands[k]['citing']} → {cands[k]['cited']} | {cands[k]['words']} | {rev[k]['was']} | {rev[k]['verdict']} | "
+                  f"{rev[k]['reason'].replace('|', '/')} |" for k in rev if k in cands], ""]
     if disagreed:
         out += ["## Readings differ", "", *head, *[_row(k, cands.get(k), readings[k]) for k in disagreed], ""]
     if gone:

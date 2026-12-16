@@ -80,10 +80,10 @@ Most references to repealed text are fine: transitional provisions cite the old 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-en-dark.svg">
-  <img alt="Second readings: 16 dangling, 48 intended, 3 unclear, 2 where the readings differ" src="docs/img/verdicts-en-light.svg">
+  <img alt="Second readings and review: 14 dangling, 51 intended or harmless, 3 unclear, 1 where the readings differ" src="docs/img/verdicts-en-light.svg">
 </picture>
 
-A few of the **16** where both readings agree:
+A few of the **14** where both readings agree and a review confirmed them (3 more were downgraded to harmless on review: two "ne glede na" clauses over struck ZSReg articles, and a wording slip in ZUTD 161):
 
 | Where | It says | It points at |
 |---|---|---|
@@ -245,10 +245,10 @@ Večina sklicev na razveljavljeno besedilo je v redu: prehodne določbe se na st
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-sl-dark.svg">
-  <img alt="Drugo branje: 16 visečih, 48 namernih, 3 nejasni, 2, pri katerih se branji razlikujeta" src="docs/img/verdicts-sl-light.svg">
+  <img alt="Drugo branje in pregled: 14 visečih, 51 namernih ali neškodljivih, 3 nejasni, 1, pri katerem se branji razlikujeta" src="docs/img/verdicts-sl-light.svg">
 </picture>
 
-Nekaj od **16**, pri katerih se obe branji ujemata:
+Nekaj od **14**, pri katerih se obe branji ujemata in jih je potrdil pregled (3 so bili ob pregledu označeni kot neškodljivi: dve določbi »ne glede na« nad črtanimi členi ZSReg in besedna napaka v ZUTD 161):
 
 | Kje | Besedilo | Kaže na |
 |---|---|---|
