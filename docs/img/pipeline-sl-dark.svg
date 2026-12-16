@@ -23,7 +23,7 @@
 <circle cx="396.0" cy="114" r="13" fill="#338ced"/>
 <text x="396.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
 <text x="416.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Poišči sklice</text>
-<text x="388.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">85.656 sklicev,</text>
+<text x="388.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">85.671 sklicev,</text>
 <text x="388.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">tri vrste</text>
 <line x1="531.0" y1="136" x2="534.0" y2="136" stroke="#474747" stroke-width="2"/>
 <path d="M532.0,131 L541.0,136 L532.0,141 z" fill="#474747"/>
@@ -32,7 +32,7 @@
 <text x="568.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
 <text x="588.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Dokaži</text>
 <text x="560.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">jedro Lean,</text>
-<text x="560.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">29.103 izrekov</text>
+<text x="560.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">29.160 izrekov</text>
 <line x1="703.0" y1="136" x2="706.0" y2="136" stroke="#474747" stroke-width="2"/>
 <path d="M704.0,131 L713.0,136 L704.0,141 z" fill="#474747"/>
 <rect x="716.0" y="88" width="156.0" height="96" rx="10" fill="#161b22" />

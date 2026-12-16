@@ -71,6 +71,45 @@ def quote_depth(text: str, depth: int) -> int:
     return depth
 
 
+_STUB = re.compile(r"^(\d+)\.\s*člen\s*\((?:prenehal veljati|črtan|razveljavljen)\)$")
+_PLAIN = re.compile(r"^(\d+)\.\s*člen\b")
+
+
+def misplaced_stubs(elements: list[dict]) -> list[dict]:
+    """Status-only headers ("34. člen (prenehal veljati)") that PIS put out of sequence, moved to
+    their number's place. ZVRS NPB 19 gives "34.–37. člen (prenehal veljati)" between Arts. 28 and
+    29, while Art. 34 also stands in place with its text. A stub whose number another article
+    holds is dropped; the others go after the last article numbered below them. A stub is out of
+    sequence when its number is above the next article's, which is above the previous one's."""
+    nums = [(i, int(m.group(1)), bool(_STUB.match(t)))
+            for i, e in enumerate(elements) if e["struktura"] == "clen"
+            for t in [normalize(e["vsebina"])] if (m := _PLAIN.match(t))]
+    moved: list[tuple[int, int]] = []  # (element index, number)
+    for k, (i, n, stub) in enumerate(nums):
+        if not stub:
+            continue
+        prev = next((x[1] for x in reversed(nums[:k]) if not x[2]), None)
+        nxt = next((x[1] for x in nums[k + 1:] if not x[2]), None)
+        if prev is not None and nxt is not None and prev < nxt < n:
+            moved.append((i, n))
+    if not moved:
+        return elements
+    gone = {i for i, _ in moved}
+    held = {n for i, n, stub in nums if not stub}
+    out = [e for i, e in enumerate(elements) if i not in gone]
+    for i, n in sorted(moved, key=lambda x: x[1]):
+        if n in held:
+            continue
+        # after the article numbered just below n: before the next header numbered above it
+        at = next((j for j, e in enumerate(out) if e["struktura"] == "clen"
+                   and (m := _PLAIN.match(normalize(e["vsebina"]))) and int(m.group(1)) > n
+                   and any(e2["struktura"] == "clen" and (m2 := _PLAIN.match(normalize(e2["vsebina"])))
+                           and int(m2.group(1)) == n - 1 for e2 in out[:j])), len(out))
+        out.insert(at, elements[i])
+        held.add(n)
+    return out
+
+
 def _is_paren(text: str) -> bool:
     return text.startswith("(") and text.endswith(")")
 
@@ -86,10 +125,10 @@ def parse_act(elements: list[dict]) -> list[Article]:
     current paragraph, so a quoted "177.a člen" is not taken for an article.
 
     For a ratification act only the act's own articles are parsed, not the treaty text
-    (sltools.treaty).
+    (sltools.treaty). Status-only headers out of sequence are moved (misplaced_stubs).
     """
     from sltools.treaty import ratifying_part
-    elements = ratifying_part(elements)
+    elements = misplaced_stubs(ratifying_part(elements))
     articles: list[Article] = []
     chapter = ""
     cur: Article | None = None

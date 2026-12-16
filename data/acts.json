@@ -26162,5 +26162,56 @@
   "text_id": 494546979,
   "start_of_use": null,
   "ratification": true
+ },
+ {
+  "key": "zvrs",
+  "abbr": "ZVRS",
+  "module": "ZVRS",
+  "pis_id": "ZAKO242",
+  "title": "Zakon o Vladi Republike Slovenije (ZVRS)",
+  "register": "zvrs_register.json",
+  "text": "zvrs_npb19_556147920.json",
+  "label": "NPB 19",
+  "text_id": 556147920,
+  "start_of_use": "2026-05-08"
+ },
+ {
+  "key": "bitpodm",
+  "abbr": "BITPODM",
+  "module": "BITPODM",
+  "pis_id": "ZAKO1121",
+  "title": "Zakon o ratifikaciji Sporazuma med Vlado Republike Slovenije in Vlado Republike Italije o prevzemu oseb na državni meji (BITPODM)",
+  "register": "bitpodm_register.json",
+  "text": "bitpodm_osnovni_466220630.json",
+  "label": "Osnovni",
+  "text_id": 466220630,
+  "start_of_use": null,
+  "ratification": true
+ },
+ {
+  "key": "busfpi",
+  "abbr": "BUSFPI",
+  "module": "BUSFPI",
+  "pis_id": "ZAKO610",
+  "title": "Zakon o ratifikaciji Fulbrightovega programa izmenjave - Memoranduma o soglasju med Vlado Republike Slovenije in Vlado Združenih držav Amerike (BUSFPI)",
+  "register": "busfpi_register.json",
+  "text": "busfpi_osnovni_454352454.json",
+  "label": "Osnovni",
+  "text_id": 454352454,
+  "start_of_use": null,
+  "ratification": true
+ },
+ {
+  "key": "bhrsuzp",
+  "abbr": "BHRSUZP",
+  "module": "BHRSUZP",
+  "pis_id": "ZAKO8918",
+  "title": "Zakon o ratifikaciji Sporazuma med Vlado Republike Slovenije in Vlado Republike Hrvaške o solidarnostnih ukrepih za zagotovitev zanesljivosti oskrbe s plinom (BHRSUZP)",
+  "register": "bhrsuzp_register.json",
+  "text": "bhrsuzp_osnovni_493937570.json",
+  "label": "Osnovni",
+  "text_id": 493937570,
+  "start_of_use": null,
+  "ratification": true
  }
 ]

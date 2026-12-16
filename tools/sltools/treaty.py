@@ -23,15 +23,44 @@ from sltools.normalize import normalize
 
 # "Ratificira se …", "Ratifica se …" (sic), "S tem zakonom se ratificirajo …"
 _RATIFIES = re.compile(r"ratifi", re.I)
-# "glasi:", "glasita:", "glasi*:", "glasi(*):", "glasi (*1):", "glasita1:"
-_ANNOUNCES = re.compile(r"\bglas(?:i|ita|ijo|e)[\s*()\d:]{0,8}$")
+# "glasi:", "glasita:", "glasi*:", "glasi(*):", "glasi (*1):", "glasita1:"; the verb left out:
+# "Sporazum se v izvirniku v angleškem jeziku in prevodu v slovenskem jeziku:" (ZAKO8918)
+_ANNOUNCES = re.compile(r"\bglas(?:i|ita|ijo|e)[\s*()\d:]{0,8}$|\bjeziku:$")
+# an act header with the č lost: "1. len" (ZAKO1121)
+_LOST_C = re.compile(r"^(\d+)\.\s*len$")
 # "Ta zakon začne veljati", "Ta uredba …" (a decree ratifying), typos "Ta zakona", "začne, veljati"
 _IN_FORCE = re.compile(r"\b(?:zakona?|uredba)\s+začne,?\s+veljati", re.I)
 _PLAIN_HEADER = re.compile(r"^(\d+)\.?\s*člen$")
 
 
+def _repair_headers(elements: list[dict]) -> list[dict]:
+    """The act's own headers as "N. člen" where PIS garbled them: "1. len" (ZAKO1121), or the
+    first header "1. člen" tagged napaka (ZAKO610). Only headers before the announcement."""
+    out = []
+    for e in elements:
+        t = normalize(e["vsebina"])
+        if e["struktura"] == "clen" and (m := _LOST_C.match(t)):
+            e = {**e, "vsebina": f"{m.group(1)}. člen"}
+        elif e["struktura"] == "napaka" and t == "1. člen" and not any(
+                x["struktura"] == "clen" for x in out):
+            e = {**e, "struktura": "clen"}
+        out.append(e)
+        if e["struktura"] == "odstavek" and _ANNOUNCES.search(t):
+            return out + elements[len(out):]
+    return elements
+
+
 def ratifying_part(elements: list[dict]) -> list[dict]:
     """`elements` without the treaty text, for a ratification act; any other act unchanged."""
+    repaired = _repair_headers(elements)
+    if repaired is not elements:
+        cut = _ratifying_part(repaired)
+        if cut is not repaired:
+            return cut
+    return _ratifying_part(elements)
+
+
+def _ratifying_part(elements: list[dict]) -> list[dict]:
     texts = [normalize(e["vsebina"]) for e in elements]
     headers = [(i, int(m.group(1))) for i, e in enumerate(elements)
                if e["struktura"] == "clen" and (m := _PLAIN_HEADER.match(texts[i]))]

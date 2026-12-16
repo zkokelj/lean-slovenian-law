@@ -113,5 +113,5 @@ def test_valid_until_only_on_acts_no_longer_in_force():
 def test_ratifications_are_marked():
     rows = json.loads((ROOT / "data" / "acts.json").read_text(encoding="utf-8"))
     rat = [r for r in rows if r.get("ratification")]
-    assert len(rat) == 1282 and all("ratifik" in r["title"].lower() or "potrditvi" in r["title"].lower()
+    assert len(rat) == 1285 and all("ratifik" in r["title"].lower() or "potrditvi" in r["title"].lower()
                                      or "ratific" in r["title"].lower() for r in rat)
