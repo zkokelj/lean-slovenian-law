@@ -112,6 +112,15 @@ None of these hits has had a second reading or a check against the Uradni list. 
 - Three titles are now shared by two acts of the corpus (Zakon o varstvu okolja: ZVO-1 and ZVO-2; Zakon o trgu finančnih instrumentov: ZTFI and ZTFI-1; Zakon o veterinarstvu: ZVet and ZVet-1). A reference by title is resolved only when its Uradni list citation names one of them; otherwise it is left unresolved as ambiguous (11, all in older acts citing the 1993 ZVO or the old ZVet).
 - 371 new reference candidates (citing an article not in force or missing) wait in `data/reading/refs/pending.jsonl`; none has had a reading. `candidates.jsonl` keeps the 69 read twice.
 
+### The four excluded acts (2,079 acts)
+
+The 4 acts left out in `data/excluded.json` are in the corpus now; the file is empty.
+- ZVRS (NPB 19) gives "34.-37. člen (prenehal veljati)" between Arts. 28 and 29, and Art. 34 again in place with its text ("Ta zakon začne veljati …"). `parse.misplaced_stubs` moves a status-only header that is out of sequence (its number above the next article's) to its number's place, and drops it when an article with that number stands elsewhere. ZVRS has Arts. 1-37: Art. 34 in force, Arts. 35-37 repealed. Where Arts. 35-37 stood in the 1993 text is not checked (pisrs.si was not reachable from the build machine); their place after Art. 34 follows the numbering only.
+- Three ratifications get their headers repaired before the treaty is cut off (`treaty._repair_headers`, only up to the announcement and kept only when the act then reads as a ratification): "1. len" for "1. člen" (ZAKO1121, BITPODM), the header "1. člen" tagged napaka (ZAKO610, BUSFPI). The announcement may also end in "jeziku:" without "glasi" (ZAKO8918, BHRSUZP). Each has Arts. 1-4.
+- No other act's generated Lean changed. 9 references from other acts now resolve to ZVRS (ZTuj-2, ZF, ZIUSVP), one goes to ZVRS as an older act with the same title.
+
+The corpus is 2,079 acts: 63,354 articles, 177,459 paragraphs, 85,671 references and 29,160 theorems; `lake build` passes (16,686 jobs). Every act of the PIS cache is in except the 11 UPB texts and the 3 acts with no text in PIS.
+
 ### The Constitution and the last laws (2,075 acts)
 
 `add_acts` took only PIS ids starting with ZAKO, so 16 acts in force were missed: the Constitution (Ustava Republike Slovenije, URS, PIS id USTA1: 174 articles and 3.a, 62.a, 70.a, 74.a), two laws implementing EU regulations (ZIUDPNP, ZIUZGOI), a decree listed among the laws (USTA18) and 12 ratifications (ids NACR…, NAVO…, SKLE…, URED…). They are in now. The genitive of a title now declines "Ustava" and "Uredba" ("… 90. člena Ustave Republike Slovenije"); 7 references from other acts to the Constitution resolve. Most laws cite it as "člena ustave" without the full title, and some of those mean the 1974 constitution, so a bare "ustave" is not matched. The corpus is 2,075 acts: 63,302 articles, 177,364 paragraphs, 85,656 references and 29,103 theorems; `lake build` passes (16,654 jobs).

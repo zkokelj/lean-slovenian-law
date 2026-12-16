@@ -221,6 +221,27 @@ def test_ratification_keeps_only_the_act_own_articles(corpus):
     assert [a.id for a in corpus["uredba_zako4329"]] == ["1", "2", "3", "4"]
     # Art. 1 tagged napaka (ZAKO1039)
     assert [a.id for a in corpus["bhulzo"]] == ["1", "2", "3", "4"]
+    # garbled act headers: "1. len" (ZAKO1121), "1. člen" tagged napaka (ZAKO610); the treaty
+    # announced without "glasi" (ZAKO8918: "… in prevodu v slovenskem jeziku:")
+    for name in ("bitpodm", "busfpi", "bhrsuzp"):
+        act = corpus[name]
+        assert [a.id for a in act] == ["1", "2", "3", "4"], name
+        assert act[0].paragraphs[0].text.startswith("Ratificira se"), name
+        assert act[3].paragraphs[0].text.startswith("Ta zakon začne veljati"), name
+
+
+def test_misplaced_repealed_stubs(corpus):
+    # ZVRS NPB 19 gives "34.-37. člen (prenehal veljati)" between Arts. 28 and 29; Art. 34 also
+    # stands in place with its text. The stub 34 is dropped, 35-37 go after Art. 34.
+    zvrs = corpus["zvrs"]
+    ids = [a.id for a in zvrs]
+    assert len(ids) == len(set(ids)) == 40
+    assert ids[ids.index("28"):ids.index("28") + 2] == ["28", "29"]
+    assert ids[-4:] == ["34", "35", "36", "37"]
+    by_id = {a.id: a for a in zvrs}
+    assert by_id["34"].status == "in_force"
+    assert by_id["34"].paragraphs[0].text.startswith("Ta zakon začne veljati")
+    assert all(by_id[i].status == "repealed" for i in ("35", "36", "37"))
 
 
 def test_constitution(corpus):

@@ -776,6 +776,9 @@ ZEKom2,249,KZ1,257,,resolved,"257., 257.a, 261. ali 263. člena Kazenskega zakon
 ZEKom2,249,KZ1,257.a,,resolved,"257., 257.a, 261. ali 263. člena Kazenskega zakonika"
 ZEKom2,249,KZ1,261,,resolved,"257., 257.a, 261. ali 263. člena Kazenskega zakonika"
 ZEKom2,249,KZ1,263,,resolved,"257., 257.a, 261. ali 263. člena Kazenskega zakonika"
+ZTuj2,10.a,ZVRS,20,6,resolved,šestega odstavka 20. člena Zakona o Vladi Republike Slovenije
+ZTuj2,10.a,ZVRS,20,8,resolved,osmega odstavka 20. člena Zakona o Vladi Republike Slovenije
+ZTuj2,10.a,ZVRS,20,6,resolved,šestem odstavku 20. člena Zakona o Vladi Republike Slovenije
 ZPacP,41,ZInfP,10,,resolved,"10., 11. in 12. člena Zakona o Informacijskem pooblaščencu"
 ZPacP,41,ZInfP,11,,resolved,"10., 11. in 12. člena Zakona o Informacijskem pooblaščencu"
 ZPacP,41,ZInfP,12,,resolved,"10., 11. in 12. člena Zakona o Informacijskem pooblaščencu"
@@ -3835,12 +3838,16 @@ ZPRS2,52,ZPRS1,25,,resolved; act valid until 2025-11-21,25. člena Zakona o Posl
 ZPro,48,ZP1,192.b,5,not in force (struck),"petega odstavka 192.b člena in četrtega, petega, šestega in sedmega odstavka 202.c člena Zakona o prekrških"
 ZPro,48,ZP1,202.c,,resolved,"petega odstavka 192.b člena in četrtega, petega, šestega in sedmega odstavka 202.c člena Zakona o prekrških"
 ZPro,51,ZDU1,21,,resolved,21. člena Zakona o državni upravi
+ZF,50,ZVRS,25,,resolved,25. člena Zakona o Vladi Republike Slovenije
 ZF,50,ZSTSPJS,101,,resolved,101. in 102. člen ZSTSPJS
 ZF,50,ZSTSPJS,102,,resolved,101. in 102. člen ZSTSPJS
 ZF,50,ZSTSPJS,101,8,resolved,osmi odstavek 101. člena ZSTSPJS
+ZF,51,ZVRS,32,,resolved,32. členom Zakona o Vladi Republike Slovenije
+ZF,54,ZVRS,32,,resolved,32. člen Zakona o Vladi Republike Slovenije
 ZF,55,ZPos,25,2,resolved,"drugi odstavek 25. člena, prvi odstavek 29. člena in peti odstavek 38. člena Zakona o poslancih"
 ZF,55,ZPos,29,1,resolved,"drugi odstavek 25. člena, prvi odstavek 29. člena in peti odstavek 38. člena Zakona o poslancih"
 ZF,55,ZPos,38,5,resolved,"drugi odstavek 25. člena, prvi odstavek 29. člena in peti odstavek 38. člena Zakona o poslancih"
+ZF,55,ZVRS,32,2,resolved,drugi odstavek 32. člena Zakona o Vladi Republike Slovenije
 ZF,55,ZSS,56,,not in force (repealed); act valid until 2025-12-19,56. člen Zakona o sodniški službi
 ZF,55,ZDT1,52,2,resolved,drugi odstavek 52. člena Zakona o državnem tožilstvu
 ZF,55,ZZPOFPR,9,5,resolved,peti odstavek 9. člena Zakona o zagotavljanju pogojev za opravljanje funkcije predsednika republike
@@ -4559,6 +4566,7 @@ ZPVGPZ,10.č,ZD,179,,resolved,179. člena Zakona o dedovanju
 ZPVGPZ,12,ZVG,30,,resolved,30. členu Zakona o vojnih grobiščih
 ZPVGPZ,13,ZVG,28,,resolved,"prvim, drugim, tretjim in četrtim odstavkom 28. člena Zakona o vojnih grobiščih"
 ZSFR1,4,ZJS1,11,5,resolved,peti odstavek 11. člena Zakona o javnih skladih
+ZIUSVP,22,ZVRS,21,7,resolved,sedmega odstavka 21. člena Zakona o Vladi Republike Slovenije
 ZPIZVZ,2,ZPIZ,40,1,resolved; act valid until 2000-01-01,prvega odstavka 40. člena zakona o pokojninskem in invalidskem zavarovanju
 ZJShemFO,20,ZJShemRS,13.a,,resolved,13.a člen Zakona o jamstveni shemi Republike Slovenije
 ZSJSM,20,ZJShemRS,13.a,,resolved,13.a člen Zakona o jamstveni shemi Republike Slovenije
@@ -5288,6 +5296,7 @@ ZZSISZ,2,ZIJZ1,5,1,resolved,"prvega odstavka 5. člena Zakona o investicijah v j
 MSPP,3,URS,47,,resolved,47. členom Ustave Republike Slovenije
 BATKIZ,3,URS,61,,resolved,61. členu Ustave Republike Slovenije
 MKIDEU,3,URS,47,,resolved,47. členom Ustave Republike Slovenije
+ZVRS,8,ZORSSZNM,14,1,resolved,prvim odstavkom 14. člena Zakona o odnosih Republike Slovenije s Slovenci zunaj njenih meja
 ZDR1,141.a,ZCmIS1,18,,other act with the same title (Uradni list citation),18. člen Zakona o čezmejnem izvajanju storitev
 ZGD1,707,ZSReg,41.a,1,other act with the same title (Uradni list citation),prvega odstavka 41.a člena Zakona o sodnem registru
 ZGD1,707,ZRev2,1,,other act with the same title (Uradni list citation),1. členu Zakona o revidiranju
@@ -5502,6 +5511,7 @@ ZIPRS2021,21,ZKP,162,1,other act with the same title (Uradni list citation),prve
 ZIPRS2021,33,ZFPPIPP,233,,other act with the same title (Uradni list citation),"233. členu Zakona o finančnem poslovanju, postopkih zaradi insolventnosti in prisilnem prenehanju"
 ZIPRS2021,46,ZKL2,38,,other act with the same title (Uradni list citation),38. člena Zakona o Kobilarni Lipica
 ZIPRS2021,60,ZJU1,22,2,other act with the same title (Uradni list citation),drugega odstavka 22. člena Zakona o javnih uslužbencih
+ZSOVA,51,ZVRS,30,,other act with the same title (Uradni list citation),30. člen Zakona o Vladi Republike Slovenije
 ZBPP,8,ZJRM2,6,4,other act with the same title (Uradni list citation),četrtem odstavku 6. člena Zakona o varstvu javnega reda in miru
 ZPOOSRP,46.a,ZDoh2,9,,other act with the same title (Uradni list citation),9. člena Zakona o dohodnini
 ZPOOSRP,48,ZDavP2,159,,other act with the same title (Uradni list citation),159. in 167. člena Zakona o davčnem postopku
