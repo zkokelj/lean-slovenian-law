@@ -68,6 +68,26 @@ def test_two_acts_with_the_same_title():
     assert [(r.cited_act, r.cited) for r in found] == [("ZVO1", "22")]
 
 
+def test_bare_title_goes_to_the_twin_in_force():
+    # KZ (1994) is no longer in force but still applied; KZ-1 is in force
+    old = ActName("KZ", "KZ", "Kazenski zakonik", frozenset({"63/94"}), in_force=False)
+    new = ActName("KZ1", "KZ-1", "Kazenski zakonik", frozenset({"55/08"}))
+    orders = {m: [str(i) for i in range(1, 400)] for m in ("KZ", "KZ1")}
+
+    def xrefs(citing, text):
+        act = [Article("1", "", "in_force", "", [Paragraph(None, text)])]
+        return extract_xrefs(citing, act, [old, new], orders)
+
+    found, _ = xrefs("ZKP", "29. člen kazenskega zakonika")
+    assert [(r.cited_act, r.cited) for r in found] == [("KZ1", "29")]
+    # a citation still decides
+    found, _ = xrefs("ZKP", "29. člen Kazenskega zakonika (Uradni list RS, št. 63/94)")
+    assert [(r.cited_act, r.cited) for r in found] == [("KZ", "29")]
+    # the citing act has the title too: KZ-1 Art. 377 means the old KZ, so ambiguous
+    found, other = xrefs("KZ1", "392. člena Kazenskega zakonika")
+    assert found == [] and [r.why for r in other] == ["ambiguous: several acts of the corpus have this title"]
+
+
 def test_act_without_abbreviation_is_found_by_title():
     decree = ActName("Uredba", "", "Zakon o luki", frozenset())
     act = [Article("1", "", "in_force", "", [Paragraph(None, "po 5. členu Zakona o luki in 3. členu ZL")])]

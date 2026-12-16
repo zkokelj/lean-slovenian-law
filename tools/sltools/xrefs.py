@@ -11,8 +11,10 @@ acts at the head of the NPB (its own abbreviation and its amendments: ZDavP-2, Z
 Later numbers of a citation can belong to other acts ("… 103/07 in 21/13 – ZDR-1").
 
 When two acts of the corpus share a title (ZVO-1 and ZVO-2, ZTFI and ZTFI-1), the citation
-picks the one whose numbers it names; a reference by title with no citation, or a citation
-that names neither, is left unresolved as ambiguous.
+picks the one whose numbers it names. A reference by title with no citation goes to the one
+twin in force when the others are not (KZ-1, not the old KZ that PIS lists as still applied),
+unless the citing act has that title too; otherwise, and when a citation names none of them,
+it is left unresolved as ambiguous.
 
 Descriptive references ("zakon, ki ureja delovna razmerja") are not recognised.
 """
@@ -84,6 +86,7 @@ class ActName:
     abbr: str
     title: str  # without "(abbr)"
     numbers: frozenset[str]
+    in_force: bool = True  # False: the register has a "velja do" date (no longer in force, still applied)
 
     @cached_property  # compiled once per act: hundreds of acts overflow re's own cache
     def pattern(self) -> re.Pattern:
@@ -114,7 +117,7 @@ def act_name(module: str, register: Path, elements: list[dict]) -> ActName:
     m = re.fullmatch(r"(.*?)\s*\(([^()]+)\)", ev["naslov"].strip())
     title, abbr = (m.group(1), m.group(2)) if m else (ev["naslov"].strip(), "")
     own = own_numbers(ev["citat"]) | (head_numbers(abbr, elements) if abbr else set())
-    return ActName(module, abbr, title, frozenset(own))
+    return ActName(module, abbr, title, frozenset(own), ev.get("veljaDo") is None)
 
 
 def extract_xrefs(citing_act: str, act: list[Article], names: list[ActName],
@@ -139,7 +142,11 @@ def extract_xrefs(citing_act: str, act: list[Article], names: list[ActName],
                     twins = [t for t in names if t.title == n.title] if h.group("name") else [n]
                     why = ""
                     if len(twins) > 1:
-                        pick = [t for t in twins if first and first.group() in t.numbers]
+                        # with no citation: the one twin in force, unless the citing act is a twin
+                        # itself (KZ-1 Art. 377 cites the old KZ as "Kazenskega zakonika")
+                        pick = ([t for t in twins if first.group() in t.numbers] if first
+                                else [] if any(t.module == citing_act for t in twins)
+                                else [t for t in twins if t.in_force])
                         n, same = (pick[0], True) if len(pick) == 1 else (n, False)
                         if not same:
                             why = "ambiguous: several acts of the corpus have this title"

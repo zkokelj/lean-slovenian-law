@@ -11,6 +11,9 @@ from sltools.normalize import normalize
 # the dot may be missing ("244 člen", ZPlaSSIED NPB 3); a bare "35. člena" is a typo (ZAgrS NPB 2)
 _HEADER = re.compile(r"^(\d+)(?:\.(?:([a-zčšž]{1,2})\.?)?)?\s*člen(?:a(?=\s*$))?\b\s*(.*)$")
 # an amending instruction: the next element is the new wording, quoted even if PIS left out the »
+# a header run into the article's first paragraph in one odstavek element: "14. člen Sodnik …"
+# (ZSS NPB 26), "7 člen Revizijski organ …" (ZZPLP); taken only for the next article number
+_MERGED_HEADER = re.compile(r"^(\d+)\.?\s*člen\s+(?=[A-ZČŠŽ])(.*)$")
 _GLASI = re.compile(r"tako,? da se glasi:?$")
 # status markers that stand where a title would be
 _STATUS_MARKS = {
@@ -183,6 +186,12 @@ def parse_act(elements: list[dict]) -> list[Article]:
             expect_title = False
         elif kind == "odstavek":
             expect_title = False
+            mh = _MERGED_HEADER.match(text)
+            last = re.match(r"\d+", articles[-1].id) if articles else None
+            if mh and last and int(mh.group(1)) == int(last.group()) + 1:
+                cur = Article(mh.group(1), "", "in_force", chapter)
+                articles.append(cur)
+                text = mh.group(2)
             m = _PARA_NUM.match(text)
             num = int(m.group(1)) if m else None
             para = Paragraph(num, text[m.end():] if m else text)

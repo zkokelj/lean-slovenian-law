@@ -98,3 +98,13 @@ def test_excluded_acts_stay_out():
     rows = json.loads((ROOT / "data" / "acts.json").read_text(encoding="utf-8"))
     assert all(e["reason"] for e in excluded.values())
     assert not set(excluded) & {r["pis_id"] for r in rows}
+
+
+def test_valid_until_only_on_acts_no_longer_in_force():
+    """Rows with valid_until are the laws PIS lists with a 'velja do' date and no end of use."""
+    rows = json.loads((ROOT / "data" / "acts.json").read_text(encoding="utf-8"))
+    for r in rows:
+        ev = json.loads((ROOT / "data" / "raw" / r["register"]).read_text(encoding="utf-8"))["data"]["evidencniPodatki"]
+        assert r.get("valid_until") == ev.get("veljaDo"), r["key"]
+        assert ev.get("datumKoncaUporabe") is None, r["key"]
+    assert sum("valid_until" in r for r in rows) == 42

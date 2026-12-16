@@ -191,6 +191,14 @@ def test_header_tagged_npb(corpus):
     assert [a.id for a in corpus["zdvp"]][:8] == ["1", "2", "3", "4", "5", "5.a", "6", "7"]
 
 
+def test_header_run_into_first_paragraph(corpus):
+    # one odstavek element holds the header and the first sentence: "14. člen Sodnik …" (ZSS
+    # NPB 26), "7 člen Revizijski organ …" (ZZPLP); taken only for the next article number
+    zss = {a.id: a for a in corpus["zss"]}
+    assert zss["14"].paragraphs[0].text.startswith("Sodnik izpolnjuje pogoje za imenovanje")
+    assert [a.id for a in corpus["zzplp"]] == [str(i) for i in range(1, 10)]
+
+
 def test_unclosed_paragraph_quote_ends_at_next_article(corpus):
     # PIS leaves out the « after a quoted paragraph wording; the act's own next article ends it.
     # ZOAIS NPB 1 had lost Arts. 190-240, ZIUOPDVE NPB 5 everything after Art. 21.
