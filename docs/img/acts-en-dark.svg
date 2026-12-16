@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="616" viewBox="0 0 900 616" role="img" aria-label="Articles per act: the 20 largest of 2059" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
-<title>Articles per act: the 20 largest of 2059</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="616" viewBox="0 0 900 616" role="img" aria-label="Articles per act: the 20 largest of 2075" font-family='system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif'>
+<title>Articles per act: the 20 largest of 2075</title>
 <rect width="900" height="616" rx="14" fill="#0d1117"/>
-<text x="28" y="40" font-size="19" font-weight="700" fill="#efefef" text-anchor="start">Articles per act: the 20 largest of 2059</text>
+<text x="28" y="40" font-size="19" font-weight="700" fill="#efefef" text-anchor="start">Articles per act: the 20 largest of 2075</text>
 <text x="28" y="63" font-size="13.5" font-weight="400" fill="#9c9c9c" text-anchor="start">Parsed from the pinned PIS consolidated texts; every article, paragraph and status is Lean data</text>
 <text x="90" y="99" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">ZOR</text>
 <path d="M100,87 h726.0 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-726.0 z" fill="#338ced"/>
@@ -63,7 +63,7 @@
 <text x="90" y="555" font-size="13" font-weight="400" fill="#efefef" text-anchor="end">ZUP</text>
 <path d="M100,543 h234.5 a4,4 0 0 1 4,4 v8 a4,4 0 0 1 -4,4 h-234.5 z" fill="#338ced"/>
 <text x="346.5" y="555" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">361</text>
-<text x="90" y="579" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="end">+2039 more</text>
-<text x="108" y="579" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">50,723 articles in 2039 smaller acts</text>
+<text x="90" y="579" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="end">+2055 more</text>
+<text x="108" y="579" font-size="13" font-weight="400" fill="#9c9c9c" text-anchor="start">50,986 articles in 2055 smaller acts</text>
 <line x1="100" y1="80" x2="100" y2="562" stroke="#474747" stroke-width="1"/>
 </svg>

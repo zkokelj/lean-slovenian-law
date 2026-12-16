@@ -35,7 +35,8 @@ _UL_NUM = re.compile(r"\d+/\d+")
 
 def genitive(title: str) -> str:
     """Title of an act in the genitive: "Zakon o X" → "Zakona o X", "Obligacijski zakonik" →
-    "Obligacijskega zakonika". Words after the first preposition do not change."""
+    "Obligacijskega zakonika", "Ustava Republike Slovenije" → "Ustave Republike Slovenije". Words
+    after the first preposition do not change."""
     out = []
     words = title.split()
     for i, w in enumerate(words):
@@ -43,6 +44,8 @@ def genitive(title: str) -> str:
             return " ".join(out + words[i:])
         if w.lower() in ("zakon", "zakonik"):
             out.append(w + "a")
+        elif w.lower() in ("ustava", "uredba"):  # "Ustava Republike Slovenije" → "Ustave …"
+            out.append(w[:-1] + "e")
         elif w.endswith("i"):  # adjective: Obligacijski, Gradbeni, Kazenski
             out.append(w[:-1] + "ega")
         else:

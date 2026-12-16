@@ -92,7 +92,7 @@ def test_crossrefs_up_to_date():
     assert CROSSREFS_OUT.read_text(encoding="utf-8") == render_crossrefs(found, ACTS, acts)
     assert CROSSREFS_CSV.read_text(encoding="utf-8") == render_crossrefs_csv(found, other, acts)
     # golden counts: matches to an act of the corpus, and to an older act with the same title
-    assert (len(found), len(other)) == (5282, 353)
+    assert (len(found), len(other)) == (5289, 353)
     # references to an article that does not exist in the cited act's text (the kernel proves the
     # same list per cited act; results/crossrefs.csv lists them, STATUS.md explains them)
     missing = {(r.citing_act, r.citing, r.cited_act, r.cited) for r in found
@@ -107,7 +107,7 @@ def test_relative_up_to_date():
     rel = {m: extract_relative(a) for m, a in acts.items()}
     assert RELATIVE_OUT.read_text(encoding="utf-8") == render_relative(rel, ACTS, acts)
     assert RELATIVE_CSV.read_text(encoding="utf-8") == render_relative_csv(rel)
-    assert sum(len(v) for v in rel.values()) == 25559
+    assert sum(len(v) for v in rel.values()) == 25580
 
 
 def test_paragraphs_up_to_date():
