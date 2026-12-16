@@ -76,33 +76,58 @@ The civil code of obligations (OZ), companies (ZGD-1), civil and criminal proced
   <img alt="ZDR-1 Article 88(5) refers twice to 'the address from the previous paragraph'; 88(4) was annulled by the Constitutional Court; Lean proves the reference, two readings agree it is dangling" src="docs/img/finding-en-light.svg">
 </picture>
 
-Most references to repealed text are fine: transitional provisions cite the old wording on purpose. **69** suspicious references were read twice:
+Most references to repealed text are fine: transitional provisions cite the old wording on purpose. **69** suspicious references were read twice, and the dangling ones reviewed again:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-en-dark.svg">
   <img alt="Second readings and review: 14 dangling, 51 intended or harmless, 3 unclear, 1 where the readings differ" src="docs/img/verdicts-en-light.svg">
 </picture>
 
-A few of the **14** where both readings agree and a review confirmed them (3 more were downgraded to harmless on review: two "ne glede na" clauses over struck ZSReg articles, and a wording slip in ZUTD 161):
+### The 14 dangling references
+
+🔴 **A rule in force relies on text that is gone (9).** Two of them are offences with fines, where the law must say exactly what is punished.
 
 | Where | It says | It points at |
 |---|---|---|
-| **ZDR-1 88(5)** | *"naslovu iz prejšnjega odstavka"*, twice | 88(4), annulled by the Constitutional Court (Uradni list RS, št. 15/17) |
-| **ZTFI-1 332(9)** | *"šesti odstavek 257.a člena tega zakona"* | Art. 257.a, which does not exist in the text |
-| **ZTFI-1 476, 494, 520** | *"iz drugega odstavka 118. člena"* | Art. 118, struck; the same leftover in three articles |
-| **GZ-1 11(3)** | *"iz 146. in 150. člena tega zakona"* | Art. 146, annulled (Uradni list RS, št. 47/25) |
-| **ZZVZZ 95(1)** | a fine (400 to 12,000 €) for a duty *"iz 9. člena"* | Art. 9, repealed |
+| **ZTro-1 103(1) item 6** | an offence, 800 to 10,000 €: *"(drugi odstavek 33. člena)"* | Art. 33, struck |
+| **ZZVZZ 95(1) item 1** | an offence, 400 to 12,000 €: duties *"iz 9. člena tega zakona"* | Art. 9, repealed |
+| **ZZVZZ 56(3)** | a higher contribution rate for breaking duties *"iz 9. člena"* | Art. 9, repealed |
+| **ZTFI-1 332(9)** | *"šesti odstavek 257.a člena tega zakona"* | Art. 257.a, which does not exist |
+| **ZTFI-1 365(1) item 3** | *"se smiselno uporablja 338. člen tega zakona"* | Art. 338, struck |
+| **ZDR-1 88(5)** | *"naslovu iz prejšnjega odstavka"*, twice | 88(4), annulled by the Constitutional Court (15/17) |
+| **ZDru-1 49(2)** | *"evidenčno knjigo iz prejšnjega člena"* | Art. 48, struck |
+| **ZVO-2 233(13) item 4** | *"v roku iz prejšnjega odstavka"* | 233(12), repealed; the deadline is in 233(11) |
+| **GZ-1 11(3)** | *"zahtevi iz 146. in 150. člena"* | Art. 146, annulled by the Constitutional Court (47/25) |
 
-Full list with quotes and both readings: [`results/second_readings.md`](results/second_readings.md). Lean also found 26 references to a paragraph that is missing or no longer in force (e.g. ZZK-1 249 cites *"petega odstavka 12. člena"*, but Art. 12 has one paragraph). They are waiting for their second reading: [`docs/STATUS.md`](docs/STATUS.md#paragraphs).
+🟠 **One item of a list is gone (5).** The rule still works through the other items.
 
-The theorem behind one of them, generated and checked by the kernel:
+| Where | It says | It points at |
+|---|---|---|
+| **ZIZ 142(3)** | *"(138., 139. in 140. člen)"* | Art. 140, struck |
+| **ZFPPIPP 305(1)** | *"v 306., 307. ali 308. členu"* | Art. 307, struck |
+| **ZTFI-1 476, 494, 520** | *"… drugega odstavka 118. člena"* | Art. 118, struck: the same leftover in three articles |
+
+🟢 **Cleared on review (3):** two *"ne glede na"* clauses in ZZVZZ 79.b over struck ZSReg Arts. 50 and 52, which have no effect, and a wording slip in ZUTD 161(1) (*"prejšnjega odstavka"* for Art. 160). The reasons are in [`data/reading/refs/review.jsonl`](data/reading/refs/review.jsonl).
+
+Every one is recorded by a theorem the kernel checks. The offence in ZTro-1:
 
 ```lean
-theorem zdr1_refs_par_not_in_force :
-    ((zdr1Refs.zip zdr1ParTargets).filter (citesParNotInForce zdr1Articles zdr1Paragraphs)).map
-      (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = [("217", "89", 3)] := by
-  decide +kernel
+/-- Internal references to an article not in force, as (citing, cited). -/
+theorem ztro1_refs_to_not_in_force :
+    (ztro1Refs.filter (fun r => ztro1NotInForceIds.contains r.cited)).map
+      (fun r => (r.citing, r.cited)) = [("103", "33")] := by decide +kernel
 ```
+
+Quotes and both readings: [`results/second_readings.md`](results/second_readings.md). **777** more candidates wait for their readings (542 cite a repealed article, 87 an article that does not exist), and Lean lists 69 references to a paragraph that is missing or not in force (e.g. ZZK-1 249 cites *"petega odstavka 12. člena"*, but Art. 12 has one paragraph).
+
+### What the source data taught us
+
+Turning PIS texts into Lean exposed problems in the texts themselves. The parser handles each one and a test pins it:
+
+- **Operative law tagged as an error.** PIS tags some elements `napaka`, but they hold real text: the 60-day cap on notice in ZDR-1 Art. 94(2) is one.
+- **Garbled headers.** *"1. len"* for *"1. člen"*, *"7 člen"* without the dot, and a header run into its own first paragraph (*"14. člen Sodnik …"*, ZSS).
+- **Articles out of place.** ZVRS lists *"34.–37. člen (prenehal veljati)"* between Arts. 28 and 29, while Art. 34 also stands in place with its text.
+- **Typos in operative text:** *"Ta zakona začne veljati"*, *"začne, veljati"*.
 
 ## The contract checker
 
@@ -114,6 +139,16 @@ The law in Lean is the reference; a contract is what gets checked. Each value in
 </picture>
 
 A field the contract does not state is never guessed: its checks come out *not stated*, never *passed*. **In progress:** reading real contracts (`.docx`, `.txt`) with two different LLMs. Only fields both models agree on, with quotes that check, reach Lean.
+
+## What's next
+
+- [x] Every law in force, the Constitution, ratifications and still-applied older laws in Lean (2,079 acts)
+- [x] All 85,671 references extracted and checked by the kernel
+- [x] 69 suspicious references read twice; 14 dangling ones confirmed on review
+- [ ] Read the 777 waiting candidates, then publish the list as a report on errors in Slovenian law
+- [ ] Link *"zakon, ki ureja …"* (*"the law that regulates …"*), the most common form of reference left unlinked
+- [ ] Check findings against the *Uradni list RS* and the amendment history
+- [ ] Decrees and rules (uredbe, pravilniki), then EU law in Slovenian
 
 ## Why it matters
 
@@ -241,33 +276,58 @@ Obligacijski zakonik (OZ), gospodarske družbe (ZGD-1), pravdni in kazenski post
   <img alt="Peti odstavek 88. člena ZDR-1 se dvakrat sklicuje na »naslov iz prejšnjega odstavka«; četrti odstavek je razveljavilo Ustavno sodišče; Lean sklic dokaže, obe branji ga ocenita kot visečega" src="docs/img/finding-sl-light.svg">
 </picture>
 
-Večina sklicev na razveljavljeno besedilo je v redu: prehodne določbe se na staro besedilo sklicujejo namenoma. **69** sumljivih sklicev je bilo prebranih dvakrat:
+Večina sklicev na razveljavljeno besedilo je v redu: prehodne določbe se na staro besedilo sklicujejo namenoma. **69** sumljivih sklicev je bilo prebranih dvakrat, viseče pa je še enkrat preveril pregled:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/verdicts-sl-dark.svg">
   <img alt="Drugo branje in pregled: 14 visečih, 51 namernih ali neškodljivih, 3 nejasni, 1, pri katerem se branji razlikujeta" src="docs/img/verdicts-sl-light.svg">
 </picture>
 
-Nekaj od **14**, pri katerih se obe branji ujemata in jih je potrdil pregled (3 so bili ob pregledu označeni kot neškodljivi: dve določbi »ne glede na« nad črtanimi členi ZSReg in besedna napaka v ZUTD 161):
+### 14 visečih sklicev
+
+🔴 **Veljavno pravilo se opira na besedilo, ki ga ni več (9).** Dva sta v prekrških z globami, kjer mora zakon natančno določiti, kaj se kaznuje.
 
 | Kje | Besedilo | Kaže na |
 |---|---|---|
-| **ZDR-1 88(5)** | *»naslovu iz prejšnjega odstavka«*, dvakrat | 88(4), razveljavilo Ustavno sodišče (Uradni list RS, št. 15/17) |
-| **ZTFI-1 332(9)** | *»šesti odstavek 257.a člena tega zakona«* | 257.a člen, ki ga v besedilu ni |
-| **ZTFI-1 476, 494, 520** | *»iz drugega odstavka 118. člena«* | 118. člen, črtan; isti ostanek v treh členih |
-| **GZ-1 11(3)** | *»iz 146. in 150. člena tega zakona«* | 146. člen, razveljavljen (Uradni list RS, št. 47/25) |
-| **ZZVZZ 95(1)** | globa (od 400 do 12.000 €) za obveznost *»iz 9. člena«* | 9. člen, prenehal veljati |
+| **ZTro-1 103(1), 6. točka** | prekršek, od 800 do 10.000 €: *»(drugi odstavek 33. člena)«* | 33. člen, črtan |
+| **ZZVZZ 95(1), 1. točka** | prekršek, od 400 do 12.000 €: obveznosti *»iz 9. člena tega zakona«* | 9. člen, prenehal veljati |
+| **ZZVZZ 56(3)** | višja prispevna stopnja za kršitev obveznosti *»iz 9. člena«* | 9. člen, prenehal veljati |
+| **ZTFI-1 332(9)** | *»šesti odstavek 257.a člena tega zakona«* | 257.a člen, ki ga ni |
+| **ZTFI-1 365(1), 3. točka** | *»se smiselno uporablja 338. člen tega zakona«* | 338. člen, črtan |
+| **ZDR-1 88(5)** | *»naslovu iz prejšnjega odstavka«*, dvakrat | 88(4), razveljavilo Ustavno sodišče (15/17) |
+| **ZDru-1 49(2)** | *»evidenčno knjigo iz prejšnjega člena«* | 48. člen, črtan |
+| **ZVO-2 233(13), 4. točka** | *»v roku iz prejšnjega odstavka«* | 233(12), prenehal veljati; rok je v 233(11) |
+| **GZ-1 11(3)** | *»zahtevi iz 146. in 150. člena«* | 146. člen, razveljavilo Ustavno sodišče (47/25) |
 
-Celoten seznam z navedki in obema branjema: [`results/second_readings.md`](results/second_readings.md). Lean je našel še 26 sklicev na odstavek, ki ga ni ali ne velja več (npr. ZZK-1 249 navaja *»petega odstavka 12. člena«*, 12. člen pa ima en odstavek). Ti še čakajo na drugo branje: [`docs/STATUS.md`](docs/STATUS.md#paragraphs).
+🟠 **Manjka en del naštevanja (5).** Pravilo še deluje prek ostalih.
 
-Izrek za enega od njih, ki ga ustvari generator in preveri jedro Lean:
+| Kje | Besedilo | Kaže na |
+|---|---|---|
+| **ZIZ 142(3)** | *»(138., 139. in 140. člen)«* | 140. člen, črtan |
+| **ZFPPIPP 305(1)** | *»v 306., 307. ali 308. členu«* | 307. člen, črtan |
+| **ZTFI-1 476, 494, 520** | *»… drugega odstavka 118. člena«* | 118. člen, črtan: isti ostanek v treh členih |
+
+🟢 **Neškodljivi ob pregledu (3):** dve določbi *»ne glede na«* v 79.b členu ZZVZZ nad črtanima 50. in 52. členom ZSReg, ki nimata učinka, in besedna napaka v ZUTD 161(1) (*»prejšnjega odstavka«* namesto 160. člena). Razlogi so v [`data/reading/refs/review.jsonl`](data/reading/refs/review.jsonl).
+
+Vsakega zapiše izrek, ki ga preveri jedro Lean. Prekršek v ZTro-1:
 
 ```lean
-theorem zdr1_refs_par_not_in_force :
-    ((zdr1Refs.zip zdr1ParTargets).filter (citesParNotInForce zdr1Articles zdr1Paragraphs)).map
-      (fun p => (p.1.citing, p.1.cited, p.1.citedPar.getD 0)) = [("217", "89", 3)] := by
-  decide +kernel
+/-- Internal references to an article not in force, as (citing, cited). -/
+theorem ztro1_refs_to_not_in_force :
+    (ztro1Refs.filter (fun r => ztro1NotInForceIds.contains r.cited)).map
+      (fun r => (r.citing, r.cited)) = [("103", "33")] := by decide +kernel
 ```
+
+Navedki in obe branji: [`results/second_readings.md`](results/second_readings.md). Na branje čaka še **777** kandidatov (542 se sklicuje na člen, ki je prenehal veljati, 87 na člen, ki ga ni), Lean pa našteje še 69 sklicev na odstavek, ki ga ni ali ne velja (npr. ZZK-1 249 navaja *»petega odstavka 12. člena«*, 12. člen pa ima en odstavek).
+
+### Kaj so pokazali izvorni podatki
+
+Pretvorba besedil PIS v Lean je razkrila napake v samih besedilih. Razčlenjevalnik vsako obravnava, test pa jo zabeleži:
+
+- **Veljavno besedilo, označeno kot napaka.** PIS nekatere elemente označi z `napaka`, vsebujejo pa pravo besedilo: tak je tudi 60-dnevni zgornji odpovedni rok v drugem odstavku 94. člena ZDR-1.
+- **Pokvarjeni naslovi členov.** *»1. len«* namesto *»1. člen«*, *»7 člen«* brez pike in naslov, zlit s prvim odstavkom (*»14. člen Sodnik …«*, ZSS).
+- **Členi na napačnem mestu.** ZVRS navaja *»34.–37. člen (prenehal veljati)«* med 28. in 29. členom, 34. člen pa stoji tudi na svojem mestu z besedilom.
+- **Tipkarske napake v veljavnem besedilu:** *»Ta zakona začne veljati«*, *»začne, veljati«*.
 
 ## Preverjanje pogodb
 
@@ -279,6 +339,16 @@ Pravo v Lean je merilo, pogodba pa je tisto, kar se preverja. Vsaka vrednost iz 
 </picture>
 
 Podatka, ki ga pogodba ne navaja, sistem nikoli ne ugiba: kontrola je takrat *ni navedeno*, nikoli *ustreza*. **V delu:** branje resničnih pogodb (`.docx`, `.txt`) z dvema različnima jezikovnima modeloma. V Lean pridejo le podatki, o katerih se modela strinjata in katerih navedki se preverijo.
+
+## Naslednji koraki
+
+- [x] Vsi veljavni zakoni, Ustava, zakoni o ratifikaciji in starejši zakoni, ki se še uporabljajo, v Lean (2.079 aktov)
+- [x] Vseh 85.671 sklicev izluščenih in preverjenih z jedrom Lean
+- [x] 69 sumljivih sklicev prebranih dvakrat; 14 visečih potrdil pregled
+- [ ] Prebrati 777 čakajočih kandidatov in seznam objaviti kot poročilo o napakah v slovenskih zakonih
+- [ ] Povezati *»zakon, ki ureja …«*, najpogostejšo obliko sklica, ki še ni povezana
+- [ ] Preveriti ugotovitve ob *Uradnem listu RS* in zgodovini sprememb
+- [ ] Uredbe in pravilniki, nato pravo EU v slovenščini
 
 ## Zakaj je to pomembno
 
