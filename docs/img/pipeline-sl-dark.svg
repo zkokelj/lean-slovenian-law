@@ -39,6 +39,6 @@
 <circle cx="740.0" cy="114" r="13" fill="#338ced"/>
 <text x="740.0" y="119" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
 <text x="760.0" y="119" font-size="14" font-weight="700" fill="#efefef" text-anchor="start">Dvojno branje</text>
-<text x="732.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">dve ločeni branji</text>
+<text x="732.0" y="150" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">dve branji, pregled</text>
 <text x="732.0" y="168" font-size="12" font-weight="400" fill="#9c9c9c" text-anchor="start">→ ugotovitve</text>
 </svg>
