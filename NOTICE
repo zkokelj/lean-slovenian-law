@@ -10,6 +10,12 @@ It includes or is derived from:
   PIS open data is published under CC BY 4.0. Consolidated texts (NPB) are informational only;
   the Uradni list RS is authoritative.
 
+- Metadata of EU acts (numbers, titles, dates, in-force status, repealing acts, article numbers)
+  from Cellar, the database of the Publications Office of the European Union
+  (https://publications.europa.eu), in data/eu/refs/ and SlLaw/Gen/EURefs/.
+  © European Union, reused under Commission Decision 2011/833/EU. The data was selected and
+  reformatted here; only the Official Journal of the European Union is authentic.
+
 - A logic kernel from lexifina/lean-us-law (https://github.com/lexifina/lean-us-law),
   commit 07d1dc154aefdea4e156a0fdb794ed8ac71d43cc, dedicated to the public domain under CC0 1.0,
   in SlLaw/Logic/Kernel/. See THIRD_PARTY.md.
