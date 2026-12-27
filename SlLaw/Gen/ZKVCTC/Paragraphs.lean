@@ -30,9 +30,9 @@ theorem zkvctc_paragraphs_aligned : zkvctcParagraphs.length = zkvctcArticles.len
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zkvctcParTargets : List (Option Nat) := [
-  some 12, some 32, some 32, some 16, some 6, some 9, some 6, some 1, some 22, some 6, some 9, some 10,
-  some 10, some 13, some 13, some 14, some 14, some 15, some 16, some 17, some 18, some 19, some 30, some 30,
-  some 31, some 33, some 33
+  some 12, some 32, some 32, some 15, some 17, some 16, some 6, some 9, some 6, some 1, some 22, some 6,
+  some 9, some 10, some 10, some 13, some 13, some 14, some 14, some 15, some 16, some 17, some 18, some 19,
+  some 30, some 30, some 31, some 33, some 33
 ]
 
 theorem zkvctc_par_targets_ok : targetsOkOpt zkvctcArticleIds zkvctcRefs zkvctcParTargets = true := by

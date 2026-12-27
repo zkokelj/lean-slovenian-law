@@ -35,6 +35,7 @@ def zspjsRefs : List Ref := [
   { citing := "49.c", cited := "49.b", citedPar := none, kind := .explicit },
   { citing := "49.č", cited := "49.c", citedPar := some 1, kind := .explicit },
   { citing := "49.č", cited := "49.c", citedPar := some 1, kind := .explicit },
+  { citing := "49.č", cited := "49.c", citedPar := some 2, kind := .explicit },
   { citing := "49.č", cited := "49", citedPar := none, kind := .explicit },
   { citing := "49.č", cited := "49.c", citedPar := some 3, kind := .explicit },
   { citing := "49.f", cited := "49", citedPar := none, kind := .explicit },
@@ -57,8 +58,8 @@ def zspjsRefs : List Ref := [
 def zspjsRefTargets : List (Option Nat) := [
   some 56, some 14, some 13, some 13, some 13, some 1, some 2, some 7, some 11, some 12, some 12, some 14,
   some 18, some 23, some 38, some 54, some 74, some 78, some 78, some 80, some 77, some 78, some 77, some 78,
-  some 77, some 78, some 77, some 78, some 79, some 79, some 76, some 79, some 76, some 77, some 5, some 86,
-  some 86, some 80, some 84, some 86, some 85, some 50, some 76, some 83, some 84
+  some 77, some 78, some 77, some 78, some 79, some 79, some 79, some 76, some 79, some 76, some 77, some 5,
+  some 86, some 86, some 80, some 84, some 86, some 85, some 50, some 76, some 83, some 84
 ]
 
 end SlLaw.ZSPJS

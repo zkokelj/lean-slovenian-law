@@ -15,7 +15,7 @@ theorem zden_article_count : zdenArticles.length = 89 := by decide +kernel
 theorem zden_not_in_force_ids :
     zdenNotInForceIds = ["26.a"] := by decide +kernel
 
-theorem zden_ref_count : zdenRefs.length = 96 := by decide +kernel
+theorem zden_ref_count : zdenRefs.length = 97 := by decide +kernel
 
 theorem zden_ref_targets_ok : targetsOkOpt zdenArticleIds zdenRefs zdenRefTargets = true := by
   decide +kernel

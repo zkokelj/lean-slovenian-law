@@ -152,6 +152,7 @@ def zpcp2Refs : List Ref := [
   { citing := "131", cited := "45", citedPar := none, kind := .parenthetical },
   { citing := "131", cited := "49", citedPar := none, kind := .parenthetical },
   { citing := "131", cited := "76", citedPar := none, kind := .parenthetical },
+  { citing := "131", cited := "33.a", citedPar := none, kind := .explicit },
   { citing := "131", cited := "95", citedPar := some 9, kind := .explicit },
   { citing := "131", cited := "107", citedPar := none, kind := .explicit },
   { citing := "131", cited := "118", citedPar := none, kind := .parenthetical },
@@ -190,21 +191,22 @@ def zpcp2Refs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zpcp2RefTargets : List (Option Nat) := [
-  some 4, some 14, some 14, some 12, some 13, some 137, some 14, some 46, some 14, some 14, some 15, some 15,
-  some 14, some 15, some 14, some 101, some 98, some 20, some 31, some 19, some 31, some 22, some 37, some 67,
-  some 38, some 39, some 40, some 42, some 43, some 44, some 46, some 47, some 55, some 180, some 22, some 55,
+  some 4, some 14, some 14, some 12, some 13, some 138, some 14, some 46, some 14, some 14, some 15, some 15,
+  some 14, some 15, some 14, some 102, some 99, some 20, some 31, some 19, some 31, some 22, some 37, some 67,
+  some 38, some 39, some 40, some 42, some 43, some 44, some 46, some 47, some 55, some 181, some 22, some 55,
   some 40, some 40, some 40, some 40, some 40, some 38, some 40, some 46, some 55, some 40, some 40, some 14,
-  some 40, some 43, some 15, some 15, some 48, some 48, some 46, some 46, some 77, some 80, some 79, some 78,
-  some 79, some 79, some 150, some 20, some 123, some 13, some 117, some 104, some 104, some 111, some 143, some 138,
-  some 138, some 140, some 137, some 118, some 68, some 69, some 69, some 149, some 145, some 146, some 147, some 148,
-  some 150, some 18, some 18, some 125, some 126, some 118, some 118, some 118, some 28, some 61, some 62, some 66,
-  some 79, some 82, some 91, some 78, some 79, some 89, some 90, some 91, some 92, some 149, some 153, some 27,
-  some 37, some 98, some 42, some 69, some 82, some 91, some 88, some 131, some 70, some 123, some 124, some 29,
-  some 31, some 35, some 57, some 87, some 57, some 61, some 87, some 66, some 83, some 135, some 153, some 61,
-  some 67, some 66, some 71, some 94, some 119, some 35, some 70, some 35, some 47, some 35, some 153, some 59,
-  some 57, some 61, some 92, some 111, some 123, some 151, some 128, some 141, some 138, some 140, some 46, some 55,
-  some 129, some 58, some 16, some 16, some 15, some 15, some 4, some 6, some 4, some 27, some 182, some 22,
-  some 38, some 39, some 40, some 42, some 43, some 38, some 39, some 40, some 42, some 43, some 46, some 46
+  some 40, some 43, some 15, some 15, some 48, some 48, some 46, some 46, some 78, some 81, some 80, some 79,
+  some 80, some 80, some 151, some 20, some 124, some 13, some 118, some 105, some 105, some 112, some 144, some 139,
+  some 139, some 141, some 138, some 119, some 68, some 69, some 69, some 150, some 146, some 147, some 148, some 149,
+  some 151, some 18, some 18, some 126, some 127, some 119, some 119, some 119, some 28, some 61, some 62, some 66,
+  some 80, some 83, some 92, some 79, some 80, some 90, some 91, some 92, some 93, some 150, some 154, some 27,
+  some 37, some 99, some 42, some 69, some 83, some 92, some 89, some 132, some 71, some 124, some 125, some 29,
+  some 31, some 35, some 57, some 88, some 57, some 61, some 88, some 66, some 84, some 136, some 154, some 61,
+  some 67, some 66, some 72, some 95, some 120, some 35, some 71, some 35, some 47, some 35, some 154, some 59,
+  some 57, some 61, some 93, some 36, some 112, some 124, some 152, some 129, some 142, some 139, some 141, some 46,
+  some 55, some 130, some 58, some 16, some 16, some 15, some 15, some 4, some 6, some 4, some 27, some 183,
+  some 22, some 38, some 39, some 40, some 42, some 43, some 38, some 39, some 40, some 42, some 43, some 46,
+  some 46
 ]
 
 end SlLaw.ZPCP2

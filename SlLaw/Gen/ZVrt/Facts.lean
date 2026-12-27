@@ -10,7 +10,7 @@ namespace SlLaw.ZVrt
 
 set_option maxRecDepth 100000
 
-theorem zvrt_article_count : zvrtArticles.length = 101 := by decide +kernel
+theorem zvrt_article_count : zvrtArticles.length = 102 := by decide +kernel
 
 theorem zvrt_not_in_force_ids :
     zvrtNotInForceIds = ["19", "23", "24", "27", "37"] := by decide +kernel

@@ -15,7 +15,7 @@ theorem zppdft2_article_count : zppdft2Articles.length = 209 := by decide +kerne
 theorem zppdft2_not_in_force_ids :
     zppdft2NotInForceIds = ["5", "6", "185"] := by decide +kernel
 
-theorem zppdft2_ref_count : zppdft2Refs.length = 849 := by decide +kernel
+theorem zppdft2_ref_count : zppdft2Refs.length = 851 := by decide +kernel
 
 theorem zppdft2_ref_targets_ok : targetsOkOpt zppdft2ArticleIds zppdft2Refs zppdft2RefTargets = true := by
   decide +kernel

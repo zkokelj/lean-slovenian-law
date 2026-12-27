@@ -30,6 +30,8 @@ def zlppRefs : List Ref := [
   { citing := "22", cited := "27", citedPar := none, kind := .explicit },
   { citing := "23", cited := "31", citedPar := none, kind := .explicit },
   { citing := "23", cited := "25.a", citedPar := none, kind := .explicit },
+  { citing := "23", cited := "25.a", citedPar := none, kind := .explicit },
+  { citing := "23", cited := "25.a", citedPar := none, kind := .explicit },
   { citing := "24", cited := "25", citedPar := some 2, kind := .explicit },
   { citing := "24", cited := "25", citedPar := some 2, kind := .explicit },
   { citing := "25", cited := "23", citedPar := none, kind := .explicit },
@@ -61,10 +63,10 @@ def zlppRefs : List Ref := [
 `none` if no article has the cited id. -/
 def zlppRefTargets : List (Option Nat) := [
   some 8, some 12, some 13, some 13, some 21, some 21, some 21, some 9, some 12, some 13, some 10, some 9,
-  some 3, some 3, some 37, some 3, some 3, some 9, some 10, some 21, some 2, some 25, some 26, some 30,
-  none, some 24, some 24, some 22, some 22, some 21, some 21, some 3, some 21, some 22, some 24, some 25,
-  some 28, some 21, some 22, some 34, some 21, some 21, some 12, some 13, some 21, some 24, some 28, none,
-  none, none
+  some 3, some 3, some 38, some 3, some 3, some 9, some 10, some 21, some 2, some 26, some 27, some 31,
+  some 25, some 25, some 25, some 24, some 24, some 22, some 22, some 21, some 21, some 3, some 21, some 22,
+  some 24, some 26, some 29, some 21, some 22, some 35, some 21, some 21, some 12, some 13, some 21, some 24,
+  some 29, none, none, none
 ]
 
 end SlLaw.ZLPP

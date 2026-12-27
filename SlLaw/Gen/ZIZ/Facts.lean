@@ -10,7 +10,7 @@ namespace SlLaw.ZIZ
 
 set_option maxRecDepth 100000
 
-theorem ziz_article_count : zizArticles.length = 381 := by decide +kernel
+theorem ziz_article_count : zizArticles.length = 382 := by decide +kernel
 
 theorem ziz_not_in_force_ids :
     zizNotInForceIds = ["6.a", "40.a", "40.b", "61.a", "140", "252", "255", "261"] := by decide +kernel

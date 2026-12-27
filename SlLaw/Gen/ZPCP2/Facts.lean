@@ -10,12 +10,12 @@ namespace SlLaw.ZPCP2
 
 set_option maxRecDepth 100000
 
-theorem zpcp2_article_count : zpcp2Articles.length = 184 := by decide +kernel
+theorem zpcp2_article_count : zpcp2Articles.length = 185 := by decide +kernel
 
 theorem zpcp2_not_in_force_ids :
-    zpcp2NotInForceIds = ["6", "7", "8", "9", "10", "11", "25", "33.a", "48", "52", "57.c", "115", "131.č"] := by decide +kernel
+    zpcp2NotInForceIds = ["6", "7", "8", "9", "10", "11", "25", "33.a", "48", "52", "a57.a", "57.c", "115", "131.č"] := by decide +kernel
 
-theorem zpcp2_ref_count : zpcp2Refs.length = 180 := by decide +kernel
+theorem zpcp2_ref_count : zpcp2Refs.length = 181 := by decide +kernel
 
 theorem zpcp2_ref_targets_ok : targetsOkOpt zpcp2ArticleIds zpcp2Refs zpcp2RefTargets = true := by
   decide +kernel
@@ -29,6 +29,6 @@ theorem zpcp2_refs_unresolved :
 /-- Internal references to an article not in force, as (citing, cited). -/
 theorem zpcp2_refs_to_not_in_force :
     (zpcp2Refs.filter (fun r => zpcp2NotInForceIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [("136", "7")] := by decide +kernel
+      (fun r => (r.citing, r.cited)) = [("131", "33.a"), ("136", "7")] := by decide +kernel
 
 end SlLaw.ZPCP2

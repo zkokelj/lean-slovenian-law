@@ -16,29 +16,29 @@ set_option maxRecDepth 100000
 def zfo1Paragraphs : List (List Status) := [
   [.inForce], [.inForce], [.inForce], [.inForce, .inForce],
   [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce],
   [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce]
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [], [.inForce],
+  [.inForce, .inForce, .inForce], [.inForce]
 ]
 
 theorem zfo1_paragraphs_aligned : zfo1Paragraphs.length = zfo1Articles.length := by decide +kernel
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zfo1ParTargets : List (Option Nat) := [
-  some 11, some 10, some 10, some 12, some 11, some 11, some 5, some 25, some 5, some 5, some 5, some 23,
-  some 23, some 22, some 9, some 44, some 45, some 28, some 5, some 19, some 19, some 5, some 23, some 24,
-  some 32, some 26, some 45
+  some 11, some 10, some 10, some 13, some 11, some 11, some 11, some 5, some 26, some 5, some 5, some 5,
+  some 24, some 24, some 23, some 9, some 45, some 46, some 29, some 5, some 20, some 20, some 5, some 24,
+  some 25, some 33, some 27, some 46
 ]
 
 theorem zfo1_par_targets_ok : targetsOkOpt zfo1ArticleIds zfo1Refs zfo1ParTargets = true := by
@@ -61,7 +61,7 @@ def zfo1RelParRefs : List RelParRef := [
   { art := "6", citing := 2, cited := some 1 },
   { art := "7", citing := 2, cited := some 1 },
   { art := "10.a", citing := 3, cited := some 2 },
-  { art := "10.b", citing := 4, cited := some 3 },
+  { art := "a10.c", citing := 2, cited := some 1 },
   { art := "10.c", citing := 2, cited := some 1 },
   { art := "10.f", citing := 2, cited := some 1 },
   { art := "12", citing := 3, cited := some 2 },
@@ -87,8 +87,8 @@ def zfo1RelParRefs : List RelParRef := [
 ]
 
 def zfo1RelParCerts : List Nat := [
-  5, 6, 10, 11, 12, 16, 19, 19, 23, 23, 23, 24, 25, 25, 28, 29, 33, 35, 37, 38,
-  39, 39, 47, 48, 54, 59
+  5, 6, 10, 12, 13, 17, 20, 20, 24, 24, 24, 25, 26, 26, 29, 30, 34, 36, 38, 39,
+  40, 40, 48, 49, 55, 60
 ]
 
 theorem zfo1_rel_par_ok : relParOk zfo1Articles zfo1Paragraphs zfo1RelParRefs zfo1RelParCerts = true := by

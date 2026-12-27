@@ -49,8 +49,8 @@ def zopvoovParTargets : List (Option Nat) := [
   some 17, some 17, some 19, some 21, some 23, some 37, some 40, some 41, some 42, some 42, some 43, some 44,
   some 5, some 7, some 40, some 40, some 42, some 42, some 43, some 43, some 43, some 43, some 43, some 6,
   some 6, some 46, some 46, some 46, some 17, some 4, some 6, some 6, some 4, some 26, some 29, some 31,
-  some 32, some 33, some 43, some 14, some 15, some 16, some 17, some 19, some 20, some 23, some 24, some 6,
-  some 3, some 46, some 47, some 61, some 61, some 61, some 28
+  some 32, some 33, some 37, some 39, some 41, some 42, some 43, some 14, some 15, some 16, some 17, some 19,
+  some 20, some 23, some 24, some 6, some 3, some 46, some 47, some 61, some 61, some 61, some 28
 ]
 
 theorem zopvoov_par_targets_ok : targetsOkOpt zopvoovArticleIds zopvoovRefs zopvoovParTargets = true := by

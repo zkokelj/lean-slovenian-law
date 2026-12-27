@@ -10,7 +10,7 @@ namespace SlLaw.ZUNPEOVE
 
 set_option maxRecDepth 100000
 
-theorem zunpeove_article_count : zunpeoveArticles.length = 99 := by decide +kernel
+theorem zunpeove_article_count : zunpeoveArticles.length = 100 := by decide +kernel
 
 theorem zunpeove_not_in_force_ids :
     zunpeoveNotInForceIds = ["9", "10", "11", "76"] := by decide +kernel

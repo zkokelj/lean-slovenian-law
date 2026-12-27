@@ -15,7 +15,7 @@ theorem zpoosrp_article_count : zpoosrpArticles.length = 67 := by decide +kernel
 theorem zpoosrp_not_in_force_ids :
     zpoosrpNotInForceIds = ["6", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40"] := by decide +kernel
 
-theorem zpoosrp_ref_count : zpoosrpRefs.length = 63 := by decide +kernel
+theorem zpoosrp_ref_count : zpoosrpRefs.length = 65 := by decide +kernel
 
 theorem zpoosrp_ref_targets_ok : targetsOkOpt zpoosrpArticleIds zpoosrpRefs zpoosrpRefTargets = true := by
   decide +kernel

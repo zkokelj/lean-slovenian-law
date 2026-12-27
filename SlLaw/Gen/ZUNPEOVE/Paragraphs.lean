@@ -21,24 +21,24 @@ def zunpeoveParagraphs : List (List Status) := [
   [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .repealed], [.inForce, .inForce],
-  [], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .repealed, .inForce, .inForce],
-  [.inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
-  [.inForce], [.inForce], [.inForce]
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .repealed],
+  [.inForce, .inForce], [], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .repealed, .inForce, .inForce], [.inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce], [.inForce]
 ]
 
 theorem zunpeove_paragraphs_aligned : zunpeoveParagraphs.length = zunpeoveArticles.length := by decide +kernel
@@ -46,11 +46,11 @@ theorem zunpeove_paragraphs_aligned : zunpeoveParagraphs.length = zunpeoveArticl
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zunpeoveParTargets : List (Option Nat) := [
   some 5, some 5, some 5, some 5, some 5, some 5, some 5, some 9, some 5, some 5, some 7, some 8,
-  some 9, some 9, some 21, some 23, some 13, some 23, some 23, some 13, some 13, some 19, some 26, some 32,
-  some 31, some 30, some 32, some 30, some 30, some 30, some 33, some 33, some 33, some 33, some 33, some 36,
-  some 37, some 46, some 46, some 46, some 46, some 68, some 68, some 68, some 68, some 68, some 68, some 68,
-  some 71, some 5, some 5, some 5, some 7, some 5, some 7, some 5, some 7, some 5, some 7, some 9,
-  some 9, some 13, some 9, some 12, some 16, some 22, some 24, some 29, some 16, some 75
+  some 9, some 9, some 21, some 23, some 13, some 23, some 23, some 13, some 13, some 19, some 26, some 33,
+  some 32, some 30, some 33, some 30, some 30, some 30, some 34, some 34, some 34, some 34, some 34, some 37,
+  some 38, some 47, some 47, some 47, some 47, some 69, some 69, some 69, some 69, some 69, some 69, some 69,
+  some 72, some 5, some 5, some 5, some 7, some 5, some 7, some 5, some 7, some 5, some 7, some 9,
+  some 9, some 13, some 9, some 12, some 16, some 22, some 24, some 29, some 16, some 76
 ]
 
 theorem zunpeove_par_targets_ok : targetsOkOpt zunpeoveArticleIds zunpeoveRefs zunpeoveParTargets = true := by
@@ -89,13 +89,13 @@ def zunpeoveRelParRefs : List RelParRef := [
   { art := "25", citing := 4, cited := some 3 },
   { art := "26", citing := 2, cited := some 1 },
   { art := "27", citing := 2, cited := some 1 },
-  { art := "28", citing := 9, cited := some 8 },
-  { art := "28", citing := 12, cited := some 11 },
-  { art := "28", citing := 13, cited := some 12 },
-  { art := "28", citing := 13, cited := some 12 },
-  { art := "28", citing := 14, cited := some 13 },
-  { art := "28", citing := 14, cited := some 13 },
-  { art := "28", citing := 14, cited := some 13 },
+  { art := "a28.a", citing := 2, cited := some 1 },
+  { art := "a28.a", citing := 5, cited := some 4 },
+  { art := "a28.a", citing := 6, cited := some 5 },
+  { art := "a28.a", citing := 6, cited := some 5 },
+  { art := "a28.a", citing := 7, cited := some 6 },
+  { art := "a28.a", citing := 7, cited := some 6 },
+  { art := "a28.a", citing := 7, cited := some 6 },
   { art := "28.c", citing := 2, cited := some 1 },
   { art := "28.c", citing := 3, cited := some 2 },
   { art := "28.c", citing := 4, cited := some 3 },
@@ -133,9 +133,9 @@ def zunpeoveRelParRefs : List RelParRef := [
 ]
 
 def zunpeoveRelParCerts : List Nat := [
-  0, 5, 7, 7, 9, 9, 9, 14, 16, 18, 19, 19, 19, 20, 21, 23, 26, 27, 28, 29,
-  29, 29, 29, 29, 29, 29, 32, 32, 32, 32, 32, 32, 33, 33, 33, 33, 37, 37, 39, 39,
-  41, 41, 42, 44, 68, 68, 68, 69, 69, 71, 72, 75, 76, 76, 77, 77, 81, 82, 83, 93
+  0, 5, 7, 7, 9, 9, 9, 14, 16, 18, 19, 19, 19, 20, 21, 23, 26, 27, 28, 30,
+  30, 30, 30, 30, 30, 30, 33, 33, 33, 33, 33, 33, 34, 34, 34, 34, 38, 38, 40, 40,
+  42, 42, 43, 45, 69, 69, 69, 70, 70, 72, 73, 76, 77, 77, 78, 78, 82, 83, 84, 94
 ]
 
 theorem zunpeove_rel_par_ok : relParOk zunpeoveArticles zunpeoveParagraphs zunpeoveRelParRefs zunpeoveRelParCerts = true := by

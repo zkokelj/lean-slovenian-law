@@ -8,6 +8,8 @@ def zsviRefs : List Ref := [
   { citing := "5", cited := "3", citedPar := some 1, kind := .explicit },
   { citing := "7", cited := "5", citedPar := none, kind := .explicit },
   { citing := "7", cited := "6", citedPar := none, kind := .explicit },
+  { citing := "9", cited := "4", citedPar := none, kind := .explicit },
+  { citing := "9", cited := "5", citedPar := none, kind := .explicit },
   { citing := "9", cited := "6", citedPar := none, kind := .explicit },
   { citing := "23", cited := "10", citedPar := some 3, kind := .explicit }
 ]
@@ -15,7 +17,7 @@ def zsviRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zsviRefTargets : List (Option Nat) := [
-  some 2, some 4, some 5, some 5, some 9
+  some 2, some 4, some 5, some 3, some 4, some 5, some 9
 ]
 
 end SlLaw.ZSVI

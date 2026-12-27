@@ -10,12 +10,12 @@ namespace SlLaw.ZFO1
 
 set_option maxRecDepth 100000
 
-theorem zfo1_article_count : zfo1Articles.length = 61 := by decide +kernel
+theorem zfo1_article_count : zfo1Articles.length = 62 := by decide +kernel
 
 theorem zfo1_not_in_force_ids :
     zfo1NotInForceIds = ["8", "23", "44"] := by decide +kernel
 
-theorem zfo1_ref_count : zfo1Refs.length = 27 := by decide +kernel
+theorem zfo1_ref_count : zfo1Refs.length = 28 := by decide +kernel
 
 theorem zfo1_ref_targets_ok : targetsOkOpt zfo1ArticleIds zfo1Refs zfo1RefTargets = true := by
   decide +kernel

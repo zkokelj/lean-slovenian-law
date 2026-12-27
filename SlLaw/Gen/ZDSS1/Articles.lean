@@ -32,7 +32,7 @@ def zdss1Articles : List Article := [
   { id := "25", title := "Priprava na glavno obravnavo", status := .repealed },
   { id := "26", title := "Poravnalni narok", status := .struck },
   { id := "27", title := "Mirovanje postopka", status := .inForce },
-  { id := "28", title := "Posledice izostanka strank z naroka", status := .inForce },
+  { id := "28", title := "Posledice izostanka strank z naroka", status := .struck },
   { id := "29", title := "Izpolnitveni rok", status := .inForce },
   { id := "30", title := "Pritožbeni postopek", status := .repealed },
   { id := "31", title := "Revizija", status := .struck },

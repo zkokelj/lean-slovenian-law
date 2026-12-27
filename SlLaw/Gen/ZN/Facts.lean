@@ -10,7 +10,7 @@ namespace SlLaw.ZN
 
 set_option maxRecDepth 100000
 
-theorem zn_article_count : znArticles.length = 164 := by decide +kernel
+theorem zn_article_count : znArticles.length = 165 := by decide +kernel
 
 theorem zn_not_in_force_ids :
     znNotInForceIds = ["86.a"] := by decide +kernel

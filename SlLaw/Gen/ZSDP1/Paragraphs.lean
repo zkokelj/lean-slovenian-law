@@ -58,10 +58,11 @@ def zsdp1ParTargets : List (Option Nat) := [
   some 7, some 49, some 51, some 49, some 51, some 49, some 50, some 51, some 17, some 23, some 32, some 35,
   some 36, some 38, some 32, some 28, some 30, some 73, some 73, some 73, some 73, some 73, some 73, some 79,
   some 7, some 83, some 83, some 83, some 83, some 63, some 68, some 72, some 77, some 80, some 84, some 57,
-  some 72, some 61, some 13, some 61, some 107, some 105, some 106, some 106, some 49, some 54, some 45, some 46,
-  some 77, some 24, some 26, some 26, some 24, some 26, some 26, some 26, some 24, some 26, some 26, some 26,
-  some 24, some 26, some 45, some 46, some 62, some 67, some 76, some 5, some 58, some 79, some 91, some 109,
-  some 5, some 58, some 79, some 91, some 109
+  some 72, some 61, some 13, some 61, some 107, some 105, some 106, some 106, some 18, some 19, some 20, some 28,
+  some 29, some 31, some 32, some 33, some 34, some 35, some 38, some 48, some 49, some 49, some 54, some 45,
+  some 46, some 77, some 24, some 26, some 26, some 24, some 26, some 26, some 26, some 24, some 26, some 26,
+  some 26, some 24, some 26, some 45, some 46, some 62, some 67, some 76, some 5, some 58, some 79, some 91,
+  some 109, some 5, some 58, some 79, some 91, some 109
 ]
 
 theorem zsdp1_par_targets_ok : targetsOkOpt zsdp1ArticleIds zsdp1Refs zsdp1ParTargets = true := by

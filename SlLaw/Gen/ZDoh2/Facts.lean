@@ -10,10 +10,10 @@ namespace SlLaw.ZDoh2
 
 set_option maxRecDepth 100000
 
-theorem zdoh2_article_count : zdoh2Articles.length = 178 := by decide +kernel
+theorem zdoh2_article_count : zdoh2Articles.length = 180 := by decide +kernel
 
 theorem zdoh2_not_in_force_ids :
-    zdoh2NotInForceIds = ["141"] := by decide +kernel
+    zdoh2NotInForceIds = ["a131.a", "141"] := by decide +kernel
 
 theorem zdoh2_ref_count : zdoh2Refs.length = 291 := by decide +kernel
 

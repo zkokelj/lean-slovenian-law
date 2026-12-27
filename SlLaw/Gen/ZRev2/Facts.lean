@@ -10,12 +10,12 @@ namespace SlLaw.ZRev2
 
 set_option maxRecDepth 100000
 
-theorem zrev2_article_count : zrev2Articles.length = 200 := by decide +kernel
+theorem zrev2_article_count : zrev2Articles.length = 202 := by decide +kernel
 
 theorem zrev2_not_in_force_ids :
     zrev2NotInForceIds = ["7", "15", "17", "41", "42", "53", "54", "55", "56", "66", "70", "71", "82", "83", "85", "86", "111", "119", "120", "121", "142", "143"] := by decide +kernel
 
-theorem zrev2_ref_count : zrev2Refs.length = 195 := by decide +kernel
+theorem zrev2_ref_count : zrev2Refs.length = 196 := by decide +kernel
 
 theorem zrev2_ref_targets_ok : targetsOkOpt zrev2ArticleIds zrev2Refs zrev2RefTargets = true := by
   decide +kernel

@@ -10,7 +10,7 @@ namespace SlLaw.ZVojI
 
 set_option maxRecDepth 100000
 
-theorem zvoji_article_count : zvojiArticles.length = 136 := by decide +kernel
+theorem zvoji_article_count : zvojiArticles.length = 137 := by decide +kernel
 
 theorem zvoji_not_in_force_ids :
     zvojiNotInForceIds = ["30", "78", "101", "102", "103", "130"] := by decide +kernel

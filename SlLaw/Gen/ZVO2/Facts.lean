@@ -15,7 +15,7 @@ theorem zvo2_article_count : zvo2Articles.length = 321 := by decide +kernel
 theorem zvo2_not_in_force_ids :
     zvo2NotInForceIds = ["143", "144", "145", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "199", "200", "201", "202", "203", "204", "205", "206", "207", "208", "209", "210", "211", "212", "213", "214", "215", "216", "217", "218", "219", "220", "221", "222", "223", "224", "225", "226", "227", "228", "229", "239", "240", "241", "242", "258", "270", "271", "292", "293", "294", "295", "311", "312", "316", "317"] := by decide +kernel
 
-theorem zvo2_ref_count : zvo2Refs.length = 1122 := by decide +kernel
+theorem zvo2_ref_count : zvo2Refs.length = 1125 := by decide +kernel
 
 theorem zvo2_ref_targets_ok : targetsOkOpt zvo2ArticleIds zvo2Refs zvo2RefTargets = true := by
   decide +kernel

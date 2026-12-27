@@ -10,7 +10,7 @@ namespace SlLaw.ZON
 
 set_option maxRecDepth 100000
 
-theorem zon_article_count : zonArticles.length = 228 := by decide +kernel
+theorem zon_article_count : zonArticles.length = 229 := by decide +kernel
 
 theorem zon_not_in_force_ids :
     zonNotInForceIds = ["27", "28.č", "76", "77", "78", "79", "124", "139", "153.a", "158"] := by decide +kernel

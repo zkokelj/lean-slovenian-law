@@ -28,13 +28,13 @@ def zunpeoveRefs : List Ref := [
   { citing := "20", cited := "12", citedPar := none, kind := .explicit },
   { citing := "22", cited := "18", citedPar := none, kind := .explicit },
   { citing := "28", cited := "25", citedPar := some 1, kind := .explicit },
-  { citing := "28", cited := "28.c", citedPar := none, kind := .explicit },
-  { citing := "28", cited := "28.b", citedPar := some 3, kind := .explicit },
-  { citing := "28.b", cited := "28.a", citedPar := none, kind := .explicit },
+  { citing := "a28.a", cited := "28.c", citedPar := none, kind := .explicit },
+  { citing := "a28.a", cited := "28.b", citedPar := some 3, kind := .explicit },
+  { citing := "28.b", cited := "a28.a", citedPar := some 2, kind := .explicit },
   { citing := "28.b", cited := "28.c", citedPar := none, kind := .explicit },
-  { citing := "28.b", cited := "28.a", citedPar := none, kind := .explicit },
-  { citing := "28.b", cited := "28.a", citedPar := none, kind := .explicit },
-  { citing := "28.c", cited := "28.a", citedPar := none, kind := .explicit },
+  { citing := "28.b", cited := "a28.a", citedPar := some 2, kind := .explicit },
+  { citing := "28.b", cited := "a28.a", citedPar := some 2, kind := .explicit },
+  { citing := "28.c", cited := "a28.a", citedPar := some 2, kind := .explicit },
   { citing := "33", cited := "29", citedPar := some 4, kind := .explicit },
   { citing := "33", cited := "29", citedPar := none, kind := .explicit },
   { citing := "33", cited := "29", citedPar := none, kind := .explicit },
@@ -81,11 +81,11 @@ def zunpeoveRefs : List Ref := [
 `none` if no article has the cited id. -/
 def zunpeoveRefTargets : List (Option Nat) := [
   some 5, some 5, some 5, some 5, some 5, some 5, some 5, some 9, some 5, some 5, some 7, some 8,
-  some 9, some 9, some 21, some 23, some 13, some 23, some 23, some 13, some 13, some 19, some 26, some 32,
-  some 31, some 30, some 32, some 30, some 30, some 30, some 33, some 33, some 33, some 33, some 33, some 36,
-  some 37, some 46, some 46, some 46, some 46, some 68, some 68, some 68, some 68, some 68, some 68, some 68,
-  some 71, some 5, some 5, some 5, some 7, some 5, some 7, some 5, some 7, some 5, some 7, some 9,
-  some 9, some 13, some 9, some 12, some 16, some 22, some 24, some 29, some 16, some 75
+  some 9, some 9, some 21, some 23, some 13, some 23, some 23, some 13, some 13, some 19, some 26, some 33,
+  some 32, some 30, some 33, some 30, some 30, some 30, some 34, some 34, some 34, some 34, some 34, some 37,
+  some 38, some 47, some 47, some 47, some 47, some 69, some 69, some 69, some 69, some 69, some 69, some 69,
+  some 72, some 5, some 5, some 5, some 7, some 5, some 7, some 5, some 7, some 5, some 7, some 9,
+  some 9, some 13, some 9, some 12, some 16, some 22, some 24, some 29, some 16, some 76
 ]
 
 end SlLaw.ZUNPEOVE

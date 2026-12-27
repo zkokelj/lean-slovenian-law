@@ -10,7 +10,7 @@ namespace SlLaw.SZ1
 
 set_option maxRecDepth 100000
 
-theorem sz1_article_count : sz1Articles.length = 237 := by decide +kernel
+theorem sz1_article_count : sz1Articles.length = 241 := by decide +kernel
 
 theorem sz1_not_in_force_ids :
     sz1NotInForceIds = ["121.a", "122", "123", "127", "162", "164", "165", "174", "175.a"] := by decide +kernel

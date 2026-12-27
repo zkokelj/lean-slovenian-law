@@ -48,6 +48,7 @@ def zdijzArticles : List Article := [
   { id := "24", title := "(izjemne okoliščine)", status := .inForce },
   { id := "25", title := "(dostop do informacije)", status := .inForce },
   { id := "26", title := "(zavrnitev zahteve)", status := .inForce },
+  { id := "a26.a", title := "(stranska udeležba v postopku)", status := .inForce },
   { id := "26.a", title := "(postopanje poslovnih subjektov pod prevladujočim vplivom oseb javnega prava)", status := .inForce },
   { id := "27", title := "(pravica do pritožbe)", status := .inForce },
   { id := "27.a", title := "(izvršba)", status := .inForce },

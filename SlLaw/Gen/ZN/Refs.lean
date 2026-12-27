@@ -74,9 +74,9 @@ def znRefs : List Ref := [
   { citing := "63", cited := "35", citedPar := some 2, kind := .explicit },
   { citing := "64", cited := "38.a", citedPar := some 1, kind := .explicit },
   { citing := "64", cited := "23", citedPar := none, kind := .explicit },
-  { citing := "64", cited := "38.a", citedPar := none, kind := .explicit },
-  { citing := "64", cited := "64", citedPar := none, kind := .explicit },
-  { citing := "64", cited := "35", citedPar := some 2, kind := .explicit },
+  { citing := "a64.a", cited := "38.a", citedPar := none, kind := .explicit },
+  { citing := "a64.a", cited := "64", citedPar := none, kind := .explicit },
+  { citing := "a64.a", cited := "35", citedPar := some 2, kind := .explicit },
   { citing := "66", cited := "39", citedPar := none, kind := .explicit },
   { citing := "67", cited := "39", citedPar := none, kind := .explicit },
   { citing := "67", cited := "31", citedPar := none, kind := .explicit },
@@ -153,18 +153,18 @@ def znRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def znRefTargets : List (Option Nat) := [
-  some 1, some 1, some 109, some 9, some 1, some 23, some 25, some 17, some 18, some 18, some 11, some 20,
+  some 1, some 1, some 110, some 9, some 1, some 23, some 25, some 17, some 18, some 18, some 11, some 20,
   some 1, some 18, some 18, some 18, some 41, some 35, some 36, some 37, some 38, some 39, some 40, some 41,
-  some 2, some 104, some 104, some 29, some 49, some 49, some 3, some 48, some 55, some 35, some 36, some 37,
+  some 2, some 105, some 105, some 29, some 49, some 49, some 3, some 48, some 55, some 35, some 36, some 37,
   some 38, some 39, some 49, some 49, some 49, some 49, some 48, some 49, some 49, some 53, some 45, some 25,
   some 57, some 57, some 16, some 57, some 57, some 57, some 63, some 64, some 67, some 68, some 69, some 70,
-  some 72, some 73, some 74, some 75, some 76, some 77, some 39, some 43, some 26, some 43, some 70, some 39,
-  some 45, some 45, some 35, some 81, some 80, some 80, some 81, some 38, some 83, some 83, some 89, some 90,
-  some 91, some 81, some 84, some 85, some 45, some 45, some 34, some 22, some 1, some 22, some 105, some 106,
-  some 105, some 9, some 109, some 19, some 18, some 18, some 76, some 67, some 68, some 70, some 9, some 114,
-  some 115, some 115, some 22, some 9, some 126, some 124, some 27, some 48, some 15, some 115, some 133, some 133,
-  some 133, some 149, some 146, some 115, some 9, some 9, some 17, some 18, some 20, some 122, some 53, some 66,
-  some 67, some 68, some 69, some 70, some 72, some 73, some 74, some 75, some 76, some 77, some 78
+  some 73, some 74, some 75, some 76, some 77, some 78, some 39, some 43, some 26, some 43, some 70, some 39,
+  some 45, some 45, some 35, some 82, some 81, some 81, some 82, some 38, some 84, some 84, some 90, some 91,
+  some 92, some 82, some 85, some 86, some 45, some 45, some 34, some 22, some 1, some 22, some 106, some 107,
+  some 106, some 9, some 110, some 19, some 18, some 18, some 77, some 67, some 68, some 70, some 9, some 115,
+  some 116, some 116, some 22, some 9, some 127, some 125, some 27, some 48, some 15, some 116, some 134, some 134,
+  some 134, some 150, some 147, some 116, some 9, some 9, some 17, some 18, some 20, some 123, some 53, some 66,
+  some 67, some 68, some 69, some 70, some 73, some 74, some 75, some 76, some 77, some 78, some 79
 ]
 
 end SlLaw.ZN

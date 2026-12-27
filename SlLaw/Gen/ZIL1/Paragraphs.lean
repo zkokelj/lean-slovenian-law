@@ -50,14 +50,14 @@ def zil1Paragraphs : List (List Status) := [
   [.inForce, .inForce, .inForce], [.inForce], [], [.inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [],
   [], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce]
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce]
 ]
 
 theorem zil1_paragraphs_aligned : zil1Paragraphs.length = zil1Articles.length := by decide +kernel
@@ -69,25 +69,25 @@ def zil1ParTargets : List (Option Nat) := [
   some 17, some 125, some 125, some 16, some 145, some 17, some 25, some 26, some 125, some 126, some 28, some 125,
   some 34, some 34, some 33, some 33, some 34, some 35, some 34, some 18, some 19, some 125, some 109, some 114,
   some 46, some 43, some 47, some 42, some 43, some 44, some 45, some 46, some 46, some 46, some 48, some 46,
-  some 125, some 146, some 56, some 56, some 43, some 43, some 44, some 44, some 44, some 44, some 119, some 157,
-  some 56, some 56, some 120, some 70, some 102, some 102, some 70, some 165, some 77, some 11, some 45, some 17,
-  some 37, some 48, some 67, some 145, some 17, some 142, some 106, some 21, some 22, some 40, some 54, some 99,
-  some 107, some 110, some 46, some 93, some 93, some 93, some 107, some 46, some 95, some 94, some 70, some 70,
-  some 94, some 70, some 91, some 156, some 157, some 91, some 100, some 125, some 126, some 156, some 157, some 109,
-  some 10, some 11, some 13, some 14, some 10, some 11, some 14, some 15, some 106, some 9, some 11, some 13,
-  some 14, some 142, some 106, some 2, some 105, some 106, some 104, some 104, some 104, some 104, some 104, some 106,
-  some 106, some 106, some 105, some 9, some 11, some 13, some 14, some 9, some 11, some 13, some 14, some 9,
-  some 11, some 13, some 14, some 103, some 105, some 100, some 36, some 42, some 46, some 42, some 43, some 45,
-  some 46, some 47, some 46, some 43, some 47, some 44, some 44, some 44, some 44, some 44, some 114, some 115,
-  some 56, some 56, some 114, some 115, some 116, some 64, some 65, some 64, some 106, some 46, some 121, some 121,
-  some 125, some 125, some 125, some 125, some 56, some 46, some 47, some 46, some 46, some 46, some 46, some 42,
-  some 43, some 44, some 45, some 46, some 47, some 46, some 46, some 46, some 44, some 44, some 44, some 44,
-  some 57, some 9, some 10, some 11, some 13, some 14, some 15, some 106, some 36, some 135, some 136, some 17,
-  some 37, some 48, some 67, some 17, some 37, some 48, some 67, some 127, some 129, some 130, some 142, some 106,
-  some 106, some 2, some 129, some 56, some 57, some 58, some 59, some 17, some 37, some 48, some 67, some 106,
-  some 17, some 37, some 48, some 67, some 106, some 153, some 70, some 157, some 159, some 159, some 159, some 159,
-  some 105, some 105, some 160, some 20, some 21, some 21, some 31, some 32, some 44, some 114, some 114, some 6,
-  some 92, some 165, some 166
+  some 125, some 57, some 116, some 129, some 146, some 56, some 56, some 43, some 43, some 44, some 44, some 44,
+  some 44, some 119, some 159, some 56, some 56, some 120, some 70, some 102, some 102, some 70, some 167, some 77,
+  some 11, some 45, some 17, some 37, some 48, some 67, some 145, some 17, some 142, some 106, some 21, some 22,
+  some 40, some 54, some 99, some 107, some 110, some 46, some 93, some 93, some 93, some 107, some 46, some 95,
+  some 94, some 70, some 70, some 94, some 70, some 91, some 158, some 159, some 91, some 100, some 125, some 126,
+  some 158, some 159, some 109, some 10, some 11, some 13, some 14, some 10, some 11, some 14, some 15, some 106,
+  some 9, some 11, some 13, some 14, some 142, some 106, some 2, some 105, some 106, some 104, some 104, some 104,
+  some 104, some 104, some 106, some 106, some 106, some 105, some 9, some 11, some 13, some 14, some 9, some 11,
+  some 13, some 14, some 9, some 11, some 13, some 14, some 103, some 105, some 100, some 36, some 42, some 46,
+  some 42, some 43, some 45, some 46, some 47, some 46, some 43, some 47, some 44, some 44, some 44, some 44,
+  some 44, some 114, some 115, some 56, some 56, some 114, some 115, some 116, some 64, some 65, some 64, some 106,
+  some 46, some 121, some 121, some 125, some 125, some 125, some 125, some 56, some 46, some 47, some 46, some 46,
+  some 46, some 46, some 42, some 43, some 44, some 45, some 46, some 47, some 46, some 46, some 46, some 44,
+  some 44, some 44, some 44, some 57, some 9, some 10, some 11, some 13, some 14, some 15, some 106, some 36,
+  some 135, some 136, some 17, some 37, some 48, some 67, some 17, some 37, some 48, some 67, some 127, some 129,
+  some 130, some 142, some 106, some 106, some 2, some 129, some 56, some 57, some 58, some 59, some 17, some 37,
+  some 48, some 67, some 106, some 17, some 37, some 48, some 67, some 106, some 155, some 70, some 159, some 161,
+  some 161, some 161, some 161, some 105, some 105, some 162, some 20, some 21, some 21, some 31, some 32, some 44,
+  some 114, some 114, some 6, some 92, some 167, some 168
 ]
 
 theorem zil1_par_targets_ok : targetsOkOpt zil1ArticleIds zil1Refs zil1ParTargets = true := by
@@ -184,7 +184,7 @@ def zil1RelParRefs : List RelParRef := [
   { art := "121", citing := 2, cited := some 1 },
   { art := "121.b", citing := 2, cited := some 1 },
   { art := "122", citing := 4, cited := some 3 },
-  { art := "122", citing := 8, cited := some 7 },
+  { art := "b122.a", citing := 2, cited := some 1 },
   { art := "122.a", citing := 2, cited := some 1 },
   { art := "124.b", citing := 2, cited := some 1 },
   { art := "124.b", citing := 3, cited := some 2 },
@@ -204,8 +204,8 @@ def zil1RelParCerts : List Nat := [
   2, 6, 6, 6, 8, 10, 10, 11, 11, 12, 17, 17, 19, 20, 26, 26, 28, 30, 30, 33,
   35, 36, 38, 40, 43, 46, 46, 47, 48, 48, 52, 54, 55, 57, 70, 70, 71, 75, 76, 83,
   85, 86, 87, 94, 94, 95, 96, 97, 98, 101, 102, 104, 105, 106, 106, 107, 107, 109, 110, 112,
-  116, 116, 119, 120, 124, 125, 126, 128, 129, 129, 130, 136, 137, 138, 142, 144, 145, 145, 146, 151,
-  151, 153, 153, 154, 157, 157, 157, 162, 163, 167, 171
+  116, 116, 119, 120, 124, 125, 126, 128, 129, 129, 130, 136, 137, 138, 142, 144, 145, 147, 148, 153,
+  153, 155, 155, 156, 159, 159, 159, 164, 165, 169, 173
 ]
 
 theorem zil1_rel_par_ok : relParOk zil1Articles zil1Paragraphs zil1RelParRefs zil1RelParCerts = true := by

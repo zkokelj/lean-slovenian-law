@@ -13,7 +13,7 @@ set_option maxRecDepth 100000
 theorem zjf_article_count : zjfArticles.length = 173 := by decide +kernel
 
 theorem zjf_not_in_force_ids :
-    zjfNotInForceIds = ["9.a", "9.c", "9.e", "9.f", "9.g", "9.h", "9.i", "9.j", "9.k", "9.l", "9.m", "9.n", "9.o", "24", "25", "69", "70", "78", "79", "80.i", "80.j", "81.a", "81.b", "86.a", "86.b", "88.a", "106.a", "106.b", "106.c", "106.č", "106.d", "106.e"] := by decide +kernel
+    zjfNotInForceIds = ["9.a", "9.b", "9.c", "9.č", "9.d", "9.e", "9.f", "9.g", "9.h", "9.i", "9.j", "9.k", "9.l", "9.m", "9.n", "9.o", "24", "25", "69", "70", "78", "79", "80.i", "80.j", "81.a", "81.b", "86.a", "86.b", "88.a", "106.a", "106.b", "106.c", "106.č", "106.d", "106.e"] := by decide +kernel
 
 theorem zjf_ref_count : zjfRefs.length = 78 := by decide +kernel
 

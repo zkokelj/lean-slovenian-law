@@ -15,7 +15,7 @@ theorem zziv_article_count : zzivArticles.length = 129 := by decide +kernel
 theorem zziv_not_in_force_ids :
     zzivNotInForceIds = ["12", "15", "17", "18", "20", "21", "23", "24", "25", "26"] := by decide +kernel
 
-theorem zziv_ref_count : zzivRefs.length = 114 := by decide +kernel
+theorem zziv_ref_count : zzivRefs.length = 115 := by decide +kernel
 
 theorem zziv_ref_targets_ok : targetsOkOpt zzivArticleIds zzivRefs zzivRefTargets = true := by
   decide +kernel

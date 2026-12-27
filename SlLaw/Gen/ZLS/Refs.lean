@@ -14,6 +14,7 @@ def zlsRefs : List Ref := [
   { citing := "37.a", cited := "37.b", citedPar := none, kind := .explicit },
   { citing := "37.c", cited := "37.a", citedPar := some 1, kind := .explicit },
   { citing := "37.c", cited := "37.a", citedPar := some 1, kind := .explicit },
+  { citing := "37.c", cited := "37.b", citedPar := none, kind := .explicit },
   { citing := "37.c", cited := "37.a", citedPar := some 1, kind := .explicit },
   { citing := "37.c", cited := "37.a", citedPar := some 1, kind := .explicit },
   { citing := "37.d", cited := "37.č", citedPar := some 2, kind := .explicit },
@@ -27,8 +28,8 @@ def zlsRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zlsRefTargets : List (Option Nat) := [
-  some 43, some 54, some 57, some 43, some 51, some 51, some 58, some 57, some 57, some 57, some 57, some 60,
-  some 73, some 78, some 101, some 32, some 34
+  some 43, some 54, some 57, some 43, some 51, some 51, some 58, some 57, some 57, some 58, some 57, some 57,
+  some 60, some 73, some 78, some 101, some 32, some 34
 ]
 
 end SlLaw.ZLS

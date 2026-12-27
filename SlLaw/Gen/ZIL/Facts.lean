@@ -15,7 +15,7 @@ theorem zil_article_count : zilArticles.length = 120 := by decide +kernel
 theorem zil_not_in_force_ids :
     zilNotInForceIds = [] := by decide +kernel
 
-theorem zil_ref_count : zilRefs.length = 103 := by decide +kernel
+theorem zil_ref_count : zilRefs.length = 105 := by decide +kernel
 
 theorem zil_ref_targets_ok : targetsOkOpt zilArticleIds zilRefs zilRefTargets = true := by
   decide +kernel

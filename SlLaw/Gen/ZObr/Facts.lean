@@ -15,7 +15,7 @@ theorem zobr_article_count : zobrArticles.length = 141 := by decide +kernel
 theorem zobr_not_in_force_ids :
     zobrNotInForceIds = ["95"] := by decide +kernel
 
-theorem zobr_ref_count : zobrRefs.length = 51 := by decide +kernel
+theorem zobr_ref_count : zobrRefs.length = 52 := by decide +kernel
 
 theorem zobr_ref_targets_ok : targetsOkOpt zobrArticleIds zobrRefs zobrRefTargets = true := by
   decide +kernel

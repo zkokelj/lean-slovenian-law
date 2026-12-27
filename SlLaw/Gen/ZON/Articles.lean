@@ -142,6 +142,7 @@ def zonArticles : List Article := [
   { id := "104", title := "(dovoljenje za poseg v naravo)", status := .inForce },
   { id := "104.a", title := "(presoja sprejemljivosti posegov v naravo, ki se izvajajo na podlagi dovoljenja za poseg v naravo)", status := .inForce },
   { id := "105", title := "(naravovarstveno soglasje in mnenje za gradnjo objekta)", status := .inForce },
+  { id := "a105.a", title := "(naravovarstveni in projektni pogoji za gradnjo objekta)", status := .inForce },
   { id := "105.a", title := "(presoja sprejemljivosti posegov v okviru gradbenega dovoljenja, integralnega gradbenega dovoljenja, okoljevarstvenega soglasja ali naravovarstvenega soglasja)", status := .inForce },
   { id := "106", title := "(varščina)", status := .inForce },
   { id := "107", title := "(seznanitev javnosti)", status := .inForce },

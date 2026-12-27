@@ -57,6 +57,8 @@ def zilRefs : List Ref := [
   { citing := "66", cited := "68", citedPar := some 1, kind := .explicit },
   { citing := "69", cited := "8", citedPar := none, kind := .explicit },
   { citing := "69", cited := "12", citedPar := none, kind := .explicit },
+  { citing := "71", cited := "8", citedPar := none, kind := .explicit },
+  { citing := "71", cited := "9", citedPar := none, kind := .explicit },
   { citing := "71", cited := "11", citedPar := none, kind := .explicit },
   { citing := "71", cited := "73", citedPar := none, kind := .explicit },
   { citing := "72", cited := "71", citedPar := none, kind := .explicit },
@@ -117,11 +119,11 @@ def zilRefTargets : List (Option Nat) := [
   some 70, some 67, some 23, some 43, some 50, some 51, some 52, some 53, some 54, some 53, some 67, some 68,
   some 69, some 70, some 71, some 72, some 73, some 74, some 75, some 76, some 77, some 78, some 79, some 80,
   some 81, some 82, some 83, some 84, some 85, some 57, some 15, some 18, some 15, some 18, some 67, some 62,
-  some 66, some 67, some 7, some 11, some 10, some 72, some 70, some 7, some 8, some 10, some 7, some 8,
-  some 10, some 7, some 8, some 10, some 3, some 3, some 70, some 71, some 72, some 43, some 65, some 70,
-  some 71, some 72, some 66, some 79, some 80, some 81, some 82, some 83, some 72, some 51, some 89, some 89,
-  some 3, some 31, some 33, some 72, some 98, some 99, some 100, some 2, some 102, some 102, some 103, some 105,
-  some 31, some 117, some 18, some 33, some 83, some 84, some 118
+  some 66, some 67, some 7, some 11, some 7, some 8, some 10, some 72, some 70, some 7, some 8, some 10,
+  some 7, some 8, some 10, some 7, some 8, some 10, some 3, some 3, some 70, some 71, some 72, some 43,
+  some 65, some 70, some 71, some 72, some 66, some 79, some 80, some 81, some 82, some 83, some 72, some 51,
+  some 89, some 89, some 3, some 31, some 33, some 72, some 98, some 99, some 100, some 2, some 102, some 102,
+  some 103, some 105, some 31, some 117, some 18, some 33, some 83, some 84, some 118
 ]
 
 end SlLaw.ZIL

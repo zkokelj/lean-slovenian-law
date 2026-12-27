@@ -10,12 +10,12 @@ namespace SlLaw.ZKP
 
 set_option maxRecDepth 100000
 
-theorem zkp_article_count : zkpArticles.length = 669 := by decide +kernel
+theorem zkp_article_count : zkpArticles.length = 670 := by decide +kernel
 
 theorem zkp_not_in_force_ids :
     zkpNotInForceIds = ["71", "417", "418", "419", "438", "451", "452", "452.a", "452.b", "452.c", "452.č", "452.d", "453", "454", "455", "456", "457", "458", "459", "460", "461", "462", "463", "464", "465", "466", "467", "468", "469", "470", "471", "472", "473", "474", "475", "476", "477", "478", "479", "480", "481", "482", "483", "484", "485", "486", "487", "488", "489", "490", "510"] := by decide +kernel
 
-theorem zkp_ref_count : zkpRefs.length = 932 := by decide +kernel
+theorem zkp_ref_count : zkpRefs.length = 933 := by decide +kernel
 
 theorem zkp_ref_targets_ok : targetsOkOpt zkpArticleIds zkpRefs zkpRefTargets = true := by
   decide +kernel

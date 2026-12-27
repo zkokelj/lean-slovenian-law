@@ -175,16 +175,16 @@ def zppParTargets : List (Option Nat) := [
   some 112, some 366, some 367, some 366, some 367, some 112, some 310, some 72, some 18, some 2, some 371, some 354,
   some 375, some 379, some 382, some 383, some 373, some 373, some 393, some 233, some 234, some 255, some 328, some 375,
   some 373, some 383, some 375, some 375, some 375, some 373, some 385, some 393, some 392, some 393, some 385, some 392,
-  some 393, some 385, some 393, some 255, some 233, some 234, some 328, some 233, some 234, some 328, some 385, some 328,
-  some 379, some 402, some 314, some 314, some 75, some 408, some 88, some 432, some 409, some 432, some 418, some 375,
-  some 375, some 375, some 407, some 408, some 375, some 375, some 375, some 375, some 375, some 375, some 425, some 375,
-  some 429, some 430, some 408, some 2, some 72, some 439, some 440, some 444, some 445, some 446, some 447, some 72,
-  some 153, some 443, some 441, some 441, some 441, some 441, some 441, some 441, some 441, some 441, some 441, some 443,
-  some 444, some 442, some 153, some 441, some 448, some 383, some 375, some 441, some 375, some 441, some 449, some 449,
-  some 449, some 450, some 448, some 449, some 450, some 451, some 441, some 482, some 44, some 44, some 128, some 10,
-  some 347, some 499, some 499, some 348, some 347, some 502, some 503, some 498, some 355, some 354, some 375, some 401,
-  some 343, some 356, some 441, some 529, some 207, some 296, some 537, some 478, some 479, some 44, some 44, some 355,
-  some 354
+  some 393, some 385, some 393, some 255, some 233, some 234, some 328, some 255, some 233, some 234, some 328, some 385,
+  some 328, some 379, some 402, some 314, some 314, some 75, some 408, some 88, some 432, some 409, some 432, some 418,
+  some 375, some 375, some 375, some 407, some 408, some 375, some 375, some 375, some 375, some 375, some 375, some 425,
+  some 375, some 429, some 430, some 408, some 2, some 72, some 439, some 440, some 444, some 445, some 446, some 447,
+  some 72, some 153, some 443, some 441, some 441, some 441, some 441, some 441, some 441, some 441, some 441, some 441,
+  some 443, some 444, some 442, some 153, some 441, some 448, some 383, some 375, some 441, some 375, some 441, some 449,
+  some 449, some 449, some 450, some 448, some 449, some 450, some 451, some 441, some 482, some 44, some 44, some 128,
+  some 10, some 347, some 499, some 499, some 348, some 347, some 502, some 503, some 498, some 355, some 354, some 375,
+  some 401, some 343, some 356, some 441, some 529, some 207, some 296, some 537, some 478, some 479, some 44, some 44,
+  some 355, some 354
 ]
 
 theorem zpp_par_targets_ok : targetsOkOpt zppArticleIds zppRefs zppParTargets = true := by

@@ -15,7 +15,7 @@ theorem zodv_article_count : zodvArticles.length = 115 := by decide +kernel
 theorem zodv_not_in_force_ids :
     zodvNotInForceIds = ["26", "28", "63.a", "65.a", "66", "67", "68", "68.a", "68.b", "68.c", "68.č", "68.d", "68.e", "68.f", "68.g", "69", "70", "71"] := by decide +kernel
 
-theorem zodv_ref_count : zodvRefs.length = 42 := by decide +kernel
+theorem zodv_ref_count : zodvRefs.length = 43 := by decide +kernel
 
 theorem zodv_ref_targets_ok : targetsOkOpt zodvArticleIds zodvRefs zodvRefTargets = true := by
   decide +kernel

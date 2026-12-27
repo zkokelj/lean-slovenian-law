@@ -15,7 +15,7 @@ theorem zopvoov_article_count : zopvoovArticles.length = 68 := by decide +kernel
 theorem zopvoov_not_in_force_ids :
     zopvoovNotInForceIds = [] := by decide +kernel
 
-theorem zopvoov_ref_count : zopvoovRefs.length = 163 := by decide +kernel
+theorem zopvoov_ref_count : zopvoovRefs.length = 167 := by decide +kernel
 
 theorem zopvoov_ref_targets_ok : targetsOkOpt zopvoovArticleIds zopvoovRefs zopvoovRefTargets = true := by
   decide +kernel

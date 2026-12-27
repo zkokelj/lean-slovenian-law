@@ -45,9 +45,9 @@ def zsregParTargets : List (Option Nat) := [
   some 33, some 36, some 33, some 34, some 35, some 34, some 37, some 35, some 33, some 55, some 48, some 44,
   some 55, some 55, some 11, some 55, some 55, some 55, some 55, some 37, some 65, some 65, some 37, some 46,
   some 55, some 62, some 64, some 65, some 66, some 69, some 55, some 37, some 64, some 13, some 64, some 73,
-  some 55, some 13, some 13, some 62, some 39, some 13, some 65, some 73, some 10, some 11, some 70, some 70,
-  some 9, some 10, some 11, some 12, some 13, some 57, some 67, some 67, some 8, some 9, some 9, some 8,
-  some 9
+  some 55, some 13, some 62, some 13, some 62, some 39, some 13, some 65, some 73, some 10, some 11, some 70,
+  some 70, some 9, some 10, some 11, some 12, some 13, some 57, some 67, some 67, some 8, some 9, some 9,
+  some 8, some 9
 ]
 
 theorem zsreg_par_targets_ok : targetsOkOpt zsregArticleIds zsregRefs zsregParTargets = true := by

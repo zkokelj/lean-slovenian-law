@@ -43,14 +43,15 @@ theorem zden_paragraphs_aligned : zdenParagraphs.length = zdenArticles.length :=
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zdenParTargets : List (Option Nat) := [
-  some 2, some 3, some 4, some 2, some 3, some 4, some 2, some 3, some 4, some 2, some 3, some 4,
-  some 2, some 3, some 4, some 8, some 8, some 2, some 3, some 4, some 20, some 28, some 20, some 20,
-  some 62, some 22, some 19, some 19, some 22, some 19, some 45, some 25, some 13, some 13, some 13, some 39,
-  some 40, some 36, some 37, some 36, some 39, some 36, some 37, some 38, some 39, some 40, some 41, some 17,
-  some 36, some 37, some 39, some 40, some 43, some 29, some 87, some 52, some 44, some 45, some 2, some 3,
-  some 17, some 18, some 17, some 18, some 4, some 1, some 62, some 64, some 66, some 68, some 69, some 70,
-  some 73, some 56, some 2, some 3, some 2, some 3, some 2, some 3, some 65, some 56, some 58, some 56,
-  some 56, some 11, some 12, some 2, some 3, some 4, some 69, some 76, some 82, some 83, some 46, some 88
+  some 2, some 3, some 3, some 4, some 2, some 3, some 4, some 2, some 3, some 4, some 2, some 3,
+  some 4, some 2, some 3, some 4, some 8, some 8, some 2, some 3, some 4, some 20, some 28, some 20,
+  some 20, some 62, some 22, some 19, some 19, some 22, some 19, some 45, some 25, some 13, some 13, some 13,
+  some 39, some 40, some 36, some 37, some 36, some 39, some 36, some 37, some 38, some 39, some 40, some 41,
+  some 17, some 36, some 37, some 39, some 40, some 43, some 29, some 87, some 52, some 44, some 45, some 2,
+  some 3, some 17, some 18, some 17, some 18, some 4, some 1, some 62, some 64, some 66, some 68, some 69,
+  some 70, some 73, some 56, some 2, some 3, some 2, some 3, some 2, some 3, some 65, some 56, some 58,
+  some 56, some 56, some 11, some 12, some 2, some 3, some 4, some 69, some 76, some 82, some 83, some 46,
+  some 88
 ]
 
 theorem zden_par_targets_ok : targetsOkOpt zdenArticleIds zdenRefs zdenParTargets = true := by

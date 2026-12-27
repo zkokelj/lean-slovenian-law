@@ -32,6 +32,7 @@ def zodvRefs : List Ref := [
   { citing := "52", cited := "31", citedPar := some 2, kind := .explicit },
   { citing := "55", cited := "2", citedPar := none, kind := .explicit },
   { citing := "61.a", cited := "27", citedPar := some 1, kind := .parenthetical },
+  { citing := "61.c", cited := "34.b", citedPar := none, kind := .explicit },
   { citing := "61.č", cited := "64", citedPar := some 3, kind := .explicit },
   { citing := "71.a", cited := "2", citedPar := some 2, kind := .explicit },
   { citing := "71.a", cited := "2", citedPar := some 2, kind := .explicit },
@@ -54,8 +55,8 @@ def zodvRefs : List Ref := [
 def zodvRefTargets : List (Option Nat) := [
   some 12, some 46, some 24, some 29, some 35, some 29, some 29, some 10, some 29, some 39, some 40, some 39,
   some 40, some 42, some 41, some 40, some 29, some 39, some 3, some 35, some 29, some 29, some 29, some 29,
-  some 35, some 2, some 31, some 81, some 2, some 2, some 0, some 2, some 25, some 107, some 32, some 29,
-  some 6, some 29, some 32, some 29, some 26, some 28
+  some 35, some 2, some 31, some 40, some 81, some 2, some 2, some 0, some 2, some 25, some 107, some 32,
+  some 29, some 6, some 29, some 32, some 29, some 26, some 28
 ]
 
 end SlLaw.ZOdv

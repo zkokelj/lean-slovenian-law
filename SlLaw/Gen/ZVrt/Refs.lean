@@ -52,10 +52,10 @@ def zvrtRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zvrtRefTargets : List (Option Nat) := [
-  some 32, some 29, some 27, some 28, some 19, some 47, some 53, some 57, some 73, some 70, some 16, some 16,
-  some 47, some 53, some 70, some 57, some 17, some 59, some 14, some 22, some 22, some 30, some 34, some 34,
-  some 37, some 59, some 64, some 70, some 72, some 73, some 43, some 40, some 40, some 47, some 50, some 57,
-  some 22, some 14, some 16, some 17, some 52, some 66
+  some 32, some 29, some 27, some 28, some 19, some 48, some 54, some 58, some 74, some 71, some 16, some 16,
+  some 48, some 54, some 71, some 58, some 17, some 60, some 14, some 22, some 22, some 30, some 34, some 34,
+  some 37, some 60, some 65, some 71, some 73, some 74, some 44, some 41, some 41, some 48, some 51, some 58,
+  some 22, some 14, some 16, some 17, some 53, some 67
 ]
 
 end SlLaw.ZVrt

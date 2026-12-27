@@ -8,7 +8,7 @@ import SlLaw.Kernel.Refs
 Facts about the generated OZ data (NPB 4), checked by the Lean kernel via `decide`
 (`decide +kernel` where the elaborator would time out). The body of OZ has no numbered
 internal reference ("… člena tega zakonika"); it refers back with "prejšnji člen/odstavek",
-which are not extracted yet.
+which are checked in `SlLaw.Gen.Relative` and `SlLaw.Gen.OZ.Paragraphs`.
 -/
 
 namespace SlLaw.OZ

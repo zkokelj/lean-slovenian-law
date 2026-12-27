@@ -15,7 +15,7 @@ theorem zdzdr_article_count : zdzdrArticles.length = 117 := by decide +kernel
 theorem zdzdr_not_in_force_ids :
     zdzdrNotInForceIds = [] := by decide +kernel
 
-theorem zdzdr_ref_count : zdzdrRefs.length = 145 := by decide +kernel
+theorem zdzdr_ref_count : zdzdrRefs.length = 146 := by decide +kernel
 
 theorem zdzdr_ref_targets_ok : targetsOkOpt zdzdrArticleIds zdzdrRefs zdzdrRefTargets = true := by
   decide +kernel

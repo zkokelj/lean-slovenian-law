@@ -61,8 +61,8 @@ def zdzdrParTargets : List (Option Nat) := [
   some 52, some 53, some 54, some 89, some 87, some 88, some 50, some 55, some 96, some 97, some 94, some 26,
   some 27, some 14, some 31, some 11, some 89, some 98, some 4, some 15, some 18, some 21, some 22, some 23,
   some 24, some 25, some 29, some 29, some 91, some 101, some 102, some 40, some 54, some 61, some 18, some 31,
-  some 31, some 39, some 40, some 57, some 60, some 89, some 90, some 99, some 99, some 98, some 104, some 104,
-  some 4
+  some 31, some 39, some 40, some 57, some 60, some 31, some 89, some 90, some 99, some 99, some 98, some 104,
+  some 104, some 4
 ]
 
 theorem zdzdr_par_targets_ok : targetsOkOpt zdzdrArticleIds zdzdrRefs zdzdrParTargets = true := by

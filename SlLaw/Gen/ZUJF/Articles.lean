@@ -159,7 +159,7 @@ def zujfArticles : List Article := [
   { id := "149", title := "(pravica do dodatka za veliko družino)", status := .inForce },
   { id := "150", title := "(usklajevanje nadomestil preživnin)", status := .inForce },
   { id := "151", title := "(veljavnost določb 3., 4. in 5. poglavja)", status := .inForce },
-  { id := "152", title := "(izjeme glede višine določenih socialno varstvenih prejemkov)", status := .inForce },
+  { id := "152", title := "(izjeme glede višine določenih socialno varstvenih prejemkov)", status := .repealed },
   { id := "153", title := "", status := .repealed },
   { id := "154", title := "(veljavnost 8. poglavja)", status := .inForce },
   { id := "155", title := "(odprava nesorazmerij v osnovnih plačah javnih uslužbencev)", status := .inForce },

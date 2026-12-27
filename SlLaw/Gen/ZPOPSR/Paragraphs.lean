@@ -15,7 +15,7 @@ set_option maxRecDepth 100000
 /-- Status of each paragraph of each article, in the order of `zpopsrArticles`. -/
 def zpopsrParagraphs : List (List Status) := [
   [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce]
+  [.inForce, .inForce], [.inForce, .inForce, .inForce]
 ]
 
 theorem zpopsr_paragraphs_aligned : zpopsrParagraphs.length = zpopsrArticles.length := by decide +kernel

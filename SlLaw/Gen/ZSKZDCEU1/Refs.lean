@@ -83,9 +83,9 @@ def zskzdceu1Refs : List Ref := [
   { citing := "77.b", cited := "62", citedPar := none, kind := .explicit },
   { citing := "77.b", cited := "10", citedPar := none, kind := .explicit },
   { citing := "77.b", cited := "11", citedPar := none, kind := .explicit },
-  { citing := "77.b", cited := "77.a", citedPar := none, kind := .explicit },
-  { citing := "77.b", cited := "77.a", citedPar := none, kind := .explicit },
-  { citing := "77.b", cited := "77.b", citedPar := some 3, kind := .explicit },
+  { citing := "a77.b", cited := "77.a", citedPar := none, kind := .explicit },
+  { citing := "b77.b", cited := "77.a", citedPar := none, kind := .explicit },
+  { citing := "b77.b", cited := "77.b", citedPar := some 3, kind := .explicit },
   { citing := "77.č", cited := "62", citedPar := none, kind := .explicit },
   { citing := "77.d", cited := "77.c", citedPar := none, kind := .explicit },
   { citing := "77.d", cited := "77.č", citedPar := none, kind := .explicit },
@@ -187,21 +187,21 @@ def zskzdceu1Refs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zskzdceu1RefTargets : List (Option Nat) := [
-  some 14, some 167, some 9, some 9, some 10, some 9, some 26, some 26, some 31, some 26, some 26, some 26,
+  some 14, some 169, some 9, some 9, some 10, some 9, some 26, some 26, some 31, some 26, some 26, some 26,
   some 30, some 31, some 32, some 24, some 37, some 46, some 66, some 54, some 55, some 66, some 61, some 9,
   some 66, some 65, some 66, some 65, some 66, some 66, some 61, some 66, some 66, some 66, some 66, some 64,
   some 66, some 66, some 66, some 68, some 66, some 66, some 65, some 66, some 66, some 66, some 66, some 66,
-  some 66, some 66, some 72, some 66, some 66, some 66, some 68, some 91, some 66, some 66, some 66, some 66,
-  some 68, some 65, some 63, some 72, some 69, some 68, some 91, some 68, some 91, some 66, some 54, some 55,
-  some 54, some 55, some 65, some 63, some 10, some 11, some 83, some 83, some 84, some 63, some 85, some 86,
-  some 63, some 63, some 63, some 79, some 98, some 98, some 98, some 95, some 96, some 7, some 9, some 119,
-  some 153, some 148, some 13, some 165, some 153, some 5, some 148, some 157, some 158, some 149, some 154, some 159,
-  some 151, some 149, some 157, some 11, some 153, some 14, some 149, some 153, some 168, some 37, some 180, some 181,
-  some 9, some 186, some 13, some 182, some 186, some 184, some 182, some 189, some 192, some 198, some 195, some 195,
-  some 180, some 205, some 205, some 195, some 135, some 135, some 195, some 135, some 195, some 135, some 195, some 192,
-  some 215, some 213, some 215, some 213, some 179, some 114, some 224, some 13, some 9, some 221, some 221, some 222,
-  some 226, some 226, some 225, some 228, some 221, some 5, some 222, some 9, some 240, some 9, some 13, some 247,
-  some 247, some 280, some 277, some 283, some 271, some 273, some 275, some 271, some 277
+  some 66, some 66, some 72, some 66, some 66, some 66, some 68, some 93, some 66, some 66, some 66, some 66,
+  some 68, some 65, some 63, some 72, some 69, some 68, some 93, some 68, some 93, some 66, some 54, some 55,
+  some 54, some 55, some 65, some 63, some 10, some 11, some 83, some 83, some 84, some 63, some 87, some 88,
+  some 63, some 63, some 63, some 79, some 100, some 100, some 100, some 97, some 98, some 7, some 9, some 121,
+  some 155, some 150, some 13, some 167, some 155, some 5, some 150, some 159, some 160, some 151, some 156, some 161,
+  some 153, some 151, some 159, some 11, some 155, some 14, some 151, some 155, some 170, some 37, some 182, some 183,
+  some 9, some 188, some 13, some 184, some 188, some 186, some 184, some 191, some 194, some 200, some 197, some 197,
+  some 182, some 207, some 207, some 197, some 137, some 137, some 197, some 137, some 197, some 137, some 197, some 194,
+  some 217, some 215, some 217, some 215, some 181, some 116, some 226, some 13, some 9, some 223, some 223, some 224,
+  some 228, some 228, some 227, some 230, some 223, some 5, some 224, some 9, some 242, some 9, some 13, some 249,
+  some 249, some 282, some 279, some 285, some 273, some 275, some 277, some 273, some 279
 ]
 
 end SlLaw.ZSKZDCEU1

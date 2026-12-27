@@ -5,7 +5,8 @@ namespace SlLaw.ZZdrS
 
 /-- Articles of ZZdrS (NPB 24) in document order. -/
 def zzdrsArticles : List Article := [
-  { id := "1", title := "a1. člen", status := .inForce },
+  { id := "a1", title := "", status := .inForce },
+  { id := "1", title := "", status := .inForce },
   { id := "2", title := "", status := .inForce },
   { id := "3", title := "", status := .inForce },
   { id := "4", title := "", status := .inForce },
@@ -29,7 +30,10 @@ def zzdrsArticles : List Article := [
   { id := "16", title := "", status := .inForce },
   { id := "17", title := "", status := .inForce },
   { id := "18", title := "", status := .inForce },
-  { id := "18.a", title := "c18.a člen", status := .inForce },
+  { id := "a18.a", title := "", status := .inForce },
+  { id := "b18.a", title := "", status := .inForce },
+  { id := "c18.a", title := "", status := .inForce },
+  { id := "18.a", title := "", status := .inForce },
   { id := "19", title := "", status := .inForce },
   { id := "20", title := "", status := .inForce },
   { id := "20.a", title := "", status := .inForce },

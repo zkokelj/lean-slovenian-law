@@ -24,7 +24,7 @@ theorem zrsin_paragraphs_aligned : zrsinParagraphs.length = zrsinArticles.length
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zrsinParTargets : List (Option Nat) := [
-  some 1, some 5, some 7, some 4, some 2
+  some 1, some 5, some 7, some 5, some 4, some 2
 ]
 
 theorem zrsin_par_targets_ok : targetsOkOpt zrsinArticleIds zrsinRefs zrsinParTargets = true := by

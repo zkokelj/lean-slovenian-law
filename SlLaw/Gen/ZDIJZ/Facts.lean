@@ -10,7 +10,7 @@ namespace SlLaw.ZDIJZ
 
 set_option maxRecDepth 100000
 
-theorem zdijz_article_count : zdijzArticles.length = 69 := by decide +kernel
+theorem zdijz_article_count : zdijzArticles.length = 70 := by decide +kernel
 
 theorem zdijz_not_in_force_ids :
     zdijzNotInForceIds = ["28", "29", "30", "33", "38"] := by decide +kernel

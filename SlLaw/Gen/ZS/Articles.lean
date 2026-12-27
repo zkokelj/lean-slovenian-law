@@ -32,7 +32,7 @@ def zsArticles : List Article := [
   { id := "20", title := "", status := .repealed },
   { id := "21", title := "", status := .repealed },
   { id := "22", title := "", status := .repealed },
-  { id := "23", title := "(prenehal veljati", status := .inForce },
+  { id := "23", title := "", status := .repealed },
   { id := "24", title := "", status := .repealed },
   { id := "25", title := "", status := .repealed },
   { id := "26", title := "", status := .repealed },

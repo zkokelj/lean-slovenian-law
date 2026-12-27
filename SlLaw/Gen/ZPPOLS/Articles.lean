@@ -35,6 +35,7 @@ def zppolsArticles : List Article := [
   { id := "25.c", title := "", status := .inForce },
   { id := "25.č", title := "", status := .inForce },
   { id := "25.d", title := "", status := .inForce },
+  { id := "25.e", title := "", status := .inForce },
   { id := "25.f", title := "", status := .inForce },
   { id := "25.g", title := "", status := .inForce },
   { id := "25.h", title := "", status := .inForce },

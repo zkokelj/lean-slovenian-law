@@ -10,7 +10,7 @@ namespace SlLaw.ZSV
 
 set_option maxRecDepth 100000
 
-theorem zsv_article_count : zsvArticles.length = 273 := by decide +kernel
+theorem zsv_article_count : zsvArticles.length = 274 := by decide +kernel
 
 theorem zsv_not_in_force_ids :
     zsvNotInForceIds = ["18.a", "18.b", "18.c", "18.č", "18.d", "18.e", "18.f", "18.g", "18.h", "18.i", "18.j", "18.k", "18.l", "18.m", "18.n", "18.o", "18.p", "18.r", "19", "19.a", "20", "21", "21.a", "22", "23", "24", "24.a", "25", "25.a", "26", "26.a", "27", "27.a", "27.b", "27.c", "27.č", "27.d", "28", "28.a", "29", "29.a", "30", "30.a", "31", "31.a", "31.b", "31.c", "32", "33", "33.a", "34", "34.a", "35", "36", "36.a", "36.b", "36.c", "36.č", "37", "38", "39", "39.a", "40", "41", "54.a", "71", "79.b", "79.c", "88", "102.a", "104", "106", "107", "107.a", "108", "108.a", "118", "123"] := by decide +kernel

@@ -14,13 +14,13 @@ def zzadRefs : List Ref := [
   { citing := "46.c", cited := "46.a", citedPar := some 1, kind := .explicit },
   { citing := "46.c", cited := "46.a", citedPar := none, kind := .explicit },
   { citing := "46.č", cited := "46.a", citedPar := none, kind := .explicit },
-  { citing := "48", cited := "74", citedPar := some 4, kind := .explicit },
-  { citing := "48", cited := "48.o", citedPar := some 3, kind := .explicit },
-  { citing := "48", cited := "48.p", citedPar := none, kind := .explicit },
-  { citing := "48", cited := "48.r", citedPar := some 6, kind := .explicit },
-  { citing := "48", cited := "56.h", citedPar := none, kind := .explicit },
-  { citing := "48", cited := "56.p", citedPar := none, kind := .explicit },
-  { citing := "48", cited := "74", citedPar := none, kind := .explicit },
+  { citing := "a48.a", cited := "74", citedPar := some 4, kind := .explicit },
+  { citing := "a48.a", cited := "48.o", citedPar := some 3, kind := .explicit },
+  { citing := "a48.a", cited := "48.p", citedPar := none, kind := .explicit },
+  { citing := "a48.a", cited := "48.r", citedPar := some 6, kind := .explicit },
+  { citing := "a48.a", cited := "56.h", citedPar := none, kind := .explicit },
+  { citing := "a48.a", cited := "56.p", citedPar := none, kind := .explicit },
+  { citing := "a48.a", cited := "74", citedPar := none, kind := .explicit },
   { citing := "48.č", cited := "24", citedPar := some 2, kind := .explicit },
   { citing := "48.g", cited := "21", citedPar := some 6, kind := .explicit },
   { citing := "48.h", cited := "74", citedPar := none, kind := .explicit },
@@ -37,10 +37,15 @@ def zzadRefs : List Ref := [
   { citing := "49", cited := "74", citedPar := some 5, kind := .explicit },
   { citing := "56.f", cited := "56.g", citedPar := none, kind := .explicit },
   { citing := "56.h", cited := "74", citedPar := none, kind := .explicit },
+  { citing := "56.i", cited := "56.f", citedPar := some 1, kind := .explicit },
+  { citing := "56.k", cited := "56.g", citedPar := none, kind := .explicit },
   { citing := "56.m", cited := "56.g", citedPar := none, kind := .explicit },
   { citing := "56.p", cited := "74", citedPar := none, kind := .explicit },
+  { citing := "56.r", cited := "56.k", citedPar := some 1, kind := .explicit },
   { citing := "56.u", cited := "56.t", citedPar := some 1, kind := .explicit },
   { citing := "56.z", cited := "14", citedPar := some 3, kind := .explicit },
+  { citing := "56.ab", cited := "29.a", citedPar := none, kind := .explicit },
+  { citing := "56.ad", cited := "33.b", citedPar := none, kind := .explicit },
   { citing := "56.ad", cited := "56.ac", citedPar := none, kind := .explicit },
   { citing := "56.ae", cited := "32", citedPar := none, kind := .explicit },
   { citing := "56.ah", cited := "43", citedPar := none, kind := .explicit },
@@ -73,12 +78,12 @@ def zzadRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zzadRefTargets : List (Option Nat) := [
-  some 32, some 45, some 8, some 51, some 7, some 7, some 55, some 55, some 55, none, some 79, some 80,
-  some 81, some 103, some 111, none, some 24, some 21, none, none, some 47, some 23, some 25, none,
-  none, none, some 23, some 81, some 23, none, some 102, none, some 102, none, some 115, some 14,
-  some 122, some 33, some 51, some 129, some 129, some 129, some 129, some 131, some 135, some 135, some 138, some 139,
-  some 49, some 13, some 76, some 93, none, none, some 13, some 49, some 49, some 49, some 59, some 76,
-  some 76, some 93, some 93
+  some 32, some 45, some 8, some 51, some 7, some 7, some 55, some 55, some 55, none, some 80, some 81,
+  some 82, some 104, some 112, none, some 24, some 21, none, none, some 47, some 23, some 25, none,
+  none, none, some 23, some 82, some 23, none, some 103, none, some 102, some 103, some 103, none,
+  some 107, some 116, some 14, some 30, some 36, some 123, some 33, some 51, some 130, some 130, some 130, some 130,
+  some 132, some 136, some 136, some 139, some 140, some 49, some 13, some 77, some 94, none, none, some 13,
+  some 49, some 49, some 49, some 59, some 77, some 77, some 94, some 94
 ]
 
 end SlLaw.ZZad

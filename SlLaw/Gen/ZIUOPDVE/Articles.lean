@@ -56,7 +56,7 @@ def ziuopdveArticles : List Article := [
   { id := "49", title := "", status := .inForce },
   { id := "50", title := "", status := .inForce },
   { id := "51", title := "", status := .inForce },
-  { id := "52", title := "(poseg odločbe US o načinu izvrševanja tega člena)", status := .inForce },
+  { id := "52", title := "(poseg odločbe US o načinu izvrševanja tega člena)", status := .annulled },
   { id := "53", title := "", status := .inForce },
   { id := "54", title := "", status := .inForce },
   { id := "55", title := "", status := .inForce },
@@ -150,7 +150,7 @@ def ziuopdveArticleIds : List ArtId := ziuopdveArticles.map (·.id)
 def ziuopdveRepealedIds : List ArtId :=
   (ziuopdveArticles.filter (·.status == .repealed)).map (·.id)
 
-/-- Articles not in force: repealed or struck ("(črtan)"). -/
+/-- Articles not in force: repealed, struck ("(črtan)") or annulled ("(razveljavljen)"). -/
 def ziuopdveNotInForceIds : List ArtId :=
   (ziuopdveArticles.filter (·.status != .inForce)).map (·.id)
 

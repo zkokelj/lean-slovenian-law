@@ -15,7 +15,7 @@ theorem zsreg_article_count : zsregArticles.length = 76 := by decide +kernel
 theorem zsreg_not_in_force_ids :
     zsregNotInForceIds = ["1.b", "1.c", "1.č", "49.c", "50", "52"] := by decide +kernel
 
-theorem zsreg_ref_count : zsregRefs.length = 97 := by decide +kernel
+theorem zsreg_ref_count : zsregRefs.length = 98 := by decide +kernel
 
 theorem zsreg_ref_targets_ok : targetsOkOpt zsregArticleIds zsregRefs zsregRefTargets = true := by
   decide +kernel

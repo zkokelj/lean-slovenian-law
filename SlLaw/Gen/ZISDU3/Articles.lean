@@ -398,7 +398,7 @@ def zisdu3Articles : List Article := [
   { id := "377", title := "(črtan)", status := .struck },
   { id := "378", title := "(črtan)", status := .struck },
   { id := "379", title := "(črtan)", status := .struck },
-  { id := "380", title := "(odkup investicijskih kuponov alternativnega vzajemnega sklada)", status := .inForce },
+  { id := "380", title := "(odkup investicijskih kuponov alternativnega vzajemnega sklada)", status := .struck },
   { id := "381", title := "(črtan)", status := .struck },
   { id := "382", title := "(črtan)", status := .struck },
   { id := "383", title := "(črtan)", status := .struck },

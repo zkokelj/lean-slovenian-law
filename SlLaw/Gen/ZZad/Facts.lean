@@ -10,12 +10,12 @@ namespace SlLaw.ZZad
 
 set_option maxRecDepth 100000
 
-theorem zzad_article_count : zzadArticles.length = 145 := by decide +kernel
+theorem zzad_article_count : zzadArticles.length = 146 := by decide +kernel
 
 theorem zzad_not_in_force_ids :
     zzadNotInForceIds = ["50", "50.a", "50.b", "50.c", "51", "52", "53", "54", "61"] := by decide +kernel
 
-theorem zzad_ref_count : zzadRefs.length = 63 := by decide +kernel
+theorem zzad_ref_count : zzadRefs.length = 68 := by decide +kernel
 
 theorem zzad_ref_targets_ok : targetsOkOpt zzadArticleIds zzadRefs zzadRefTargets = true := by
   decide +kernel
@@ -23,7 +23,7 @@ theorem zzad_ref_targets_ok : targetsOkOpt zzadArticleIds zzadRefs zzadRefTarget
 /-- Internal references whose cited article does not exist in the act, as (citing, cited). -/
 theorem zzad_refs_unresolved :
     (zzadRefs.filter (fun r => !zzadArticleIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [("48", "74"), ("48", "74"), ("48.h", "74"), ("48.i", "74"), ("48.o", "74"), ("48.r", "74"), ("48.r", "74"), ("49", "74"), ("56.h", "74"), ("56.p", "74"), ("69", "74"), ("69", "75")] := by
+      (fun r => (r.citing, r.cited)) = [("a48.a", "74"), ("a48.a", "74"), ("48.h", "74"), ("48.i", "74"), ("48.o", "74"), ("48.r", "74"), ("48.r", "74"), ("49", "74"), ("56.h", "74"), ("56.p", "74"), ("69", "74"), ("69", "75")] := by
   rw [unresolved_of_targetsOpt _ _ _ zzad_ref_targets_ok]; decide +kernel
 
 /-- Internal references to an article not in force, as (citing, cited). -/

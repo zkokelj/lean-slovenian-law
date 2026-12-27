@@ -15,7 +15,7 @@ theorem zsvi_article_count : zsviArticles.length = 29 := by decide +kernel
 theorem zsvi_not_in_force_ids :
     zsviNotInForceIds = [] := by decide +kernel
 
-theorem zsvi_ref_count : zsviRefs.length = 5 := by decide +kernel
+theorem zsvi_ref_count : zsviRefs.length = 7 := by decide +kernel
 
 theorem zsvi_ref_targets_ok : targetsOkOpt zsviArticleIds zsviRefs zsviRefTargets = true := by
   decide +kernel

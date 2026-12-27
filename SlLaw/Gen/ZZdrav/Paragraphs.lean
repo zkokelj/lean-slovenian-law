@@ -34,9 +34,9 @@ theorem zzdrav_paragraphs_aligned : zzdravParagraphs.length = zzdravArticles.len
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zzdravParTargets : List (Option Nat) := [
   some 36, some 39, some 11, some 18, some 15, some 24, some 33, some 5, some 36, some 15, some 39, some 4,
-  some 5, some 39, some 10, some 11, some 17, some 20, some 21, some 35, some 13, some 22, some 6, some 10,
-  some 11, some 15, some 17, some 39, some 42, some 36, some 8, some 8, some 9, some 20, some 21, some 8,
-  some 39, some 40, some 41, some 42
+  some 5, some 39, some 6, some 8, some 9, some 10, some 11, some 17, some 20, some 21, some 35, some 13,
+  some 22, some 6, some 10, some 11, some 15, some 17, some 39, some 42, some 36, some 8, some 8, some 9,
+  some 20, some 21, some 8, some 39, some 40, some 41, some 42
 ]
 
 theorem zzdrav_par_targets_ok : targetsOkOpt zzdravArticleIds zzdravRefs zzdravParTargets = true := by

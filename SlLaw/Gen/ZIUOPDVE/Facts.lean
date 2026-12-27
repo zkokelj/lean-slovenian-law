@@ -13,7 +13,7 @@ set_option maxRecDepth 100000
 theorem ziuopdve_article_count : ziuopdveArticles.length = 137 := by decide +kernel
 
 theorem ziuopdve_not_in_force_ids :
-    ziuopdveNotInForceIds = ["98", "107"] := by decide +kernel
+    ziuopdveNotInForceIds = ["52", "98", "107"] := by decide +kernel
 
 theorem ziuopdve_ref_count : ziuopdveRefs.length = 23 := by decide +kernel
 

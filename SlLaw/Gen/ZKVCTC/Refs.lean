@@ -8,6 +8,8 @@ def zkvctcRefs : List Ref := [
   { citing := "5", cited := "13", citedPar := none, kind := .explicit },
   { citing := "7", cited := "33", citedPar := none, kind := .explicit },
   { citing := "9", cited := "33", citedPar := none, kind := .explicit },
+  { citing := "19", cited := "16", citedPar := none, kind := .explicit },
+  { citing := "19", cited := "18", citedPar := none, kind := .explicit },
   { citing := "19", cited := "17", citedPar := none, kind := .explicit },
   { citing := "23", cited := "7", citedPar := none, kind := .explicit },
   { citing := "25", cited := "10", citedPar := none, kind := .explicit },
@@ -37,9 +39,9 @@ def zkvctcRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zkvctcRefTargets : List (Option Nat) := [
-  some 12, some 32, some 32, some 16, some 6, some 9, some 6, some 1, some 22, some 6, some 9, some 10,
-  some 10, some 13, some 13, some 14, some 14, some 15, some 16, some 17, some 18, some 19, some 30, some 30,
-  some 31, some 33, some 33
+  some 12, some 32, some 32, some 15, some 17, some 16, some 6, some 9, some 6, some 1, some 22, some 6,
+  some 9, some 10, some 10, some 13, some 13, some 14, some 14, some 15, some 16, some 17, some 18, some 19,
+  some 30, some 30, some 31, some 33, some 33
 ]
 
 end SlLaw.ZKVCTC

@@ -19,6 +19,9 @@ def zzdravRefs : List Ref := [
   { citing := "43", cited := "5", citedPar := none, kind := .explicit },
   { citing := "43", cited := "6", citedPar := none, kind := .explicit },
   { citing := "43", cited := "39", citedPar := none, kind := .explicit },
+  { citing := "44", cited := "7", citedPar := none, kind := .explicit },
+  { citing := "44", cited := "9", citedPar := none, kind := .explicit },
+  { citing := "44", cited := "9.a", citedPar := some 2, kind := .explicit },
   { citing := "44", cited := "10", citedPar := none, kind := .explicit },
   { citing := "44", cited := "11", citedPar := none, kind := .explicit },
   { citing := "44", cited := "17", citedPar := none, kind := .explicit },
@@ -51,9 +54,9 @@ def zzdravRefs : List Ref := [
 `none` if no article has the cited id. -/
 def zzdravRefTargets : List (Option Nat) := [
   some 36, some 39, some 11, some 18, some 15, some 24, some 33, some 5, some 36, some 15, some 39, some 4,
-  some 5, some 39, some 10, some 11, some 17, some 20, some 21, some 35, some 13, some 22, some 6, some 10,
-  some 11, some 15, some 17, some 39, some 42, some 36, some 8, some 8, some 9, some 20, some 21, some 8,
-  some 39, some 40, some 41, some 42
+  some 5, some 39, some 6, some 8, some 9, some 10, some 11, some 17, some 20, some 21, some 35, some 13,
+  some 22, some 6, some 10, some 11, some 15, some 17, some 39, some 42, some 36, some 8, some 8, some 9,
+  some 20, some 21, some 8, some 39, some 40, some 41, some 42
 ]
 
 end SlLaw.ZZdrav

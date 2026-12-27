@@ -17,6 +17,7 @@ def zfo1Articles : List Article := [
   { id := "10", title := "", status := .inForce },
   { id := "10.a", title := "(zadolževanje občine za izvrševanje občinskega proračuna)", status := .inForce },
   { id := "10.b", title := "(največji obseg možnega zadolževanja občine)", status := .inForce },
+  { id := "a10.c", title := "(ukrepi za odpravo trajnejše nelikvidnosti ali prezadolženosti občine)", status := .inForce },
   { id := "10.c", title := "(upravljanje z dolgom občinskega proračuna)", status := .inForce },
   { id := "10.č", title := "(sklepanje poslov v zvezi z dolgom občinskega proračuna)", status := .inForce },
   { id := "10.d", title := "(prevzem dolga)", status := .inForce },

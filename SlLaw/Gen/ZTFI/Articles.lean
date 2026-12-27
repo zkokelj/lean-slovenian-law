@@ -59,7 +59,7 @@ def ztfiArticles : List Article := [
   { id := "46", title := "(črtan)", status := .struck },
   { id := "47", title := "(črtan)", status := .struck },
   { id := "48", title := "(prenehal veljati)", status := .repealed },
-  { id := "49", title := "(izjeme pri obveznosti objave prospekta za nekatere vrste ponudb vrednostnih papirjev)", status := .inForce },
+  { id := "49", title := "(izjeme pri obveznosti objave prospekta za nekatere vrste ponudb vrednostnih papirjev)", status := .repealed },
   { id := "50", title := "(prenehal veljati)", status := .repealed },
   { id := "51", title := "(prenehal veljati)", status := .repealed },
   { id := "52", title := "(prenehal veljati)", status := .repealed },

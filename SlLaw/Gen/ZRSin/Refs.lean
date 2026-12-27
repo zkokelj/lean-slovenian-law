@@ -8,6 +8,7 @@ def zrsinRefs : List Ref := [
   { citing := "5", cited := "2", citedPar := none, kind := .explicit },
   { citing := "8", cited := "6", citedPar := none, kind := .explicit },
   { citing := "9", cited := "8", citedPar := none, kind := .explicit },
+  { citing := "9", cited := "6", citedPar := none, kind := .explicit },
   { citing := "12", cited := "5", citedPar := some 2, kind := .explicit },
   { citing := "13", cited := "3", citedPar := some 1, kind := .explicit }
 ]
@@ -15,7 +16,7 @@ def zrsinRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zrsinRefTargets : List (Option Nat) := [
-  some 1, some 5, some 7, some 4, some 2
+  some 1, some 5, some 7, some 5, some 4, some 2
 ]
 
 end SlLaw.ZRSin

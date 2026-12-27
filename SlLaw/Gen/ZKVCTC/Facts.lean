@@ -15,7 +15,7 @@ theorem zkvctc_article_count : zkvctcArticles.length = 39 := by decide +kernel
 theorem zkvctc_not_in_force_ids :
     zkvctcNotInForceIds = [] := by decide +kernel
 
-theorem zkvctc_ref_count : zkvctcRefs.length = 27 := by decide +kernel
+theorem zkvctc_ref_count : zkvctcRefs.length = 29 := by decide +kernel
 
 theorem zkvctc_ref_targets_ok : targetsOkOpt zkvctcArticleIds zkvctcRefs zkvctcRefTargets = true := by
   decide +kernel

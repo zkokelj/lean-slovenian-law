@@ -86,6 +86,7 @@ def zzivRefs : List Ref := [
   { citing := "110", cited := "32", citedPar := none, kind := .explicit },
   { citing := "110", cited := "36", citedPar := none, kind := .explicit },
   { citing := "110", cited := "37", citedPar := none, kind := .parenthetical },
+  { citing := "110", cited := "43", citedPar := none, kind := .explicit },
   { citing := "110", cited := "44", citedPar := none, kind := .explicit },
   { citing := "110", cited := "45", citedPar := none, kind := .explicit },
   { citing := "110", cited := "48", citedPar := none, kind := .explicit },
@@ -130,10 +131,10 @@ def zzivRefTargets : List (Option Nat) := [
   some 40, some 41, some 42, some 43, some 44, some 47, some 51, some 55, some 56, some 57, some 58, some 59,
   some 60, some 26, some 17, some 17, some 21, some 29, some 30, some 31, some 32, some 33, some 28, some 29,
   some 30, some 31, some 22, some 22, some 43, some 44, some 47, some 56, some 57, some 88, some 26, some 5,
-  some 12, some 17, some 9, some 22, some 23, some 26, some 31, some 35, some 36, some 43, some 44, some 47,
-  some 48, some 53, some 55, some 56, some 60, some 62, some 63, some 88, some 102, some 104, some 21, some 22,
-  some 57, some 60, some 110, some 112, some 112, some 107, some 107, some 17, some 22, some 22, some 56, some 16,
-  some 62, some 13, some 13, some 14, some 14, some 71
+  some 12, some 17, some 9, some 22, some 23, some 26, some 31, some 35, some 36, some 42, some 43, some 44,
+  some 47, some 48, some 53, some 55, some 56, some 60, some 62, some 63, some 88, some 102, some 104, some 21,
+  some 22, some 57, some 60, some 110, some 112, some 112, some 107, some 107, some 17, some 22, some 22, some 56,
+  some 16, some 62, some 13, some 13, some 14, some 14, some 71
 ]
 
 end SlLaw.ZZiv

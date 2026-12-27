@@ -25,16 +25,16 @@ def zopnnParagraphs : List (List Status) := [
   [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [], [], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce],
-  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce]
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce], [.inForce]
 ]
 
 theorem zopnn_paragraphs_aligned : zopnnParagraphs.length = zopnnArticles.length := by decide +kernel
@@ -43,9 +43,9 @@ theorem zopnn_paragraphs_aligned : zopnnParagraphs.length = zopnnArticles.length
 def zopnnParTargets : List (Option Nat) := [
   some 8, some 27, some 9, some 25, some 16, some 17, some 18, some 16, some 16, some 17, some 18, some 19,
   some 20, some 16, some 17, some 17, some 18, some 18, some 20, some 25, some 25, some 16, some 17, some 18,
-  some 46, some 34, some 39, some 39, some 35, some 46, some 51, some 51, some 51, some 51, some 57, some 4,
-  some 28, some 30, some 66, some 66, some 69, some 17, some 17, some 30, some 30, some 31, some 33, some 44,
-  some 31, some 53, some 77, some 77, some 5, some 39, some 40
+  some 46, some 34, some 39, some 39, some 35, some 47, some 52, some 52, some 52, some 52, some 58, some 4,
+  some 28, some 30, some 67, some 67, some 70, some 17, some 17, some 30, some 30, some 31, some 33, some 44,
+  some 31, some 54, some 78, some 78, some 5, some 39, some 40
 ]
 
 theorem zopnn_par_targets_ok : targetsOkOpt zopnnArticleIds zopnnRefs zopnnParTargets = true := by
@@ -103,7 +103,7 @@ def zopnnRelParRefs : List RelParRef := [
   { art := "42", citing := 2, cited := some 1 },
   { art := "42", citing := 4, cited := some 3 },
   { art := "44", citing := 2, cited := some 1 },
-  { art := "44", citing := 6, cited := some 5 },
+  { art := "a44.a", citing := 2, cited := some 1 },
   { art := "44.b", citing := 2, cited := some 1 },
   { art := "44.h", citing := 9, cited := some 8 },
   { art := "44.h", citing := 12, cited := some 11 },
@@ -124,8 +124,8 @@ def zopnnRelParRefs : List RelParRef := [
 
 def zopnnRelParCerts : List Nat := [
   8, 10, 17, 18, 22, 22, 22, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 24,
-  26, 26, 28, 28, 30, 30, 31, 31, 32, 35, 35, 37, 38, 39, 40, 43, 43, 45, 45, 47,
-  54, 54, 57, 58, 59, 59, 62, 62, 62, 62, 62, 62, 63, 72, 74
+  26, 26, 28, 28, 30, 30, 31, 31, 32, 35, 35, 37, 38, 39, 40, 43, 43, 45, 46, 48,
+  55, 55, 58, 59, 60, 60, 63, 63, 63, 63, 63, 63, 64, 73, 75
 ]
 
 theorem zopnn_rel_par_ok : relParOk zopnnArticles zopnnParagraphs zopnnRelParRefs zopnnRelParCerts = true := by

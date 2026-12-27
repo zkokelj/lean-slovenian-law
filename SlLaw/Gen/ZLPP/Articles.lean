@@ -30,6 +30,7 @@ def zlppArticles : List Article := [
   { id := "23", title := "Interna razdelitev delnic", status := .inForce },
   { id := "24", title := "Notranji odkup delnic", status := .inForce },
   { id := "25", title := "", status := .inForce },
+  { id := "25.a", title := "", status := .inForce },
   { id := "26", title := "Prodaja delnic podjetja", status := .inForce },
   { id := "27", title := "Prodaja vseh sredstev podjetja", status := .inForce },
   { id := "28", title := "Preoblikovanje podjetja z večanjem lastniškega kapitala", status := .inForce },

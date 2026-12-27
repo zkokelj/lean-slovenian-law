@@ -21,19 +21,19 @@ def zppolsParagraphs : List (List Status) := [
   [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
   [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce]
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce]
 ]
 
 theorem zppols_paragraphs_aligned : zppolsParagraphs.length = zppolsArticles.length := by decide +kernel
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zppolsParTargets : List (Option Nat) := [
-  some 25, some 22, some 30, some 31, some 0, some 6, some 0, some 4, some 0, some 11, some 15, some 0,
+  some 25, some 22, some 31, some 32, some 0, some 6, some 0, some 4, some 0, some 11, some 15, some 0,
   some 9, some 0, some 11, some 11, some 11, some 11, some 11, some 11, some 15, some 26, some 25, some 25,
-  some 25, some 25, some 25, some 25, some 25, some 25, some 26, some 25, some 26, none, some 22, none,
-  none, none, some 30, some 25, none, some 32, some 30, some 25, some 25, some 0, some 25
+  some 25, some 25, some 25, some 25, some 25, some 25, some 26, some 25, some 26, some 30, some 22, some 30,
+  some 30, some 30, some 31, some 25, some 30, some 33, some 31, some 25, some 25, some 0, some 25
 ]
 
 theorem zppols_par_targets_ok : targetsOkOpt zppolsArticleIds zppolsRefs zppolsParTargets = true := by
@@ -69,7 +69,7 @@ def zppolsRelParRefs : List RelParRef := [
   { art := "25.c", citing := 2, cited := some 1 },
   { art := "25.c", citing := 7, cited := some 6 },
   { art := "25.č", citing := 2, cited := some 1 },
-  { art := "25.d", citing := 3, cited := some 2 },
+  { art := "25.e", citing := 2, cited := some 1 },
   { art := "25.f", citing := 2, cited := some 1 },
   { art := "25.g", citing := 3, cited := some 2 },
   { art := "25.g", citing := 3, cited := some 2 },
@@ -81,8 +81,8 @@ def zppolsRelParRefs : List RelParRef := [
 ]
 
 def zppolsRelParCerts : List Nat := [
-  4, 8, 11, 11, 14, 15, 18, 22, 22, 25, 25, 26, 26, 27, 27, 28, 29, 30, 31, 31,
-  32, 32, 34, 36, 36
+  4, 8, 11, 11, 14, 15, 18, 22, 22, 25, 25, 26, 26, 27, 27, 28, 30, 31, 32, 32,
+  33, 33, 35, 37, 37
 ]
 
 theorem zppols_rel_par_ok : relParOk zppolsArticles zppolsParagraphs zppolsRelParRefs zppolsRelParCerts = true := by
