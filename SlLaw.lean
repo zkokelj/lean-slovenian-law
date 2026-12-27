@@ -43,3 +43,4 @@ import SlLaw.Logic.Kernel.Resolution
 import SlLaw.Logic.Kernel.Sound
 import SlLaw.Logic.Coupled
 import SlLaw.Audit.ZDR1WorkingTime
+import SlLaw.Gen.EU.Dir2019_1152.Facts

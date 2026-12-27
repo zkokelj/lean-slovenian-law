@@ -1,0 +1,25 @@
+{
+  "celex": "32019L1152",
+  "url": "http://publications.europa.eu/resource/celex/32019L1152",
+  "accept": "application/zip;mtype=fmx4",
+  "languages": {
+    "sl": {
+      "accept_language": "slv",
+      "retrieved": "2026-12-27",
+      "oj": "UL L 186, 11.7.2019, str. 105",
+      "sha256": {
+        "L_2019186SL.01010501.doc.xml": "fe9d356ae34dd1d10b677feefaab56009278f959185cfef9acb70216de7867f7",
+        "L_2019186SL.01010501.xml": "5170a4195f99d9cb792349f60bd05e91a2669216d5284308a71881478bc41f4e"
+      }
+    },
+    "en": {
+      "accept_language": "eng",
+      "retrieved": "2026-12-27",
+      "oj": "OJ L 186, 11.7.2019, p. 105",
+      "sha256": {
+        "L_2019186EN.01010501.doc.xml": "52ac3bde0a14b2ba975148b6e6c83e490bd8e28daf3c00aa2272e643f99e6f36",
+        "L_2019186EN.01010501.xml": "786ee1372a8d621236fbf52da63a6a0d4151682ce092fa52e6c32618a8f8d685"
+      }
+    }
+  }
+}
