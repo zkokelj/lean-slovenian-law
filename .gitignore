@@ -16,3 +16,11 @@ __pycache__/
 
 # Local cache of every act in force (unpacked PIS bundles; large, not tracked yet)
 data/pis/
+
+# Real contracts and secrets: never in this public repository
+private/
+.env
+.env.*
+
+# Local agent and editor settings, worktrees
+.claude/
