@@ -129,7 +129,7 @@ Turning PIS texts into Lean exposed problems in the texts themselves. The parser
 
 - **Operative law tagged as an error.** PIS tags some elements `napaka`, but they hold real text: the 60-day cap on notice in ZDR-1 Art. 94(2) is one.
 - **Garbled headers.** *"1. len"* for *"1. člen"*, *"7 člen"* without the dot, *"25. a člen"* and *"5a. člen"* for lettered articles, and a header run into its own first paragraph (*"14. člen Sodnik …"*, ZSS).
-- **Articles before articles.** *"a165.a člen"* (ZKP) is not Art. 165.a but an article inserted before it; 38 articles are numbered this way.
+- **Letters before the number.** *"a165.a člen"* (ZKP) is not Art. 165.a but a separate article inserted next to it; 38 articles are numbered this way.
 - **Repeal in many spellings.** *"(prenehal veljati), (prenehal veljati)"*, *"(črta)"*, or a marker on each paragraph instead of the article.
 - **Articles out of place.** ZVRS lists *"34.–37. člen (prenehal veljati)"* between Arts. 28 and 29, while Art. 34 also stands in place with its text.
 - **Typos in operative text:** *"Ta zakona začne veljati"*, *"začne, veljati"*.
@@ -336,7 +336,7 @@ Pretvorba besedil PIS v Lean je razkrila napake v samih besedilih. Razčlenjeval
 
 - **Veljavno besedilo, označeno kot napaka.** PIS nekatere elemente označi z `napaka`, vsebujejo pa pravo besedilo: tak je tudi 60-dnevni zgornji odpovedni rok v drugem odstavku 94. člena ZDR-1.
 - **Pokvarjeni naslovi členov.** *»1. len«* namesto *»1. člen«*, *»7 člen«* brez pike, *»25. a člen«* in *»5a. člen«* pri členih s črko in naslov, zlit s prvim odstavkom (*»14. člen Sodnik …«*, ZSS).
-- **Členi pred členi.** *»a165.a člen«* (ZKP) ni 165.a člen, temveč člen, vrinjen pred njega; tako je oštevilčenih 38 členov.
+- **Črke pred številko.** *»a165.a člen«* (ZKP) ni 165.a člen, temveč samostojen člen, vrinjen ob njem; tako je oštevilčenih 38 členov.
 - **Različni zapisi prenehanja veljavnosti.** *»(prenehal veljati), (prenehal veljati)«*, *»(črta)«* ali oznaka pri vsakem odstavku namesto pri členu.
 - **Členi na napačnem mestu.** ZVRS navaja *»34.–37. člen (prenehal veljati)«* med 28. in 29. členom, 34. člen pa stoji tudi na svojem mestu z besedilom.
 - **Tipkarske napake v veljavnem besedilu:** *»Ta zakona začne veljati«*, *»začne, veljati«*.

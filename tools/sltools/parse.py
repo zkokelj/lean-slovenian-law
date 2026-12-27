@@ -9,10 +9,11 @@ from typing import Literal
 from sltools.normalize import normalize
 
 # "94. člen", "217.č člen", "70.da člen" (ZGD-1), optionally followed by "(title)" or a status.
-# A letter before the number is an article inserted before that article: "a11. člen" stands before
-# "11. člen" (ZZVN), "a165.a člen" before "165.a člen" (ZKP). Spellings that vary: "25. a člen"
-# (ZLPP), "5a. člen" (ZPOPSR), "a 48.a člen" (ZZad), no dot ("244 člen", ZPlaSSIED NPB 3), and a
-# bare "35. člena", a typo (ZAgrS NPB 2). Quoted wording ("»48.a člen") does not match.
+# A letter before the number is a separate article, inserted next to that one: mostly before it
+# ("a11. člen", then "11. člen", ZZVN), in four cases after it (ZIZ: 42.b, a42.b, 42.c). Spellings
+# that vary: "25. a člen" (ZLPP), "5a. člen" (ZPOPSR), "a 48.a člen" (ZZad), no dot ("244 člen",
+# ZPlaSSIED NPB 3), and a bare "35. člena", a typo (ZAgrS NPB 2). Quoted wording ("»48.a člen")
+# does not match.
 _HEADER = re.compile(
     r"^(?:(?P<before>[a-zčšž])\s?)?(?P<num>\d+)"
     r"(?:\.\s?(?P<letters>[a-zčšž]{1,3})\.?|(?P<tight>[a-zčšž]{1,2})\.|\.)?"

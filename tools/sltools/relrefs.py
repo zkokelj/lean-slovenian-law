@@ -51,7 +51,7 @@ def _how_many(m: re.Match) -> int | None:
 def _counts_before(earlier: str, citing: str) -> bool:
     """Whether "prejšnji člen" in `citing` can mean `earlier`. An article inserted later (10.a, 10.b)
     does not shift it in the unlettered article after it: Art. 11's previous article stays Art. 10
-    (ZTuj-2). Nor does one inserted before a lettered article: "a16.c" came after 16.c."""
+    (ZTuj-2). Nor does one with a letter before its number: "a16.c" was added after 16.c."""
     if citing.isdigit():
         return earlier.isdigit()
     return not citing[0].isdigit() or earlier[0].isdigit()

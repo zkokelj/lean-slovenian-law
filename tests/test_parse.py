@@ -305,10 +305,12 @@ def test_lettered_headers_once_lost(corpus):
     for key, art in [("zlpp", "25.a"), ("zzzpb", "35.b"), ("zzzpb", "66.a"), ("zpopsr", "5.a"),
                      ("zkz", "3.eaa"), ("zppols", "25.e")]:
         assert art in ids[key], (key, art)
-    # an article inserted before another one: "a11. člen" stands before "11. člen"
+    # an article inserted next to another one: "a11. člen" stands before "11. člen"
     before = {(k, i) for k, v in ids.items() for i in v if not i[0].isdigit()}
     assert len(before) == 38
     assert ids["zzvn"][11:15] == ["a11", "11", "a12", "12"]
+    ziz = ids["ziz"]
+    assert ziz[ziz.index("42.b"):][:3] == ["42.b", "a42.b", "42.c"]
     zkp = {a.id: a for a in corpus["zkp"]}
     assert zkp["a165.a"].paragraphs[0].text.startswith("V postopku, ki teče na podlagi Uredbe")
     assert zkp["165.a"].title == ""
