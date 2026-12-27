@@ -25,8 +25,13 @@ import SlLaw.Gen.Paragraphs
 import SlLaw.Rules.ZDR1.Art94
 import SlLaw.Rules.ZDR1.WorkingTime
 import SlLaw.Rules.ZDR1.Leave
+import SlLaw.Rules.ZDR1.ContractTerms
+import SlLaw.Contract.Duration
 import SlLaw.Contract.Schema
+import SlLaw.Contract.Checks
 import SlLaw.Gen.Contract.Clean
+import SlLaw.Gen.Contract.NewHire
+import SlLaw.Gen.Contract.Parity
 import SlLaw.Gen.Contract.Planted
 import SlLaw.Logic.Kernel.Law
 import SlLaw.Logic.Kernel.Norm
