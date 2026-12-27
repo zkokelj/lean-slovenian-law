@@ -61,6 +61,33 @@ def minNotice (r : Reason) (years : Nat) (over : Bool) (sectoral : Option Nat :=
       | some s => max 60 s
     else min 60 (30 + 2 * (years - 2))
 
+/-- The other reading of 94(3), first trailing sentence: two days are added for **every** completed year
+once service is over two years, `30 + 2 * years`, at most 60 days. All other cases are as in
+`minNotice`. Which reading is right awaits a lawyer; the contract checker reports both figures. -/
+def minNoticeAllYears (r : Reason) (years : Nat) (over : Bool) (sectoral : Option Nat := none) : Nat :=
+  match r with
+  | .businessOrIncapacity =>
+    if years < 2 ∨ (years = 2 ∧ over = false) ∨ years > 25 ∨ (years = 25 ∧ over = true) then
+      minNotice r years over sectoral
+    else min 60 (30 + 2 * years)
+  | _ => minNotice r years over sectoral
+
+example : minNoticeAllYears .businessOrIncapacity 2 false = 30 := by decide
+example : minNoticeAllYears .businessOrIncapacity 2 true = 34 := by decide
+example : minNoticeAllYears .businessOrIncapacity 10 true = 50 := by decide
+example : minNoticeAllYears .businessOrIncapacity 15 false = 60 := by decide
+example : minNoticeAllYears .businessOrIncapacity 25 false = 60 := by decide
+example : minNoticeAllYears .businessOrIncapacity 25 true = 80 := by decide
+
+/-- The two readings differ only from just over 2 years to under 17, and `minNotice` is never the
+larger. -/
+theorem readings_differ :
+    (List.range 50).all (fun y => [false, true].all (fun o =>
+      decide (minNotice .businessOrIncapacity y o ≤ minNoticeAllYears .businessOrIncapacity y o) &&
+      (decide (minNotice .businessOrIncapacity y o = minNoticeAllYears .businessOrIncapacity y o) ==
+        decide (y < 2 ∨ (y = 2 ∧ o = false) ∨ 17 ≤ y)))) = true := by
+  decide
+
 /-- Verbatim Slovenian text of Art. 94 (paragraph lead-in with its indents, trailing sentences separate). -/
 def quote94 : List (String × String) := [
   ("94(1)",
