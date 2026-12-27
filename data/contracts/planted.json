@@ -2,25 +2,93 @@
   "name": "planted",
   "contract": "docs/examples/contracts/planted.md",
   "extracted_by": "reading (by hand; no API run)",
+  "agreement": {"state": "none", "source": "contract, clause 10(1)"},
   "fields": {
     "employee_notice": [
-      {"clause": "7(1)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delavca je odpovedni rok 90 dni.", "value": 90},
-      {"clause": "8(1)", "quote": "Če delavec pogodbo o zaposlitvi redno odpove, je odpovedni rok 45 dni.", "value": 45}
+      {"clause": "7(1)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delavca je odpovedni rok 90 dni.", "value": {"count": 90, "unit": "days"}},
+      {"clause": "8(1)", "quote": "Če delavec pogodbo o zaposlitvi redno odpove, je odpovedni rok 45 dni.", "value": {"count": 45, "unit": "days"}},
+      {"clause": "8(2)", "quote": "Delavec lahko pogodbo o zaposlitvi redno odpove z odpovednim rokom 10 dni.", "value": {"count": 10, "unit": "days"}}
     ],
     "employer_notice": [
-      {"clause": "7(2)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delodajalca iz poslovnega razloga ali iz razloga nesposobnosti je odpovedni rok 30 dni.", "value": 30}
+      {"clause": "7(2)", "quote": "V primeru redne odpovedi pogodbe o zaposlitvi s strani delodajalca iz poslovnega razloga ali iz razloga nesposobnosti je odpovedni rok 30 dni.", "value": {"count": 30, "unit": "days"}},
+      {"clause": "8(3)", "quote": "Če delodajalec pogodbo o zaposlitvi redno odpove iz poslovnega razloga, je odpovedni rok 10 dni.", "value": {"count": 10, "unit": "days"}}
+    ],
+    "probation_notice": [
+      {"clause": "3(2)", "quote": "je odpovedni rok 3 dni", "value": {"count": 3, "unit": "days"}}
+    ],
+    "fault_notice": [
+      {"clause": "7(3)", "quote": "V primeru odpovedi s strani delodajalca iz krivdnega razloga je odpovedni rok 8 dni.", "value": {"count": 8, "unit": "days"}}
     ],
     "service": [
       {"clause": "6(1)", "quote": "doba zaposlitve delavca pri delodajalcu, vključno z dobo pri njegovih pravnih prednikih, na dan podpisa te pogodbe znaša 10 let in 3 mesece", "value": {"years": 10, "over": true}}
     ],
-    "probation_months": [
-      {"clause": "3(1)", "quote": "Poskusno delo traja 6 mesecev.", "value": 6}
+    "probation": [
+      {"clause": "3(1)", "quote": "Poskusno delo traja osem mesecev.", "value": {"count": 8, "unit": "months"}}
+    ],
+    "term": [
+      {"clause": "1(1)", "quote": "pogodbo o zaposlitvi za nedoločen čas", "value": "indefinite"}
+    ],
+    "work_type": [
+      {"clause": "4(1)", "quote": "Delavec dela polni delovni čas", "value": "full"}
+    ],
+    "weekly_hours": [
+      {"clause": "4(1)", "quote": "Delavec dela polni delovni čas 42 ur na teden.", "value": {"hours": 42, "minutes": 0}}
+    ],
+    "work_days_per_week": [
+      {"clause": "4(2)", "quote": "Delovni čas je razporejen od ponedeljka do petka", "value": 5}
+    ],
+    "overtime_week": [
+      {"clause": "4(3)", "quote": "Nadurno delo lahko traja največ 12 ur na teden", "value": 12}
+    ],
+    "overtime_month": [
+      {"clause": "4(3)", "quote": "25 ur na mesec", "value": 25}
+    ],
+    "overtime_year": [
+      {"clause": "4(3)", "quote": "240 ur na leto", "value": 240}
+    ],
+    "leave": [
+      {"clause": "9(1)", "quote": "Delavcu pripada 18 delovnih dni letnega dopusta v koledarskem letu.", "value": {"count": 18, "unit": "workDays", "extras_on_top": false}}
+    ],
+    "leave_category": [],
+    "children_under_15": [
+      {"clause": "9(2)", "quote": "Delavec ima dva otroka, mlajša od 15 let.", "value": 2}
+    ],
+    "pay_period": [
+      {"clause": "5(3)", "quote": "Plačilno obdobje traja dva meseca.", "value": {"count": 2, "unit": "months"}}
     ],
     "pay_day": [
-      {"clause": "5(1)", "quote": "Plača se izplača najkasneje do 18. dne v mesecu za pretekli mesec.", "value": 18}
+      {"clause": "5(4)", "quote": "Plača se izplača najkasneje 25 dni po preteku plačilnega obdobja.", "value": {"after_period": {"count": 25, "unit": "days"}}}
     ],
     "start_date": [
       {"clause": "2(1)", "quote": "Delavec nastopi delo dne 1. 2. 2027.", "value": {"year": 2027, "month": 2, "day": 1}}
+    ],
+    "parties": [
+      {"clause": "uvod", "quote": "Delodajalec: Primer d.o.o., Izmišljena ulica 1, 1000 Ljubljana (v nadaljnjem besedilu: delodajalec) Delavec: Janez Primer, Testna cesta 2, 1000 Ljubljana", "value": true}
+    ],
+    "job_title": [
+      {"clause": "1(2)", "quote": "na delovnem mestu programer", "value": true}
+    ],
+    "job_description": [
+      {"clause": "1(2)", "quote": "Delo obsega razvoj, preizkušanje in vzdrževanje programske opreme.", "value": true}
+    ],
+    "workplace": [
+      {"clause": "2(2)", "quote": "Delavec opravlja delo na sedežu delodajalca.", "value": true}
+    ],
+    "fixed_term_reason": [],
+    "fixed_term_leave_use": [],
+    "work_schedule": [
+      {"clause": "4(2)", "quote": "Delovni čas je razporejen od ponedeljka do petka.", "value": true}
+    ],
+    "basic_pay": [
+      {"clause": "5(1)", "quote": "Osnovna plača se določi v skladu s splošnim aktom delodajalca.", "value": {"by_reference": true}}
+    ],
+    "supplements": [
+      {"clause": "5(2)", "quote": "Delavcu pripadajo dodatki za nočno delo, nadurno delo, delo v nedeljo in delo na praznike v skladu s splošnim aktom delodajalca.", "value": true}
+    ],
+    "pay_method": [],
+    "training": [],
+    "collective_agreements": [
+      {"clause": "10(1)", "quote": "Delodajalca ne zavezuje nobena kolektivna pogodba.", "value": true}
     ]
   }
 }

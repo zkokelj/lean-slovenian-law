@@ -132,6 +132,8 @@ Readings for the pilot on ZDR-1 Arts. 142–165 (working time, rest, leave), fro
 
 Readers: `reading-1` is the reading the encoding was built from; `reading-2` is the separate, blind reading; `reconciled` is the owner-approved merge of the two inventories. Neither reading is a legal review.
 
+Contract checker rules (`reading/contract-rules.jsonl`, questions in `reading/questions/contract-rules.md`): 44 questions on ZDR-1 Arts. 9, 31, 73, 94, 125, 134, 143, 144, 157, 159, 160 and OZ 62, each with a short fixed form of answer. The second reader got only the question file (statute text and questions), not the first reading or the encoding. The `verdict` is set by comparing the two `answer` fields, not by either reader. The answers are the same for 42; `c.94.employeeShorter` and `c.144.agreementYear` differ and are open. See `docs/contract-checker.md`.
+
 Agreement (`tools/sltools/readings.py`, `agreed()`): an id is agreed when it has a `reading-1` record and at least one `reading-2` record with a `verdict`, every such verdict is `agree`, and no record says `disagree`. A `reading-2` line without a verdict (an inventory) is evidence only. Fault verdicts are never `agree`, so a fault id is never agreed.
 
 Retired ids. Four ids still have records in `rules.jsonl` but are no longer rows of the Lean tables: `wt.dev.rest.158-2` and `wt.dev.rest.158-3` (split into `wt.dev.dailyRest.*` and `wt.dev.weeklyRest.*`), `wt.m.overtimeBan.protection` and `wt.m.overtimeBan.older` (replaced by `wt.m.overtimeBan.protection185` and `wt.m.overtimeBan.older199`). The report reads the current ids from the Lean tables, so retired records never affect a status.
