@@ -6,14 +6,11 @@ CLI: uv run python -m sltools.show <MODULE> <article> [<article> …]
 Modules: the folder names under SlLaw/Gen (ZDR1, ZGD1, ZTFI1, …). Quoted text (»…«) and the
 notes after the last article are printed too: they are part of the pinned text.
 """
-import re
 import sys
 
 from sltools.gen_lean import ACTS
 from sltools.normalize import normalize
-from sltools.parse import load_elements
-
-_HEAD = re.compile(r"^»?\s*(\d+)\.\s*(?:([a-zčšž]{1,2})\.?\s*)?člen\b")
+from sltools.parse import load_elements, split_header
 
 
 def main(argv: list[str]) -> None:
@@ -28,8 +25,8 @@ def main(argv: list[str]) -> None:
     for want in argv[1:]:
         start = None
         for i, t in enumerate(norm):
-            m = _HEAD.match(t)
-            if m and m.group(1) + (f".{m.group(2)}" if m.group(2) else "") == want and not t.startswith("»"):
+            head = split_header(t)
+            if head and head[0] == want:
                 start = i
                 break
         if start is None:
@@ -37,7 +34,7 @@ def main(argv: list[str]) -> None:
             continue
         print(f"=== {argv[0]} {want} ({spec.raw.name})")
         for i in range(start, len(els)):
-            if i > start + 1 and _HEAD.match(norm[i]) and els[i]["struktura"] == "clen":
+            if i > start + 1 and els[i]["struktura"] == "clen" and split_header(norm[i].removeprefix("»").lstrip()):
                 break
             print(f"[{i}] {els[i]['struktura']}: {norm[i]}")
 
