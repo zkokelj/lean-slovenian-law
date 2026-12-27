@@ -2,7 +2,7 @@
 
 Starter kit for a project that (1) formalises Slovenian law in Lean 4, in the spirit of `lexifina/lean-us-law`, and (2) builds a contract-to-Lean checker that tests a contract's invariants against the law and against itself.
 
-Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for the contract checker on two example contracts (M3), for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and references of 2,079 acts in all: 63,398 articles, 177,459 paragraphs and 85,765 references that the patterns recognise (not every reference there is; see Known gaps). The checker reads its two contracts from a schema filled in by hand; reading contracts with LLMs is parked (PR #9, closed unmerged). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
+Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for the contract checker on three example contracts (M3), for references to EU law and one EU directive, for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and references of 2,079 acts in all: 63,398 articles, 177,459 paragraphs and 85,765 references that the patterns recognise (not every reference there is; see Known gaps). The checker reads its contracts from a schema filled in by hand; reading contracts with LLMs is parked (PR #9, closed unmerged). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
 
 ## Contents
 
@@ -256,31 +256,15 @@ One reading found an extraction error (ZTuj-2 11 "prejšnjem členu" means Art. 
 
 ## Contract checker (M3)
 
-A made-up example employment contract and a variant with planted problems are in `docs/examples/contracts/` (both marked EXAMPLE ONLY). The extraction is a reading of each contract into a closed schema (`data/contracts/<name>.json`). For each field, it gives the statements the contract makes, each with its clause id ("7(1)"), the verbatim words and the value. An empty list means the contract does not say it. Here the extraction was done by hand (no API run).
-
-- `SlLaw/Contract/Schema.lean` defines `EmploymentContract` and the checks:
-  - notice by the employee is at least the Art. 94(2) minimum and at most 60 days (94(2), trailing sentence);
-  - notice by the employer for a business reason or incapacity is at least the Art. 94(3) minimum;
-  - the pay day and start date are valid;
-  - no two clauses give different values for the same field.
-
-  The minimums come from `SlLaw.ZDR1.Art94.minNotice`. A check that needs a field the contract does not state is `notStated`, never passed.
-- `uv run python -m sltools.contract` does four things:
-  1. validates each JSON;
-  2. checks that every quote occurs verbatim in the clause it names;
-  3. writes `SlLaw/Gen/Contract/<Name>.lean`, the contract as Lean data plus theorems listing the failed and the not-stated checks, which the kernel decides `by decide`;
-  4. writes `results/contract_<name>.md`, mapping each failed check to the contract clauses and the ZDR-1 paragraph.
-- Results: the clean example passes every check. The planted one fails exactly three:
-  - `employeeNoticeCap`: clause 7(1) sets 90 days, over the 60-day cap in 94(2);
-  - `employerNoticeMin`: clause 7(2) sets 30 days, while 94(3) gives 46 days for the 10 completed years stated in clause 6(1);
-  - `consistentEmployeeNotice`: clause 7(1) says 90 days and clause 8(1) says 45.
-
-Limits:
-- Years of service are those stated for the day of signing. The minimum grows with service, so a notice that passes now may later fall short.
-- No sectoral collective agreement is assumed. `outcomes` takes it as an explicit parameter.
-- Probation length is extracted but not checked against the law.
+Three made-up contracts are in `docs/examples/contracts/`: `clean` (37 checks pass), `planted` (17 fail, 2 fail unless a condition holds, 1 open) and `new_hire` (no stated service; nothing fails, 9 not stated). `SlLaw/Contract/Duration.lean` holds periods without turning months into days, `Schema.lean` the contract and the collective-agreement input, `Checks.lean` the checks. The rules are in `SlLaw/Rules/ZDR1/` (`Art94`, `ContractTerms`, `WorkingTime`, `Leave`). `uv run python -m sltools.contract` validates the JSON, compares each value with its quote, and writes the Lean modules, the reports and `Parity.lean` (1,200 cases on which the kernel must agree with Python). Second reading of the new rules: 42 of 44 answers agree; `c.94.employeeShorter` and `c.144.agreementYear` are open. Weekly rest (156) is not checked, by owner decision. Extraction is by hand. The script cannot tell whether a quote was filed under the right field. Format, limits and open legal questions: `docs/contract-checker.md`.
 
 These are checks to review, not legal advice.
+
+## EU law
+
+**References from Slovenian acts.** 13,914 citations of EU law in 294 acts, checked against a Cellar snapshot of 2026-12-27. Regenerate offline with `uv run python -m sltools.euref_gen`; refetch with `sltools.euref_cellar` (see `data/eu/refs/README.md`). On a fresh sample of 100 articles, 127 of 127 citations were right (first sample, before fixes: 205 of 209); one automated reading, no second reading. Open: check the 30 candidate citations against the Uradni list; 54 unresolved citations. Treaty articles and EU acts named without a number are not covered.
+
+**EU acts.** `tools/sltools/formex*.py` turns Formex XML from Cellar into `SlLaw/Gen/EU/<act>/`, with checks in `SlLaw/Kernel/EuActs.lean`. Converted: Directive (EU) 2019/1152 (CELEX 32019L1152, UL L 186, 11.7.2019, str. 105): 26 articles, 5 chapters, 52 recitals, 71 internal references (0 unresolved), 29 references to 13 other acts (listed, not checked in Lean). Structure and cited numbers equal the English text. References were hand-checked in one reading, with no independent second one. Next: GDPR; a trial run resolved 743 of 745 references.
 
 ## Working-time pilot (ZDR-1 Arts. 142–165)
 
@@ -314,7 +298,7 @@ A clean `lake build` takes about 5 to 10 minutes on the owner's machine. `.githu
 - **M0** Setup, pin data.
 - **M1** Ingest ZDR-1 NPB 14 into Lean; theorem that all extracted internal references resolve (243 article headers).
 - **M2** Encode ZDR-1 Art. 94 notice periods.
-- **M3** Contract checker on a sample employment contract (clean and planted-problem variants): done.
+- **M3** Contract checker on a sample employment contract (clean, planted-problem and new-hire variants): done.
 - **M4+** Cross-act references (title and abbreviation forms: done), relative references (articles and paragraphs: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
 
 ## Open questions
@@ -352,4 +336,4 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 **Next steps**
 
 17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked by the kernel too (see Paragraphs).
-18. Which acts to add next. The contract checker (M3) is done for the two example contracts; an extraction step run by LLMs was tried and is parked (PR #9, closed unmerged; the code is on `ziga/feat/llm_extraction`); next would be more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.
+18. Which acts to add next. The contract checker (M3) is done for three example contracts; an extraction step run by LLMs was tried and is parked (PR #9, closed unmerged; the code is on `ziga/feat/llm_extraction`); next would be more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.

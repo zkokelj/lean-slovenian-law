@@ -596,7 +596,7 @@ def euCorpus : List (String × List EuRef) := [
   ("ZIUDPNP", ziudpnpEuRefs)
 ]
 
-theorem eu_ref_count : (euCorpus.map (·.2.length)).sum = 13907 := by decide +kernel
+theorem eu_ref_count : (euCorpus.map (·.2.length)).sum = 13914 := by decide +kernel
 
 /-- Every cited EU act is in the snapshot, except these: (citing act, article, CELEX). -/
 theorem eu_unknown :

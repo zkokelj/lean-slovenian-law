@@ -18,7 +18,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-en-dark.svg">
-  <img alt="2,079 acts in Lean, 63,398 articles, 177,459 paragraphs, 85,765 references checked, 29,160 Lean theorems" src="docs/img/kpis-en-light.svg">
+  <img alt="2,079 acts in Lean, 63,398 articles, 177,459 paragraphs, 85,765 references checked, 30,379 Lean theorems" src="docs/img/kpis-en-light.svg">
 </picture>
 
 ## The idea
@@ -136,14 +136,20 @@ Turning PIS texts into Lean exposed problems in the texts themselves. The parser
 
 ## The contract checker
 
-The law in Lean is the reference; a contract is what gets checked. Each value in the contract is read into a fixed schema **with its clause id and a verbatim quote**. Quotes are checked word for word, and Lean decides the rest. On a [made-up contract with planted problems](docs/examples/contracts/planted.md), Lean finds exactly the three that were planted:
+The law in Lean is the reference; a contract is what gets checked. The checker compares an employment contract with ZDR-1 and with itself: notice (Art. 94), probation (125), working hours and overtime (143, 144), annual leave (159), pay day (134) and the required contents (31). Each value carries **its clause id and a verbatim quote**; a script reads the number, unit or date from the quote again and rejects a mismatch. Lean decides every outcome. On a [made-up contract with planted problems](docs/examples/contracts/planted.md), 17 checks fail and 2 more fail unless an exception applies ([report](results/contract_planted.md)). Some of them:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/contract-en-dark.svg">
-  <img alt="Contract checks: three fail (employee notice 90 days over the 60-day cap; employer notice 30 days below the 46-day minimum; clauses disagree), three pass" src="docs/img/contract-en-light.svg">
+  <img alt="Contract checks, six of 39: five fail (employee notice 90 days over the 60-day cap; employer notice 30 days below the 46-day minimum; probation of 8 months; 42 hours a week; clauses disagree on the employee's notice), one passes" src="docs/img/contract-en-light.svg">
 </picture>
 
-A field the contract does not state is never guessed: its checks come out *not stated*, never *passed*. The two example contracts were read into the schema by hand. **Parked:** reading real contracts (`.docx`, `.txt`) with LLMs; the work so far was closed unmerged ([#9](https://github.com/zkokelj/lean-slovenian-law/pull/9)).
+A field the contract does not state is never guessed: its checks come out *not stated*, never *passed*. What depends on a collective agreement, a date or an unsettled reading is shown as such. Contracts are entered into the schema by hand; reading them with LLMs is **parked** ([#9](https://github.com/zkokelj/lean-slovenian-law/pull/9), closed unmerged). The results are checks to review, not legal advice, and no lawyer has reviewed the rules. Details and open legal questions: [`docs/contract-checker.md`](docs/contract-checker.md).
+
+## EU law
+
+**References.** Slovenian acts cite EU law all the time. 13,914 citations of 1,745 EU acts in 294 Slovenian acts are typed Lean data with their quotes, checked against a pinned snapshot of Cellar, the database of the EU Publications Office. The kernel proves that every cited act is in the snapshot except in 14 citations, that every cited article is in its act's article list (where one is held) except in 2, and that every written date matches except in 14. Example: ZIUETDS Art. 20 cites Regulation *2016/697* of 27 April 2016, which does not exist; the GDPR, *2016/679*, has that date. These are candidates found in PIS text, not checked against the *Uradni list RS*: [`results/eu_references.md`](results/eu_references.md).
+
+**An EU act in Lean (pilot).** Directive (EU) 2019/1152 on working conditions, from the Slovenian text of the Official Journal: 26 articles and 71 internal references, all proved to cite a provision that exists. No rule of the directive is encoded, and nothing here says whether ZDR-1 transposes it correctly. See [`docs/eu-directive-2019-1152.md`](docs/eu-directive-2019-1152.md).
 
 ## What's next
 
@@ -154,7 +160,7 @@ A field the contract does not state is never guessed: its checks come out *not s
 - [ ] Read article mentions that name no act (*"drugega odstavka 161. člena"*) and publish how many references are covered
 - [ ] Link *"zakon, ki ureja …"* (*"the law that regulates …"*), the most common form of reference left unlinked
 - [ ] Check findings against the *Uradni list RS* and the amendment history
-- [ ] Decrees and rules (uredbe, pravilniki), then EU law in Slovenian
+- [ ] Decrees and rules (uredbe, pravilniki), then more EU acts in Slovenian, starting with the GDPR
 
 ## Why it matters
 
@@ -185,6 +191,8 @@ uv run python -m sltools.readme_charts   # regenerate the graphics in this READM
 ```
 SlLaw/Kernel/      hand-written: what an article, a reference and a resolved reference are
 SlLaw/Gen/<act>/   generated: articles, paragraphs, references, certificates, theorems
+SlLaw/Gen/EURefs/  generated: citations of EU law, checked against the Cellar snapshot
+SlLaw/Gen/EU/      generated: EU acts converted from the Slovenian text
 SlLaw/Rules/       ZDR-1 rules in Lean (Art. 94 notice periods, working time, leave)
 SlLaw/Contract/    the contract schema and its checks
 SlLaw/Logic/       logic kernel vendored from lexifina/lean-us-law (CC0)
@@ -225,7 +233,7 @@ docs/STATUS.md     detailed status, data quirks, open questions
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/kpis-sl-dark.svg">
-  <img alt="2.079 zakonov v Lean, 63.398 členov, 177.459 odstavkov, 85.765 preverjenih sklicev, 29.160 izrekov v Lean" src="docs/img/kpis-sl-light.svg">
+  <img alt="2.079 zakonov v Lean, 63.398 členov, 177.459 odstavkov, 85.765 preverjenih sklicev, 30.379 izrekov v Lean" src="docs/img/kpis-sl-light.svg">
 </picture>
 
 ## Zamisel
@@ -343,14 +351,20 @@ Pretvorba besedil PIS v Lean je razkrila napake v samih besedilih. Razčlenjeval
 
 ## Preverjanje pogodb
 
-Pravo v Lean je merilo, pogodba pa je tisto, kar se preverja. Vsaka vrednost iz pogodbe se prenese v vnaprej določeno shemo **skupaj z oznako določbe in dobesednim navedkom**. Navedki se preverijo dobesedno, o ostalem odloči Lean. Na [izmišljeni pogodbi s podtaknjenimi napakami](docs/examples/contracts/planted.md) Lean najde natanko tri podtaknjene napake:
+Pravo v Lean je merilo, pogodba pa je tisto, kar se preverja. Pogodba o zaposlitvi se primerja z ZDR-1 in sama s seboj: odpovedni roki (94. člen), poskusno delo (125.), delovni čas in nadurno delo (143., 144.), letni dopust (159.), plačilni dan (134.) in obvezne sestavine (31.). Vsaka vrednost ima **oznako določbe in dobesedni navedek**; skripta iz navedka znova prebere število, enoto ali datum in neujemanje zavrne. O vsakem izidu odloči Lean. Na [izmišljeni pogodbi s podtaknjenimi napakami](docs/examples/contracts/planted.md) 17 kontrol ne ustreza, 2 pa ne ustrezata, razen če velja izjema ([poročilo](results/contract_planted.md)). Nekaj primerov:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/contract-sl-dark.svg">
-  <img alt="Kontrole pogodbe: tri ne ustrezajo (odpovedni rok delavca 90 dni nad mejo 60 dni; odpovedni rok delodajalca 30 dni pod minimumom 46 dni; določbi si nasprotujeta), tri ustrezajo" src="docs/img/contract-sl-light.svg">
+  <img alt="Kontrole pogodbe, šest od 39: pet jih ne ustreza (odpovedni rok delavca 90 dni nad mejo 60 dni; odpovedni rok delodajalca 30 dni pod minimumom 46 dni; poskusno delo 8 mesecev; 42 ur na teden; določbi o odpovednem roku delavca si nasprotujeta), ena ustreza" src="docs/img/contract-sl-light.svg">
 </picture>
 
-Podatka, ki ga pogodba ne navaja, sistem nikoli ne ugiba: kontrola je takrat *ni navedeno*, nikoli *ustreza*. Podatki iz obeh primerov pogodb so bili v shemo preneseni ročno. **Začasno ustavljeno:** branje resničnih pogodb (`.docx`, `.txt`) z jezikovnimi modeli; dosedanje delo je bilo zaprto brez združitve ([#9](https://github.com/zkokelj/lean-slovenian-law/pull/9)).
+Podatka, ki ga pogodba ne navaja, sistem nikoli ne ugiba: kontrola je takrat *ni navedeno*, nikoli *ustreza*. Kar je odvisno od kolektivne pogodbe, datuma ali nerešenega vprašanja razlage, je tako tudi označeno. Pogodbe se v shemo vnašajo ročno; branje z jezikovnimi modeli je **začasno ustavljeno** ([#9](https://github.com/zkokelj/lean-slovenian-law/pull/9), zaprto brez združitve). Rezultati so kontrole za pregled, ne pravni nasvet, in pravil ni pregledal noben pravnik. Podrobnosti in odprta pravna vprašanja: [`docs/contract-checker.md`](docs/contract-checker.md).
+
+## Pravo EU
+
+**Sklici.** Slovenski zakoni se ves čas sklicujejo na pravo EU. 13.914 navedb 1.745 aktov EU v 294 slovenskih aktih je v Lean zapisanih skupaj z navedki in preverjenih ob shranjenem posnetku zbirke Cellar Urada za publikacije EU. Jedro dokaže, da je vsak navedeni akt v posnetku, razen pri 14 navedbah, da je vsak navedeni člen na seznamu členov akta (kjer ga imamo), razen pri 2, in da se vsak zapisani datum ujema, razen pri 14. Primer: 20. člen ZIUETDS navaja Uredbo *2016/697* z dne 27. aprila 2016, ki ne obstaja; ta datum ima Splošna uredba o varstvu podatkov, *2016/679*. To so kandidati iz besedil PIS, ki niso preverjeni ob *Uradnem listu RS*: [`results/eu_references.md`](results/eu_references.md).
+
+**Akt EU v Lean (poskus).** Direktiva (EU) 2019/1152 o delovnih pogojih, iz slovenskega besedila Uradnega lista EU: 26 členov in 71 notranjih sklicev, za vse je dokazano, da kažejo na obstoječo določbo. Nobeno pravilo direktive ni zapisano kot pravilo in nič tukaj ne pove, ali jo ZDR-1 pravilno prenaša. Glej [`docs/eu-directive-2019-1152.md`](docs/eu-directive-2019-1152.md).
 
 ## Naslednji koraki
 
@@ -361,7 +375,7 @@ Podatka, ki ga pogodba ne navaja, sistem nikoli ne ugiba: kontrola je takrat *ni
 - [ ] Prebrati navedbe členov brez imena zakona (*»drugega odstavka 161. člena«*) in objaviti, kolikšen del sklicev je zajet
 - [ ] Povezati *»zakon, ki ureja …«*, najpogostejšo obliko sklica, ki še ni povezana
 - [ ] Preveriti ugotovitve ob *Uradnem listu RS* in zgodovini sprememb
-- [ ] Uredbe in pravilniki, nato pravo EU v slovenščini
+- [ ] Uredbe in pravilniki, nato še drugi akti EU v slovenščini, najprej Splošna uredba o varstvu podatkov
 
 ## Zakaj je to pomembno
 

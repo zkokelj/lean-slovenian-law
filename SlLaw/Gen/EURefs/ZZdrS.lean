@@ -7,6 +7,10 @@ set_option maxRecDepth 100000
 
 /-- Citations of EU acts in ZZdrS, in text order. -/
 def zzdrsEuRefs : List EuRef := [
+  { citing := "a1", citingPar := 1, celex := "32005L0036", arts := [], role := .transposed, date := some "2005-09-07", quote := "Direktivo Evropskega parlamenta in Sveta 2005/36/ES z dne 7. septembra 2005" },
+  { citing := "a1", citingPar := 1, celex := "32016D0790", arts := [], role := .amendTail, date := some "2016-01-13", quote := "sklepom Komisije (EU) 2016/790 z dne 13. januarja 2016" },
+  { citing := "a1", citingPar := 1, celex := "32005L0036", arts := [], role := .inTitle, date := none, quote := "Direktivi 2005/36/ES" },
+  { citing := "a1", citingPar := 1, celex := "32005L0036", arts := [], role := .shortDef, date := none, quote := "Direktiva 2005/36/ES" },
   { citing := "12.a", citingPar := 1, celex := "32005L0036", arts := [], role := .cite, date := none, quote := "Direktive 2005/36/ES" },
   { citing := "12.b", citingPar := 1, celex := "32005L0036", arts := [], role := .cite, date := none, quote := "Direktivo 2005/36/ES" },
   { citing := "12.c", citingPar := 1, celex := "32005L0036", arts := [], role := .cite, date := none, quote := "Direktivo 2005/36/ES" },
@@ -17,6 +21,10 @@ def zzdrsEuRefs : List EuRef := [
 
 /-- For each citation, the index of its act and of its articles in `euActs`. -/
 def zzdrsEuCerts : List (Option EuCert) := [
+  some ⟨516, [], true⟩,
+  some ⟨1133, [], true⟩,
+  some ⟨516, [], true⟩,
+  some ⟨516, [], true⟩,
   some ⟨516, [], true⟩,
   some ⟨516, [], true⟩,
   some ⟨516, [], true⟩,

@@ -7,13 +7,13 @@ set_option maxRecDepth 100000
 
 /-- Citations of EU acts in ZKP, in text order. -/
 def zkpEuRefs : List EuRef := [
-  { citing := "165", citingPar := 1, celex := "32017R1939", arts := [], role := .cite, date := some "2017-10-12", quote := "Uredbe Sveta (EU) 2017/1939 z dne 12. oktobra 2017" },
-  { citing := "165", citingPar := 1, celex := "32017R1939", arts := [], role := .shortDef, date := none, quote := "Uredba 2017/1939/EU" },
-  { citing := "165", citingPar := 2, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbi 2017/1939/EU" },
-  { citing := "165", citingPar := 3, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbi 2017/1939/EU" },
-  { citing := "165", citingPar := 5, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbi 2017/1939/EU" },
-  { citing := "165", citingPar := 6, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe 2017/1939/EU" },
-  { citing := "165", citingPar := 7, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe Sveta (EU) 2017/1939" },
+  { citing := "a165.a", citingPar := 1, celex := "32017R1939", arts := [], role := .cite, date := some "2017-10-12", quote := "Uredbe Sveta (EU) 2017/1939 z dne 12. oktobra 2017" },
+  { citing := "a165.a", citingPar := 1, celex := "32017R1939", arts := [], role := .shortDef, date := none, quote := "Uredba 2017/1939/EU" },
+  { citing := "a165.a", citingPar := 2, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbi 2017/1939/EU" },
+  { citing := "a165.a", citingPar := 3, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbi 2017/1939/EU" },
+  { citing := "a165.a", citingPar := 5, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbi 2017/1939/EU" },
+  { citing := "a165.a", citingPar := 6, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe 2017/1939/EU" },
+  { citing := "a165.a", citingPar := 7, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe Sveta (EU) 2017/1939" },
   { citing := "165.a", citingPar := 4, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe 2017/1939/EU" },
   { citing := "165.a", citingPar := 5, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe 2017/1939" },
   { citing := "170", citingPar := 6, celex := "32017R1939", arts := [], role := .cite, date := none, quote := "Uredbe 2017/1939/EU" }
