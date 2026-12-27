@@ -65,7 +65,10 @@ Parser quirks found in these texts (handled in `tools/sltools/parse.py`, tested 
 
 - The title can stand on the header line ("14. člen (označevanje in upoštevanje cen)", ZVPot-1), in the next element tagged `clen`, `del` or `napaka`, or, in OZ, in a `clen` element without parentheses *before* the header ("Uporaba tega zakonika", then "1. člen"). ZPP articles mostly have no title.
 - Status markers: "(prenehal veljati)", "(črtan)" (also inside a `napaka` element, ZPP Art. 121) and "(razveljavljen)" (OZ Art. 184, annulled by the Ustavno sodišče; Lean status `annulled`).
-- Two-letter suffixes: ZGD-1 Art. 70.da. A reference range may end in a lettered article ("579. do 673.a", ZGD-1 Art. 281.b); it is expanded in document order.
+- A letter before the number is an article inserted before that article: "a11. člen" (ZZVN) stands before Art. 11, "a165.a člen" (ZKP) before Art. 165.a. The letter stays in the id (`a165.a`); 38 articles have one.
+- Lettered headers with a space or a letter before the dot: "25. a člen" (ZLPP), "5a. člen" (ZPOPSR). The id has the usual spelling (`25.a`).
+- An article is also not in force when each of its paragraphs is a status marker (ZVCP-1), or when the marker is doubled (ZPlaP), "(črta)" (ZDavP-2 Art. 150), lacks its bracket (ZS Art. 23) or follows the title (ZISDU-3 Art. 380).
+- Suffixes of two or three letters: ZGD-1 Art. 70.da, ZKZ Art. 3.eaa. A reference range may end in a lettered article ("579. do 673.a", ZGD-1 Art. 281.b); it is expanded in document order.
 - Items also come as `alinea` and `crkovna_tocka`; `tabela` text is kept as trailing text.
 - OZ calls itself "zakonik": internal references end in "tega zakonika". The body of OZ has no numbered internal reference; it uses relative ones ("prejšnji člen").
 - Text inside »…« is new wording for another act (an amending article) or, in the notes at the end, a quotation of an earlier act; it is kept as text, is never taken for an article (OZ notes quote Arts. 1060–1062), and its references are not internal ones.
