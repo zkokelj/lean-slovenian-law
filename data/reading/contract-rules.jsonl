@@ -1,0 +1,44 @@
+{"finding": "c.94.floor.employee", "reader": "reading-1", "answer": "no", "notes": "94(2): 15 days up to one year, 30 from one year."}
+{"finding": "c.94.floor.employer", "reader": "reading-1", "answer": "no", "notes": "94(3): 15 days is the shortest period in the paragraph and its trailing sentences."}
+{"finding": "c.94.serviceFree", "reader": "reading-1", "answer": "7;15", "notes": "94(1) and 94(4) name no length of service."}
+{"finding": "c.94.employeeShorter", "reader": "reading-1", "answer": "no", "notes": "The article is headed 'minimalni odpovedni roki' and 94(2) allows only a longer agreed period. That a shorter period favours the worker (9(2)) is a point for a lawyer."}
+{"finding": "c.94.increase", "reader": "reading-1", "answer": "undecided", "notes": "46 if the two days are added for completed years beyond the second, 50 if for every completed year."}
+{"finding": "c.94.agreementLower", "reader": "reading-1", "answer": "yes", "notes": "9(3) lists 94 and lets a collective agreement set things otherwise notwithstanding 9(2)."}
+{"finding": "c.94.contractLower", "reader": "reading-1", "answer": "no", "notes": "9(2): a contract may only be more favourable; 9(3) speaks of collective agreements only."}
+{"finding": "c.94.agreementOver60", "reader": "reading-1", "answer": "undecided", "notes": "94(2) names collective agreements and caps them at 60 days, but 9(3) lists 94 without limits."}
+{"finding": "c.94.over25.sectorLow", "reader": "reading-1", "answer": "no", "notes": "94(3), last sentence: not shorter than 60 days."}
+{"finding": "c.94.over25.notSector", "reader": "reading-1", "answer": "undecided", "notes": "94(3) names sector-level agreements only; 9(3) names collective agreements of any level."}
+{"finding": "c.time.month", "reader": "reading-1", "answer": "28;31", "notes": "OZ 62(2): ends on the day with the same number, or the last day of the month."}
+{"finding": "c.time.twoMonths", "reader": "reading-1", "answer": "59;62", "notes": "January and February in a common year give 59; July and August, or December and January, give 62."}
+{"finding": "c.94.month30", "reader": "reading-1", "answer": "no", "notes": "A month that runs through February can be 28 or 29 days."}
+{"finding": "c.94.month15", "reader": "reading-1", "answer": "yes", "notes": "The shortest month is 28 days."}
+{"finding": "c.9-3.articles", "reader": "reading-1", "answer": "94;144", "notes": "9(3) lists 33, 54, 59, 94, 120, 132, 144, 158, 172 and 222."}
+{"finding": "c.9-3.direction", "reader": "reading-1", "answer": "yes", "notes": "'Ne glede na določbo prejšnjega odstavka' lifts the more-favourable rule of 9(2)."}
+{"finding": "c.9-3.contract", "reader": "reading-1", "answer": "no", "notes": "9(3) says 's kolektivno pogodbo'."}
+{"finding": "c.125.max", "reader": "reading-1", "answer": "6", "notes": "125(2), first sentence."}
+{"finding": "c.125.agreement", "reader": "reading-1", "answer": "no", "notes": "125 is not in 9(3), and nine months is not more favourable to the worker."}
+{"finding": "c.125.fixedTerm", "reader": "reading-1", "answer": "no", "notes": "'sorazmerno trajanju te pogodbe in naravi dela' is an open standard."}
+{"finding": "c.134.period", "reader": "reading-1", "answer": "1", "notes": "134(1)."}
+{"finding": "c.134.day18", "reader": "reading-1", "answer": "yes", "notes": "18 days after the end of the month is the 18th of the next month."}
+{"finding": "c.134.day20", "reader": "reading-1", "answer": "no", "notes": "134(2). 134(3) moves only a pay day that falls on a day off."}
+{"finding": "c.134.agreement", "reader": "reading-1", "answer": "no", "notes": "134 is not in 9(3), and later pay is not more favourable."}
+{"finding": "c.134.monthNotNamed", "reader": "reading-1", "answer": "no", "notes": "The days since the end of the pay period are not known."}
+{"finding": "c.143.over40", "reader": "reading-1", "answer": "no", "notes": "143(1)."}
+{"finding": "c.143.agreementOver40", "reader": "reading-1", "answer": "no", "notes": "143(2) allows only a shorter full time; 143 is not in 9(3)."}
+{"finding": "c.143.under40", "reader": "reading-1", "answer": "no", "notes": "143(2) and (3) need a law or collective agreement; the contract does not say."}
+{"finding": "c.144.week12", "reader": "reading-1", "answer": "no", "notes": "144(3): eight hours a week, averaged only over a period set by law or collective agreement."}
+{"finding": "c.144.year200", "reader": "reading-1", "answer": "no", "notes": "Between 170 and 230 hours it depends on the worker's written consent, 144(4)."}
+{"finding": "c.144.year240", "reader": "reading-1", "answer": "no", "notes": "144(4): at most 230 hours in total."}
+{"finding": "c.144.agreementYear", "reader": "reading-1", "answer": "yes", "notes": "9(3) lists 144."}
+{"finding": "c.159.fiveDays", "reader": "reading-1", "answer": "20", "notes": "Four weeks of five days."}
+{"finding": "c.159.sixDays", "reader": "reading-1", "answer": "24", "notes": "Four weeks of six days."}
+{"finding": "c.159.noSchedule", "reader": "reading-1", "answer": "no", "notes": "159(2): the number of days depends on the worker's own weekly schedule."}
+{"finding": "c.159.child", "reader": "reading-1", "answer": "21", "notes": "159(2) and 159(4)."}
+{"finding": "c.159.categoryChild", "reader": "reading-1", "answer": "25", "notes": "20 + 3 + 2."}
+{"finding": "c.159.agreement", "reader": "reading-1", "answer": "no", "notes": "159 is not in 9(3); 160(1) allows only longer leave."}
+{"finding": "c.160.unit", "reader": "reading-1", "answer": "yes", "notes": "160(4)."}
+{"finding": "c.31-2.items", "reader": "reading-1", "answer": "7;9;10;11;12", "notes": "31(2) names the seventh, ninth, tenth, eleventh and twelfth indents."}
+{"finding": "c.31-2.basicPay", "reader": "reading-1", "answer": "no", "notes": "Basic pay is the eighth indent, which 31(2) does not name."}
+{"finding": "c.31.fixedOnly", "reader": "reading-1", "answer": "2", "notes": "The reason, and how annual leave is used."}
+{"finding": "c.31.workplace", "reader": "reading-1", "answer": "yes", "notes": "Fourth indent: at the employer's seat."}
+{"finding": "c.73-157.director", "reader": "reading-1", "answer": "94;134;143;144", "notes": "73(1) names working time, pay for work and termination; it does not name annual leave."}
