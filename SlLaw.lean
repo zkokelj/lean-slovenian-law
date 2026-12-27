@@ -22,6 +22,7 @@ import SlLaw.Kernel.Relative
 import SlLaw.Gen.Relative
 import SlLaw.Kernel.Paragraphs
 import SlLaw.Gen.Paragraphs
+import SlLaw.Gen.EURefs.All
 import SlLaw.Rules.ZDR1.Art94
 import SlLaw.Rules.ZDR1.WorkingTime
 import SlLaw.Rules.ZDR1.Leave
