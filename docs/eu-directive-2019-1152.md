@@ -146,4 +146,5 @@ Leads from the trial, comparing Slovenian with English. None is checked against 
 
 - **Art. 43(3)** cites "točke (c) odstavka 1 tega člena", but Art. 43(1) has only points (a) and (b). English says point (b).
 - **Art. 64(3)** cites paragraphs 5 and 6 for the draft decision and its circulation. English says paragraphs 1 and 5.
+- **Recital 106** cites "Uredbe (EU) št. 182/2001". English says 182/2011.
 - **Art. 14(2)** prints the label "(c)" twice. English has (c) and (d).

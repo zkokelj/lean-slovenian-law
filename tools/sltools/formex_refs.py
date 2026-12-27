@@ -98,7 +98,7 @@ _TREATIES = [
     (re.compile(r"\bListin\w*(?:\s+Evropske\s+unije)?\s+o\s+temeljnih\s+pravicah|\bListin\w*"), "12016P/TXT"),
 ]
 _THIS_ACT = re.compile(r"\s+(?:te|tej|to)\s+(?:direktiv|uredb)|\s+tega\s+sklepa")
-_NAMED_ACT = re.compile(r"\s+(?:naveden\w+\s+)?(?:[Dd]irektiv|[Uu]redb|[Ss]klep|Konvencij|Protokol|Sporazum|Statut)")
+_NAMED_ACT = re.compile(r"\s+(?:naveden\w+\s+)?(?:[Dd]irektiv|[Uu]redb|[Ss]klep|Konvencij|Protokol|Sporazum|Statut)\w*")
 _CHAIN = re.compile(rf"{_CONN}|\s+v\s+(?:povezavi|zvezi)\s+(?:s|z)\s+")
 
 
