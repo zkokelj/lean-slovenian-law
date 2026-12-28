@@ -15,7 +15,7 @@ theorem zls_article_count : zlsArticles.length = 155 := by decide +kernel
 theorem zls_not_in_force_ids :
     zlsNotInForceIds = ["3", "4", "14", "14.a", "15", "16.a", "43", "56", "58", "60", "63", "72", "73", "74", "75", "76", "77", "78", "79", "80", "81", "82", "83", "84", "85", "87", "90", "95", "96", "97", "98", "100.a", "100.b"] := by decide +kernel
 
-theorem zls_ref_count : zlsRefs.length = 17 := by decide +kernel
+theorem zls_ref_count : zlsRefs.length = 18 := by decide +kernel
 
 theorem zls_ref_targets_ok : targetsOkOpt zlsArticleIds zlsRefs zlsRefTargets = true := by
   decide +kernel

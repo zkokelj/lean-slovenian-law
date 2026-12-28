@@ -10,7 +10,7 @@ namespace SlLaw.ZPPOLS
 
 set_option maxRecDepth 100000
 
-theorem zppols_article_count : zppolsArticles.length = 38 := by decide +kernel
+theorem zppols_article_count : zppolsArticles.length = 39 := by decide +kernel
 
 theorem zppols_not_in_force_ids :
     zppolsNotInForceIds = [] := by decide +kernel
@@ -23,7 +23,7 @@ theorem zppols_ref_targets_ok : targetsOkOpt zppolsArticleIds zppolsRefs zppolsR
 /-- Internal references whose cited article does not exist in the act, as (citing, cited). -/
 theorem zppols_refs_unresolved :
     (zppolsRefs.filter (fun r => !zppolsArticleIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [("25.f", "25.e"), ("25.g", "25.e"), ("25.g", "25.e"), ("25.h", "25.e"), ("25.i", "25.e")] := by
+      (fun r => (r.citing, r.cited)) = [] := by
   rw [unresolved_of_targetsOpt _ _ _ zppols_ref_targets_ok]; decide +kernel
 
 /-- Internal references to an article not in force, as (citing, cited). -/

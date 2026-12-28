@@ -51,6 +51,7 @@ def zopnnArticles : List Article := [
   { id := "42", title := "(nosilci izvajanja ukrepov odprave posledic škode v kmetijstvu)", status := .inForce },
   { id := "43", title := "(postopek dodelitve sredstev in obveznosti upravičencev)", status := .inForce },
   { id := "44", title := "(rastlinski škodljivi organizmi in bolezni živali)", status := .inForce },
+  { id := "a44.a", title := "(pomoč v skladu z Uredbo 1408/2013/EU)", status := .inForce },
   { id := "44.a", title := "(viri sredstev)", status := .inForce },
   { id := "44.b", title := "(odločitev o uporabi sredstev za odpravo posledic nesreč)", status := .inForce },
   { id := "44.c", title := "(program odprave posledic škode v gospodarstvu)", status := .inForce },

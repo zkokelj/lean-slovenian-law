@@ -15,7 +15,7 @@ theorem zrsin_article_count : zrsinArticles.length = 14 := by decide +kernel
 theorem zrsin_not_in_force_ids :
     zrsinNotInForceIds = [] := by decide +kernel
 
-theorem zrsin_ref_count : zrsinRefs.length = 5 := by decide +kernel
+theorem zrsin_ref_count : zrsinRefs.length = 6 := by decide +kernel
 
 theorem zrsin_ref_targets_ok : targetsOkOpt zrsinArticleIds zrsinRefs zrsinRefTargets = true := by
   decide +kernel

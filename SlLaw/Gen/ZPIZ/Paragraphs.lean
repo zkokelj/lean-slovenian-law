@@ -114,10 +114,10 @@ def zpizParTargets : List (Option Nat) := [
   some 10, some 11, some 12, some 16, some 24, some 225, some 225, some 15, some 44, some 225, some 225, some 46,
   some 8, some 10, some 11, some 12, some 16, some 24, some 225, some 44, some 11, some 233, some 231, some 10,
   some 233, some 233, some 233, some 233, some 44, some 233, some 44, some 19, some 225, some 17, some 17, some 18,
-  some 233, some 207, some 208, some 225, some 217, none, some 44, some 215, some 216, some 238, some 239, some 24,
-  some 17, some 18, some 228, some 53, some 24, some 225, some 231, some 234, some 226, some 242, some 242, some 237,
-  some 238, some 239, some 241, some 249, some 250, some 202, some 21, some 22, some 213, some 271, some 288, some 289,
-  some 139, some 140, some 139, some 219
+  some 233, some 207, some 208, some 225, some 217, none, some 44, some 44, some 215, some 216, some 238, some 239,
+  some 24, some 17, some 18, some 228, some 53, some 24, some 225, some 231, some 234, some 226, some 242, some 242,
+  some 237, some 238, some 239, some 241, some 249, some 250, some 202, some 21, some 22, some 213, some 271, some 288,
+  some 289, some 139, some 140, some 139, some 219
 ]
 
 theorem zpiz_par_targets_ok : targetsOkOpt zpizArticleIds zpizRefs zpizParTargets = true := by

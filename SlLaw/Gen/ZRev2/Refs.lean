@@ -66,9 +66,9 @@ def zrev2Refs : List Ref := [
   { citing := "72.a", cited := "61", citedPar := some 1, kind := .explicit },
   { citing := "72.a", cited := "65", citedPar := none, kind := .explicit },
   { citing := "72.a", cited := "84.č", citedPar := none, kind := .explicit },
-  { citing := "72.b", cited := "72.a", citedPar := none, kind := .explicit },
-  { citing := "72.b", cited := "72.a", citedPar := none, kind := .explicit },
-  { citing := "72.b", cited := "72.a", citedPar := none, kind := .explicit },
+  { citing := "72.b", cited := "a72.a", citedPar := some 2, kind := .explicit },
+  { citing := "72.b", cited := "a72.a", citedPar := some 2, kind := .explicit },
+  { citing := "72.b", cited := "a72.a", citedPar := some 2, kind := .explicit },
   { citing := "75", cited := "74", citedPar := some 1, kind := .explicit },
   { citing := "77", cited := "67", citedPar := none, kind := .explicit },
   { citing := "81", cited := "45", citedPar := some 1, kind := .explicit },
@@ -144,6 +144,7 @@ def zrev2Refs : List Ref := [
   { citing := "162", cited := "45.a", citedPar := none, kind := .explicit },
   { citing := "162", cited := "45.b", citedPar := none, kind := .explicit },
   { citing := "162", cited := "58", citedPar := none, kind := .parenthetical },
+  { citing := "162", cited := "81.a", citedPar := none, kind := .explicit },
   { citing := "162", cited := "164", citedPar := some 1, kind := .explicit },
   { citing := "163", cited := "39", citedPar := some 2, kind := .parenthetical },
   { citing := "163", cited := "39", citedPar := none, kind := .parenthetical },
@@ -205,23 +206,23 @@ def zrev2Refs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zrev2RefTargets : List (Option Nat) := [
-  some 41, some 44, some 8, some 21, some 38, some 38, some 80, some 86, some 44, some 52, some 108, some 172,
-  some 173, some 172, some 173, some 176, some 34, some 34, some 48, some 47, some 46, some 49, some 49, some 45,
+  some 41, some 44, some 8, some 21, some 38, some 38, some 81, some 87, some 44, some 52, some 110, some 174,
+  some 175, some 174, some 175, some 178, some 34, some 34, some 48, some 47, some 46, some 49, some 49, some 45,
   some 46, some 47, some 48, some 54, some 52, some 52, some 52, some 53, some 52, some 52, some 53, some 70,
   some 47, some 47, some 67, some 77, some 38, some 67, some 66, some 68, some 66, some 47, some 47, some 51,
   some 65, some 66, some 67, some 68, some 69, some 70, some 72, some 70, some 66, some 70, some 66, some 70,
-  some 102, some 78, some 78, some 78, some 81, some 72, some 47, some 64, some 66, some 48, some 49, some 98,
-  some 40, some 47, some 95, some 92, some 92, some 91, some 101, some 102, some 100, some 100, some 105, some 105,
-  some 52, some 38, some 86, some 38, some 124, some 92, some 92, some 94, some 47, some 144, some 144, some 152,
-  some 160, some 160, some 94, some 182, some 181, some 182, some 173, some 176, some 177, some 177, some 177, some 179,
-  some 180, some 177, some 52, some 54, some 66, some 67, some 68, some 69, some 70, some 74, some 52, some 54,
-  some 52, some 54, some 89, some 4, some 4, some 4, some 38, some 39, some 39, some 40, some 40, some 45,
-  some 46, some 47, some 47, some 47, some 48, some 49, some 63, some 185, some 39, some 39, some 51, some 67,
-  some 85, some 87, some 88, some 179, some 143, some 144, some 146, some 147, some 185, some 4, some 4, some 38,
-  some 39, some 40, some 41, some 45, some 47, some 47, some 50, some 57, some 179, some 98, some 117, some 117,
-  some 109, some 114, some 179, some 35, some 37, some 37, some 37, some 37, some 37, some 50, some 51, some 37,
-  some 4, some 4, some 84, some 4, some 183, some 184, some 185, some 186, some 187, some 188, some 90, some 76,
-  some 24, some 51, some 47
+  some 104, some 78, some 78, some 78, some 82, some 72, some 47, some 64, some 66, some 48, some 49, some 100,
+  some 40, some 47, some 97, some 93, some 93, some 92, some 103, some 104, some 102, some 102, some 107, some 107,
+  some 52, some 38, some 87, some 38, some 126, some 93, some 93, some 96, some 47, some 146, some 146, some 154,
+  some 162, some 162, some 96, some 184, some 183, some 184, some 175, some 178, some 179, some 179, some 179, some 181,
+  some 182, some 179, some 52, some 54, some 66, some 67, some 68, some 69, some 70, some 74, some 52, some 54,
+  some 52, some 54, some 90, some 4, some 4, some 4, some 38, some 39, some 39, some 40, some 40, some 45,
+  some 46, some 47, some 47, some 47, some 48, some 49, some 63, some 93, some 187, some 39, some 39, some 51,
+  some 67, some 86, some 88, some 89, some 181, some 145, some 146, some 148, some 149, some 187, some 4, some 4,
+  some 38, some 39, some 40, some 41, some 45, some 47, some 47, some 50, some 57, some 181, some 100, some 119,
+  some 119, some 111, some 116, some 181, some 35, some 37, some 37, some 37, some 37, some 37, some 50, some 51,
+  some 37, some 4, some 4, some 85, some 4, some 185, some 186, some 187, some 188, some 189, some 190, some 91,
+  some 76, some 24, some 51, some 47
 ]
 
 end SlLaw.ZRev2

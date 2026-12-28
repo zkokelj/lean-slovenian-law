@@ -10,12 +10,12 @@ namespace SlLaw.ZOZP
 
 set_option maxRecDepth 100000
 
-theorem zozp_article_count : zozpArticles.length = 86 := by decide +kernel
+theorem zozp_article_count : zozpArticles.length = 91 := by decide +kernel
 
 theorem zozp_not_in_force_ids :
     zozpNotInForceIds = [] := by decide +kernel
 
-theorem zozp_ref_count : zozpRefs.length = 60 := by decide +kernel
+theorem zozp_ref_count : zozpRefs.length = 61 := by decide +kernel
 
 theorem zozp_ref_targets_ok : targetsOkOpt zozpArticleIds zozpRefs zozpRefTargets = true := by
   decide +kernel

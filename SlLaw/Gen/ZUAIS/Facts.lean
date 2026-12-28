@@ -15,7 +15,7 @@ theorem zuais_article_count : zuaisArticles.length = 362 := by decide +kernel
 theorem zuais_not_in_force_ids :
     zuaisNotInForceIds = ["119", "175", "176", "177", "178", "179", "180", "181", "182", "183", "184", "185", "186", "187", "188", "189", "190", "191", "192", "193", "194", "195", "196", "197", "198", "248"] := by decide +kernel
 
-theorem zuais_ref_count : zuaisRefs.length = 495 := by decide +kernel
+theorem zuais_ref_count : zuaisRefs.length = 496 := by decide +kernel
 
 theorem zuais_ref_targets_ok : targetsOkOpt zuaisArticleIds zuaisRefs zuaisRefTargets = true := by
   decide +kernel

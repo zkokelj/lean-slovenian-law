@@ -10,7 +10,7 @@ namespace SlLaw.ZSKZDCEU1
 
 set_option maxRecDepth 100000
 
-theorem zskzdceu1_article_count : zskzdceu1Articles.length = 293 := by decide +kernel
+theorem zskzdceu1_article_count : zskzdceu1Articles.length = 295 := by decide +kernel
 
 theorem zskzdceu1_not_in_force_ids :
     zskzdceu1NotInForceIds = ["56", "57", "86", "87", "88", "90", "92", "229", "234"] := by decide +kernel

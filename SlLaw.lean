@@ -22,11 +22,17 @@ import SlLaw.Kernel.Relative
 import SlLaw.Gen.Relative
 import SlLaw.Kernel.Paragraphs
 import SlLaw.Gen.Paragraphs
+import SlLaw.Gen.EURefs.All
 import SlLaw.Rules.ZDR1.Art94
 import SlLaw.Rules.ZDR1.WorkingTime
 import SlLaw.Rules.ZDR1.Leave
+import SlLaw.Rules.ZDR1.ContractTerms
+import SlLaw.Contract.Duration
 import SlLaw.Contract.Schema
+import SlLaw.Contract.Checks
 import SlLaw.Gen.Contract.Clean
+import SlLaw.Gen.Contract.NewHire
+import SlLaw.Gen.Contract.Parity
 import SlLaw.Gen.Contract.Planted
 import SlLaw.Logic.Kernel.Law
 import SlLaw.Logic.Kernel.Norm
@@ -38,3 +44,4 @@ import SlLaw.Logic.Kernel.Resolution
 import SlLaw.Logic.Kernel.Sound
 import SlLaw.Logic.Coupled
 import SlLaw.Audit.ZDR1WorkingTime
+import SlLaw.Gen.EU.Dir2019_1152.Facts

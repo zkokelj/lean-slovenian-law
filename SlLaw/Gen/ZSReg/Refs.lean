@@ -79,6 +79,7 @@ def zsregRefs : List Ref := [
   { citing := "48.c", cited := "51", citedPar := none, kind := .explicit },
   { citing := "48.c", cited := "43", citedPar := none, kind := .explicit },
   { citing := "48.c", cited := "7", citedPar := some 3, kind := .explicit },
+  { citing := "48.c", cited := "46.a", citedPar := none, kind := .explicit },
   { citing := "48.c", cited := "7", citedPar := some 3, kind := .explicit },
   { citing := "48.c", cited := "46.a", citedPar := none, kind := .explicit },
   { citing := "48.c", cited := "30", citedPar := some 1, kind := .explicit },
@@ -113,9 +114,9 @@ def zsregRefTargets : List (Option Nat) := [
   some 33, some 36, some 33, some 34, some 35, some 34, some 37, some 35, some 33, some 55, some 48, some 44,
   some 55, some 55, some 11, some 55, some 55, some 55, some 55, some 37, some 65, some 65, some 37, some 46,
   some 55, some 62, some 64, some 65, some 66, some 69, some 55, some 37, some 64, some 13, some 64, some 73,
-  some 55, some 13, some 13, some 62, some 39, some 13, some 65, some 73, some 10, some 11, some 70, some 70,
-  some 9, some 10, some 11, some 12, some 13, some 57, some 67, some 67, some 8, some 9, some 9, some 8,
-  some 9
+  some 55, some 13, some 62, some 13, some 62, some 39, some 13, some 65, some 73, some 10, some 11, some 70,
+  some 70, some 9, some 10, some 11, some 12, some 13, some 57, some 67, some 67, some 8, some 9, some 9,
+  some 8, some 9
 ]
 
 end SlLaw.ZSReg

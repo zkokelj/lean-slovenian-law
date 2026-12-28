@@ -28,7 +28,7 @@ theorem zsvi_paragraphs_aligned : zsviParagraphs.length = zsviArticles.length :=
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zsviParTargets : List (Option Nat) := [
-  some 2, some 4, some 5, some 5, some 9
+  some 2, some 4, some 5, some 3, some 4, some 5, some 9
 ]
 
 theorem zsvi_par_targets_ok : targetsOkOpt zsviArticleIds zsviRefs zsviParTargets = true := by

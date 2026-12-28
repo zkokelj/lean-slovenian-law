@@ -59,8 +59,8 @@ theorem zls_paragraphs_aligned : zlsParagraphs.length = zlsArticles.length := by
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zlsParTargets : List (Option Nat) := [
-  some 43, some 54, some 57, some 43, some 51, some 51, some 58, some 57, some 57, some 57, some 57, some 60,
-  some 73, some 78, some 101, some 32, some 34
+  some 43, some 54, some 57, some 43, some 51, some 51, some 58, some 57, some 57, some 58, some 57, some 57,
+  some 60, some 73, some 78, some 101, some 32, some 34
 ]
 
 theorem zls_par_targets_ok : targetsOkOpt zlsArticleIds zlsRefs zlsParTargets = true := by

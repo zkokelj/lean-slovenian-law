@@ -15,7 +15,7 @@ theorem zban4_article_count : zban4Articles.length = 522 := by decide +kernel
 theorem zban4_not_in_force_ids :
     zban4NotInForceIds = [] := by decide +kernel
 
-theorem zban4_ref_count : zban4Refs.length = 943 := by decide +kernel
+theorem zban4_ref_count : zban4Refs.length = 944 := by decide +kernel
 
 theorem zban4_ref_targets_ok : targetsOkOpt zban4ArticleIds zban4Refs zban4RefTargets = true := by
   decide +kernel

@@ -90,6 +90,8 @@ def zskzdceu1Articles : List Article := [
   { id := "77", title := "Odškodninska odgovornost", status := .inForce },
   { id := "77.a", title := "Izdaja evropskega preiskovalnega naloga zaradi začasne premestitve priprtih oseb v Republiko Slovenijo zaradi izvršitve preiskovalnega ukrepa oziroma dejanja", status := .inForce },
   { id := "77.b", title := "Začasna premestitev priprtih oseb iz Republike Slovenije zaradi izvršitve preiskovalnega ukrepa oziroma dejanja", status := .inForce },
+  { id := "a77.b", title := "Začasna premestitev priprtih oseb v državo izvršiteljico zaradi izvršitve preiskovalnega ukrepa oziroma dejanja", status := .inForce },
+  { id := "b77.b", title := "Začasna premestitev priprtih oseb v Republiko Slovenijo kot državo izvršiteljico zaradi izvršitve preiskovalnega ukrepa oziroma dejanja", status := .inForce },
   { id := "77.c", title := "Izdaja evropskega preiskovalnega naloga zaradi zaslišanja preko videokonference ali z drugim avdiovizualnim prenosom", status := .inForce },
   { id := "77.č", title := "Izvršitev evropskega preiskovalnega naloga zaradi zaslišanja preko videokonference ali z drugim avdiovizualnim prenosom", status := .inForce },
   { id := "77.d", title := "Zaslišanje priče ali izvedenca preko telefonske konference", status := .inForce },

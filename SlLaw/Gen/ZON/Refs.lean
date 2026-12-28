@@ -244,26 +244,26 @@ def zonRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zonRefTargets : List (Option Nat) := [
-  some 101, some 101, some 28, some 29, some 19, some 198, some 198, some 198, some 13, some 26, some 27, some 101,
+  some 101, some 101, some 28, some 29, some 19, some 199, some 199, some 199, some 13, some 26, some 27, some 101,
   some 17, some 18, some 21, some 21, some 13, some 41, some 42, some 37, some 118, some 37, some 125, some 126,
-  some 127, some 128, some 129, some 130, some 131, some 135, some 137, some 48, some 49, some 54, some 54, some 62,
-  some 68, some 104, some 67, some 71, some 112, some 67, some 166, some 80, some 89, some 75, some 76, some 75,
+  some 127, some 128, some 129, some 130, some 131, some 135, some 138, some 48, some 49, some 54, some 54, some 62,
+  some 68, some 104, some 67, some 71, some 112, some 67, some 167, some 80, some 89, some 75, some 76, some 75,
   some 76, some 77, some 75, some 76, some 77, some 54, some 67, some 71, some 54, some 66, some 100, some 101,
   some 102, some 118, some 106, some 104, some 71, some 101, some 101, some 101, some 101, some 49, some 129, some 50,
   some 125, some 136, some 125, some 125, some 125, some 130, some 136, some 125, some 125, some 50, some 128, some 128,
-  some 125, some 50, some 125, some 50, some 134, some 134, some 75, some 65, some 166, some 66, some 166, some 116,
-  some 14, some 198, some 109, some 134, some 60, some 32, some 65, some 66, some 121, some 134, some 193, some 150,
-  some 166, some 65, some 66, some 166, some 163, some 65, some 66, some 186, some 60, some 14, some 187, some 65,
-  some 66, some 191, some 137, some 200, some 191, some 28, some 29, some 28, some 29, some 27, some 43, some 200,
+  some 125, some 50, some 125, some 50, some 134, some 134, some 75, some 65, some 167, some 66, some 167, some 116,
+  some 14, some 199, some 109, some 134, some 60, some 32, some 65, some 66, some 121, some 134, some 194, some 151,
+  some 167, some 65, some 66, some 167, some 164, some 65, some 66, some 187, some 60, some 14, some 188, some 65,
+  some 66, some 192, some 138, some 201, some 192, some 28, some 29, some 28, some 29, some 27, some 43, some 201,
   some 13, some 13, some 14, some 13, some 14, some 13, some 57, some 14, some 13, some 15, some 16, some 16,
   some 17, some 19, some 21, some 23, some 37, some 41, some 41, some 42, some 42, some 42, some 45, some 45,
   some 46, some 48, some 49, some 59, some 60, some 67, some 68, some 71, some 93, some 93, some 93, some 95,
-  some 95, some 101, some 102, some 134, some 134, some 136, some 136, some 136, some 163, some 183, some 183, some 184,
-  some 185, some 188, some 18, some 18, some 20, some 24, some 41, some 41, some 35, some 35, some 47, some 52,
-  some 53, some 94, some 94, some 94, some 95, some 95, some 183, some 185, some 44, some 42, some 44, some 42,
-  some 44, some 42, some 82, some 199, some 41, some 44, some 44, some 207, some 206, some 206, some 28, some 29,
-  some 207, some 207, some 54, some 54, some 86, some 90, some 136, some 54, some 54, some 49, some 59, some 60,
-  some 212, some 200, some 202, some 171, some 172, some 173
+  some 95, some 101, some 102, some 134, some 134, some 136, some 136, some 136, some 164, some 184, some 184, some 185,
+  some 186, some 189, some 18, some 18, some 20, some 24, some 41, some 41, some 35, some 35, some 47, some 52,
+  some 53, some 94, some 94, some 94, some 95, some 95, some 184, some 186, some 44, some 42, some 44, some 42,
+  some 44, some 42, some 82, some 200, some 41, some 44, some 44, some 208, some 207, some 207, some 28, some 29,
+  some 208, some 208, some 54, some 54, some 86, some 90, some 136, some 54, some 54, some 49, some 59, some 60,
+  some 213, some 201, some 203, some 172, some 173, some 174
 ]
 
 end SlLaw.ZON

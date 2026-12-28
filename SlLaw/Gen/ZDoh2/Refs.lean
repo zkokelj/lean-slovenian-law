@@ -311,7 +311,7 @@ def zdoh2RefTargets : List (Option Nat) := [
   some 53, some 53, some 63, some 64, some 65, some 66, some 67, some 68, some 69, some 70, some 71, some 50,
   some 62, some 63, some 64, some 65, some 66, some 67, some 68, some 69, some 70, some 71, some 61, some 50,
   some 140, some 49, some 49, some 75, some 75, some 75, some 74, some 75, some 74, some 75, some 76, some 76,
-  some 89, some 88, some 87, some 105, some 100, some 145, some 100, some 102, some 43, some 100, some 56, some 47,
+  some 89, some 88, some 87, some 105, some 100, some 146, some 100, some 102, some 43, some 100, some 56, some 47,
   some 47, some 105, some 100, some 56, some 100, some 15, some 112, some 18, some 32, some 48, some 97, some 44,
   some 116, some 44, some 44, some 116, some 76, some 78, some 76, some 128, some 41, some 44, some 44, some 130,
   some 46, some 126, some 126, some 22, some 29, some 126, some 126, some 126, some 126, some 122, some 123, some 124,
@@ -322,9 +322,9 @@ def zdoh2RefTargets : List (Option Nat) := [
   some 41, some 124, some 44, some 123, some 125, some 123, some 125, some 123, some 16, some 124, some 134, some 122,
   some 126, some 129, some 49, some 134, some 49, some 49, some 73, some 76, some 75, some 76, some 75, some 76,
   some 77, some 75, some 74, some 75, some 85, some 117, some 119, some 134, some 122, some 122, some 122, some 123,
-  some 126, some 123, some 86, some 86, some 137, some 104, some 73, some 73, some 137, some 114, some 154, some 154,
+  some 126, some 123, some 86, some 86, some 137, some 104, some 73, some 73, some 137, some 114, some 156, some 156,
   some 49, some 49, some 50, some 53, some 53, some 53, some 105, some 53, some 78, some 62, some 87, some 87,
-  some 107, some 145, some 105, some 105, some 105, some 100, some 105, some 100, some 76, some 130, some 134, some 107,
+  some 107, some 146, some 105, some 105, some 105, some 100, some 105, some 100, some 76, some 130, some 134, some 107,
   some 63, some 103, some 103
 ]
 

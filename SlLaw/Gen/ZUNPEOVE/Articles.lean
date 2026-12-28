@@ -35,6 +35,7 @@ def zunpeoveArticles : List Article := [
   { id := "26", title := "(izjeme glede izvedbe celovite presoje vplivov na okolje)", status := .inForce },
   { id := "27", title := "(sprememba načrtovane prostorske ureditve)", status := .inForce },
   { id := "28", title := "(presoja vplivov na okolje)", status := .inForce },
+  { id := "a28.a", title := "(presoja vplivov na okolje na območjih za pospešeno uvajanje OVE)", status := .inForce },
   { id := "28.a", title := "(omilitveni ukrepi, katerih uporaba še ni bila dovolj preizkušena)", status := .inForce },
   { id := "28.b", title := "(presoja sprejemljivosti vplivov na naravo na območjih za pospešeno uvajanje OVE)", status := .inForce },
   { id := "28.c", title := "(preveritev na območju za pospešeno uvajanje OVE)", status := .inForce },

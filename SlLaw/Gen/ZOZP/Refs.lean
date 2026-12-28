@@ -34,8 +34,9 @@ def zozpRefs : List Ref := [
   { citing := "34", cited := "15", citedPar := some 2, kind := .explicit },
   { citing := "36", cited := "34", citedPar := none, kind := .explicit },
   { citing := "37", cited := "34", citedPar := none, kind := .explicit },
-  { citing := "42", cited := "42.a", citedPar := none, kind := .explicit },
-  { citing := "42", cited := "19", citedPar := some 1, kind := .explicit },
+  { citing := "b42.a", cited := "č42.a", citedPar := none, kind := .explicit },
+  { citing := "b42.a", cited := "d42.a", citedPar := none, kind := .explicit },
+  { citing := "č42.a", cited := "19", citedPar := some 1, kind := .explicit },
   { citing := "42.a", cited := "18", citedPar := none, kind := .explicit },
   { citing := "42.e", cited := "27", citedPar := none, kind := .explicit },
   { citing := "42.g", cited := "42.e", citedPar := some 1, kind := .explicit },
@@ -61,7 +62,7 @@ def zozpRefs : List Ref := [
   { citing := "44.c", cited := "42.č", citedPar := some 1, kind := .explicit },
   { citing := "44.c", cited := "42.č", citedPar := some 1, kind := .explicit },
   { citing := "44.č", cited := "42.n", citedPar := none, kind := .explicit },
-  { citing := "44.d", cited := "42.a", citedPar := none, kind := .explicit },
+  { citing := "44.d", cited := "b42.a", citedPar := some 3, kind := .explicit },
   { citing := "45", cited := "2", citedPar := some 4, kind := .explicit },
   { citing := "45", cited := "2", citedPar := some 1, kind := .parenthetical },
   { citing := "46", cited := "2", citedPar := some 1, kind := .parenthetical }
@@ -72,9 +73,10 @@ def zozpRefs : List Ref := [
 def zozpRefTargets : List (Option Nat) := [
   some 18, some 0, some 6, some 8, some 15, some 40, some 40, some 12, some 22, some 1, some 22, some 22,
   some 4, some 35, some 50, some 51, some 50, some 51, some 20, some 23, some 26, some 18, some 18, some 18,
-  some 1, some 1, some 18, some 44, some 44, some 53, some 22, some 21, some 31, some 58, some 9, some 63,
-  some 21, some 63, some 63, some 63, some 63, some 68, some 6, some 24, some 24, some 31, some 31, some 47,
-  some 47, some 45, some 5, some 5, some 7, some 56, some 56, some 67, some 53, some 2, some 2, some 2
+  some 1, some 1, some 18, some 44, some 44, some 56, some 57, some 22, some 21, some 31, some 63, some 9,
+  some 68, some 21, some 68, some 68, some 68, some 68, some 73, some 6, some 24, some 24, some 31, some 31,
+  some 47, some 47, some 45, some 5, some 5, some 7, some 61, some 61, some 72, some 54, some 2, some 2,
+  some 2
 ]
 
 end SlLaw.ZOZP

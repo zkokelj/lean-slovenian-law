@@ -12,11 +12,11 @@ def zrliRefs : List Ref := [
   { citing := "11", cited := "12", citedPar := none, kind := .explicit },
   { citing := "11", cited := "16.c", citedPar := none, kind := .explicit },
   { citing := "11", cited := "12", citedPar := none, kind := .explicit },
-  { citing := "11", cited := "16.c", citedPar := none, kind := .explicit },
+  { citing := "11", cited := "a16.c", citedPar := some 3, kind := .explicit },
   { citing := "12", cited := "53.č", citedPar := none, kind := .explicit },
   { citing := "12", cited := "11", citedPar := some 2, kind := .explicit },
   { citing := "13", cited := "11", citedPar := some 3, kind := .explicit },
-  { citing := "16.b", cited := "16.b", citedPar := none, kind := .explicit },
+  { citing := "a16.c", cited := "16.b", citedPar := none, kind := .explicit },
   { citing := "20", cited := "16.c", citedPar := none, kind := .explicit },
   { citing := "22", cited := "21", citedPar := some 1, kind := .explicit },
   { citing := "24.a", cited := "53.č", citedPar := none, kind := .explicit },
@@ -68,11 +68,11 @@ def zrliRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zrliRefTargets : List (Option Nat) := [
-  some 5, some 5, some 7, some 24, some 16, some 24, some 16, some 24, some 79, some 15, some 15, some 23,
-  some 24, some 29, some 79, some 36, some 36, some 22, some 10, some 69, some 69, some 71, some 70, some 69,
-  some 70, some 69, some 70, some 70, some 70, some 70, some 69, some 75, some 72, some 72, some 73, some 73,
-  some 73, some 75, some 72, some 73, some 70, some 71, some 73, some 71, some 69, some 69, some 69, some 69,
-  some 71, some 70, some 69, some 69, some 69, some 83, some 84, some 22, some 23, some 23
+  some 5, some 5, some 7, some 25, some 16, some 25, some 16, some 24, some 80, some 15, some 15, some 23,
+  some 25, some 30, some 80, some 37, some 37, some 22, some 10, some 70, some 70, some 72, some 71, some 70,
+  some 71, some 70, some 71, some 71, some 71, some 71, some 70, some 76, some 73, some 73, some 74, some 74,
+  some 74, some 76, some 73, some 74, some 71, some 72, some 74, some 72, some 70, some 70, some 70, some 70,
+  some 72, some 71, some 70, some 70, some 70, some 84, some 85, some 22, some 23, some 23
 ]
 
 end SlLaw.ZRLI

@@ -15,7 +15,7 @@ def zjcArticles : List Article := [
   { id := "8", title := "(prenehal veljati)", status := .repealed },
   { id := "9", title := "(prenehal veljati)", status := .repealed },
   { id := "10", title := "(prenehal veljati)", status := .repealed },
-  { id := "11", title := "(takse in povračila za uporabo javnih cest)", status := .inForce },
+  { id := "11", title := "(takse in povračila za uporabo javnih cest)", status := .repealed },
   { id := "11.a", title := "(prenehal veljati)", status := .repealed },
   { id := "11.b", title := "(prenehal veljati)", status := .repealed },
   { id := "11.c", title := "(prenehal veljati)", status := .repealed },

@@ -15,7 +15,7 @@ theorem zis_article_count : zisArticles.length = 135 := by decide +kernel
 theorem zis_not_in_force_ids :
     zisNotInForceIds = ["34", "49", "57", "60", "101", "102", "116", "121.a", "122", "122.a"] := by decide +kernel
 
-theorem zis_ref_count : zisRefs.length = 114 := by decide +kernel
+theorem zis_ref_count : zisRefs.length = 116 := by decide +kernel
 
 theorem zis_ref_targets_ok : targetsOkOpt zisArticleIds zisRefs zisRefTargets = true := by
   decide +kernel

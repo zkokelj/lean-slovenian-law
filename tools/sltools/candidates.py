@@ -15,12 +15,11 @@ Each carries the citing paragraph and the cited article as quoted, with the PIS 
 indexes of the pinned text, so a reader can check the words.
 """
 import json
-import re
 
 from sltools.gen_lean import ACTS, ROOT, cross_refs
 from sltools.normalize import normalize
-from sltools.parse import Article, load_elements, parse_act
-from sltools.refs import extract_refs
+from sltools.parse import Article, load_elements, parse_act, split_header
+from sltools.refs import extract_refs, named_articles
 from sltools.relrefs import extract_relative
 
 OUT = ROOT / "data" / "reading" / "refs" / "candidates.jsonl"
@@ -47,16 +46,13 @@ def _par_texts(a: Article, k: int | None = None) -> list[str]:
     return out
 
 
-_HEAD = re.compile(r"^(\d+)\.\s*(?:([a-zčšž]{1,2})\.?\s*)?člen\b")
-
-
 def _header_elements(art_id: str, elements: list[dict]) -> list[int]:
     """Indexes of the header element(s) "N. člen" of an article outside quotations: the
     first match in the body (notes quote amended articles later)."""
     out = []
     for i, e in enumerate(elements):
-        m = _HEAD.match(normalize(e["vsebina"]))
-        if m and m.group(1) + (f".{m.group(2)}" if m.group(2) else "") == art_id:
+        head = split_header(normalize(e["vsebina"]))
+        if head and head[0] == art_id:
             out.append(i)
             break
     return out
@@ -66,7 +62,7 @@ def _span(art_id: str, elements: list[dict]) -> tuple[int, int]:
     """Element range of an article in the body: its header up to the next header."""
     start = (_header_elements(art_id, elements) or [0])[0]
     end = next((i for i in range(start + 1, len(elements))
-                if elements[i]["struktura"] == "clen" and _HEAD.match(normalize(elements[i]["vsebina"]))),
+                if elements[i]["struktura"] == "clen" and split_header(normalize(elements[i]["vsebina"]))),
                len(elements))
     return start, end
 
@@ -112,7 +108,7 @@ def collect() -> list[dict]:
         for r in extract_refs(act):
             missing = r.cited not in ids
             dead = not missing and ids[r.cited].status != "in_force"
-            direct = re.search(r"(?<![\d.])" + re.escape(r.cited) + r"\.", r.quote)
+            direct = r.cited in named_articles(r.quote)
             if (m, r.citing, r.cited) in DONE:
                 continue
             if (missing or (dead and direct)) and (r.citing, r.cited) not in seen:

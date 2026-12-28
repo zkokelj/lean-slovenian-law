@@ -9,6 +9,10 @@ def szRefs : List Ref := [
   { citing := "115", cited := "112", citedPar := none, kind := .explicit },
   { citing := "115", cited := "113", citedPar := none, kind := .explicit },
   { citing := "115", cited := "114", citedPar := none, kind := .explicit },
+  { citing := "117", cited := "111", citedPar := none, kind := .explicit },
+  { citing := "117", cited := "112", citedPar := none, kind := .explicit },
+  { citing := "117", cited := "113", citedPar := none, kind := .explicit },
+  { citing := "117", cited := "114", citedPar := none, kind := .explicit },
   { citing := "123", cited := "113", citedPar := some 2, kind := .explicit },
   { citing := "123", cited := "113", citedPar := some 2, kind := .explicit },
   { citing := "125", cited := "117", citedPar := some 2, kind := .explicit },
@@ -41,9 +45,9 @@ def szRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def szRefTargets : List (Option Nat) := [
-  some 112, some 113, some 114, some 115, some 114, some 114, some 118, some 120, some 121, some 81, some 118, some 120,
-  some 122, some 132, some 112, some 113, some 114, some 115, some 122, some 115, some 114, some 113, some 32, some 35,
-  some 107, some 38, some 40, some 40, some 40, some 65, some 18
+  some 112, some 113, some 114, some 115, some 112, some 113, some 114, some 115, some 114, some 114, some 118, some 120,
+  some 121, some 81, some 118, some 120, some 122, some 132, some 112, some 113, some 114, some 115, some 122, some 115,
+  some 114, some 113, some 32, some 35, some 107, some 38, some 40, some 40, some 40, some 65, some 18
 ]
 
 end SlLaw.SZ

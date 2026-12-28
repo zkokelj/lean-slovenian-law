@@ -58,10 +58,10 @@ def zzzpbRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zzzpbRefTargets : List (Option Nat) := [
-  some 89, some 10, some 10, some 10, some 10, some 8, some 8, some 8, some 8, some 20, some 94, some 89,
-  some 31, some 32, some 28, some 43, some 8, some 44, some 94, some 29, some 89, some 55, some 44, some 59,
-  some 35, some 8, some 19, some 75, some 76, some 77, some 8, some 90, some 25, some 25, some 89, some 95,
-  some 90, some 8, some 8, some 118, some 118, some 8, some 8, some 8, some 10, some 17, some 18, some 19
+  some 90, some 10, some 10, some 10, some 10, some 8, some 8, some 8, some 8, some 20, some 95, some 90,
+  some 31, some 32, some 28, some 43, some 8, some 44, some 95, some 29, some 90, some 55, some 44, some 59,
+  some 35, some 8, some 19, some 76, some 77, some 78, some 8, some 91, some 25, some 25, some 90, some 96,
+  some 91, some 8, some 8, some 120, some 120, some 8, some 8, some 8, some 10, some 17, some 18, some 19
 ]
 
 end SlLaw.ZZZPB

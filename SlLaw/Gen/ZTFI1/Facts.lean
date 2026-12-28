@@ -15,7 +15,7 @@ theorem ztfi1_article_count : ztfi1Articles.length = 588 := by decide +kernel
 theorem ztfi1_not_in_force_ids :
     ztfi1NotInForceIds = ["43", "44", "45", "46", "47", "54", "56", "57", "58", "64", "66", "67", "68", "69", "70", "71", "73", "74", "76", "77", "78", "79", "80", "82", "83", "84", "85", "86", "87", "88", "89", "91", "94", "96", "97", "98", "99", "100", "101", "103", "105", "106", "107", "108", "109", "111", "115", "118", "120", "121", "178", "179", "180", "225", "226", "227", "335", "336", "337", "338", "378", "437", "481", "535"] := by decide +kernel
 
-theorem ztfi1_ref_count : ztfi1Refs.length = 1024 := by decide +kernel
+theorem ztfi1_ref_count : ztfi1Refs.length = 1027 := by decide +kernel
 
 theorem ztfi1_ref_targets_ok : targetsOkOpt ztfi1ArticleIds ztfi1Refs ztfi1RefTargets = true := by
   decide +kernel

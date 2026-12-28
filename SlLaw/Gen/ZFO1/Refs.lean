@@ -11,6 +11,7 @@ def zfo1Refs : List Ref := [
   { citing := "10.č", cited := "10.c", citedPar := some 2, kind := .explicit },
   { citing := "10.e", cited := "10.b", citedPar := none, kind := .explicit },
   { citing := "10.f", cited := "10.b", citedPar := some 1, kind := .explicit },
+  { citing := "10.g", cited := "10.b", citedPar := none, kind := .explicit },
   { citing := "12", cited := "6", citedPar := some 3, kind := .explicit },
   { citing := "13.b", cited := "15.a", citedPar := none, kind := .explicit },
   { citing := "14", cited := "6", citedPar := some 3, kind := .explicit },
@@ -37,9 +38,9 @@ def zfo1Refs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zfo1RefTargets : List (Option Nat) := [
-  some 11, some 10, some 10, some 12, some 11, some 11, some 5, some 25, some 5, some 5, some 5, some 23,
-  some 23, some 22, some 9, some 44, some 45, some 28, some 5, some 19, some 19, some 5, some 23, some 24,
-  some 32, some 26, some 45
+  some 11, some 10, some 10, some 13, some 11, some 11, some 11, some 5, some 26, some 5, some 5, some 5,
+  some 24, some 24, some 23, some 9, some 45, some 46, some 29, some 5, some 20, some 20, some 5, some 24,
+  some 25, some 33, some 27, some 46
 ]
 
 end SlLaw.ZFO1

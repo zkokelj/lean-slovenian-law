@@ -19,35 +19,35 @@ def zrliParagraphs : List (List Status) := [
   [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
   [.inForce], [.inForce], [], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce], [], [.inForce], [],
-  [], [], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [], [], [],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce],
-  [.inForce, .inForce], [], [.inForce], [.inForce],
-  [.inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce],
-  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce],
+  [], [], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce], [], [],
+  [], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [], [.inForce],
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce],
   [.inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce, .inForce], [.inForce], [], [.inForce],
-  [.inForce, .inForce, .inForce], [], [.inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [], [.inForce],
-  [.inForce]
+  [.inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce, .inForce], [.inForce], [],
+  [.inForce], [.inForce, .inForce, .inForce], [], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [],
+  [.inForce], [.inForce]
 ]
 
 theorem zrli_paragraphs_aligned : zrliParagraphs.length = zrliArticles.length := by decide +kernel
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zrliParTargets : List (Option Nat) := [
-  some 5, some 5, some 7, some 24, some 16, some 24, some 16, some 24, some 79, some 15, some 15, some 23,
-  some 24, some 29, some 79, some 36, some 36, some 22, some 10, some 69, some 69, some 71, some 70, some 69,
-  some 70, some 69, some 70, some 70, some 70, some 70, some 69, some 75, some 72, some 72, some 73, some 73,
-  some 73, some 75, some 72, some 73, some 70, some 71, some 73, some 71, some 69, some 69, some 69, some 69,
-  some 71, some 70, some 69, some 69, some 69, some 83, some 84, some 22, some 23, some 23
+  some 5, some 5, some 7, some 25, some 16, some 25, some 16, some 24, some 80, some 15, some 15, some 23,
+  some 25, some 30, some 80, some 37, some 37, some 22, some 10, some 70, some 70, some 72, some 71, some 70,
+  some 71, some 70, some 71, some 71, some 71, some 71, some 70, some 76, some 73, some 73, some 74, some 74,
+  some 74, some 76, some 73, some 74, some 71, some 72, some 74, some 72, some 70, some 70, some 70, some 70,
+  some 72, some 71, some 70, some 70, some 70, some 84, some 85, some 22, some 23, some 23
 ]
 
 theorem zrli_par_targets_ok : targetsOkOpt zrliArticleIds zrliRefs zrliParTargets = true := by
@@ -71,7 +71,7 @@ def zrliRelParRefs : List RelParRef := [
   { art := "5.c", citing := 3, cited := some 2 },
   { art := "5.č", citing := 2, cited := some 1 },
   { art := "11", citing := 3, cited := some 2 },
-  { art := "16.b", citing := 13, cited := some 12 },
+  { art := "a16.c", citing := 2, cited := some 1 },
   { art := "21.a", citing := 2, cited := some 1 },
   { art := "25.b", citing := 3, cited := some 2 },
   { art := "33", citing := 2, cited := some 1 },
@@ -91,8 +91,8 @@ def zrliRelParRefs : List RelParRef := [
 ]
 
 def zrliRelParCerts : List Nat := [
-  4, 7, 8, 15, 23, 30, 37, 51, 66, 68, 70, 70, 71, 72, 72, 72, 75, 75, 79, 79,
-  85
+  4, 7, 8, 15, 24, 31, 38, 52, 67, 69, 71, 71, 72, 73, 73, 73, 76, 76, 80, 80,
+  86
 ]
 
 theorem zrli_rel_par_ok : relParOk zrliArticles zrliParagraphs zrliRelParRefs zrliRelParCerts = true := by

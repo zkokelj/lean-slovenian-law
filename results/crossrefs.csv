@@ -381,7 +381,7 @@ ZFPPIPP,435,ZGD1,58,,resolved,prvem ali drugem odstavku 58. člena ZGD-1
 ZFPPIPP,435,ZGD1,59,1,resolved,prvega odstavka 59. člena ZGD-1
 ZFPPIPP,465,ZIZ,270,,resolved,270. in 271. člen ZIZ
 ZFPPIPP,465,ZIZ,271,,resolved,270. in 271. člen ZIZ
-ZFPPIPP,499,ZPlaP,66,,resolved,66. člen Zakona o plačilnem prometu
+ZFPPIPP,499,ZPlaP,66,,not in force (repealed),66. člen Zakona o plačilnem prometu
 ZJN3,75,KZ1,108,,resolved,108. člen KZ-1
 ZJN3,75,KZ1,109,,resolved,109. člen KZ-1
 ZJN3,75,KZ1,110,,resolved,110. člen KZ-1
@@ -447,6 +447,8 @@ DZ,302,ZSV,88,,not in force (repealed),88. člen Zakona o socialnem varstvu
 ZPOmK2,138,ZP1,26,6,resolved,šesti odstavek 26. člena Zakona o prekrških
 ZPOmK2,144,ZKme2,172,7,resolved,sedmi odstavek 172. člena in 177.a člen Zakona o kmetijstvu
 ZPOmK2,144,ZKme2,177.a,,missing,sedmi odstavek 172. člena in 177.a člen Zakona o kmetijstvu
+ZPOmK2,144,ZKme2,172,7,resolved,sedmega odstavka 172. člena in 177. a člena Zakona o kmetijstvu
+ZPOmK2,144,ZKme2,177.a,,missing,sedmega odstavka 172. člena in 177. a člena Zakona o kmetijstvu
 ZTFI1,5,ZUAIS,9,,resolved,9. člena ZUAIS
 ZTFI1,5,ZISDU3,5,,resolved,5. člena ZISDU-3
 ZTFI1,5,ZGD1,56,,resolved,56. člena ZGD-1
@@ -510,7 +512,7 @@ ZTFI1,532,ZGD1,57,2,resolved,drugega odstavka 57. člena ZGD-1
 ZTFI1,532,ZGD1,57,2,resolved,drugega odstavka 57. člena ZGD-1
 ZTFI1,554,ZTFI,186,2,not in force (repealed),drugega odstavka 186. člena ZTFI
 ZTFI1,554,ZTFI,186,4,not in force (repealed),četrtega odstavka 186. člena ZTFI
-ZTFI1,557,ZTFI,49,1,resolved,prvega odstavka 49. člena ZTFI
+ZTFI1,557,ZTFI,49,1,not in force (repealed),prvega odstavka 49. člena ZTFI
 ZTFI1,557,ZTFI,36,1,not in force (repealed),prvi odstavek 36. člena ZTFI
 ZZK1,246,ZZK,129,,resolved; act valid until 2003-09-16,129. do 131. člena ter drugega in tretjega odstavka 136. člena zakona o zemljiški knjigi
 ZZK1,246,ZZK,130,,resolved; act valid until 2003-09-16,129. do 131. člena ter drugega in tretjega odstavka 136. člena zakona o zemljiški knjigi
@@ -821,6 +823,7 @@ ZUJF,215,ZOFVI,28,,resolved,"28., 29. in 106. člena Zakona o organizaciji in fi
 ZUJF,215,ZOFVI,29,,not in force (struck),"28., 29. in 106. člena Zakona o organizaciji in financiranju vzgoje in izobraževanja"
 ZUJF,215,ZOFVI,106,,resolved,"28., 29. in 106. člena Zakona o organizaciji in financiranju vzgoje in izobraževanja"
 ZUJF,219,ZViS1,70,,resolved,70. člen Zakona o visokem šolstvu
+ZUJF,228,ZPSV,11,,resolved,11. Člena Zakona o prispevkih za socialno varnost
 ZUJF,228,ZZVZZ,15,1,resolved,prvega odstavka 15. člena Zakona o zdravstvenem varstvu in zdravstvenem zavarovanju
 ZUJF,228,ZPSV,11,,resolved,11. člena Zakona o prispevkih za socialno varnost
 ZUJF,228,ZPSV,11,,resolved,11. člena Zakona o prispevkih za socialno varnost
@@ -830,7 +833,7 @@ ZUJF,246,ZPIZ,54,1,resolved; act valid until 2000-01-01,prvim odstavkom 54. čle
 ZUJF,246,ZPIZ,430,4,missing; act valid until 2000-01-01,prvim odstavkom 54. člena oziroma četrtim odstavkom 430. člena ali 402. členom ali 404. členom ZPIZ
 ZUJF,246,ZPIZ,402,,missing; act valid until 2000-01-01,prvim odstavkom 54. člena oziroma četrtim odstavkom 430. člena ali 402. členom ali 404. členom ZPIZ
 ZUJF,246,ZPIZ,404,,missing; act valid until 2000-01-01,prvim odstavkom 54. člena oziroma četrtim odstavkom 430. člena ali 402. členom ali 404. členom ZPIZ
-ZPrCP,115,ZVCP1,32,10,resolved,"desetega odstavka 32. člena, 130. člena, 131. člena ali 132. člena Zakona o varnosti cestnega prometa"
+ZPrCP,115,ZVCP1,32,10,not in force (repealed),"desetega odstavka 32. člena, 130. člena, 131. člena ali 132. člena Zakona o varnosti cestnega prometa"
 ZPrCP,115,ZVCP1,130,,not in force (repealed),"desetega odstavka 32. člena, 130. člena, 131. člena ali 132. člena Zakona o varnosti cestnega prometa"
 ZPrCP,115,ZVCP1,131,,not in force (repealed),"desetega odstavka 32. člena, 130. člena, 131. člena ali 132. člena Zakona o varnosti cestnega prometa"
 ZPrCP,115,ZVCP1,132,,not in force (repealed),"desetega odstavka 32. člena, 130. člena, 131. člena ali 132. člena Zakona o varnosti cestnega prometa"
@@ -1923,6 +1926,8 @@ ZODPol,110,ZSPJS,19,1,not in force (repealed),prvim odstavkom 19. člena Zakona 
 ZODPol,121,ZDT1,199,2,resolved,drugega odstavka 199. člena Zakona o državnem tožilstvu
 ZODPol,121,ZDT1,199,2,resolved,drugega odstavka 199. člena Zakona o državnem tožilstvu
 ZODPol,121,ZDT1,199,,resolved,199. členom Zakona o državnem tožilstvu
+ZVNDN,128,ZObr,136,,missing,136. in 141 člena zakona o obrambi
+ZVNDN,128,ZObr,141,,missing,136. in 141 člena zakona o obrambi
 ZSROVE1,16,ZUNPEOVE,71,,resolved,71. členom Zakona o uvajanju naprav za proizvodnjo električne energije iz obnovljivih virov energije
 ZSROVE1,29,EZ2,133,,resolved,133. člena Energetskega zakona
 ZSROVE1,39,EZ2,135,,resolved,135. členom EZ-2
@@ -2687,7 +2692,7 @@ ZIPRS2122,67,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
 ZIPRS2122,67,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2122,68,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2122,71,ZJF,9.a,1,not in force (repealed),prvi odstavek 9.a člena ZJF
-ZIPRS2122,71,ZJF,9.č,1,resolved,prvi odstavek 9.č člena ZJF
+ZIPRS2122,71,ZJF,9.č,1,not in force (repealed),prvi odstavek 9.č člena ZJF
 ZIPRS2122,71,ZJF,9.c,1,not in force (struck),prvi odstavek 9.c člena ZJF
 ZIPRS2122,72,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2122,75,ZPIZ2,95,,resolved,prvi do tretji odstavek 95. člena ZPIZ-2
@@ -2781,7 +2786,7 @@ ZIPRS2425,67,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2425,67,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
 ZIPRS2425,67,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2425,70,ZJF,9.a,1,not in force (repealed),prvi odstavek 9.a člena ZJF
-ZIPRS2425,70,ZJF,9.č,1,resolved,prvi odstavek 9.č člena ZJF
+ZIPRS2425,70,ZJF,9.č,1,not in force (repealed),prvi odstavek 9.č člena ZJF
 ZIPRS2425,70,ZJF,9.c,1,not in force (struck),prvi odstavek 9.c člena ZJF
 ZIPRS2425,71,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2425,72,ZPIZ2,95,,resolved,prvi do tretji odstavek 95. člena ZPIZ-2
@@ -3002,7 +3007,7 @@ ZIPRS2324,70,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2324,70,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
 ZIPRS2324,70,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2324,74,ZJF,9.a,1,not in force (repealed),prvi odstavek 9.a člena ZJF
-ZIPRS2324,74,ZJF,9.č,1,resolved,prvi odstavek 9.č člena ZJF
+ZIPRS2324,74,ZJF,9.č,1,not in force (repealed),prvi odstavek 9.č člena ZJF
 ZIPRS2324,74,ZJF,9.c,1,not in force (struck),prvi odstavek 9.c člena ZJF
 ZIPRS2324,75,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2324,76,ZPIZ2,95,,resolved,prvi do tretji odstavek 95. člena Zakona o pokojninskem in invalidskem zavarovanju
@@ -3130,7 +3135,7 @@ ZIPRS2223,71,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
 ZIPRS2223,71,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2223,72,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2223,75,ZJF,9.a,1,not in force (repealed),prvi odstavek 9.a člena ZJF
-ZIPRS2223,75,ZJF,9.č,1,resolved,prvi odstavek 9.č člena ZJF
+ZIPRS2223,75,ZJF,9.č,1,not in force (repealed),prvi odstavek 9.č člena ZJF
 ZIPRS2223,75,ZJF,9.c,1,not in force (struck),prvi odstavek 9.c člena ZJF
 ZIPRS2223,76,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2223,77,ZPIZ2,95,,resolved,prvi do tretji odstavek 95. člena ZPIZ-2
@@ -3268,7 +3273,7 @@ ZIPRS2526,67,ZPIZ2,98,1,resolved,prvi odstavek 98. člena ZPIZ-2
 ZIPRS2526,68,ZDoh2,118,1,resolved,prvi odstavek 118. člena in drugi odstavek 122. člena ZDoh-2
 ZIPRS2526,68,ZDoh2,122,2,resolved,prvi odstavek 118. člena in drugi odstavek 122. člena ZDoh-2
 ZIPRS2526,69,ZJF,9.a,1,not in force (repealed),prvi odstavek 9.a člena ZJF
-ZIPRS2526,69,ZJF,9.č,1,resolved,prvi odstavek 9.č člena ZJF
+ZIPRS2526,69,ZJF,9.č,1,not in force (repealed),prvi odstavek 9.č člena ZJF
 ZIPRS2526,69,ZJF,9.c,1,not in force (struck),prvi odstavek 9.c člena ZJF
 ZIPRS2526,70,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2526,70,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
@@ -3352,7 +3357,7 @@ ZIPRS2021,66,ZSDH1,79,3,missing,tretjega odstavka 79. člena ZSDH-1
 ZIPRS2021,66,ZJF,38,3,resolved,tretji odstavek 38. člena ZJF
 ZIPRS2021,67,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
 ZIPRS2021,67.c,ZJF,9.a,,not in force (repealed),9.a člena ZJF
-ZIPRS2021,67.c,ZJF,9.č,,resolved,9.č člena ZJF
+ZIPRS2021,67.c,ZJF,9.č,,not in force (repealed),9.č člena ZJF
 ZIPRS2021,67.c,ZJF,9.c,,not in force (struck),9.c člena ZJF
 ZIPRS2021,67.c,ZJF,9.g,1,not in force (repealed),prvi odstavek 9.g člena ZJF
 ZIPRS2021,67.d,ZJF,42,2,resolved,drugega odstavka 42. člena ZJF
@@ -3442,7 +3447,7 @@ ZSSve,63,ZS,19,,not in force (repealed); act valid until 2025-12-19,"18. člen, 
 ZSSve,63,ZS,20,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
 ZSSve,63,ZS,21,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
 ZSSve,63,ZS,22,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
-ZSSve,63,ZS,23,,resolved; act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
+ZSSve,63,ZS,23,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
 ZSSve,63,ZS,24,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
 ZSSve,63,ZS,25,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
 ZSSve,63,ZS,26,,not in force (repealed); act valid until 2025-12-19,"18. člen, 19. člen, 20. člen, 21. člen, 22. člen, 23. člen, 24. člen, 25. člen, 26. člen, 27. člen, 28. člen, 28.a člen, 28.č člen, 28.d člen in 29. člen Zakona o sodiščih"
@@ -3700,7 +3705,7 @@ ZZLPPO,24,ZLPP,23,3,resolved; act valid until 1998-05-01,"prvega odstavka 22. č
 ZZLPPO,24,ZLPP,25,6,resolved; act valid until 1998-05-01,"prvega odstavka 22. člena, tretjega odstavka 23. člena, šestega odstavka 25. člena in 29. člena ZLPP"
 ZZLPPO,24,ZLPP,29,,resolved; act valid until 1998-05-01,"prvega odstavka 22. člena, tretjega odstavka 23. člena, šestega odstavka 25. člena in 29. člena ZLPP"
 ZZLPPO,27,ZZSPID,3,,resolved,3. člena zakona o zagotavljanju sredstev pooblaščenim investicijskim družbam zaradi zamenjave teh sredstev za zbrane lastniške certifikate
-ZZLPPO,30,ZLPP,25.a,,missing; act valid until 1998-05-01,25.a členom ZLPP
+ZZLPPO,30,ZLPP,25.a,,resolved; act valid until 1998-05-01,25.a členom ZLPP
 ZZLPPO,33,ZZad,57,,resolved,57. člena ZZad
 ZZLPPO,33,ZZad,60,1,resolved,prvega odstavka 60. člena ZZad
 ZZLPPO,43,ZLPP,48.b,,missing; act valid until 1998-05-01,48.b oziroma 48.c člena ZLPP
@@ -4039,7 +4044,7 @@ ZNUNBZ,29,ZZDej,64,5,resolved,petega odstavka 64. člena ZZDej
 ZNUNBZ,30,ZZDej,8,2,resolved,drugega odstavka 8. člena ZZDej
 ZNUNBZ,33,ZDR1,146,2,resolved,drugega odstavka 146. člena ZDR-1
 ZNUNBZ,34,ZZVZZ,63,,resolved,63. člena ZZVZZ
-ZNUNBZ,35,ZZdrS,18.a,,resolved,18.a člena ZZdrS
+ZNUNBZ,35,ZZdrS,a18.a,,resolved,a18.a člena ZZdrS
 ZNUNBZ,37,ZZDej,23.a,,resolved,23.a člena ZZDej
 ZNUNBZ,39,ZDDV1,51,1,resolved,prvega odstavka 51. člena Zakona o davku na dodano vrednost
 ZNUNBZ,39,ZDDV1,51,1,resolved,prvega odstavka 51. člena ZDDV-1
@@ -4289,7 +4294,13 @@ ZPNOVS,4,ZKP,152,,resolved,"149.a, prvem odstavku 149.b, 150., 151., 152.,155. i
 ZPNOVS,4,ZKP,155,,resolved,"149.a, prvem odstavku 149.b, 150., 151., 152.,155. in 155.a členu Zakona o kazenskem postopku"
 ZPNOVS,4,ZKP,155.a,,resolved,"149.a, prvem odstavku 149.b, 150., 151., 152.,155. in 155.a členu Zakona o kazenskem postopku"
 ZPNOVS,4,ZObr,34,,resolved,34. členu ZObr
-ZPNOVS,4,ZKP,155.a,,resolved,155.a členom ZKP
+ZPNOVS,4,ZKP,149.a,,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
+ZPNOVS,4,ZKP,149.b,1,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
+ZPNOVS,4,ZKP,150,,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
+ZPNOVS,4,ZKP,151,,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
+ZPNOVS,4,ZKP,152,,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
+ZPNOVS,4,ZKP,155,,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
+ZPNOVS,4,ZKP,155.a,,resolved,"149.a, prvim odstavkom 149.b, 150., 151., 152., 155., in 155.a členom ZKP"
 ZZNSZP,27,ZLet1,214,,resolved,214. člena zakona o letalstvu
 ZPOP1,7,ZJF,106.f,,resolved,106.f členom Zakona o javnih financah
 ZPOP1,11,ZJF,106.f,,resolved,106.f členom Zakona o javnih financah
@@ -4768,7 +4779,7 @@ ZDIUZDZ,9,ZDUOP,57,,resolved,57. člen Zakona o dodatnih ukrepih za omilitev pos
 ZDIUZDZ,9,ZZDej,44.č,1,resolved,prvega odstavka 44.č člena Zakona o zdravstveni dejavnosti
 ZDIUZDZ,9,ZZDej,44.č,1,resolved,prvega odstavka 44.č člena ZZDej
 ZDIUZDZ,10,ZZVZZ,63,,resolved,63. člena ZZVZZ
-ZDIUZDZ,11,ZZdrS,18.a,,resolved,18.a člena ZZdrS
+ZDIUZDZ,11,ZZdrS,a18.a,,resolved,a18.a člena ZZdrS
 ZDIUZDZ,12,ZZDej,44.a,,resolved,44.a do 44.k členom ZZDej
 ZDIUZDZ,12,ZZDej,44.b,,resolved,44.a do 44.k členom ZZDej
 ZDIUZDZ,12,ZZDej,44.c,,resolved,44.a do 44.k členom ZZDej
@@ -4877,9 +4888,9 @@ ZZUSUDJZ,8.a,ZUP,86,,resolved,86. členu Zakona o splošnem upravnem postopku
 ZZUSUDJZ,13,ZIKS1,108,,resolved,108. člena Zakona o izvrševanju kazenskih sankcij
 ZZUSUDJZ,14,ZN,20,3,resolved,tretji odstavek 20. člena Zakona o notariatu
 ZFisP1,16,ZJF,9.a,,not in force (repealed),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
-ZFisP1,16,ZJF,9.b,2,resolved,"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
-ZFisP1,16,ZJF,9.č,,resolved,"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
-ZFisP1,16,ZJF,9.d,1,resolved,"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
+ZFisP1,16,ZJF,9.b,2,not in force (struck),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
+ZFisP1,16,ZJF,9.č,,not in force (repealed),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
+ZFisP1,16,ZJF,9.d,1,not in force (struck),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
 ZFisP1,16,ZJF,9.e,,not in force (repealed),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
 ZFisP1,16,ZJF,9.f,,not in force (repealed),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
 ZFisP1,16,ZJF,9.g,,not in force (repealed),"9.a, drugi odstavek 9.b, prvi in drugi odstavek 9.č, prvi odstavek 9.d, 9.e do 9.o člen Zakona o javnih financah"
@@ -5246,17 +5257,19 @@ ZPPOLS,1,ZLPP,20,,resolved; act valid until 1998-05-01,20. člena zakona o lastn
 ZPPOLS,1,ZLPP,50,2,missing; act valid until 1998-05-01,drugega odstavka 50. člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,1,ZLPP,48,,missing; act valid until 1998-05-01,48. členu zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,15,ZLPP,31,,resolved; act valid until 1998-05-01,31. člena zakona o lastninskem preoblikovanju podjetij
+ZPPOLS,15,ZLPP,25.a,,resolved; act valid until 1998-05-01,25. a člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,16,ZZad,57,,resolved,57. člena zakona o zadrugah
 ZPPOLS,16,ZZad,60,1,resolved,prvega odstavka 60. člena zakona o zadrugah
+ZPPOLS,17,ZLPP,25.a,,resolved; act valid until 1998-05-01,25. a člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,17,ZGD1,191,3,resolved,tretjega odstavka 191. člena zakona o gospodarskih družbah
 ZPPOLS,23,ZLPP,20,6,resolved; act valid until 1998-05-01,šestega odstavka 20. člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,25.a,ZLPP,44,2,missing; act valid until 1998-05-01,drugega odstavka 44. člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,25.b,ZLPP,44,,missing; act valid until 1998-05-01,44. člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,25.c,ZLPP,50,4,missing; act valid until 1998-05-01,četrtega odstavka 50. člena zakona o lastninskem preoblikovanju podjetij
-ZPPOLS,25.d,ZLPP,49,,missing; act valid until 1998-05-01,49. ali 49.a členu zakona o lastninskem preoblikovanju podjetij
-ZPPOLS,25.d,ZLPP,49.a,,missing; act valid until 1998-05-01,49. ali 49.a členu zakona o lastninskem preoblikovanju podjetij
-ZPPOLS,25.d,ZLPP,48,,missing; act valid until 1998-05-01,48. in 48.a členu zakona o lastninskem preoblikovanju podjetij
-ZPPOLS,25.d,ZLPP,48.a,,missing; act valid until 1998-05-01,48. in 48.a členu zakona o lastninskem preoblikovanju podjetij
+ZPPOLS,25.e,ZLPP,49,,missing; act valid until 1998-05-01,49. ali 49.a členu zakona o lastninskem preoblikovanju podjetij
+ZPPOLS,25.e,ZLPP,49.a,,missing; act valid until 1998-05-01,49. ali 49.a členu zakona o lastninskem preoblikovanju podjetij
+ZPPOLS,25.e,ZLPP,48,,missing; act valid until 1998-05-01,48. in 48.a členu zakona o lastninskem preoblikovanju podjetij
+ZPPOLS,25.e,ZLPP,48.a,,missing; act valid until 1998-05-01,48. in 48.a členu zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,25.h,ZLPP,48,,missing; act valid until 1998-05-01,48. ali 48.a člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,25.h,ZLPP,48.a,,missing; act valid until 1998-05-01,48. ali 48.a člena zakona o lastninskem preoblikovanju podjetij
 ZPPOLS,25.h,ZLPP,48,,missing; act valid until 1998-05-01,48. ali 48.a člena zakona o lastninskem preoblikovanju podjetij
@@ -5517,6 +5530,8 @@ ZPOOSRP,46.a,ZDoh2,9,,other act with the same title (Uradni list citation),9. č
 ZPOOSRP,48,ZDavP2,159,,other act with the same title (Uradni list citation),159. in 167. člena Zakona o davčnem postopku
 ZPOOSRP,48,ZDavP2,167,,other act with the same title (Uradni list citation),159. in 167. člena Zakona o davčnem postopku
 ZPOOSRP,48.b,ZDoh2,9,,other act with the same title (Uradni list citation),9. člen Zakona o dohodnini
+ZPOOSRP,48.d,ZDavP2,159,,other act with the same title (Uradni list citation),159. in 167 člena Zakona o davčnem postopku
+ZPOOSRP,48.d,ZDavP2,167,,other act with the same title (Uradni list citation),159. in 167 člena Zakona o davčnem postopku
 ZIAG,37,ZSROVE1,18,,other act with the same title (Uradni list citation),18. člena Zakona o spodbujanju rabe obnovljivih virov energije
 ZIAG,37,ZSROVE1,18,,other act with the same title (Uradni list citation),18. člena Zakona o spodbujanju rabe obnovljivih virov energije
 ZFK,2,ZBan4,10,,other act with the same title (Uradni list citation),10. člena Zakona o bančništvu

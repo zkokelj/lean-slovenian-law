@@ -13,7 +13,7 @@ set_option maxRecDepth 100000
 theorem zs_article_count : zsArticles.length = 182 := by decide +kernel
 
 theorem zs_not_in_force_ids :
-    zsNotInForceIds = ["18", "19", "20", "21", "22", "24", "25", "26", "27", "28", "28.a", "28.b", "28.c", "28.č", "28.d", "29", "40.č", "56", "57", "66", "72", "75.a", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "95.a", "96"] := by decide +kernel
+    zsNotInForceIds = ["18", "19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "28.a", "28.b", "28.c", "28.č", "28.d", "29", "40.č", "56", "57", "66", "72", "75.a", "84", "85", "86", "87", "88", "89", "90", "91", "92", "93", "94", "95", "95.a", "96"] := by decide +kernel
 
 theorem zs_ref_count : zsRefs.length = 29 := by decide +kernel
 
@@ -29,6 +29,6 @@ theorem zs_refs_unresolved :
 /-- Internal references to an article not in force, as (citing, cited). -/
 theorem zs_refs_to_not_in_force :
     (zsRefs.filter (fun r => zsNotInForceIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [] := by decide +kernel
+      (fun r => (r.citing, r.cited)) = [("119", "23")] := by decide +kernel
 
 end SlLaw.ZS

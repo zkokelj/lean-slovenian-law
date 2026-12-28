@@ -2,7 +2,7 @@
 
 Starter kit for a project that (1) formalises Slovenian law in Lean 4, in the spirit of `lexifina/lean-us-law`, and (2) builds a contract-to-Lean checker that tests a contract's invariants against the law and against itself.
 
-Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for the contract checker on two example contracts (M3), for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and internal references of 61 more acts (ZVPot-1, ZGD-1, ZPP, OZ and 57 acts in `data/acts.json`). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
+Status: implementation done for the ZDR-1 NPB 14 audit (milestones M0–M2), for the contract checker on three example contracts (M3), for references to EU law and one EU directive, for a pilot on ZDR-1 Arts. 142–165 (working time, rest and leave), and for the structure and references of 2,079 acts in all: 63,398 articles, 177,459 paragraphs and 85,765 references that the patterns recognise (not every reference there is; see Known gaps). The checker reads its contracts from a schema filled in by hand; reading contracts with LLMs is parked (PR #9, closed unmerged). The findings in `results/findings.md` are candidates pending owner review and a check against the Uradni list RS; none has been reviewed by a lawyer.
 
 ## Contents
 
@@ -15,7 +15,7 @@ results/               findings.md and findings.csv (generated)
 data/
   README.md            what each raw file is, how it was fetched, counting rules
   raw/zdr1_npb14.json  ZDR-1 NPB 14 consolidated text as PIS JSON elements (pinned input)
-  raw/<act>_*.json     register entry and current text of ZVPot-1, ZGD-1, ZPP and OZ
+  raw/<act>_*.json     register entry and current text of every other act
   raw/npb/             earlier consolidated texts (Osnovni, NPB 1–13) for the history check
   raw/SHA256SUMS       checksums of the pinned inputs
   reading/             independent reading records per finding; working-time/ for the pilot
@@ -23,7 +23,44 @@ docs/                  research notes and Lean sketches
 THIRD_PARTY.md         vendored code and its licence
 ```
 
-Counts (NPB 14): 243 article headers; 229 internal references (198 explicit + 31 parenthetical), all resolving to existing articles.
+Counts (ZDR-1 NPB 14): 243 article headers; 229 internal references (198 explicit + 31 parenthetical), all resolving to existing articles.
+
+## Parser fixes after the review of 27 December 2026
+
+The parser lost articles and misread some statuses, and Lean then proved statements about the wrong data. Counts before and after:
+
+| | Before | After |
+|---|---:|---:|
+| Articles | 63,354 | 63,398 |
+| Articles not in force | 4,368 | 4,419 |
+| Paragraphs | 177,459 | 177,459 |
+| Internal references | 54,789 | 54,870 |
+| References between acts | 5,298 | 5,311 |
+| Relative references | 25,584 | 25,584 |
+| All references | 85,671 | 85,765 |
+| Internal references to a missing article | 128 | 122 |
+| Internal references to an article not in force | 303 | 308 |
+| References between acts to a missing article | 117 | 119 |
+| References between acts to an article not in force | 538 | 551 |
+| Theorems | 29,160 | 29,160 |
+| Candidates waiting for a reading | 777 | 798 |
+
+- **44 lost articles.** The header was not recognised, so the article's text joined the article before it (the paragraph count does not change). 38 of them have a letter *before* the number: "a11. člen" (ZZVN) is an article inserted before Art. 11, "a165.a člen" (ZKP) one inserted before Art. 165.a. Four stand after the article they are named for (ZIZ a42.b, ZDavP-2 a255.ao, ZSKZDČEU-1 a77.b and b77.b); all keep the order of the text. They are in ZIZ, ZKP, ZDoh-2, ZDavP-2, ZIL-1, ZDIJZ, ZN, ZSKZDČEU-1, ZSV, SZ-1, ZON, ZRev-2, ZPCP-2, ZZad, ZVojI, ZZdrS, ZVrt, ZUNPEOVE, ZRLI, ZOZP, ZOPNN, ZFO-1 and ZZVN, and their id keeps the letter (`a165.a`). The other six: "25. a člen" (ZLPP), "35. b člen" and "66. a člen" (ZZZPB), "5a. člen" (ZPOPSR), "3.eaa člen" (ZKZ), and ZPPOLS "25.e člen", which PIS tags as a section heading.
+- **48 articles recorded as in force that are not:** 21 in ZVCP-1, whose paragraphs are each marked "(prenehal veljati)"; 16 in ZPlaP with a doubled marker; ZJF 9.b, 9.č and 9.d, ZDSS-1 28, ZUJF 152, ZTFI 49 and ZJC 11 (every paragraph marked); ZDavP-2 150 "(črta)"; ZS 23 (no closing bracket); ZISDU-3 380 and ZIUOPDVE 52, where the marker follows the title. When the paragraphs carry different markers, the most frequent one gives the status. "(delno prenehal veljati)" stays in force. Three of the recovered articles are struck, which makes 51 more not in force.
+- **References.** 38 numbered references to an article "tega zakona" were missed for their spelling; 32 are read now ("297. a člena", "37.b. člena", "110 člena", "43.členom", "29. Člena", "tega zakon", …). Lists with a comma before "in" ("15., 16., in 17. člena") now keep all their items, not only the last. "a165.a člena" was read as 165.a.
+- **Still not read**, on purpose: numbers in words (ZSIRB 10, ZLKSDL 3, ZDDPO-2 67.n), open ranges ("88. in nadaljnjih členov", ZIL-1 85, twice), "7/a členu tega zakona" (ZDen 3, where "tega zakona" is an older act in a list), and lists that end in "tega člena tega zakona" (KZ-1 14, ZKP 154).
+- **Candidates.** 28 are new and 7 are gone. New: 17 cite an article now known to be repealed or struck; 9 name a lettered article not in force, which the candidate script overlooked ("49.a člen" has no dot after the letter); one is a reference read for the first time (ZPCP-2 131 → 33.a); one moved from ZZad 48 to the recovered a48.a. Gone: five that called ZLPP 25.a or ZPPOLS 25.e missing, the ZZad 48 one, and "prejšnji člen" in ZSV, which stands in the recovered a79.d and not in 79.č. The 69 candidates with readings are unchanged, byte for byte. None of the new ones has been read.
+- **Tests.** `test_no_header_is_lost` compares every header-like element outside quotations, ratifications included, with the parsed articles, using a wider pattern than the parser's. No ratification had lost an article.
+
+The sections below keep the totals of their own time; the tables of single acts are up to date.
+
+## Known gaps
+
+- **Article mentions with no act named** ("drugega odstavka 161. člena") are read only inside parentheses. In a random sample of 40 the review judged about 17 to be internal, which suggests 1,300 to 2,800 missed internal references. They are not listed anywhere yet.
+- **Paragraph numbers are positions.** `citedPar` and the paragraph theorems count paragraphs in order; the printed number "(2)" is not in Lean. In 143 articles of 90 acts the two differ, because PIS splits a paragraph or leaves one unnumbered, and 133 internal references with a paragraph point into such articles.
+- **Paragraphs cited in another act** are stored (`XRef.citedPar`) but no theorem checks them.
+- **Several paragraphs in one reference** ("prvi in tretji odstavek 5. člena") are read as a reference to the article, without the paragraphs.
+- **Lean proves facts about the extracted data.** That the extraction is complete or right is not proved; it is tested.
 
 ## Further acts
 
@@ -32,74 +69,74 @@ Generated by the same parser and proved in `SlLaw/Audit/<act>.lean`; every inter
 | Act | Text | Articles (lettered) | Not in force | Internal references (explicit + parenthetical) | Cite an article not in force |
 |---|---|---|---|---|---|
 | ZVPot-1 | NPB 1 | 266 (17) | 1 | 538 (437 + 101) | none |
-| ZGD-1 | NPB 24 | 843 (134) | 24 | 1,582 (1,419 + 163) | 695(6) → 244 (struck); 281.b → 579.a only via the range "579. do 673.a" |
-| ZPP | NPB 30 | 554 (51) | 62 | 301 (214 + 87) | none |
+| ZGD-1 | NPB 24 | 843 (134) | 24 | 1,584 (1,420 + 164) | 695(6) → 244 (struck); 281.b → 579.a only via the range "579. do 673.a" |
+| ZPP | NPB 30 | 554 (51) | 62 | 302 (215 + 87) | none |
 | OZ | NPB 4 | 1,060 (1) | 2 (184 annulled, 376 struck) | 0 | none |
 
-OZ refers to its own articles only with relative phrases ("prejšnji člen"), which are counted but not resolved yet. The ZGD-1 hit has had no second reading and is not in the findings report.
+OZ refers to its own articles only with relative phrases ("prejšnji člen"), which are resolved separately (see Relative references). The ZGD-1 hit has had no second reading and is not in the findings report.
 
 ### Core acts (data/acts.json)
 
-57 more acts (13,034 articles, 17,410 internal references), listed with their PIS id and pinned text in `data/acts.json`. The generator writes `SlLaw/Gen/<act>/{Articles,Refs,Facts}.lean`; `Facts.lean` states the article count, the articles not in force, the references that cite a missing article (`<act>_refs_unresolved`) and those that cite an article not in force (`<act>_refs_to_not_in_force`). The values are what the Python extractor found; the kernel checks them against the generated data (`decide +kernel`, through the index certificates in `SlLaw/Kernel/Refs.lean`). In every act the article numbers run without gaps.
+57 more acts (13,043 articles, 17,448 internal references), listed with their PIS id and pinned text in `data/acts.json`. The generator writes `SlLaw/Gen/<act>/{Articles,Refs,Facts}.lean`; `Facts.lean` states the article count, the articles not in force, the references that cite a missing article (`<act>_refs_unresolved`) and those that cite an article not in force (`<act>_refs_to_not_in_force`). The values are what the Python extractor found; the kernel checks them against the generated data (`decide +kernel`, through the index certificates in `SlLaw/Kernel/Refs.lean`). In every act the article numbers run without gaps (whole numbers; lettered articles are checked against the headers of the text).
 
 | Act | Text | Articles | Not in force | Internal references | Cite an article not in force: directly | only via a range ("N. do M.") | Cite an article found only in the notes | Cite a missing article |
 |---|---|---|---|---|---|---|---|---|
-| ZIZ | NPB 37 | 381 | 8 | 237 | 142 → 140 | 148 → 140 | – | – |
+| ZIZ | NPB 37 | 382 | 8 | 237 | 142 → 140 | 148 → 140 | – | – |
 | ZUP | NPB 14 | 361 | 15 | 130 | – | – | – | – |
 | ZUS-1 | NPB 6 | 104 | 8 | 40 | – | – | – | – |
 | KZ-1 | NPB 14 | 400 | 3 | 188 | – | – | – | – |
-| ZKP | NPB 46 | 669 | 51 | 932 | – | 429 → 438 | – | – |
+| ZKP | NPB 46 | 670 | 51 | 933 | – | 429 → 438 | – | – |
 | ZP-1 | NPB 28 | 274 | 10 | 146 | 221 → 19 | – | – | – |
 | ZDDV-1 | NPB 20 | 251 | 5 | 655 | – | – | – | – |
-| ZDoh-2 | NPB 36 | 178 | 1 | 291 | – | – | – | – |
-| ZDavP-2 | NPB 32 | 628 | 50 | 823 | 241 → 222, 413 → 347, 414 → 347 | 171 → 169 | – | – |
-| ZPIZ-2 | NPB 27 | 506 | 4 | 862 | – | – | – | – |
+| ZDoh-2 | NPB 36 | 180 | 2 | 291 | – | – | – | – |
+| ZDavP-2 | NPB 32 | 629 | 51 | 823 | 241 → 222, 413 → 347, 414 → 347 | 171 → 169 | – | – |
+| ZPIZ-2 | NPB 27 | 506 | 4 | 867 | – | – | – | – |
 | ZVOP-2 | NPB 2 | 127 | 2 | 113 | – | – | – | – |
 | SPZ | NPB 2 | 272 | 9 | 32 | – | – | – | – |
 | ZFPPIPP | NPB 27 | 611 | 14 | 1446 | 305 → 307 | 313 → 307 | – | – |
 | ZJN-3 | NPB 8 | 123 | 1 | 383 | – | – | – | – |
 | ZVZD-1 | Osnovni | 85 | 0 | 70 | – | – | – | – |
 | ZUTD | NPB 18 | 226 | 4 | 165 | – | – | – | – |
-| ZLS | NPB 36 | 155 | 33 | 17 | – | – | – | – |
+| ZLS | NPB 36 | 155 | 33 | 18 | – | – | – | – |
 | DZ | NPB 8 | 306 | 0 | 86 | – | – | – | – |
 | ZPOmK-2 | NPB 2 | 148 | 0 | 221 | – | – | – | – |
-| ZTFI-1 | NPB 5 | 588 | 64 | 1024 | 365 → 338, 476 → 118, 494 → 118, 520 → 118, 550 → 226, 551 → 226, 552 → 226, 557 → 64 | 561 → 535 | – | 332 → 257.a |
-| ZZK-1 | NPB 10 | 267 | 45 | 264 | 246 → 180, 246 → 181, 249 → 179, 249 → 183, 249 → 44 | – | – | – |
+| ZTFI-1 | NPB 5 | 588 | 64 | 1027 | 365 → 338, 476 → 118, 494 → 118, 520 → 118, 550 → 226, 551 → 226, 552 → 226, 557 → 64 | 561 → 535 | – | 332 → 257.a |
+| ZZK-1 | NPB 10 | 267 | 45 | 267 | 246 → 180, 246 → 181, 249 → 179, 249 → 183, 249 → 44 | – | – | – |
 | ZASP | NPB 14 | 240 | 32 | 119 | – | – | – | – |
-| ZIL-1 | NPB 10 | 173 | 3 | 279 | – | – | – | – |
-| ZPPDFT-2 | NPB 5 | 209 | 3 | 849 | 189 → 5 | – | – | – |
+| ZIL-1 | NPB 10 | 175 | 3 | 282 | – | – | – | – |
+| ZPPDFT-2 | NPB 5 | 209 | 3 | 851 | 189 → 5 | – | – | – |
 | ZZavar-1 | NPB 6 | 692 | 31 | 1502 | – | 536 → 60 | – | – |
-| ZSReg | NPB 14 | 76 | 6 | 97 | – | – | – | – |
+| ZSReg | NPB 14 | 76 | 6 | 98 | – | – | – | – |
 | ZNP-1 | Osnovni | 224 | 0 | 37 | – | – | – | – |
 | ZD | NPB 10 | 256 | 21 | 23 | – | – | – | – |
 | ZST-1 | NPB 9 | 48 | 1 | 57 | – | 30 → 21 | – | – |
-| ZOdv | NPB 10 | 115 | 18 | 42 | 73 → 28, 74 → 28 | – | – | – |
-| ZDSS-1 | NPB 6 | 82 | 9 | 7 | – | – | – | – |
+| ZOdv | NPB 10 | 115 | 18 | 43 | 73 → 28, 74 → 28 | – | – | – |
+| ZDSS-1 | NPB 6 | 82 | 10 | 7 | – | – | – | – |
 | ZUstS | NPB 8 | 97 | 1 | 25 | – | – | – | – |
-| ZDIJZ | NPB 14 | 69 | 5 | 105 | – | – | – | – |
+| ZDIJZ | NPB 14 | 70 | 5 | 105 | – | – | – | – |
 | ZDDPO-2 | NPB 23 | 128 | 10 | 218 | 81 → 32 | – | – | – |
 | ZTro-1 | NPB 5 | 126 | 3 | 288 | 103 → 33 | – | – | – |
 | ZZVZZ | NPB 42 | 147 | 25 | 150 | 56 → 9, 95 → 9, 103 → 24, 103 → 25 | – | – | – |
-| ZSDP-1 | NPB 9 | 125 | 0 | 113 | – | – | – | – |
+| ZSDP-1 | NPB 9 | 125 | 0 | 126 | – | – | – | – |
 | ZMinP | NPB 2 | 8 | 0 | 8 | – | – | 8 → 9, 8 → 10 | – |
 | ZKolP | NPB 1 | 31 | 0 | 4 | – | – | – | – |
 | ZSDU | NPB 4 | 114 | 1 | 54 | – | – | – | – |
-| ZJF | NPB 22 | 173 | 32 | 78 | 111 → 78, 111 → 79 | 107 → 80.i, 107 → 80.j | – | – |
+| ZJF | NPB 22 | 173 | 35 | 78 | 107 → 80.j, 111 → 78, 111 → 79 | 107 → 80.i | – | – |
 | GZ-1 | NPB 5 | 160 | 1 | 248 | 11 → 146 | – | – | – |
 | ZUreP-3 | NPB 9 | 357 | 5 | 381 | 339 → 40 | – | – | – |
-| ZVO-2 | NPB 6 | 321 | 71 | 1122 | 264 → 183, 264 → 145 | – | – | – |
+| ZVO-2 | NPB 6 | 321 | 71 | 1125 | 264 → 183, 264 → 145 | – | – | – |
 | ZEKom-2 | NPB 2 | 323 | 5 | 853 | – | – | – | – |
-| ZTuj-2 | NPB 20 | 209 | 2 | 537 | – | 10.a → 10.b | – | – |
+| ZTuj-2 | NPB 20 | 209 | 2 | 537 | 10.a → 10.b | – | – | – |
 | ZDru-1 | NPB 4 | 54 | 8 | 42 | – | – | – | – |
 | ZPacP | NPB 3 | 95 | 0 | 142 | – | – | – | – |
-| ZSPJS | NPB 42 | 94 | 70 | 45 | 45 → 40, 46 → 13, 46 → 12, 47 → 2, 47 → 7, 47 → 10, 47 → 11, 47 → 13, 47 → 17, 47 → 21, 47 → 24, 47 → 38, 50 → 5, 51 → 34 | – | – | – |
-| ZUJF | NPB 27 | 254 | 42 | 13 | – | – | – | – |
+| ZSPJS | NPB 42 | 94 | 70 | 46 | 45 → 40, 46 → 13, 46 → 12, 47 → 2, 47 → 7, 47 → 10, 47 → 11, 47 → 13, 47 → 17, 47 → 21, 47 → 24, 47 → 38, 50 → 5, 51 → 34 | – | – | – |
+| ZUJF | NPB 27 | 254 | 43 | 13 | – | – | – | – |
 | ZPrCP | NPB 14 | 121 | 0 | 27 | – | – | – | – |
 | ZPreZP-1 | NPB 1 | 58 | 0 | 24 | – | – | – | – |
-| ZBan-4 | Osnovni | 522 | 0 | 943 | – | – | – | – |
+| ZBan-4 | Osnovni | 522 | 0 | 944 | – | – | – | – |
 | ZMed-1 | Osnovni | 116 | 0 | 281 | – | – | – | – |
 | ZJU-1 | NPB 1 | 191 | 5 | 175 | 172 → 151, 187 → 151 | – | – | – |
-| ZN | NPB 18 | 164 | 1 | 143 | – | – | – | – |
+| ZN | NPB 18 | 165 | 1 | 143 | – | – | – | – |
 | ZViS-1 | Osnovni | 202 | 0 | 254 | – | – | – | – |
 
 None of these hits has had a second reading or a check against the Uradni list. Many sit in transitional provisions, which often cite the earlier wording on purpose; a hit "only via a range" comes from a range such as "136. do 147. člena" that happens to include an article not in force. "Only in the notes" means the cited article is one of the original transitional provisions that the NPB reproduces in its notes, not in the body (ZMinP Art. 8 → Arts. 9 and 10). ZSPJS was largely replaced by ZSTSPJS in 2024, so 70 of its 94 articles are marked as no longer in force. ZTFI-1 Art. 332(9) cites "šesti odstavek 257.a člena tega zakona", and the act has no Art. 257.a.
@@ -119,7 +156,7 @@ The 4 acts left out in `data/excluded.json` are in the corpus now; the file is e
 - Three ratifications get their headers repaired before the treaty is cut off (`treaty._repair_headers`, only up to the announcement and kept only when the act then reads as a ratification): "1. len" for "1. člen" (ZAKO1121, BITPODM), the header "1. člen" tagged napaka (ZAKO610, BUSFPI). The announcement may also end in "jeziku:" without "glasi" (ZAKO8918, BHRSUZP). Each has Arts. 1-4.
 - No other act's generated Lean changed. 9 references from other acts now resolve to ZVRS (ZTuj-2, ZF, ZIUSVP), one goes to ZVRS as an older act with the same title.
 
-The corpus is 2,079 acts: 63,354 articles, 177,459 paragraphs, 85,671 references and 29,160 theorems; `lake build` passes (16,686 jobs). Every act of the PIS cache is in except the 11 UPB texts and the 3 acts with no text in PIS.
+The corpus was then 2,079 acts: 63,354 articles, 177,459 paragraphs, 85,671 references and 29,160 theorems; `lake build` passes (16,686 jobs). Every act of the PIS cache is in except the 11 UPB texts and the 3 acts with no text in PIS.
 
 ### The Constitution and the last laws (2,075 acts)
 
@@ -196,7 +233,7 @@ None has had a second reading; a reference may have been left on purpose, or mea
 
 ### Paragraphs
 
-Each act now has `SlLaw/Gen/<act>/Paragraphs.lean`: the status of every paragraph of every article (49,288 paragraphs in the 62 acts; "(črtan)", "(prenehal veljati)" and "(razveljavljen)" as a paragraph's whole text give its status). With it the kernel checks references to paragraphs (`SlLaw/Kernel/Paragraphs.lean`):
+Paragraph numbers in this project are positions (the first, second, … paragraph of the article), not the printed numbers; see Known gaps. Each act has `SlLaw/Gen/<act>/Paragraphs.lean`: the status of every paragraph of every article (49,288 paragraphs in the 62 acts; "(črtan)", "(prenehal veljati)" and "(razveljavljen)" as a paragraph's whole text give its status). With it the kernel checks references to paragraphs (`SlLaw/Kernel/Paragraphs.lean`):
 
 - **Explicit references with a paragraph** ("tretjega odstavka 59. člena tega zakona", 7,586 of them): 18 cite a paragraph that the cited article, in force, does not have; 8 cite a paragraph that is not in force.
   - Missing paragraph: ZGD-1 346 → 345.a(4), 626 → 636(5), 686 → 294(5); ZP-1 221 → 203(3) and 204(2), 223 → 52(4); ZDavP-2 241 → 234(9), 366 → 365(5), 409 → 51(5); ZPIZ-2 156 → 29(2), 422 → 334(3); ZFPPIPP 372 → 281(3); DZ 301 → 281(4); ZTFI-1 543 → 442(5); ZZK-1 249 → 12(5); ZUreP-3 97 and 108 → 125(6); ZTuj-2 151 → 20(5).
@@ -210,7 +247,7 @@ A paragraph count can be off where PIS splits or joins paragraphs differently fr
 `uv run python -m sltools.candidates` collects the reference candidates with verbatim quotes and PIS element indexes (`data/reading/refs/candidates.jsonl`): internal references to an article not in force (by number, not only through a range) or to a missing one, references between acts to an article not in force, and relative references with nothing or something not in force before them. Two readers checked each one separately against the pinned texts (`reading-1-*.jsonl`, `reading-2-*.jsonl`); `uv run python -m sltools.refreadings` compares them into `results/second_readings.md`. `uv run python -m sltools.show <act> <article>` prints an article with its element indexes.
 
 Of 69 candidates, the two readings agree on 67:
-- **16 dangling** (an operative provision points at content that no longer exists), among them ZDR-1 88(5) → 88(4), annulled in 2017 (Uradni list RS, št. 15/17); ZTFI-1 332(9) → 257.a, which never existed in the text; ZTFI-1 476, 494 and 520 → struck 118(2); GZ-1 11(3) → 146, annulled (Uradni list RS, št. 47/25); ZZVZZ 56(3) and 95(1) → repealed 9; ZIZ 142(3) → 140; ZFPPIPP 305(1) → 307; ZTro-1 103(1) → 33(2); ZVO-2 233(13) → 233(12); ZDru-1 49(2) → 48; ZZVZZ 79.b(8) → ZSReg 50 and 52.
+- **16 dangling** in the two readings; a later review changed two of them to harmless (ZZVZZ 79.b → ZSReg 50 and 52), which leaves **14** (an operative provision points at content that no longer exists), among them ZDR-1 88(5) → 88(4), annulled in 2017 (Uradni list RS, št. 15/17); ZTFI-1 332(9) → 257.a, which never existed in the text; ZTFI-1 476, 494 and 520 → struck 118(2); GZ-1 11(3) → 146, annulled (Uradni list RS, št. 47/25); ZZVZZ 56(3) and 95(1) → repealed 9; ZIZ 142(3) → 140; ZFPPIPP 305(1) → 307; ZTro-1 103(1) → 33(2); ZVO-2 233(13) → 233(12); ZDru-1 49(2) → 48; ZZVZZ 79.b(8) → ZSReg 50 and 52.
 - **48 intended**: transitional, time-limited or end-of-validity provisions (e.g. ZGD-1 695(6), the euro changeover; all of ZSPJS 45–51).
 - **3 unclear**: ZDavP-2 241 (headed "(črtan)" but still with text), ZTFI-1 552 and 557.
 - They differ on ZJU-1 172 and ZUTD 161.
@@ -219,31 +256,15 @@ One reading found an extraction error (ZTuj-2 11 "prejšnjem členu" means Art. 
 
 ## Contract checker (M3)
 
-A made-up example employment contract and a variant with planted problems are in `docs/examples/contracts/` (both marked EXAMPLE ONLY). The extraction is a reading of each contract into a closed schema (`data/contracts/<name>.json`). For each field, it gives the statements the contract makes, each with its clause id ("7(1)"), the verbatim words and the value. An empty list means the contract does not say it. Here the extraction was done by hand (no API run).
-
-- `SlLaw/Contract/Schema.lean` defines `EmploymentContract` and the checks:
-  - notice by the employee is at least the Art. 94(2) minimum and at most 60 days (94(2), trailing sentence);
-  - notice by the employer for a business reason or incapacity is at least the Art. 94(3) minimum;
-  - the pay day and start date are valid;
-  - no two clauses give different values for the same field.
-
-  The minimums come from `SlLaw.ZDR1.Art94.minNotice`. A check that needs a field the contract does not state is `notStated`, never passed.
-- `uv run python -m sltools.contract` does four things:
-  1. validates each JSON;
-  2. checks that every quote occurs verbatim in the clause it names;
-  3. writes `SlLaw/Gen/Contract/<Name>.lean`, the contract as Lean data plus theorems listing the failed and the not-stated checks, which the kernel decides `by decide`;
-  4. writes `results/contract_<name>.md`, mapping each failed check to the contract clauses and the ZDR-1 paragraph.
-- Results: the clean example passes every check. The planted one fails exactly three:
-  - `employeeNoticeCap`: clause 7(1) sets 90 days, over the 60-day cap in 94(2);
-  - `employerNoticeMin`: clause 7(2) sets 30 days, while 94(3) gives 46 days for the 10 completed years stated in clause 6(1);
-  - `consistentEmployeeNotice`: clause 7(1) says 90 days and clause 8(1) says 45.
-
-Limits:
-- Years of service are those stated for the day of signing. The minimum grows with service, so a notice that passes now may later fall short.
-- No sectoral collective agreement is assumed. `outcomes` takes it as an explicit parameter.
-- Probation length is extracted but not checked against the law.
+Three made-up contracts are in `docs/examples/contracts/`: `clean` (37 checks pass), `planted` (17 fail, 2 fail unless a condition holds, 1 open) and `new_hire` (no stated service; nothing fails, 9 not stated). `SlLaw/Contract/Duration.lean` holds periods without turning months into days, `Schema.lean` the contract and the collective-agreement input, `Checks.lean` the checks. The rules are in `SlLaw/Rules/ZDR1/` (`Art94`, `ContractTerms`, `WorkingTime`, `Leave`). `uv run python -m sltools.contract` validates the JSON, compares each value with its quote, and writes the Lean modules, the reports and `Parity.lean` (1,200 cases on which the kernel must agree with Python). Second reading of the new rules: 42 of 44 answers agree; `c.94.employeeShorter` and `c.144.agreementYear` are open. Weekly rest (156) is not checked, by owner decision. Extraction is by hand. The script cannot tell whether a quote was filed under the right field. Format, limits and open legal questions: `docs/contract-checker.md`.
 
 These are checks to review, not legal advice.
+
+## EU law
+
+**References from Slovenian acts.** 13,914 citations of EU law in 294 acts, checked against a Cellar snapshot of 2026-12-27. Regenerate offline with `uv run python -m sltools.euref_gen`; refetch with `sltools.euref_cellar` (see `data/eu/refs/README.md`). On a fresh sample of 100 articles, 127 of 127 citations were right (first sample, before fixes: 205 of 209); one automated reading, no second reading. Open: check the 30 candidate citations against the Uradni list; 54 unresolved citations. Treaty articles and EU acts named without a number are not covered.
+
+**EU acts.** `tools/sltools/formex*.py` turns Formex XML from Cellar into `SlLaw/Gen/EU/<act>/`, with checks in `SlLaw/Kernel/EuActs.lean`. Converted: Directive (EU) 2019/1152 (CELEX 32019L1152, UL L 186, 11.7.2019, str. 105): 26 articles, 5 chapters, 52 recitals, 71 internal references (0 unresolved), 29 references to 13 other acts (listed, not checked in Lean). Structure and cited numbers equal the English text. References were hand-checked in one reading, with no independent second one. Next: GDPR; a trial run resolved 743 of 745 references.
 
 ## Working-time pilot (ZDR-1 Arts. 142–165)
 
@@ -266,14 +287,18 @@ uv run python -m sltools.contract
 source ~/.elan/env && lake build
 uv run pytest -q
 uv run python -m sltools.report
+uv run python -m sltools.lean_guard           # no sorry, native_decide, axioms or Mathlib in the sources
+lake env lean tools/AxiomAudit.lean           # which axioms the built theorems rest on
 ```
+
+A clean `lake build` takes about 5 to 10 minutes on the owner's machine. `.github/workflows/ci.yml` runs all of this on pull requests and on pushes to main; it has not run on GitHub yet.
 
 ## Milestones at a glance
 
 - **M0** Setup, pin data.
 - **M1** Ingest ZDR-1 NPB 14 into Lean; theorem that all extracted internal references resolve (243 article headers).
 - **M2** Encode ZDR-1 Art. 94 notice periods.
-- **M3** Contract checker on a sample employment contract (clean and planted-problem variants): done.
+- **M3** Contract checker on a sample employment contract (clean, planted-problem and new-hire variants): done.
 - **M4+** Cross-act references (title and abbreviation forms: done), relative references (articles and paragraphs: done), core acts (structure and internal references of 61 acts: done), full corpus, "errors in law" report, EU layer.
 
 ## Open questions
@@ -292,7 +317,7 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 5. **Transitional provisions reproduced in the notes** (ZUS-1, SPZ, OZ, ZPIZ-2, …) are quoted, so they are not counted as articles (OZ: 1,060 articles, Arts. 1060–1062 only in the notes). Confirm that the body of the NPB, not the original act, is what we count.
 6. **Ranges and lettered articles.** "65. do 67. člena" is expanded numerically (65.a, 66.a are not included); a range ending in a lettered article ("579. do 673.a") follows document order and includes them. Confirm, or switch all ranges to document order (this would change the ZDR-1 reference counts).
 7. **Status marker as title.** A marker on its own line ("(črtan)") is kept as the title (ZDR-1 Art. 181) unless the article already has one (OZ Art. 184); a marker on the header line is not. Kept for byte-identical ZDR-1 output; could be made uniform.
-8. **References in parentheses that name another act** are recognised by a heuristic (the group continues after "… člen…", or an abbreviation such as "ZBan-3", or "Zakona", "Uredbe", "Uradnega lista" follows). Misses are possible; cross-act references are not extracted yet.
+8. **References in parentheses that name another act** are recognised by a heuristic (the group continues after "… člen…", or an abbreviation such as "ZBan-3", or "Zakona", "Uredbe", "Uradnega lista" follows). Misses are possible.
 
 **Findings to review** (second readings of the reference candidates: see Second readings)
 
@@ -311,4 +336,4 @@ Decisions taken provisionally; each says what was chosen, so it can be confirmed
 **Next steps**
 
 17. **Relative references.** "prejšnjih členov" without a number is left out; "prejšnjega in tega člena" and references to points and indents ("prejšnje točke", "prejšnje alineje") are not handled. Paragraph references are checked by the kernel too (see Paragraphs).
-18. Which acts to add next. The contract checker (M3) is done for the two example contracts; next would be an extraction step run by an LLM API, and more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.
+18. Which acts to add next. The contract checker (M3) is done for three example contracts; an extraction step run by LLMs was tried and is parked (PR #9, closed unmerged; the code is on `ziga/feat/llm_extraction`); next would be more fields (probation against Art. 125, working time, annual leave). References between acts are done (see above); second readings of the candidate findings are not done yet.

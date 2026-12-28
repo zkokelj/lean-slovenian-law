@@ -15,7 +15,7 @@ theorem zzdrav_article_count : zzdravArticles.length = 50 := by decide +kernel
 theorem zzdrav_not_in_force_ids :
     zzdravNotInForceIds = [] := by decide +kernel
 
-theorem zzdrav_ref_count : zzdravRefs.length = 40 := by decide +kernel
+theorem zzdrav_ref_count : zzdravRefs.length = 43 := by decide +kernel
 
 theorem zzdrav_ref_targets_ok : targetsOkOpt zzdravArticleIds zzdravRefs zzdravRefTargets = true := by
   decide +kernel

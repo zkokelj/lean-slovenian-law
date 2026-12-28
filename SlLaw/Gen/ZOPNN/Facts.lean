@@ -10,7 +10,7 @@ namespace SlLaw.ZOPNN
 
 set_option maxRecDepth 100000
 
-theorem zopnn_article_count : zopnnArticles.length = 81 := by decide +kernel
+theorem zopnn_article_count : zopnnArticles.length = 82 := by decide +kernel
 
 theorem zopnn_not_in_force_ids :
     zopnnNotInForceIds = ["40.a", "41"] := by decide +kernel

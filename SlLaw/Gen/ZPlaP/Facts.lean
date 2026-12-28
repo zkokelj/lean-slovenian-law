@@ -13,7 +13,7 @@ set_option maxRecDepth 100000
 theorem zplap_article_count : zplapArticles.length = 89 := by decide +kernel
 
 theorem zplap_not_in_force_ids :
-    zplapNotInForceIds = ["1", "2", "3", "3.a", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "24", "24.a", "24.b", "24.c", "25", "26", "27", "28", "29", "30", "30.a", "30.b", "30.c", "30.d", "30.e", "30.f", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "64", "65", "67", "68", "69", "73", "74", "75", "76", "76.a"] := by decide +kernel
+    zplapNotInForceIds = ["1", "2", "3", "3.a", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "24.a", "24.b", "24.c", "25", "26", "27", "28", "29", "30", "30.a", "30.b", "30.c", "30.d", "30.e", "30.f", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "42.a", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52", "53", "54", "55", "56", "57", "58", "59", "60", "61", "62", "63", "64", "65", "66", "67", "68", "69", "73", "74", "75", "76", "76.a"] := by decide +kernel
 
 theorem zplap_ref_count : zplapRefs.length = 6 := by decide +kernel
 
@@ -29,6 +29,6 @@ theorem zplap_refs_unresolved :
 /-- Internal references to an article not in force, as (citing, cited). -/
 theorem zplap_refs_to_not_in_force :
     (zplapRefs.filter (fun r => zplapNotInForceIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [("76.a", "20")] := by decide +kernel
+      (fun r => (r.citing, r.cited)) = [("76.a", "38"), ("76.a", "34"), ("76.a", "39"), ("76.a", "20")] := by decide +kernel
 
 end SlLaw.ZPlaP

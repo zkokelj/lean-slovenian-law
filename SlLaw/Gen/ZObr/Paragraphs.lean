@@ -58,9 +58,9 @@ theorem zobr_paragraphs_aligned : zobrParagraphs.length = zobrArticles.length :=
 def zobrParTargets : List (Option Nat) := [
   some 19, some 19, some 19, some 19, some 31, some 33, some 93, some 43, some 53, some 60, some 66, some 78,
   some 99, some 93, some 101, some 33, some 33, some 10, some 13, some 13, some 21, some 22, some 27, some 27,
-  some 28, some 30, some 30, some 41, some 47, some 49, some 78, some 81, some 82, some 92, some 128, some 5,
-  some 12, some 13, some 14, some 15, some 22, some 28, some 30, some 41, some 53, some 58, some 61, some 80,
-  some 120, some 131, some 132
+  some 28, some 30, some 30, some 41, some 47, some 49, some 78, some 81, some 82, some 92, some 128, some 49,
+  some 5, some 12, some 13, some 14, some 15, some 22, some 28, some 30, some 41, some 53, some 58, some 61,
+  some 80, some 120, some 131, some 132
 ]
 
 theorem zobr_par_targets_ok : targetsOkOpt zobrArticleIds zobrRefs zobrParTargets = true := by

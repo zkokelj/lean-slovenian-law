@@ -8,6 +8,11 @@ Kinds of reference:
   ("(151. in 152. člen)", "(prvi odstavek 86. člena)").
 - external: "<list> člen… Zakona …" / "… zakona o …" (another act).
 - relative: "prejšnji odstavek", "prejšnjega člena", … (counted only).
+
+References to an article of "tega zakona" that are not read: numbers in words ("prvega člena", "peti
+in tretji člen"), open ranges ("88. in nadaljnjih členov"), and lists that end in "tega člena tega
+zakona" (KZ-1 Art. 14, ZKP Art. 154). A mention with no act named ("drugega odstavka 161. člena")
+is read only inside parentheses.
 """
 import re
 from collections.abc import Iterator
@@ -22,24 +27,36 @@ _ORD_WORD = rf"\b(?:{'|'.join(_ORDINALS)})(?:ega|em|im|i)\b"
 _ORD_STEM = re.compile(rf"\b({'|'.join(_ORDINALS)})(?:ega|em|im|i)\b")
 # "prvega odstavka", "prvega in tretjega odstavka", "tretjega do sedmega odstavka"
 _ORD_PHRASE = rf"{_ORD_WORD}(?:(?:,\s*|\s+(?:in|ali|do|oziroma)\s+){_ORD_WORD})*\s+odstav\w*"
-# one or two letters: "217.č", "70.da" (ZGD-1)
-_NUM = r"\d+\.(?:[a-zčšž]{1,2}(?!\w))?"
-_ITEM = rf"(?:{_ORD_PHRASE}\s+)?{_NUM}"
+# Up to three letters after the number: "217.č", "70.da" (ZGD-1), "3.eaa" (ZKZ). A letter before
+# it is part of the number: "a165.a" (ZKP) is not Art. 165.a (sltools.parse._HEADER).
+_BEFORE = r"(?:(?<!\w)[a-hč](?=\d))?"
+_NUM = rf"{_BEFORE}\d+\.(?:[a-zčšž]{{1,3}}(?!\w))?"
+# Spellings accepted only right before "člen": "297. a člena", "37.b. člena",
+# "110 člena", "4, člena", "6: člena", "544.. člena". Without the dot the noun is singular ("v 5
+# členih" is "in 5 articles"). "7/a členu tega zakona" (ZDen Art. 3) is left out: it stands in a
+# list of older acts and means an article of one of them.
+_LAST_NUM = (rf"{_BEFORE}\d+(?:\.\s?[a-zčšž]\.?(?=\s*člen)|\.[a-zčšž]{{1,3}}\.(?=\s*člen)"
+             r"|(?:\.\.|[,:])?(?=\s*[čČ]{1,2}len(?:a|u|om)?\b))")
+_ITEM = rf"(?:{_ORD_PHRASE}\s+)?(?:{_LAST_NUM}|{_NUM})"
 # separators inside one number list; "in iz" and "v povezavi z" occur in Arts. 189 and 13
-_SEP = r"(?:,\s*|\s+(?:in|ali|do|oziroma)\s+)(?:(?:iz|v povezavi z)\s+)?"
-_SEG = re.compile(rf"(?P<list>{_ITEM}(?:{_SEP}{_ITEM})*)\s+člen\w*")
+_SEP = r"(?:,\s*(?:(?:in|ali|oziroma)\s+)?|\s+(?:in|ali|do|oziroma)\s+)(?:(?:iz|v povezavi z)\s+)?"
+# "43.členom", "29. Člena", "53. čČlenu" (sic)
+_SEG = re.compile(rf"(?P<list>{_ITEM}(?:{_SEP}{_ITEM})*)\s*(?:člen|Člen|čČlen)\w*")
 # text allowed between two segments of one chain closed by "tega zakona"
 _GAP = re.compile(r"(?:,\s*|\s+(?:in|ali|ter|oziroma)\s+)(?:(?:v skladu (?:s|z)|v primerih iz|iz|s|z|po)\s+)?")
-# "tega zakona"; OZ is a zakonik: "tega zakonika"
-_TEGA_ZAKONA = re.compile(r"\s+tega zakon(?:a|ika)\b")
+# "tega zakona"; OZ is a zakonik: "tega zakonika". Typos: "tega zakon", "tega zakone" (ZTFI-1),
+# "114. člena, tega zakona" (SZ)
+_TEGA_ZAKONA = re.compile(r",?\s+tega zakon(?:a|ika|e)?\b")
 _EXTERNAL = re.compile(r"\s+(?:Zakona\b|zakona o\b)[^,;()]*")
 _PAREN = re.compile(r"\([^()]*\)")
 # an act's abbreviation ("ZBan-3", "OZ", "KZ-1") or name right after "… člen…"
 _ACT_NAME = re.compile(r"\s+(?:[A-ZČŠŽ][A-Za-zČŠŽčšž]*[A-ZČŠŽ][\w-]*|[Zz]akon\w*|Uredb\w*|Direktiv\w*)\b")
 _RELATIVE = re.compile(r"\b[Pp]rejšnj\w+ (?:odstav\w*|člen\w*)")
 
-_NUM_TOKEN = re.compile(r"(\d+)\.(?:([a-zčšž]{1,2})(?!\w))?")
-_ITEM_RE = re.compile(rf"(?:(?P<ord>{_ORD_PHRASE})\s+)?(?P<num>{_NUM})")
+_NUM_TOKEN = re.compile(rf"(?P<num>{_BEFORE}\d+)(?:\.(?P<tight>[a-zčšž]{{1,3}})(?!\w)"
+                        r"|\.\s(?P<apart>[a-zčšž])(?=\.?\s*(?:$|[čČ])))?")
+_ITEM_RE = re.compile(rf"(?:(?P<ord>{_ORD_PHRASE})\s+)?"
+                      rf"(?P<num>{_BEFORE}\d+(?:\.[a-zčšž]{{1,3}}(?!\w)|\.\s[a-zčšž](?=\.?$)|\.)?)")
 
 
 @dataclass
@@ -54,18 +71,29 @@ class PyRef:
 
 def parse_number_list(s: str) -> list[str]:
     """Article ids in a list such as "126. do 130., 133. do 135. in 137."."""
-    toks = list(_NUM_TOKEN.finditer(s))
     out: list[str] = []
-    for i, m in enumerate(toks):
-        art = m.group(1) + (f".{m.group(2)}" if m.group(2) else "")
-        prev = toks[i - 1] if i else None
-        if prev and re.fullmatch(r"\s*do\s+", s[prev.end():m.start()]):
-            if prev.group(2) or m.group(2):
+    prev, end = "", 0
+    for m in _NUM_TOKEN.finditer(s):
+        art = _token_id(m)
+        if prev and re.fullmatch(r"[.,:]*\s*do\s+", s[end:m.start()]):
+            if not (prev.isdigit() and art.isdigit()):
                 raise ValueError(f"range over lettered article: {s!r}")
-            out.extend(str(n) for n in range(int(prev.group(1)) + 1, int(m.group(1)) + 1))
+            out.extend(str(n) for n in range(int(prev) + 1, int(art) + 1))
         else:
             out.append(art)
+        prev, end = art, m.end()
     return out
+
+
+def _token_id(m: re.Match) -> str:
+    """The article id of a number, in one spelling: "297. a" and "297.a" give "297.a"."""
+    letters = m["tight"] or m["apart"]
+    return m["num"] + (f".{letters}" if letters else "")
+
+
+def named_articles(words: str) -> set[str]:
+    """Articles that `words` name by number: the ends of a range, not what lies between them."""
+    return {_token_id(m) for m in _NUM_TOKEN.finditer(words)}
 
 
 def _ord_par(phrase: str | None) -> int | None:

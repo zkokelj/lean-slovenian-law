@@ -41,6 +41,8 @@ def zpoosrpRefs : List Ref := [
   { citing := "20", cited := "15", citedPar := none, kind := .explicit },
   { citing := "20", cited := "16", citedPar := none, kind := .explicit },
   { citing := "20", cited := "14", citedPar := some 2, kind := .explicit },
+  { citing := "21", cited := "14", citedPar := none, kind := .explicit },
+  { citing := "21", cited := "15", citedPar := none, kind := .explicit },
   { citing := "21", cited := "16", citedPar := none, kind := .explicit },
   { citing := "25", cited := "10", citedPar := none, kind := .explicit },
   { citing := "25", cited := "1", citedPar := some 2, kind := .explicit },
@@ -76,9 +78,9 @@ def zpoosrpRefTargets : List (Option Nat) := [
   some 14, some 13, some 21, some 1, some 0, some 0, some 0, some 5, some 7, some 21, some 3, some 21,
   some 21, some 22, some 2, some 13, some 13, some 14, some 14, some 14, some 13, some 14, some 14, some 14,
   some 14, some 15, some 14, some 14, some 9, some 14, some 15, some 16, some 14, some 15, some 16, some 14,
-  some 16, some 10, some 0, some 13, some 20, some 13, some 13, some 13, some 12, some 0, some 13, some 21,
-  some 21, some 28, some 1, some 26, some 28, some 42, some 42, some 11, some 25, some 3, some 3, some 23,
-  some 24, some 23, some 35
+  some 14, some 15, some 16, some 10, some 0, some 13, some 20, some 13, some 13, some 13, some 12, some 0,
+  some 13, some 21, some 21, some 28, some 1, some 26, some 28, some 42, some 42, some 11, some 25, some 3,
+  some 3, some 23, some 24, some 23, some 35
 ]
 
 end SlLaw.ZPOOSRP

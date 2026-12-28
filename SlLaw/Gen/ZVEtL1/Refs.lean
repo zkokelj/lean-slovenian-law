@@ -13,13 +13,14 @@ def zvetl1Refs : List Ref := [
   { citing := "55", cited := "43", citedPar := none, kind := .explicit },
   { citing := "56", cited := "10", citedPar := none, kind := .explicit },
   { citing := "57", cited := "4", citedPar := none, kind := .explicit },
-  { citing := "57", cited := "10", citedPar := none, kind := .explicit }
+  { citing := "57", cited := "10", citedPar := none, kind := .explicit },
+  { citing := "57", cited := "53", citedPar := none, kind := .explicit }
 ]
 
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zvetl1RefTargets : List (Option Nat) := [
-  some 3, some 31, some 10, some 35, some 4, some 42, some 9, some 3, some 9
+  some 3, some 31, some 10, some 35, some 4, some 42, some 9, some 3, some 9, some 52
 ]
 
 end SlLaw.ZVEtL1

@@ -138,17 +138,17 @@ def zkzRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zkzRefTargets : List (Option Nat) := [
-  some 5, some 10, some 10, some 17, some 10, some 17, some 26, some 30, some 11, some 15, some 14, some 11,
-  some 16, some 17, some 20, some 8, some 19, some 14, some 12, some 17, some 8, some 10, some 10, some 17,
-  some 17, some 17, some 8, some 10, some 8, some 10, some 10, some 10, some 10, some 8, some 20, some 20,
-  some 22, some 20, some 22, some 22, some 22, some 22, some 48, some 2, some 3, some 10, some 15, some 22,
-  some 5, some 42, some 48, some 50, some 18, some 48, some 45, some 47, some 48, some 48, some 48, some 44,
-  some 45, some 50, some 76, some 77, some 92, some 98, some 94, some 71, some 128, some 128, some 131, some 131,
-  some 123, some 123, some 123, some 123, some 94, some 133, some 94, some 136, some 94, some 134, some 134, some 97,
-  some 26, some 11, some 6, some 14, some 14, some 2, some 111, some 112, some 124, some 6, some 13, some 11,
-  some 11, some 18, some 14, some 14, some 11, some 11, some 18, some 11, some 18, some 14, some 14, some 26,
-  some 30, some 33, some 69, some 101, some 13, some 13, some 111, some 112, some 124, some 111, some 112, some 124,
-  some 118, some 128, some 131, some 27, some 34, some 50, some 103, some 125
+  some 5, some 10, some 10, some 17, some 10, some 17, some 27, some 31, some 11, some 15, some 14, some 11,
+  some 16, some 17, some 21, some 8, some 20, some 14, some 12, some 17, some 8, some 10, some 10, some 17,
+  some 17, some 17, some 8, some 10, some 8, some 10, some 10, some 10, some 10, some 8, some 21, some 21,
+  some 23, some 21, some 23, some 23, some 23, some 23, some 49, some 2, some 3, some 10, some 15, some 23,
+  some 5, some 43, some 49, some 51, some 19, some 49, some 46, some 48, some 49, some 49, some 49, some 45,
+  some 46, some 51, some 77, some 78, some 93, some 99, some 95, some 72, some 129, some 129, some 132, some 132,
+  some 124, some 124, some 124, some 124, some 95, some 134, some 95, some 137, some 95, some 135, some 135, some 98,
+  some 27, some 11, some 6, some 14, some 14, some 2, some 112, some 113, some 125, some 6, some 13, some 11,
+  some 11, some 19, some 14, some 14, some 11, some 11, some 19, some 11, some 19, some 14, some 14, some 27,
+  some 31, some 34, some 70, some 102, some 13, some 13, some 112, some 113, some 125, some 112, some 113, some 125,
+  some 119, some 129, some 132, some 28, some 35, some 51, some 104, some 126
 ]
 
 end SlLaw.ZKZ

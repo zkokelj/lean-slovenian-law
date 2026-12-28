@@ -10,10 +10,10 @@ namespace SlLaw.ZZZPB
 
 set_option maxRecDepth 100000
 
-theorem zzzpb_article_count : zzzpbArticles.length = 130 := by decide +kernel
+theorem zzzpb_article_count : zzzpbArticles.length = 132 := by decide +kernel
 
 theorem zzzpb_not_in_force_ids :
-    zzzpbNotInForceIds = ["16.a", "19.a", "19.b", "19.c", "22", "23", "24", "27", "28", "29", "30", "34", "35", "35.a", "36", "37", "38", "39", "40", "41", "42", "43", "46", "47", "55", "56", "57", "58", "58.a", "59", "71"] := by decide +kernel
+    zzzpbNotInForceIds = ["16.a", "19.a", "19.b", "19.c", "22", "23", "24", "27", "28", "29", "30", "34", "35", "35.a", "35.b", "36", "37", "38", "39", "40", "41", "42", "43", "46", "47", "55", "56", "57", "58", "58.a", "59", "71"] := by decide +kernel
 
 theorem zzzpb_ref_count : zzzpbRefs.length = 48 := by decide +kernel
 

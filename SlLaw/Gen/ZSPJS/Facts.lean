@@ -15,7 +15,7 @@ theorem zspjs_article_count : zspjsArticles.length = 94 := by decide +kernel
 theorem zspjs_not_in_force_ids :
     zspjsNotInForceIds = ["1", "2", "3.a", "4", "5", "6", "7", "8", "9", "9.a", "10", "11", "12", "13", "14", "15", "16", "17", "17.a", "18", "19", "20", "21", "22", "22.a", "22.b", "22.c", "22.č", "22.d", "22.e", "22.f", "22.g", "22.h", "22.i", "22.j", "22.k", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "32.a", "32.b", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "42.a", "43", "43.a", "43.b", "43.c", "43.č", "44", "44.a", "44.b", "44.c", "44.č", "44.d"] := by decide +kernel
 
-theorem zspjs_ref_count : zspjsRefs.length = 45 := by decide +kernel
+theorem zspjs_ref_count : zspjsRefs.length = 46 := by decide +kernel
 
 theorem zspjs_ref_targets_ok : targetsOkOpt zspjsArticleIds zspjsRefs zspjsRefTargets = true := by
   decide +kernel

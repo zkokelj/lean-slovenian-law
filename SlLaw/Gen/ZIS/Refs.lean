@@ -92,6 +92,7 @@ def zisRefs : List Ref := [
   { citing := "113", cited := "79", citedPar := some 2, kind := .parenthetical },
   { citing := "113", cited := "79", citedPar := some 5, kind := .parenthetical },
   { citing := "113", cited := "81", citedPar := none, kind := .parenthetical },
+  { citing := "113", cited := "82.a", citedPar := none, kind := .explicit },
   { citing := "113", cited := "92", citedPar := some 4, kind := .parenthetical },
   { citing := "113", cited := "96", citedPar := none, kind := .explicit },
   { citing := "113", cited := "97", citedPar := none, kind := .parenthetical },
@@ -111,6 +112,7 @@ def zisRefs : List Ref := [
   { citing := "115", cited := "27", citedPar := none, kind := .parenthetical },
   { citing := "115", cited := "28", citedPar := some 2, kind := .parenthetical },
   { citing := "115", cited := "29", citedPar := none, kind := .parenthetical },
+  { citing := "115", cited := "85.a", citedPar := none, kind := .parenthetical },
   { citing := "115", cited := "97", citedPar := none, kind := .parenthetical },
   { citing := "117", cited := "93", citedPar := some 1, kind := .parenthetical },
   { citing := "118", cited := "87", citedPar := none, kind := .parenthetical },
@@ -131,9 +133,9 @@ def zisRefTargets : List (Option Nat) := [
   some 58, some 61, some 101, some 72, some 80, some 80, some 81, some 82, some 83, some 85, some 87, some 94,
   some 95, some 97, some 103, some 111, some 4, some 9, some 10, some 10, some 13, some 18, some 41, some 77,
   some 104, some 41, some 77, some 104, some 42, some 51, some 52, some 53, some 78, some 79, some 79, some 80,
-  some 81, some 81, some 84, some 98, some 102, some 103, some 105, some 112, some 113, some 117, some 15, some 23,
-  some 24, some 25, some 25, some 26, some 26, some 27, some 27, some 28, some 29, some 30, some 103, some 99,
-  some 93, some 87, some 92, some 94, some 95, some 123
+  some 81, some 81, some 84, some 86, some 98, some 102, some 103, some 105, some 112, some 113, some 117, some 15,
+  some 23, some 24, some 25, some 25, some 26, some 26, some 27, some 27, some 28, some 29, some 30, some 90,
+  some 103, some 99, some 93, some 87, some 92, some 94, some 95, some 123
 ]
 
 end SlLaw.ZIS

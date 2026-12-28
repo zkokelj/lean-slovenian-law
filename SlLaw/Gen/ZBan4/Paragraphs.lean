@@ -224,12 +224,12 @@ def zban4ParTargets : List (Option Nat) := [
   some 388, some 392, some 383, some 384, some 490, some 53, some 68, some 388, some 388, some 364, some 364, some 53,
   some 68, some 78, some 388, some 388, some 138, some 336, some 339, some 340, some 341, some 342, some 431, some 138,
   some 336, some 339, some 340, some 341, some 342, some 431, some 138, some 336, some 339, some 340, some 341, some 342,
-  some 431, some 90, some 79, some 90, some 120, some 120, some 420, some 420, some 420, some 422, some 422, some 132,
-  some 132, some 133, some 133, some 499, some 440, some 201, some 72, some 73, some 191, some 191, some 519, some 388,
-  some 167, some 77, some 266, some 395, some 106, some 6, some 8, some 8, some 183, some 27, some 350, some 183,
-  some 77, some 95, some 135, some 10, some 135, some 150, some 150, some 150, some 164, some 177, some 183, some 273,
-  some 303, some 332, some 452, some 412, some 117, some 10, some 274, some 10, some 287, some 442, some 12, some 12,
-  some 196, some 520, some 251, some 282, some 283, some 353, some 384
+  some 431, some 90, some 79, some 80, some 90, some 120, some 120, some 420, some 420, some 420, some 422, some 422,
+  some 132, some 132, some 133, some 133, some 499, some 440, some 201, some 72, some 73, some 191, some 191, some 519,
+  some 388, some 167, some 77, some 266, some 395, some 106, some 6, some 8, some 8, some 183, some 27, some 350,
+  some 183, some 77, some 95, some 135, some 10, some 135, some 150, some 150, some 150, some 164, some 177, some 183,
+  some 273, some 303, some 332, some 452, some 412, some 117, some 10, some 274, some 10, some 287, some 442, some 12,
+  some 12, some 196, some 520, some 251, some 282, some 283, some 353, some 384
 ]
 
 theorem zban4_par_targets_ok : targetsOkOpt zban4ArticleIds zban4Refs zban4ParTargets = true := by

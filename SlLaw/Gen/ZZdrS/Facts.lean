@@ -10,7 +10,7 @@ namespace SlLaw.ZZdrS
 
 set_option maxRecDepth 100000
 
-theorem zzdrs_article_count : zzdrsArticles.length = 117 := by decide +kernel
+theorem zzdrs_article_count : zzdrsArticles.length = 121 := by decide +kernel
 
 theorem zzdrs_not_in_force_ids :
     zzdrsNotInForceIds = ["32", "40", "41", "41.c", "44", "45.a", "45.b", "47", "54", "56", "57", "58", "59", "60", "66", "67", "68"] := by decide +kernel

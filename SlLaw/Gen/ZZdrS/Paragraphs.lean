@@ -14,12 +14,13 @@ set_option maxRecDepth 100000
 
 /-- Status of each paragraph of each article, in the order of `zzdrsArticles`. -/
 def zzdrsParagraphs : List (List Status) := [
-  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
   [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
@@ -50,11 +51,11 @@ theorem zzdrs_paragraphs_aligned : zzdrsParagraphs.length = zzdrsArticles.length
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zzdrsParTargets : List (Option Nat) := [
-  some 23, some 24, some 4, some 9, some 12, some 9, some 11, some 60, some 9, some 79, some 79, some 60,
-  some 11, some 30, some 10, some 45, some 18, some 30, some 22, some 24, some 33, some 24, some 31, some 11,
-  some 43, some 55, some 39, some 89, some 47, some 14, some 30, some 64, some 79, some 32, some 9, some 9,
-  some 11, some 19, some 20, some 26, some 37, some 39, some 45, some 50, some 59, some 64, some 65, some 67,
-  some 14, some 56, some 29, some 61, some 7, some 25, some 36, some 37, some 79, some 82, some 86
+  some 24, some 25, some 5, some 10, some 13, some 10, some 12, some 64, some 10, some 83, some 83, some 64,
+  some 12, some 34, some 11, some 49, some 19, some 34, some 23, some 27, some 37, some 27, some 35, some 12,
+  some 47, some 59, some 43, some 93, some 51, some 15, some 34, some 68, some 83, some 36, some 10, some 10,
+  some 12, some 20, some 21, some 30, some 41, some 43, some 49, some 54, some 63, some 68, some 69, some 71,
+  some 15, some 60, some 33, some 65, some 8, some 29, some 40, some 41, some 83, some 86, some 90
 ]
 
 theorem zzdrs_par_targets_ok : targetsOkOpt zzdrsArticleIds zzdrsRefs zzdrsParTargets = true := by
@@ -113,8 +114,8 @@ def zzdrsRelParRefs : List RelParRef := [
 ]
 
 def zzdrsRelParCerts : List Nat := [
-  10, 11, 11, 11, 14, 15, 16, 16, 16, 16, 18, 23, 26, 27, 27, 28, 28, 29, 29, 31,
-  31, 33, 45, 47, 53, 56, 58, 61, 64, 80, 82, 89, 99, 100, 101, 102
+  11, 12, 12, 12, 15, 16, 17, 17, 17, 17, 19, 24, 30, 31, 31, 32, 32, 33, 33, 35,
+  35, 37, 49, 51, 57, 60, 62, 65, 68, 84, 86, 93, 103, 104, 105, 106
 ]
 
 theorem zzdrs_rel_par_ok : relParOk zzdrsArticles zzdrsParagraphs zzdrsRelParRefs zzdrsRelParCerts = true := by

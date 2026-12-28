@@ -75,6 +75,7 @@ def zpcp2Articles : List Article := [
   { id := "55", title := "(opredelitev)", status := .inForce },
   { id := "56", title := "(avtotaksi)", status := .inForce },
   { id := "57", title := "(določitev cene avtotaksi prevoza)", status := .inForce },
+  { id := "a57.a", title := "(črtan)", status := .struck },
   { id := "57.a", title := "(stalni izvenlinijski prevoz – shuttle prevoz)", status := .inForce },
   { id := "57.b", title := "(prevoz na klic)", status := .inForce },
   { id := "57.c", title := "(črtan)", status := .struck },

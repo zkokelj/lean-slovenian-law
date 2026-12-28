@@ -20,11 +20,11 @@ def zlppParagraphs : List (List Status) := [
   [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce],
-  [.inForce], [.inForce], [.inForce, .inForce]
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce], [.inForce, .inForce]
 ]
 
 theorem zlpp_paragraphs_aligned : zlppParagraphs.length = zlppArticles.length := by decide +kernel
@@ -32,10 +32,10 @@ theorem zlpp_paragraphs_aligned : zlppParagraphs.length = zlppArticles.length :=
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zlppParTargets : List (Option Nat) := [
   some 8, some 12, some 13, some 13, some 21, some 21, some 21, some 9, some 12, some 13, some 10, some 9,
-  some 3, some 3, some 37, some 3, some 3, some 9, some 10, some 21, some 2, some 25, some 26, some 30,
-  none, some 24, some 24, some 22, some 22, some 21, some 21, some 3, some 21, some 22, some 24, some 25,
-  some 28, some 21, some 22, some 34, some 21, some 21, some 12, some 13, some 21, some 24, some 28, none,
-  none, none
+  some 3, some 3, some 38, some 3, some 3, some 9, some 10, some 21, some 2, some 26, some 27, some 31,
+  some 25, some 25, some 25, some 24, some 24, some 22, some 22, some 21, some 21, some 3, some 21, some 22,
+  some 24, some 26, some 29, some 21, some 22, some 35, some 21, some 21, some 12, some 13, some 21, some 24,
+  some 29, none, none, none
 ]
 
 theorem zlpp_par_targets_ok : targetsOkOpt zlppArticleIds zlppRefs zlppParTargets = true := by
@@ -63,11 +63,11 @@ def zlppRelParRefs : List RelParRef := [
   { art := "19", citing := 4, cited := some 3 },
   { art := "25", citing := 3, cited := some 2 },
   { art := "25", citing := 4, cited := some 3 },
-  { art := "25", citing := 12, cited := some 11 }
+  { art := "25.a", citing := 2, cited := some 1 }
 ]
 
 def zlppRelParCerts : List Nat := [
-  1, 3, 12, 12, 15, 18, 24, 24, 24
+  1, 3, 12, 12, 15, 18, 24, 24, 25
 ]
 
 theorem zlpp_rel_par_ok : relParOk zlppArticles zlppParagraphs zlppRelParRefs zlppRelParCerts = true := by

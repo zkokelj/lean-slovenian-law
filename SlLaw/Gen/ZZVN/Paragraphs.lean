@@ -16,12 +16,13 @@ set_option maxRecDepth 100000
 def zzvnParagraphs : List (List Status) := [
   [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
   [.inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [], [.inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce]
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
+  [], [.inForce, .inForce], [], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [], [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce]
 ]
 
 theorem zzvn_paragraphs_aligned : zzvnParagraphs.length = zzvnArticles.length := by decide +kernel
@@ -29,7 +30,7 @@ theorem zzvn_paragraphs_aligned : zzvnParagraphs.length = zzvnArticles.length :=
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zzvnParTargets : List (Option Nat) := [
   some 0, some 3, some 4, some 0, some 4, some 0, some 0, some 0, some 0, some 1, some 1, some 2,
-  some 1, some 3, some 1, some 1, some 7, some 7, some 1, some 1, some 4, some 5, some 13, some 14,
+  some 1, some 3, some 1, some 1, some 7, some 7, some 1, some 1, some 4, some 5, some 15, some 16,
   some 4
 ]
 
@@ -55,7 +56,7 @@ def zzvnRelParRefs : List RelParRef := [
   { art := "7", citing := 2, cited := some 1 },
   { art := "7", citing := 2, cited := some 1 },
   { art := "8", citing := 2, cited := some 1 },
-  { art := "11", citing := 2, cited := some 1 },
+  { art := "a12", citing := 2, cited := some 1 },
   { art := "14.a", citing := 2, cited := some 1 },
   { art := "16.a", citing := 2, cited := some 1 },
   { art := "22", citing := 2, cited := some 1 },
@@ -63,7 +64,7 @@ def zzvnRelParRefs : List RelParRef := [
 ]
 
 def zzvnRelParCerts : List Nat := [
-  1, 7, 7, 7, 8, 11, 15, 18, 24, 27
+  1, 7, 7, 7, 8, 13, 17, 20, 26, 29
 ]
 
 theorem zzvn_rel_par_ok : relParOk zzvnArticles zzvnParagraphs zzvnRelParRefs zzvnRelParCerts = true := by

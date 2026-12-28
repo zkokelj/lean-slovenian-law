@@ -10,7 +10,7 @@ namespace SlLaw.ZKZ
 
 set_option maxRecDepth 100000
 
-theorem zkz_article_count : zkzArticles.length = 172 := by decide +kernel
+theorem zkz_article_count : zkzArticles.length = 173 := by decide +kernel
 
 theorem zkz_not_in_force_ids :
     zkzNotInForceIds = ["7.a", "8", "10", "11", "12", "13", "14", "15", "16", "18", "25", "85", "93", "95", "99", "100", "101", "102", "103", "104", "105", "109", "112"] := by decide +kernel

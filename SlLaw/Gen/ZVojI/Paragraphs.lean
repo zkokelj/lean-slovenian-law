@@ -21,33 +21,34 @@ def zvojiParagraphs : List (List Status) := [
   [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
   [.inForce], [.inForce], [.inForce, .inForce], [.inForce],
   [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [], [.inForce], [.inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
-  [.inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [], [.inForce],
+  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce], [.inForce], [.inForce], [.inForce],
   [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
   [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
   [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce], [], [.inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce], [], [], [],
-  [.inForce, .inForce], [.inForce], [.inForce], [.inForce],
-  [.inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce],
-  [], [.inForce, .inForce], [.inForce], [.inForce]
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [], [.inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [], [],
+  [], [.inForce, .inForce], [.inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce], [], [.inForce, .inForce], [.inForce],
+  [.inForce]
 ]
 
 theorem zvoji_paragraphs_aligned : zvojiParagraphs.length = zvojiArticles.length := by decide +kernel
@@ -55,10 +56,10 @@ theorem zvoji_paragraphs_aligned : zvojiParagraphs.length = zvojiArticles.length
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zvojiParTargets : List (Option Nat) := [
   some 0, some 0, some 0, some 0, some 0, some 0, some 0, some 0, some 0, some 2, some 1, some 2,
-  some 3, some 1, some 2, some 3, some 22, some 34, some 34, some 35, some 49, some 45, some 27, some 8,
-  some 56, some 56, some 56, some 56, some 8, some 56, some 1, some 1, some 27, some 40, some 40, some 43,
-  some 69, some 69, some 65, some 8, some 2, some 80, some 34, some 50, some 72, some 2, some 89, some 112,
-  some 96, some 122, some 61, some 40, some 39
+  some 3, some 1, some 2, some 3, some 22, some 35, some 35, some 36, some 50, some 46, some 27, some 8,
+  some 57, some 57, some 57, some 57, some 8, some 57, some 1, some 1, some 27, some 41, some 41, some 44,
+  some 70, some 70, some 66, some 8, some 2, some 81, some 35, some 51, some 73, some 2, some 90, some 113,
+  some 97, some 123, some 62, some 41, some 40
 ]
 
 theorem zvoji_par_targets_ok : targetsOkOpt zvojiArticleIds zvojiRefs zvojiParTargets = true := by
@@ -115,8 +116,8 @@ def zvojiRelParRefs : List RelParRef := [
 ]
 
 def zvojiRelParCerts : List Nat := [
-  3, 11, 14, 18, 25, 27, 28, 33, 39, 40, 44, 52, 53, 56, 56, 57, 60, 61, 62, 70,
-  70, 74, 84, 87, 91, 94, 117, 117, 122, 122, 124, 126, 128, 133
+  3, 11, 14, 18, 25, 27, 28, 34, 40, 41, 45, 53, 54, 57, 57, 58, 61, 62, 63, 71,
+  71, 75, 85, 88, 92, 95, 118, 118, 123, 123, 125, 127, 129, 134
 ]
 
 theorem zvoji_rel_par_ok : relParOk zvojiArticles zvojiParagraphs zvojiRelParRefs zvojiRelParCerts = true := by

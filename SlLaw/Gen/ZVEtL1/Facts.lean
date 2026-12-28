@@ -15,7 +15,7 @@ theorem zvetl1_article_count : zvetl1Articles.length = 60 := by decide +kernel
 theorem zvetl1_not_in_force_ids :
     zvetl1NotInForceIds = [] := by decide +kernel
 
-theorem zvetl1_ref_count : zvetl1Refs.length = 9 := by decide +kernel
+theorem zvetl1_ref_count : zvetl1Refs.length = 10 := by decide +kernel
 
 theorem zvetl1_ref_targets_ok : targetsOkOpt zvetl1ArticleIds zvetl1Refs zvetl1RefTargets = true := by
   decide +kernel

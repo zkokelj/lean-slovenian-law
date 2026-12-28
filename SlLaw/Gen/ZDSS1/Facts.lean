@@ -13,7 +13,7 @@ set_option maxRecDepth 100000
 theorem zdss1_article_count : zdss1Articles.length = 82 := by decide +kernel
 
 theorem zdss1_not_in_force_ids :
-    zdss1NotInForceIds = ["11", "25", "26", "30", "31", "32", "39", "40", "77"] := by decide +kernel
+    zdss1NotInForceIds = ["11", "25", "26", "28", "30", "31", "32", "39", "40", "77"] := by decide +kernel
 
 theorem zdss1_ref_count : zdss1Refs.length = 7 := by decide +kernel
 

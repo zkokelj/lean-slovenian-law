@@ -15,7 +15,7 @@ theorem zpiz2_article_count : zpiz2Articles.length = 506 := by decide +kernel
 theorem zpiz2_not_in_force_ids :
     zpiz2NotInForceIds = ["132", "150", "332.c", "368"] := by decide +kernel
 
-theorem zpiz2_ref_count : zpiz2Refs.length = 862 := by decide +kernel
+theorem zpiz2_ref_count : zpiz2Refs.length = 867 := by decide +kernel
 
 theorem zpiz2_ref_targets_ok : targetsOkOpt zpiz2ArticleIds zpiz2Refs zpiz2RefTargets = true := by
   decide +kernel

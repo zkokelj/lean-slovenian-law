@@ -36,7 +36,7 @@ def zzvnRefs : List Ref := [
 `none` if no article has the cited id. -/
 def zzvnRefTargets : List (Option Nat) := [
   some 0, some 3, some 4, some 0, some 4, some 0, some 0, some 0, some 0, some 1, some 1, some 2,
-  some 1, some 3, some 1, some 1, some 7, some 7, some 1, some 1, some 4, some 5, some 13, some 14,
+  some 1, some 3, some 1, some 1, some 7, some 7, some 1, some 1, some 4, some 5, some 15, some 16,
   some 4
 ]
 

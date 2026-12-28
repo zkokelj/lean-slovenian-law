@@ -104,10 +104,10 @@ def sz1Refs : List Ref := [
   { citing := "148.č", cited := "11.a", citedPar := none, kind := .explicit },
   { citing := "148.d", cited := "87.b", citedPar := some 2, kind := .explicit },
   { citing := "148.e", cited := "148.b", citedPar := some 4, kind := .explicit },
-  { citing := "151", cited := "153.c", citedPar := none, kind := .explicit },
-  { citing := "152", cited := "151.a", citedPar := none, kind := .explicit },
-  { citing := "152", cited := "151.a", citedPar := none, kind := .explicit },
-  { citing := "153.a", cited := "151.a", citedPar := none, kind := .explicit },
+  { citing := "a151.a", cited := "a153.c", citedPar := none, kind := .explicit },
+  { citing := "152", cited := "a151.a", citedPar := some 1, kind := .explicit },
+  { citing := "152", cited := "b151.a", citedPar := none, kind := .explicit },
+  { citing := "153.a", cited := "a151.a", citedPar := some 1, kind := .explicit },
   { citing := "167.b", cited := "167.č", citedPar := some 3, kind := .explicit },
   { citing := "167.b", cited := "167.č", citedPar := some 3, kind := .explicit },
   { citing := "167.b", cited := "167.d", citedPar := none, kind := .explicit },
@@ -209,15 +209,15 @@ def sz1RefTargets : List (Option Nat) := [
   some 104, some 105, some 106, some 107, some 108, some 109, some 110, some 111, some 112, some 113, some 114, some 115,
   some 116, some 118, some 119, some 137, some 103, some 86, some 100, some 105, some 130, some 109, some 109, some 109,
   some 9, some 9, some 109, some 119, some 115, some 89, some 89, some 115, some 104, some 109, some 109, some 125,
-  some 126, some 125, some 89, some 124, some 126, some 194, some 195, some 24, some 24, some 24, some 112, some 164,
-  some 11, some 91, some 165, some 180, some 175, some 175, some 175, some 199, some 199, some 200, some 200, some 200,
-  some 91, some 200, some 91, some 129, some 123, some 199, some 200, some 209, some 196, some 196, some 14, some 31,
-  some 99, some 191, some 214, some 98, some 15, some 17, some 24, some 86, some 86, some 139, some 143, some 33,
-  some 219, some 226, some 6, some 225, some 6, some 27, some 31, some 31, some 38, some 40, some 44, some 44,
+  some 126, some 125, some 89, some 124, some 126, some 198, some 199, some 24, some 24, some 24, some 112, some 165,
+  some 11, some 91, some 166, some 183, some 176, some 177, some 176, some 203, some 203, some 204, some 204, some 204,
+  some 91, some 204, some 91, some 129, some 123, some 203, some 204, some 213, some 200, some 200, some 14, some 31,
+  some 99, some 195, some 218, some 98, some 15, some 17, some 24, some 86, some 86, some 139, some 143, some 33,
+  some 223, some 230, some 6, some 229, some 6, some 27, some 31, some 31, some 38, some 40, some 44, some 44,
   some 44, some 45, some 45, some 46, some 55, some 60, some 63, some 63, some 65, some 65, some 66, some 67,
   some 68, some 70, some 73, some 143, some 105, some 100, some 6, some 86, some 163, some 124, some 125, some 50,
-  some 44, some 65, some 6, some 7, some 9, some 188, some 95, some 114, some 109, some 203, some 204, some 205,
-  some 206, some 207, some 203, some 204, some 205, some 206, some 207, some 205, some 125, some 126, some 130, some 209
+  some 44, some 65, some 6, some 7, some 9, some 192, some 95, some 114, some 109, some 207, some 208, some 209,
+  some 210, some 211, some 207, some 208, some 209, some 210, some 211, some 209, some 125, some 126, some 130, some 213
 ]
 
 end SlLaw.SZ1

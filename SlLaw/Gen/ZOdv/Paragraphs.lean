@@ -51,8 +51,8 @@ theorem zodv_paragraphs_aligned : zodvParagraphs.length = zodvArticles.length :=
 def zodvParTargets : List (Option Nat) := [
   some 12, some 46, some 24, some 29, some 35, some 29, some 29, some 10, some 29, some 39, some 40, some 39,
   some 40, some 42, some 41, some 40, some 29, some 39, some 3, some 35, some 29, some 29, some 29, some 29,
-  some 35, some 2, some 31, some 81, some 2, some 2, some 0, some 2, some 25, some 107, some 32, some 29,
-  some 6, some 29, some 32, some 29, some 26, some 28
+  some 35, some 2, some 31, some 40, some 81, some 2, some 2, some 0, some 2, some 25, some 107, some 32,
+  some 29, some 6, some 29, some 32, some 29, some 26, some 28
 ]
 
 theorem zodv_par_targets_ok : targetsOkOpt zodvArticleIds zodvRefs zodvParTargets = true := by

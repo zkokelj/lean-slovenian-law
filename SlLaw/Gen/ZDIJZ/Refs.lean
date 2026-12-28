@@ -118,12 +118,12 @@ def zdijzRefTargets : List (Option Nat) := [
   some 9, some 2, some 0, some 27, some 0, some 1, some 1, some 6, some 7, some 7, some 5, some 12,
   some 12, some 37, some 9, some 9, some 23, some 1, some 23, some 1, some 12, some 10, some 12, some 11,
   some 12, some 12, some 11, some 12, some 12, some 1, some 12, some 1, some 0, some 1, some 13, some 13,
-  some 13, some 13, some 9, some 53, some 53, some 12, some 20, some 22, some 4, some 25, some 26, some 25,
-  some 11, some 12, some 21, some 33, some 35, some 33, some 34, some 21, some 12, some 12, some 44, some 12,
+  some 13, some 13, some 9, some 54, some 54, some 12, some 20, some 22, some 4, some 25, some 26, some 25,
+  some 11, some 12, some 21, some 33, some 35, some 33, some 34, some 21, some 12, some 12, some 45, some 12,
   some 39, some 18, some 37, some 12, some 11, some 12, some 28, some 29, some 30, some 32, some 33, some 34,
-  some 35, some 39, some 40, some 41, some 42, some 41, some 43, some 15, some 23, some 18, some 52, some 39,
-  some 20, some 22, some 58, some 23, some 23, some 23, some 20, some 7, some 7, some 38, some 23, some 0,
-  some 27, some 41, some 54, some 20, some 27, some 54, some 21, some 27, some 22
+  some 35, some 39, some 40, some 41, some 42, some 41, some 44, some 15, some 23, some 18, some 53, some 39,
+  some 20, some 22, some 59, some 23, some 23, some 23, some 20, some 7, some 7, some 38, some 23, some 0,
+  some 27, some 41, some 55, some 20, some 27, some 55, some 21, some 27, some 22
 ]
 
 end SlLaw.ZDIJZ

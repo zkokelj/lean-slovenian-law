@@ -151,6 +151,8 @@ def zil1Articles : List Article := [
   { id := "121.a", title := "(povrnitev škode)", status := .inForce },
   { id := "121.b", title := "(stranski udeleženec)", status := .inForce },
   { id := "122", title := "(dodatne določbe zaradi kršitve patenta)", status := .inForce },
+  { id := "a122.a", title := "(neuporaba kot način obrambe v postopku zaradi kršitve znamke)", status := .inForce },
+  { id := "b122.a", title := "(način obrambe imetnika kasnejše znamke v postopku zaradi kršitve znamke)", status := .inForce },
   { id := "122.a", title := "(predložitev dokazov)", status := .inForce },
   { id := "123", title := "(začasne odredbe)", status := .inForce },
   { id := "123.a", title := "(izdaja začasne odredbe pri kršitvi patenta)", status := .inForce },

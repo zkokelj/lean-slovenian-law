@@ -767,8 +767,8 @@ def toZIZ : List XRef := [
 ]
 
 def toZIZTargets : List (Option Nat) := [
-  some 319, some 320, some 321, some 318, some 319, some 98, some 122, some 123, some 155, some 170, some 318, some 319,
-  some 160, some 160, some 98, some 20, some 20
+  some 320, some 321, some 322, some 319, some 320, some 99, some 123, some 124, some 156, some 171, some 319, some 320,
+  some 161, some 161, some 99, some 20, some 20
 ]
 
 theorem toZIZ_targets_ok : xtargetsOk SlLaw.ZIZ.zizArticleIds toZIZ toZIZTargets = true := by decide +kernel
@@ -1282,6 +1282,12 @@ def toZKP : List XRef := [
   { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "152", citedPar := none },
   { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "155", citedPar := none },
   { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "155.a", citedPar := none },
+  { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "149.a", citedPar := none },
+  { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "149.b", citedPar := some 1 },
+  { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "150", citedPar := none },
+  { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "151", citedPar := none },
+  { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "152", citedPar := none },
+  { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "155", citedPar := none },
   { citingAct := "ZPNOVS", citing := "4", citedAct := "ZKP", cited := "155.a", citedPar := none },
   { citingAct := "ZIUETDS", citing := "11", citedAct := "ZKP", cited := "83", citedPar := some 3 },
   { citingAct := "ZIUETDS", citing := "11", citedAct := "ZKP", cited := "83", citedPar := some 5 },
@@ -1291,10 +1297,11 @@ def toZKP : List XRef := [
 ]
 
 def toZKPTargets : List (Option Nat) := [
-  some 196, some 195, some 196, some 25, some 25, some 532, some 300, some 166, some 195, some 196, some 176, some 196,
-  some 196, some 196, some 195, some 196, some 196, some 196, some 428, some 288, some 431, some 25, some 640, some 641,
-  some 642, some 643, some 644, some 645, some 646, some 647, some 648, some 170, some 171, some 176, some 179, some 180,
-  some 183, some 184, some 184, some 88, some 88, some 196, some 431, some 431
+  some 196, some 195, some 196, some 25, some 25, some 533, some 301, some 166, some 195, some 196, some 176, some 196,
+  some 196, some 196, some 195, some 196, some 196, some 196, some 429, some 289, some 432, some 25, some 641, some 642,
+  some 643, some 644, some 645, some 646, some 647, some 648, some 649, some 170, some 171, some 176, some 179, some 180,
+  some 183, some 184, some 170, some 171, some 176, some 179, some 180, some 183, some 184, some 88, some 88, some 196,
+  some 432, some 432
 ]
 
 theorem toZKP_targets_ok : xtargetsOk SlLaw.ZKP.zkpArticleIds toZKP toZKPTargets = true := by decide +kernel
@@ -1508,14 +1515,14 @@ def toZDoh2 : List XRef := [
 def toZDoh2Targets : List (Option Nat) := [
   some 48, some 74, some 49, some 74, some 48, some 74, some 16, some 48, some 49, some 49, some 73, some 75,
   some 75, some 77, some 141, some 141, some 141, some 75, some 75, some 141, some 75, some 47, some 75, some 75,
-  some 75, some 16, some 134, some 134, some 134, some 103, some 107, some 71, some 76, some 147, some 147, some 146,
-  some 147, some 76, some 120, some 120, some 160, some 160, some 160, some 70, some 70, some 76, some 24, some 39,
-  some 160, some 160, some 122, some 130, some 134, some 160, some 130, some 134, some 42, some 74, some 135, some 75,
-  some 116, some 160, some 127, some 41, some 43, some 44, some 42, some 160, some 120, some 160, some 130, some 134,
-  some 160, some 160, some 130, some 134, some 50, some 50, some 23, some 50, some 71, some 50, some 71, some 64,
+  some 75, some 16, some 134, some 134, some 134, some 103, some 107, some 71, some 76, some 148, some 148, some 147,
+  some 148, some 76, some 120, some 120, some 162, some 162, some 162, some 70, some 70, some 76, some 24, some 39,
+  some 162, some 162, some 122, some 130, some 134, some 162, some 130, some 134, some 42, some 74, some 135, some 75,
+  some 116, some 162, some 127, some 41, some 43, some 44, some 42, some 162, some 120, some 162, some 130, some 134,
+  some 162, some 162, some 130, some 134, some 50, some 50, some 23, some 50, some 71, some 50, some 71, some 64,
   some 65, some 71, some 115, some 21, some 39, some 44, some 44, some 139, some 120, some 50, some 61, some 49,
-  some 61, some 49, some 49, some 149, some 44, some 139, some 60, some 61, some 62, some 72, some 73, some 50,
-  some 50, some 149, some 132, some 132, some 15
+  some 61, some 49, some 49, some 151, some 44, some 139, some 60, some 61, some 62, some 72, some 73, some 50,
+  some 50, some 151, some 132, some 132, some 15
 ]
 
 theorem toZDoh2_targets_ok : xtargetsOk SlLaw.ZDoh2.zdoh2ArticleIds toZDoh2 toZDoh2Targets = true := by decide +kernel
@@ -1619,13 +1626,13 @@ def toZDavP2 : List XRef := [
 ]
 
 def toZDavP2Targets : List (Option Nat) := [
-  some 164, some 438, some 64, some 65, some 67, some 88, some 88, some 534, some 535, some 536, some 534, some 535,
-  some 536, some 65, some 69, some 65, some 69, some 192, some 28, some 192, some 498, some 498, some 497, some 498,
-  some 453, some 463, some 557, some 455, some 464, some 486, some 504, some 69, some 164, some 46, some 38, some 184,
+  some 164, some 439, some 64, some 65, some 67, some 88, some 88, some 535, some 536, some 537, some 535, some 536,
+  some 537, some 65, some 69, some 65, some 69, some 192, some 28, some 192, some 499, some 499, some 498, some 499,
+  some 454, some 464, some 558, some 456, some 465, some 487, some 505, some 69, some 164, some 46, some 38, some 184,
   some 142, some 113, some 113, some 113, some 113, some 113, some 122, some 130, some 122, some 121, some 123, some 122,
-  some 123, some 450, some 542, some 542, some 542, some 471, some 570, some 454, some 557, some 450, some 542, some 542,
-  some 542, some 471, some 570, some 454, some 557, some 122, some 122, some 121, some 122, some 123, some 121, some 123,
-  some 122, some 123, some 417, some 417, some 147, some 148, some 215, some 583, some 64, some 64
+  some 123, some 451, some 543, some 543, some 543, some 472, some 571, some 455, some 558, some 451, some 543, some 543,
+  some 543, some 472, some 571, some 455, some 558, some 122, some 122, some 121, some 122, some 123, some 121, some 123,
+  some 122, some 123, some 418, some 418, some 147, some 148, some 215, some 584, some 64, some 64
 ]
 
 theorem toZDavP2_targets_ok : xtargetsOk SlLaw.ZDavP2.zdavp2ArticleIds toZDavP2 toZDavP2Targets = true := by decide +kernel
@@ -3586,7 +3593,7 @@ theorem toZJF_unresolved :
 /-- References to an article not in force, as (citing act, citing, cited). -/
 theorem toZJF_to_not_in_force :
     (toZJF.filter (fun r => SlLaw.ZJF.zjfNotInForceIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZJZP", "153", "80.j"), ("ZIPRS2122", "71", "9.a"), ("ZIPRS2122", "71", "9.c"), ("ZIPRS2425", "70", "9.a"), ("ZIPRS2425", "70", "9.c"), ("ZIPRS2324", "74", "9.a"), ("ZIPRS2324", "74", "9.c"), ("ZIPRS2223", "75", "9.a"), ("ZIPRS2223", "75", "9.c"), ("ZIPRS2526", "69", "9.a"), ("ZIPRS2526", "69", "9.c"), ("ZIPRS2021", "67.c", "9.a"), ("ZIPRS2021", "67.c", "9.c"), ("ZIPRS2021", "67.c", "9.g"), ("ZFisP1", "16", "9.a"), ("ZFisP1", "16", "9.e"), ("ZFisP1", "16", "9.f"), ("ZFisP1", "16", "9.g"), ("ZFisP1", "16", "9.h"), ("ZFisP1", "16", "9.i"), ("ZFisP1", "16", "9.j"), ("ZFisP1", "16", "9.k"), ("ZFisP1", "16", "9.l"), ("ZFisP1", "16", "9.m"), ("ZFisP1", "16", "9.n"), ("ZFisP1", "16", "9.o")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZJZP", "153", "80.j"), ("ZIPRS2122", "71", "9.a"), ("ZIPRS2122", "71", "9.č"), ("ZIPRS2122", "71", "9.c"), ("ZIPRS2425", "70", "9.a"), ("ZIPRS2425", "70", "9.č"), ("ZIPRS2425", "70", "9.c"), ("ZIPRS2324", "74", "9.a"), ("ZIPRS2324", "74", "9.č"), ("ZIPRS2324", "74", "9.c"), ("ZIPRS2223", "75", "9.a"), ("ZIPRS2223", "75", "9.č"), ("ZIPRS2223", "75", "9.c"), ("ZIPRS2526", "69", "9.a"), ("ZIPRS2526", "69", "9.č"), ("ZIPRS2526", "69", "9.c"), ("ZIPRS2021", "67.c", "9.a"), ("ZIPRS2021", "67.c", "9.č"), ("ZIPRS2021", "67.c", "9.c"), ("ZIPRS2021", "67.c", "9.g"), ("ZFisP1", "16", "9.a"), ("ZFisP1", "16", "9.b"), ("ZFisP1", "16", "9.č"), ("ZFisP1", "16", "9.d"), ("ZFisP1", "16", "9.e"), ("ZFisP1", "16", "9.f"), ("ZFisP1", "16", "9.g"), ("ZFisP1", "16", "9.h"), ("ZFisP1", "16", "9.i"), ("ZFisP1", "16", "9.j"), ("ZFisP1", "16", "9.k"), ("ZFisP1", "16", "9.l"), ("ZFisP1", "16", "9.m"), ("ZFisP1", "16", "9.n"), ("ZFisP1", "16", "9.o")] := by
   decide +kernel
 
 /-- References from other acts to GZ-1. -/
@@ -4224,7 +4231,7 @@ def toZN : List XRef := [
 ]
 
 def toZNTargets : List (Option Nat) := [
-  some 107, some 96, some 97, some 76, some 23
+  some 108, some 97, some 98, some 77, some 23
 ]
 
 theorem toZN_targets_ok : xtargetsOk SlLaw.ZN.znArticleIds toZN toZNTargets = true := by decide +kernel
@@ -4327,7 +4334,7 @@ theorem toZTFI_unresolved :
 /-- References to an article not in force, as (citing act, citing, cited). -/
 theorem toZTFI_to_not_in_force :
     (toZTFI.filter (fun r => SlLaw.ZTFI.ztfiNotInForceIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZTFI1", "554", "186"), ("ZTFI1", "554", "186"), ("ZTFI1", "557", "36"), ("ZPNPID", "4", "101")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZTFI1", "554", "186"), ("ZTFI1", "554", "186"), ("ZTFI1", "557", "49"), ("ZTFI1", "557", "36"), ("ZPNPID", "4", "101")] := by
   decide +kernel
 
 /-- References from other acts to ZISDU-3. -/
@@ -4687,14 +4694,14 @@ def toZSV : List XRef := [
 ]
 
 def toZSVTargets : List (Option Nat) := [
-  some 208, some 128, some 52, some 132, some 133, some 136, some 134, some 164, some 132, some 17, some 132, some 133,
-  some 136, some 134, some 245, some 132, some 245, some 11, some 128, some 128, some 52, some 128, some 52, some 16,
+  some 209, some 128, some 52, some 132, some 133, some 136, some 134, some 164, some 132, some 17, some 132, some 133,
+  some 136, some 134, some 246, some 132, some 246, some 11, some 128, some 128, some 52, some 128, some 52, some 16,
   some 16, some 132, some 133, some 134, some 136, some 128, some 52, some 16, some 16, some 132, some 133, some 134,
   some 136, some 128, some 52, some 132, some 133, some 134, some 136, some 19, some 19, some 19, some 83, some 83,
   some 16, some 16, some 16, some 19, some 19, some 19, some 19, some 19, some 19, some 19, some 19, some 19,
   some 19, some 19, some 19, some 19, some 19, some 102, some 52, some 156, some 132, some 133, some 134, some 136,
-  some 223, some 226, some 223, some 226, some 132, some 133, some 134, some 136, some 229, some 34, some 34, some 34,
-  some 40, some 223, some 226, some 132, some 132, some 132, some 132, some 132, some 132, some 132, some 132, some 132,
+  some 224, some 227, some 224, some 227, some 132, some 133, some 134, some 136, some 230, some 34, some 34, some 34,
+  some 40, some 224, some 227, some 132, some 132, some 132, some 132, some 132, some 132, some 132, some 132, some 132,
   some 132, some 132, some 132, some 132, some 132, some 132, some 132, some 132, some 17
 ]
 
@@ -4776,7 +4783,7 @@ theorem toZVCP1_unresolved :
 /-- References to an article not in force, as (citing act, citing, cited). -/
 theorem toZVCP1_to_not_in_force :
     (toZVCP1.filter (fun r => SlLaw.ZVCP1.zvcp1NotInForceIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZPrCP", "115", "130"), ("ZPrCP", "115", "131"), ("ZPrCP", "115", "132"), ("ZVoz1", "98", "17.a"), ("ZDCOPMD", "45", "73"), ("ZDCOPMD", "45", "74"), ("ZDCOPMD", "45", "75"), ("ZDCOPMD", "45", "76"), ("ZDCOPMD", "45", "77"), ("ZDCOPMD", "45", "78"), ("ZDCOPMD", "45", "79"), ("ZDCOPMD", "45", "80"), ("ZDCOPMD", "45", "81")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZPrCP", "115", "32"), ("ZPrCP", "115", "130"), ("ZPrCP", "115", "131"), ("ZPrCP", "115", "132"), ("ZVoz1", "98", "17.a"), ("ZDCOPMD", "45", "73"), ("ZDCOPMD", "45", "74"), ("ZDCOPMD", "45", "75"), ("ZDCOPMD", "45", "76"), ("ZDCOPMD", "45", "77"), ("ZDCOPMD", "45", "78"), ("ZDCOPMD", "45", "79"), ("ZDCOPMD", "45", "80"), ("ZDCOPMD", "45", "81")] := by
   decide +kernel
 
 /-- References from other acts to ZV-1. -/
@@ -5043,8 +5050,8 @@ def toSZ1 : List XRef := [
 ]
 
 def toSZ1Targets : List (Option Nat) := [
-  some 212, some 89, some 131, some 131, some 131, some 89, some 182, some 38, some 133, some 134, some 30, some 113,
-  some 209, some 137
+  some 216, some 89, some 131, some 131, some 131, some 89, some 186, some 38, some 133, some 134, some 30, some 113,
+  some 213, some 137
 ]
 
 theorem toSZ1_targets_ok : xtargetsOk SlLaw.SZ1.sz1ArticleIds toSZ1 toSZ1Targets = true := by decide +kernel
@@ -5104,10 +5111,10 @@ def toZON : List XRef := [
 ]
 
 def toZONTargets : List (Option Nat) := [
-  some 136, some 137, some 129, some 134, some 135, some 136, some 171, some 104, some 131, some 137, some 135, some 128,
+  some 136, some 138, some 129, some 134, some 135, some 136, some 172, some 104, some 131, some 138, some 135, some 128,
   some 131, some 101, some 71, some 72, some 73, some 74, some 75, some 76, some 79, some 80, some 81, some 82,
-  some 83, some 84, some 85, some 86, some 87, some 88, some 89, some 90, some 91, some 128, some 131, some 137,
-  some 135, some 137
+  some 83, some 84, some 85, some 86, some 87, some 88, some 89, some 90, some 91, some 128, some 131, some 138,
+  some 135, some 138
 ]
 
 theorem toZON_targets_ok : xtargetsOk SlLaw.ZON.zonArticleIds toZON toZONTargets = true := by decide +kernel
@@ -5128,12 +5135,14 @@ theorem toZON_to_not_in_force :
 def toZKme2 : List XRef := [
   { citingAct := "ZPOmK2", citing := "144", citedAct := "ZKme2", cited := "172", citedPar := some 7 },
   { citingAct := "ZPOmK2", citing := "144", citedAct := "ZKme2", cited := "177.a", citedPar := none },
+  { citingAct := "ZPOmK2", citing := "144", citedAct := "ZKme2", cited := "172", citedPar := some 7 },
+  { citingAct := "ZPOmK2", citing := "144", citedAct := "ZKme2", cited := "177.a", citedPar := none },
   { citingAct := "ZSRR2", citing := "25", citedAct := "ZKme2", cited := "12", citedPar := none },
   { citingAct := "ZZUPPODG", citing := "17.a", citedAct := "ZKme2", cited := "65", citedPar := none }
 ]
 
 def toZKme2Targets : List (Option Nat) := [
-  some 171, none, some 11, some 64
+  some 171, none, some 171, none, some 11, some 64
 ]
 
 theorem toZKme2_targets_ok : xtargetsOk SlLaw.ZKme2.zkme2ArticleIds toZKme2 toZKme2Targets = true := by decide +kernel
@@ -5141,7 +5150,7 @@ theorem toZKme2_targets_ok : xtargetsOk SlLaw.ZKme2.zkme2ArticleIds toZKme2 toZK
 /-- References to an article that does not exist, as (citing act, citing, cited). -/
 theorem toZKme2_unresolved :
     (toZKme2.filter (fun r => !SlLaw.ZKme2.zkme2ArticleIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZPOmK2", "144", "177.a")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZPOmK2", "144", "177.a"), ("ZPOmK2", "144", "177.a")] := by
   rw [xunresolved_of_targets _ _ _ toZKme2_targets_ok]; decide +kernel
 
 /-- References to an article not in force, as (citing act, citing, cited). -/
@@ -5370,8 +5379,8 @@ def toZPCP2 : List XRef := [
 ]
 
 def toZPCP2Targets : List (Option Nat) := [
-  some 66, some 67, some 131, some 132, some 67, some 65, some 64, some 64, some 64, some 64, some 62, some 3,
-  some 60, some 64, some 18, some 32, some 98, some 101
+  some 66, some 67, some 132, some 133, some 67, some 65, some 64, some 64, some 64, some 64, some 62, some 3,
+  some 60, some 64, some 18, some 32, some 99, some 102
 ]
 
 theorem toZPCP2_targets_ok : xtargetsOk SlLaw.ZPCP2.zpcp2ArticleIds toZPCP2 toZPCP2Targets = true := by decide +kernel
@@ -5709,13 +5718,13 @@ def toZKZ : List XRef := [
 ]
 
 def toZKZTargets : List (Option Nat) := [
-  some 18, some 41, some 42, some 43, some 44, some 45, some 46, some 47, some 48, some 49, some 50, some 51,
-  some 52, some 19, some 20, some 19, some 20, some 22, some 119, some 128, some 131, some 110, some 18, some 41,
-  some 42, some 43, some 44, some 45, some 46, some 47, some 48, some 49, some 50, some 51, some 52, some 19,
-  some 20, some 19, some 20, some 22, some 11, some 11, some 11, some 11, some 14, some 46, some 47, some 79,
-  some 119, some 23, some 119, some 23, some 119, some 23, some 11, some 11, some 119, some 23, some 79, some 119,
-  some 23, some 119, some 23, some 79, some 119, some 23, some 119, some 23, some 55, some 35, some 18, some 18,
-  some 18, some 11, some 36
+  some 19, some 42, some 43, some 44, some 45, some 46, some 47, some 48, some 49, some 50, some 51, some 52,
+  some 53, some 20, some 21, some 20, some 21, some 23, some 120, some 129, some 132, some 111, some 19, some 42,
+  some 43, some 44, some 45, some 46, some 47, some 48, some 49, some 50, some 51, some 52, some 53, some 20,
+  some 21, some 20, some 21, some 23, some 11, some 11, some 11, some 11, some 14, some 47, some 48, some 80,
+  some 120, some 24, some 120, some 24, some 120, some 24, some 11, some 11, some 120, some 24, some 80, some 120,
+  some 24, some 120, some 24, some 80, some 120, some 24, some 120, some 24, some 56, some 36, some 19, some 19,
+  some 19, some 11, some 37
 ]
 
 theorem toZKZ_targets_ok : xtargetsOk SlLaw.ZKZ.zkzArticleIds toZKZ toZKZTargets = true := by decide +kernel
@@ -6282,7 +6291,7 @@ def toZZad : List XRef := [
 ]
 
 def toZZadTargets : List (Option Nat) := [
-  some 129, some 129, some 132, some 129, none, some 21, some 25, some 129, some 132
+  some 130, some 130, some 133, some 130, none, some 21, some 25, some 130, some 133
 ]
 
 theorem toZZad_targets_ok : xtargetsOk SlLaw.ZZad.zzadArticleIds toZZad toZZadTargets = true := by decide +kernel
@@ -6382,6 +6391,8 @@ theorem toZVNDN_to_not_in_force :
 def toZObr : List XRef := [
   { citingAct := "ZPIZ2", citing := "413", citedAct := "ZObr", cited := "92", citedPar := none },
   { citingAct := "GZ1", citing := "141", citedAct := "ZObr", cited := "28", citedPar := none },
+  { citingAct := "ZVNDN", citing := "128", citedAct := "ZObr", cited := "136", citedPar := none },
+  { citingAct := "ZVNDN", citing := "128", citedAct := "ZObr", cited := "141", citedPar := none },
   { citingAct := "ZSSloV", citing := "3", citedAct := "ZObr", cited := "88", citedPar := some 10 },
   { citingAct := "ZSSloV", citing := "3", citedAct := "ZObr", cited := "92", citedPar := some 3 },
   { citingAct := "ZSSloV", citing := "24.a", citedAct := "ZObr", cited := "29", citedPar := some 1 },
@@ -6395,7 +6406,8 @@ def toZObr : List XRef := [
 ]
 
 def toZObrTargets : List (Option Nat) := [
-  some 97, some 27, some 93, some 97, some 28, some 66, some 47, some 99, some 115, some 33, some 33, some 55
+  some 97, some 27, none, none, some 93, some 97, some 28, some 66, some 47, some 99, some 115, some 33,
+  some 33, some 55
 ]
 
 theorem toZObr_targets_ok : xtargetsOk SlLaw.ZObr.zobrArticleIds toZObr toZObrTargets = true := by decide +kernel
@@ -6403,7 +6415,7 @@ theorem toZObr_targets_ok : xtargetsOk SlLaw.ZObr.zobrArticleIds toZObr toZObrTa
 /-- References to an article that does not exist, as (citing act, citing, cited). -/
 theorem toZObr_unresolved :
     (toZObr.filter (fun r => !SlLaw.ZObr.zobrArticleIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZVNDN", "128", "136"), ("ZVNDN", "128", "141")] := by
   rw [xunresolved_of_targets _ _ _ toZObr_targets_ok]; decide +kernel
 
 /-- References to an article not in force, as (citing act, citing, cited). -/
@@ -6476,7 +6488,7 @@ def toZVojI : List XRef := [
 ]
 
 def toZVojITargets : List (Option Nat) := [
-  some 8, some 3, some 77
+  some 8, some 3, some 78
 ]
 
 theorem toZVojI_targets_ok : xtargetsOk SlLaw.ZVojI.zvojiArticleIds toZVojI toZVojITargets = true := by decide +kernel
@@ -6910,7 +6922,7 @@ def toZZdrS : List XRef := [
   { citingAct := "ZIUZDS", citing := "64", citedAct := "ZZdrS", cited := "14", citedPar := none },
   { citingAct := "ZIUZDS", citing := "64", citedAct := "ZZdrS", cited := "44", citedPar := none },
   { citingAct := "ZNUNBZ", citing := "18", citedAct := "ZZdrS", cited := "20.a", citedPar := none },
-  { citingAct := "ZNUNBZ", citing := "35", citedAct := "ZZdrS", cited := "18.a", citedPar := none },
+  { citingAct := "ZNUNBZ", citing := "35", citedAct := "ZZdrS", cited := "a18.a", citedPar := none },
   { citingAct := "ZPPKZD", citing := "26", citedAct := "ZZdrS", cited := "44", citedPar := none },
   { citingAct := "ZPPKZD", citing := "26", citedAct := "ZZdrS", cited := "10", citedPar := none },
   { citingAct := "ZPPKZD", citing := "26", citedAct := "ZZdrS", cited := "61", citedPar := none },
@@ -6925,13 +6937,13 @@ def toZZdrS : List XRef := [
   { citingAct := "ZDIUPZ", citing := "27", citedAct := "ZZdrS", cited := "12.b", citedPar := some 3 },
   { citingAct := "ZDIUPZ", citing := "27", citedAct := "ZZdrS", cited := "11", citedPar := none },
   { citingAct := "ZDIUZDZ", citing := "5", citedAct := "ZZdrS", cited := "20.a", citedPar := none },
-  { citingAct := "ZDIUZDZ", citing := "11", citedAct := "ZZdrS", cited := "18.a", citedPar := none }
+  { citingAct := "ZDIUZDZ", citing := "11", citedAct := "ZZdrS", cited := "a18.a", citedPar := none }
 ]
 
 def toZZdrSTargets : List (Option Nat) := [
-  some 83, some 83, some 14, some 11, some 41, some 33, some 33, some 33, some 33, some 28, some 17, some 18,
-  some 60, some 27, some 24, some 60, some 9, some 79, some 79, some 60, some 11, some 12, some 17, some 18,
-  some 16, some 25, some 14, some 11, some 27, some 24
+  some 87, some 87, some 15, some 12, some 45, some 37, some 37, some 37, some 37, some 32, some 18, some 19,
+  some 64, some 31, some 25, some 64, some 10, some 83, some 83, some 64, some 12, some 13, some 18, some 19,
+  some 17, some 29, some 15, some 12, some 31, some 25
 ]
 
 theorem toZZdrS_targets_ok : xtargetsOk SlLaw.ZZdrS.zzdrsArticleIds toZZdrS toZZdrSTargets = true := by decide +kernel
@@ -7320,8 +7332,8 @@ def toZVrt : List XRef := [
 ]
 
 def toZVrtTargets : List (Option Nat) := [
-  some 53, some 57, some 51, some 57, some 89, some 57, some 60, some 57, some 57, some 57, some 57, some 47,
-  some 57
+  some 54, some 58, some 52, some 58, some 90, some 58, some 61, some 58, some 58, some 58, some 58, some 48,
+  some 58
 ]
 
 theorem toZVrt_targets_ok : xtargetsOk SlLaw.ZVrt.zvrtArticleIds toZVrt toZVrtTargets = true := by decide +kernel
@@ -7384,7 +7396,7 @@ def toZUNPEOVE : List XRef := [
 ]
 
 def toZUNPEOVETargets : List (Option Nat) := [
-  some 75, some 9, some 10, some 10, some 11, some 12, some 78, some 80, some 87
+  some 76, some 9, some 10, some 10, some 11, some 12, some 79, some 81, some 88
 ]
 
 theorem toZUNPEOVE_targets_ok : xtargetsOk SlLaw.ZUNPEOVE.zunpeoveArticleIds toZUNPEOVE toZUNPEOVETargets = true := by decide +kernel
@@ -7713,7 +7725,7 @@ theorem toZPlaP_unresolved :
 /-- References to an article not in force, as (citing act, citing, cited). -/
 theorem toZPlaP_to_not_in_force :
     (toZPlaP.filter (fun r => SlLaw.ZPlaP.zplapNotInForceIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZVKSES", "48", "26")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZFPPIPP", "499", "66"), ("ZVKSES", "48", "26")] := by
   decide +kernel
 
 /-- References from other acts to ZBNIP. -/
@@ -8092,9 +8104,9 @@ def toZOPNN : List XRef := [
 ]
 
 def toZOPNNTargets : List (Option Nat) := [
-  some 15, some 55, some 55, some 0, some 47, some 51, some 52, some 48, some 49, some 50, some 52, some 53,
-  some 55, some 55, some 57, some 75, some 75, some 48, some 49, some 49, some 50, some 51, some 52, some 53,
-  some 57, some 57, some 75, some 75, some 17, some 54
+  some 15, some 56, some 56, some 0, some 48, some 52, some 53, some 49, some 50, some 51, some 53, some 54,
+  some 56, some 56, some 58, some 76, some 76, some 49, some 50, some 50, some 51, some 52, some 53, some 54,
+  some 58, some 58, some 76, some 76, some 17, some 55
 ]
 
 theorem toZOPNN_targets_ok : xtargetsOk SlLaw.ZOPNN.zopnnArticleIds toZOPNN toZOPNNTargets = true := by decide +kernel
@@ -9095,8 +9107,8 @@ def toZFO1 : List XRef := [
 ]
 
 def toZFO1Targets : List (Option Nat) := [
-  some 6, some 32, some 11, some 10, some 32, some 34, some 19, some 19, some 19, some 25, some 19, some 25,
-  some 19, some 32, some 34, some 19, some 5, some 19, some 23, some 31
+  some 6, some 33, some 11, some 10, some 33, some 35, some 20, some 20, some 20, some 26, some 20, some 26,
+  some 20, some 33, some 35, some 20, some 5, some 20, some 24, some 32
 ]
 
 theorem toZFO1_targets_ok : xtargetsOk SlLaw.ZFO1.zfo1ArticleIds toZFO1 toZFO1Targets = true := by decide +kernel
@@ -10609,7 +10621,7 @@ def toZZVN : List XRef := [
 ]
 
 def toZZVNTargets : List (Option Nat) := [
-  some 1, some 2, some 17, some 18
+  some 1, some 2, some 19, some 20
 ]
 
 theorem toZZVN_targets_ok : xtargetsOk SlLaw.ZZVN.zzvnArticleIds toZZVN toZZVNTargets = true := by decide +kernel
@@ -11244,13 +11256,14 @@ def toZPSV : List XRef := [
   { citingAct := "ZSDP1", citing := "119", citedAct := "ZPSV", cited := "17", citedPar := none },
   { citingAct := "ZSDP1", citing := "119", citedAct := "ZPSV", cited := "18", citedPar := none },
   { citingAct := "ZUJF", citing := "228", citedAct := "ZPSV", cited := "11", citedPar := none },
+  { citingAct := "ZUJF", citing := "228", citedAct := "ZPSV", cited := "11", citedPar := none },
   { citingAct := "ZUJF", citing := "228", citedAct := "ZPSV", cited := "11", citedPar := none }
 ]
 
 def toZPSVTargets : List (Option Nat) := [
   some 11, some 1, some 2, some 3, some 4, some 5, some 15, some 16, some 17, some 18, some 20, some 2,
   some 5, some 11, some 1, some 2, some 3, some 4, some 5, some 15, some 16, some 17, some 20, some 11,
-  some 11
+  some 11, some 11
 ]
 
 theorem toZPSV_targets_ok : xtargetsOk SlLaw.ZPSV.zpsvArticleIds toZPSV toZPSVTargets = true := by decide +kernel
@@ -12128,7 +12141,7 @@ theorem toZS_unresolved :
 /-- References to an article not in force, as (citing act, citing, cited). -/
 theorem toZS_to_not_in_force :
     (toZS.filter (fun r => SlLaw.ZS.zsNotInForceIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZSSve", "63", "18"), ("ZSSve", "63", "19"), ("ZSSve", "63", "20"), ("ZSSve", "63", "21"), ("ZSSve", "63", "22"), ("ZSSve", "63", "24"), ("ZSSve", "63", "25"), ("ZSSve", "63", "26"), ("ZSSve", "63", "27"), ("ZSSve", "63", "28"), ("ZSSve", "63", "28.a"), ("ZSSve", "63", "28.č"), ("ZSSve", "63", "28.d"), ("ZSSve", "63", "29"), ("ZSICT", "56", "84"), ("ZSICT", "56", "85"), ("ZSICT", "56", "86"), ("ZSICT", "56", "87"), ("ZSICT", "56", "88"), ("ZSICT", "56", "89"), ("ZSICT", "56", "90"), ("ZSICT", "56", "91"), ("ZSICT", "56", "92"), ("ZSICT", "56", "93"), ("ZSICT", "56", "94"), ("ZSICT", "56", "95"), ("ZSICT", "56", "95.a"), ("ZSICT", "56", "96")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZSSve", "63", "18"), ("ZSSve", "63", "19"), ("ZSSve", "63", "20"), ("ZSSve", "63", "21"), ("ZSSve", "63", "22"), ("ZSSve", "63", "23"), ("ZSSve", "63", "24"), ("ZSSve", "63", "25"), ("ZSSve", "63", "26"), ("ZSSve", "63", "27"), ("ZSSve", "63", "28"), ("ZSSve", "63", "28.a"), ("ZSSve", "63", "28.č"), ("ZSSve", "63", "28.d"), ("ZSSve", "63", "29"), ("ZSICT", "56", "84"), ("ZSICT", "56", "85"), ("ZSICT", "56", "86"), ("ZSICT", "56", "87"), ("ZSICT", "56", "88"), ("ZSICT", "56", "89"), ("ZSICT", "56", "90"), ("ZSICT", "56", "91"), ("ZSICT", "56", "92"), ("ZSICT", "56", "93"), ("ZSICT", "56", "94"), ("ZSICT", "56", "95"), ("ZSICT", "56", "95.a"), ("ZSICT", "56", "96")] := by
   decide +kernel
 
 /-- References from other acts to SZ. -/
@@ -12258,7 +12271,7 @@ def toZZZPB : List XRef := [
 ]
 
 def toZZZPBTargets : List (Option Nat) := [
-  some 95, some 84, some 84, some 84, some 8, some 8, some 10, some 8, some 10, some 10, some 10, some 10,
+  some 96, some 85, some 85, some 85, some 8, some 8, some 10, some 8, some 10, some 10, some 10, some 10,
   some 10, some 10, some 10, some 47
 ]
 
@@ -12508,14 +12521,16 @@ def toZLPP : List XRef := [
   { citingAct := "ZPPOLS", citing := "1", citedAct := "ZLPP", cited := "50", citedPar := some 2 },
   { citingAct := "ZPPOLS", citing := "1", citedAct := "ZLPP", cited := "48", citedPar := none },
   { citingAct := "ZPPOLS", citing := "15", citedAct := "ZLPP", cited := "31", citedPar := none },
+  { citingAct := "ZPPOLS", citing := "15", citedAct := "ZLPP", cited := "25.a", citedPar := none },
+  { citingAct := "ZPPOLS", citing := "17", citedAct := "ZLPP", cited := "25.a", citedPar := none },
   { citingAct := "ZPPOLS", citing := "23", citedAct := "ZLPP", cited := "20", citedPar := some 6 },
   { citingAct := "ZPPOLS", citing := "25.a", citedAct := "ZLPP", cited := "44", citedPar := some 2 },
   { citingAct := "ZPPOLS", citing := "25.b", citedAct := "ZLPP", cited := "44", citedPar := none },
   { citingAct := "ZPPOLS", citing := "25.c", citedAct := "ZLPP", cited := "50", citedPar := some 4 },
-  { citingAct := "ZPPOLS", citing := "25.d", citedAct := "ZLPP", cited := "49", citedPar := none },
-  { citingAct := "ZPPOLS", citing := "25.d", citedAct := "ZLPP", cited := "49.a", citedPar := none },
-  { citingAct := "ZPPOLS", citing := "25.d", citedAct := "ZLPP", cited := "48", citedPar := none },
-  { citingAct := "ZPPOLS", citing := "25.d", citedAct := "ZLPP", cited := "48.a", citedPar := none },
+  { citingAct := "ZPPOLS", citing := "25.e", citedAct := "ZLPP", cited := "49", citedPar := none },
+  { citingAct := "ZPPOLS", citing := "25.e", citedAct := "ZLPP", cited := "49.a", citedPar := none },
+  { citingAct := "ZPPOLS", citing := "25.e", citedAct := "ZLPP", cited := "48", citedPar := none },
+  { citingAct := "ZPPOLS", citing := "25.e", citedAct := "ZLPP", cited := "48.a", citedPar := none },
   { citingAct := "ZPPOLS", citing := "25.h", citedAct := "ZLPP", cited := "48", citedPar := none },
   { citingAct := "ZPPOLS", citing := "25.h", citedAct := "ZLPP", cited := "48.a", citedPar := none },
   { citingAct := "ZPPOLS", citing := "25.h", citedAct := "ZLPP", cited := "48", citedPar := none },
@@ -12533,12 +12548,12 @@ def toZLPP : List XRef := [
 
 def toZLPPTargets : List (Option Nat) := [
   some 4, some 4, some 3, some 19, some 18, some 18, some 19, none, some 18, some 19, none, some 19,
-  some 18, some 21, some 22, some 24, some 28, none, none, none, none, none, none, none,
-  none, none, none, none, none, some 10, some 30, some 4, some 4, some 32, some 32, some 8,
+  some 18, some 21, some 22, some 24, some 29, some 25, none, none, none, none, none, none,
+  none, none, none, none, none, some 10, some 31, some 4, some 4, some 33, some 33, some 8,
   some 8, some 9, some 10, some 11, some 12, some 13, some 14, some 15, some 18, none, some 19, some 19,
-  none, none, some 19, none, none, some 30, some 19, none, none, none, none, none,
-  none, none, none, none, none, none, some 19, some 14, none, some 19, none, none,
-  some 19, none, none
+  none, none, some 19, none, none, some 31, some 25, some 25, some 19, none, none, none,
+  none, none, none, none, none, none, none, none, some 19, some 14, none, some 19,
+  none, none, some 19, none, none
 ]
 
 theorem toZLPP_targets_ok : xtargetsOk SlLaw.ZLPP.zlppArticleIds toZLPP toZLPPTargets = true := by decide +kernel
@@ -12546,7 +12561,7 @@ theorem toZLPP_targets_ok : xtargetsOk SlLaw.ZLPP.zlppArticleIds toZLPP toZLPPTa
 /-- References to an article that does not exist, as (citing act, citing, cited). -/
 theorem toZLPP_unresolved :
     (toZLPP.filter (fun r => !SlLaw.ZLPP.zlppArticleIds.contains r.cited)).map
-      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZZLPPO", "4", "50"), ("ZZLPPO", "13", "50"), ("ZZLPPO", "30", "25.a"), ("ZZLPPO", "43", "48.b"), ("ZZLPPO", "43", "48.c"), ("ZZLPPO", "43", "48.b"), ("ZZLPPO", "44", "48"), ("ZZLPPO", "44", "48.a"), ("ZZLPPO", "44", "48"), ("ZZLPPO", "44", "48.a"), ("ZZLPPO", "44", "48"), ("ZZLPPO", "44", "48.a"), ("ZZLPPO", "46", "48.b"), ("ZZLPPO", "46", "48.c"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "48"), ("ZPPOLS", "25.a", "44"), ("ZPPOLS", "25.b", "44"), ("ZPPOLS", "25.c", "50"), ("ZPPOLS", "25.d", "49"), ("ZPPOLS", "25.d", "49.a"), ("ZPPOLS", "25.d", "48"), ("ZPPOLS", "25.d", "48.a"), ("ZPPOLS", "25.h", "48"), ("ZPPOLS", "25.h", "48.a"), ("ZPPOLS", "25.h", "48"), ("ZPPOLS", "25.h", "48.a"), ("ZPPOLS", "25.k", "49"), ("ZPPOLS", "25.l", "48"), ("ZPPOLS", "25.m", "50"), ("ZPPOLS", "25.m", "50"), ("ZPPOLS", "25.m", "50")] := by
+      (fun r => (r.citingAct, r.citing, r.cited)) = [("ZZLPPO", "4", "50"), ("ZZLPPO", "13", "50"), ("ZZLPPO", "43", "48.b"), ("ZZLPPO", "43", "48.c"), ("ZZLPPO", "43", "48.b"), ("ZZLPPO", "44", "48"), ("ZZLPPO", "44", "48.a"), ("ZZLPPO", "44", "48"), ("ZZLPPO", "44", "48.a"), ("ZZLPPO", "44", "48"), ("ZZLPPO", "44", "48.a"), ("ZZLPPO", "46", "48.b"), ("ZZLPPO", "46", "48.c"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "50"), ("ZPPOLS", "1", "48"), ("ZPPOLS", "25.a", "44"), ("ZPPOLS", "25.b", "44"), ("ZPPOLS", "25.c", "50"), ("ZPPOLS", "25.e", "49"), ("ZPPOLS", "25.e", "49.a"), ("ZPPOLS", "25.e", "48"), ("ZPPOLS", "25.e", "48.a"), ("ZPPOLS", "25.h", "48"), ("ZPPOLS", "25.h", "48.a"), ("ZPPOLS", "25.h", "48"), ("ZPPOLS", "25.h", "48.a"), ("ZPPOLS", "25.k", "49"), ("ZPPOLS", "25.l", "48"), ("ZPPOLS", "25.m", "50"), ("ZPPOLS", "25.m", "50"), ("ZPPOLS", "25.m", "50")] := by
   rw [xunresolved_of_targets _ _ _ toZLPP_targets_ok]; decide +kernel
 
 /-- References to an article not in force, as (citing act, citing, cited). -/
@@ -12768,6 +12783,6 @@ theorem toZVRS_to_not_in_force :
       (fun r => (r.citingAct, r.citing, r.cited)) = [] := by
   decide +kernel
 
-theorem crossref_count : toZDR1.length + toZGD1.length + toZPP.length + toOZ.length + toZIZ.length + toZUP.length + toZUS1.length + toKZ1.length + toZKP.length + toZP1.length + toZDDV1.length + toZDoh2.length + toZDavP2.length + toZPIZ2.length + toZVOP2.length + toSPZ.length + toZFPPIPP.length + toZJN3.length + toZVZD1.length + toZUTD.length + toZLS.length + toDZ.length + toZPOmK2.length + toZTFI1.length + toZZK1.length + toZASP.length + toZZavar1.length + toZSReg.length + toZD.length + toZOdv.length + toZDSS1.length + toZDIJZ.length + toZDDPO2.length + toZTro1.length + toZZVZZ.length + toZSDP1.length + toZKolP.length + toZSDU.length + toZJF.length + toGZ1.length + toZUreP3.length + toZVO2.length + toZEKom2.length + toZTuj2.length + toZPacP.length + toZSPJS.length + toZUJF.length + toZPrCP.length + toZPreZP1.length + toZBan4.length + toZJU1.length + toZN.length + toZViS1.length + toPZ.length + toZTFI.length + toZISDU3.length + toZUAIS.length + toZPlaSSIED.length + toZIKS1.length + toZRPPB1.length + toZLet1.length + toZDO.length + toZSV.length + toZDT1.length + toZVCP1.length + toZV1.length + toZVO1.length + toSZ1.length + toZON.length + toZKme2.length + toZZdr2.length + toZIUOPZP.length + toZRev2.length + toZOEE.length + toZOAIS.length + toEZ2.length + toZPCP2.length + toZNPPol.length + toZPol.length + toZOFVI.length + toZRud1.length + toZS1.length + toZKZ.length + toZKN.length + toZUJIK.length + toZZDej.length + toZCes2.length + toZDOsk1.length + toZORZFS.length + toPoZ.length + toZOsn.length + toZOP.length + toZZad.length + toZVet.length + toZODPol.length + toZVNDN.length + toZObr.length + toZSROVE1.length + toZVKD1.length + toZVojI.length + toZIS.length + toZIUPOPDVE.length + toZLD1.length + toZZiv.length + toZIUZEOP.length + toZZUOOP.length + toZG.length + toZStip1.length + toZMEPIZ1.length + toZSod.length + toZSTSPJS.length + toZZdrS.length + toZDZdr.length + toZFU.length + toZVZelP1.length + toZSpo1.length + toZVoz1.length + toZZZ1.length + toZVMS.length + toZORSSZNM.length + toZVDAGA.length + toZOro1.length + toZPVPJN.length + toZPSI1.length + toZZVR1.length + toZVrt.length + toZSPDSLS1.length + toZUNPEOVE.length + toZJC.length + toZDU1.length + toZZRZI.length + toZJNPOV.length + toZURE.length + toZDLov1.length + toZIntPK.length + toZZelP.length + toZZSDT.length + toZDen.length + toZPlaP.length + toZBNIP.length + toZPre1.length + toZUPJS.length + toZSVarPre.length + toZKem.length + toZIPRS2122.length + toZMV1.length + toZIUOOPE.length + toZIPRS2324.length + toZOPNN.length + toZKUASP.length + toZIPRS2223.length + toZDUPSOP.length + toZIPRS2526.length + toZNB.length + toZZNPO.length + toZIRD.length + toZSRib.length + toZIPRS2021.length + toZVSI.length + toZSDH1.length + toZMD.length + toZSOVA.length + toZNDM2.length + toZZ.length + toZIO1.length + toZBPP.length + toZVPoz.length + toZEISZ.length + toZNKP.length + toZPJS.length + toZAID.length + toZKolT.length + toZGJS.length + toZIAG.length + toZIUZDS.length + toZGas.length + toZFK.length + toZAgrS.length + toZSJV.length + toZGim.length + toZZLPPO.length + toZICZEU.length + toZDUOP.length + toZFO1.length + toZPPreb1.length + toZMVN1.length + toZRTVS1.length + toZSRT1.length + toZR.length + toObrZ.length + toZUOPP1.length + toZJZ.length + toZEPEP.length + toZMedPri1.length + toZIUGDT.length + toZNUPZ.length + toZPCV.length + toZIUPDV.length + toZPos.length + toZNSVS.length + toZJS1.length + toZPSPID.length + toZJSRS.length + toZSZ.length + toZZNPOB.length + toZRacS1.length + toZFO.length + toZZKZ.length + toZPND.length + toZCKR1.length + toZZUZIS.length + toZVG.length + toZSInv.length + toZIN.length + toZNUNBZ.length + toZOPOKD.length + toZZUUP.length + toZPKrv1.length + toZZPric.length + toZDIUPZ.length + toZKVCTC.length + toZNOrg.length + toZDOIONUS.length + toZOIzk1.length + toZNOMCMO1.length + toZPDZC1.length + toZPPPD.length + toZUT.length + toZdZPZ.length + toZZNSZP.length + toZPKZP.length + toZGGLRS.length + toZZPri.length + toZMatR.length + toZJSNZRB.length + toZRKS.length + toZUSZJ.length + toZGZH.length + toZVS.length + toZSKZ.length + toZZVN.length + toZVPI.length + toZSNT.length + toZSolPre1.length + toZMer1.length + toZSVI.length + toZZPOFPR.length + toZVPSBNO.length + toZDARS1.length + toZUKLPP.length + toZID1.length + toZIUEUP.length + toZSOS.length + toZSPVZZ.length + toZGZ.length + toZNUZSZS.length + toZUOPCSD.length + toZVPEP.length + toZZdrI.length + toZMbNFS.length + toZEPT.length + toZARSS.length + toZTZPUS1.length + toZIUOPDVE.length + toZPZR.length + toZPSV.length + toZPVK.length + toZLPLS.length + toZJShemRS.length + toZOLMP1.length + toZKZas.length + toZFisP1.length + toZDajMV.length + toZZFMGP.length + toZInfP.length + toZUSDDD.length + toZSSP.length + toZPVAS.length + toZPKZ.length + toZUTPG.length + toZAGOPP.length + toZIJZ1.length + toZIUOPOK.length + toZPPOGD.length + toZZRZSK.length + toZZSPID.length + toZZSIJZI.length + toZPIZ1.length + toKZ.length + toZPIZ.length + toZS.length + toSZ.length + toZSS.length + toZZK.length + toZZZPB.length + toZIL.length + toZPotK2.length + toZM.length + toZVO.length + toZAKO130.length + toZAKO2810.length + toZLPP.length + toZMetD.length + toZPPOLS.length + toZZZat.length + toZPRS1.length + toZZPPZ.length + toZPPLPS.length + toURS.length + toZVRS.length = 5298 := by decide +kernel
+theorem crossref_count : toZDR1.length + toZGD1.length + toZPP.length + toOZ.length + toZIZ.length + toZUP.length + toZUS1.length + toKZ1.length + toZKP.length + toZP1.length + toZDDV1.length + toZDoh2.length + toZDavP2.length + toZPIZ2.length + toZVOP2.length + toSPZ.length + toZFPPIPP.length + toZJN3.length + toZVZD1.length + toZUTD.length + toZLS.length + toDZ.length + toZPOmK2.length + toZTFI1.length + toZZK1.length + toZASP.length + toZZavar1.length + toZSReg.length + toZD.length + toZOdv.length + toZDSS1.length + toZDIJZ.length + toZDDPO2.length + toZTro1.length + toZZVZZ.length + toZSDP1.length + toZKolP.length + toZSDU.length + toZJF.length + toGZ1.length + toZUreP3.length + toZVO2.length + toZEKom2.length + toZTuj2.length + toZPacP.length + toZSPJS.length + toZUJF.length + toZPrCP.length + toZPreZP1.length + toZBan4.length + toZJU1.length + toZN.length + toZViS1.length + toPZ.length + toZTFI.length + toZISDU3.length + toZUAIS.length + toZPlaSSIED.length + toZIKS1.length + toZRPPB1.length + toZLet1.length + toZDO.length + toZSV.length + toZDT1.length + toZVCP1.length + toZV1.length + toZVO1.length + toSZ1.length + toZON.length + toZKme2.length + toZZdr2.length + toZIUOPZP.length + toZRev2.length + toZOEE.length + toZOAIS.length + toEZ2.length + toZPCP2.length + toZNPPol.length + toZPol.length + toZOFVI.length + toZRud1.length + toZS1.length + toZKZ.length + toZKN.length + toZUJIK.length + toZZDej.length + toZCes2.length + toZDOsk1.length + toZORZFS.length + toPoZ.length + toZOsn.length + toZOP.length + toZZad.length + toZVet.length + toZODPol.length + toZVNDN.length + toZObr.length + toZSROVE1.length + toZVKD1.length + toZVojI.length + toZIS.length + toZIUPOPDVE.length + toZLD1.length + toZZiv.length + toZIUZEOP.length + toZZUOOP.length + toZG.length + toZStip1.length + toZMEPIZ1.length + toZSod.length + toZSTSPJS.length + toZZdrS.length + toZDZdr.length + toZFU.length + toZVZelP1.length + toZSpo1.length + toZVoz1.length + toZZZ1.length + toZVMS.length + toZORSSZNM.length + toZVDAGA.length + toZOro1.length + toZPVPJN.length + toZPSI1.length + toZZVR1.length + toZVrt.length + toZSPDSLS1.length + toZUNPEOVE.length + toZJC.length + toZDU1.length + toZZRZI.length + toZJNPOV.length + toZURE.length + toZDLov1.length + toZIntPK.length + toZZelP.length + toZZSDT.length + toZDen.length + toZPlaP.length + toZBNIP.length + toZPre1.length + toZUPJS.length + toZSVarPre.length + toZKem.length + toZIPRS2122.length + toZMV1.length + toZIUOOPE.length + toZIPRS2324.length + toZOPNN.length + toZKUASP.length + toZIPRS2223.length + toZDUPSOP.length + toZIPRS2526.length + toZNB.length + toZZNPO.length + toZIRD.length + toZSRib.length + toZIPRS2021.length + toZVSI.length + toZSDH1.length + toZMD.length + toZSOVA.length + toZNDM2.length + toZZ.length + toZIO1.length + toZBPP.length + toZVPoz.length + toZEISZ.length + toZNKP.length + toZPJS.length + toZAID.length + toZKolT.length + toZGJS.length + toZIAG.length + toZIUZDS.length + toZGas.length + toZFK.length + toZAgrS.length + toZSJV.length + toZGim.length + toZZLPPO.length + toZICZEU.length + toZDUOP.length + toZFO1.length + toZPPreb1.length + toZMVN1.length + toZRTVS1.length + toZSRT1.length + toZR.length + toObrZ.length + toZUOPP1.length + toZJZ.length + toZEPEP.length + toZMedPri1.length + toZIUGDT.length + toZNUPZ.length + toZPCV.length + toZIUPDV.length + toZPos.length + toZNSVS.length + toZJS1.length + toZPSPID.length + toZJSRS.length + toZSZ.length + toZZNPOB.length + toZRacS1.length + toZFO.length + toZZKZ.length + toZPND.length + toZCKR1.length + toZZUZIS.length + toZVG.length + toZSInv.length + toZIN.length + toZNUNBZ.length + toZOPOKD.length + toZZUUP.length + toZPKrv1.length + toZZPric.length + toZDIUPZ.length + toZKVCTC.length + toZNOrg.length + toZDOIONUS.length + toZOIzk1.length + toZNOMCMO1.length + toZPDZC1.length + toZPPPD.length + toZUT.length + toZdZPZ.length + toZZNSZP.length + toZPKZP.length + toZGGLRS.length + toZZPri.length + toZMatR.length + toZJSNZRB.length + toZRKS.length + toZUSZJ.length + toZGZH.length + toZVS.length + toZSKZ.length + toZZVN.length + toZVPI.length + toZSNT.length + toZSolPre1.length + toZMer1.length + toZSVI.length + toZZPOFPR.length + toZVPSBNO.length + toZDARS1.length + toZUKLPP.length + toZID1.length + toZIUEUP.length + toZSOS.length + toZSPVZZ.length + toZGZ.length + toZNUZSZS.length + toZUOPCSD.length + toZVPEP.length + toZZdrI.length + toZMbNFS.length + toZEPT.length + toZARSS.length + toZTZPUS1.length + toZIUOPDVE.length + toZPZR.length + toZPSV.length + toZPVK.length + toZLPLS.length + toZJShemRS.length + toZOLMP1.length + toZKZas.length + toZFisP1.length + toZDajMV.length + toZZFMGP.length + toZInfP.length + toZUSDDD.length + toZSSP.length + toZPVAS.length + toZPKZ.length + toZUTPG.length + toZAGOPP.length + toZIJZ1.length + toZIUOPOK.length + toZPPOGD.length + toZZRZSK.length + toZZSPID.length + toZZSIJZI.length + toZPIZ1.length + toKZ.length + toZPIZ.length + toZS.length + toSZ.length + toZSS.length + toZZK.length + toZZZPB.length + toZIL.length + toZPotK2.length + toZM.length + toZVO.length + toZAKO130.length + toZAKO2810.length + toZLPP.length + toZMetD.length + toZPPOLS.length + toZZZat.length + toZPRS1.length + toZZPPZ.length + toZPPLPS.length + toURS.length + toZVRS.length = 5311 := by decide +kernel
 
 end SlLaw.CrossRefs

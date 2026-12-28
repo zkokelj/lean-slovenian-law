@@ -10,12 +10,12 @@ namespace SlLaw.ZLPP
 
 set_option maxRecDepth 100000
 
-theorem zlpp_article_count : zlppArticles.length = 43 := by decide +kernel
+theorem zlpp_article_count : zlppArticles.length = 44 := by decide +kernel
 
 theorem zlpp_not_in_force_ids :
     zlppNotInForceIds = [] := by decide +kernel
 
-theorem zlpp_ref_count : zlppRefs.length = 50 := by decide +kernel
+theorem zlpp_ref_count : zlppRefs.length = 52 := by decide +kernel
 
 theorem zlpp_ref_targets_ok : targetsOkOpt zlppArticleIds zlppRefs zlppRefTargets = true := by
   decide +kernel
@@ -23,7 +23,7 @@ theorem zlpp_ref_targets_ok : targetsOkOpt zlppArticleIds zlppRefs zlppRefTarget
 /-- Internal references whose cited article does not exist in the act, as (citing, cited). -/
 theorem zlpp_refs_unresolved :
     (zlppRefs.filter (fun r => !zlppArticleIds.contains r.cited)).map
-      (fun r => (r.citing, r.cited)) = [("23", "25.a"), ("43", "44"), ("43", "45"), ("43", "49")] := by
+      (fun r => (r.citing, r.cited)) = [("43", "44"), ("43", "45"), ("43", "49")] := by
   rw [unresolved_of_targetsOpt _ _ _ zlpp_ref_targets_ok]; decide +kernel
 
 /-- Internal references to an article not in force, as (citing, cited). -/

@@ -42,7 +42,7 @@ theorem zpp_refs_to_not_in_force :
 
 set_option maxRecDepth 100000 in
 theorem zpp_explicit_count :
-    (zppRefs.filter (·.kind == .explicit)).length = 214 := by decide +kernel
+    (zppRefs.filter (·.kind == .explicit)).length = 215 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem zpp_parenthetical_count :

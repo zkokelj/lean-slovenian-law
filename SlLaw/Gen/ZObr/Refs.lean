@@ -40,6 +40,7 @@ def zobrRefs : List Ref := [
   { citing := "105", cited := "78", citedPar := some 3, kind := .explicit },
   { citing := "105", cited := "87", citedPar := none, kind := .explicit },
   { citing := "105", cited := "104", citedPar := some 1, kind := .explicit },
+  { citing := "105", cited := "48.a", citedPar := some 3, kind := .explicit },
   { citing := "106", cited := "6", citedPar := none, kind := .explicit },
   { citing := "106", cited := "13", citedPar := none, kind := .explicit },
   { citing := "106", cited := "14", citedPar := none, kind := .explicit },
@@ -63,9 +64,9 @@ def zobrRefs : List Ref := [
 def zobrRefTargets : List (Option Nat) := [
   some 19, some 19, some 19, some 19, some 31, some 33, some 93, some 43, some 53, some 60, some 66, some 78,
   some 99, some 93, some 101, some 33, some 33, some 10, some 13, some 13, some 21, some 22, some 27, some 27,
-  some 28, some 30, some 30, some 41, some 47, some 49, some 78, some 81, some 82, some 92, some 128, some 5,
-  some 12, some 13, some 14, some 15, some 22, some 28, some 30, some 41, some 53, some 58, some 61, some 80,
-  some 120, some 131, some 132
+  some 28, some 30, some 30, some 41, some 47, some 49, some 78, some 81, some 82, some 92, some 128, some 49,
+  some 5, some 12, some 13, some 14, some 15, some 22, some 28, some 30, some 41, some 53, some 58, some 61,
+  some 80, some 120, some 131, some 132
 ]
 
 end SlLaw.ZObr

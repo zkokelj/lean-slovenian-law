@@ -7,7 +7,7 @@ import SlLaw.Kernel.Refs
 
 Facts about the generated ZGD-1 data (NPB 24), checked by the Lean kernel via `decide`.
 The reference theorems use `decide +kernel`: the kernel evaluates the decision procedure
-directly, without the elaborator's `whnf`, which times out on 1,582 references. No
+directly, without the elaborator's `whnf`, which times out on 1,584 references. No
 compiled code is trusted. Resolution goes through the generated
 index list `zgd1RefTargets` and `refs_resolve_of_targets` (`SlLaw/Kernel/Refs.lean`).
 -/
@@ -50,10 +50,10 @@ theorem zgd1_refs_to_not_in_force :
 
 set_option maxRecDepth 100000 in
 theorem zgd1_explicit_count :
-    (zgd1Refs.filter (·.kind == .explicit)).length = 1419 := by decide +kernel
+    (zgd1Refs.filter (·.kind == .explicit)).length = 1420 := by decide +kernel
 
 set_option maxRecDepth 100000 in
 theorem zgd1_parenthetical_count :
-    (zgd1Refs.filter (·.kind == .parenthetical)).length = 163 := by decide +kernel
+    (zgd1Refs.filter (·.kind == .parenthetical)).length = 164 := by decide +kernel
 
 end SlLaw.ZGD1

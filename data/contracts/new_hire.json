@@ -1,0 +1,79 @@
+{
+  "name": "new_hire",
+  "contract": "docs/examples/contracts/new_hire.md",
+  "extracted_by": "reading (by hand; no API run)",
+  "agreement": {"state": "applies", "source": "contract, clause 9; its text was not available", "level": "unknown", "terms": {}},
+  "fields": {
+    "employee_notice": [
+      {"clause": "8(1)", "quote": "Če pogodbo redno odpove delavec, je odpovedni rok en mesec.", "value": {"count": 1, "unit": "months"}}
+    ],
+    "employer_notice": [
+      {"clause": "8(2)", "quote": "Če pogodbo redno odpove delodajalec, je odpovedni rok določen v skladu z Zakonom o delovnih razmerjih.", "value": {"by_reference": true}}
+    ],
+    "probation_notice": [
+      {"clause": "4(2)", "quote": "Odpovedni rok zaradi neuspešno opravljenega poskusnega dela je 7 (sedem) dni.", "value": {"count": 7, "unit": "days"}}
+    ],
+    "fault_notice": [],
+    "service": [],
+    "probation": [
+      {"clause": "4(1)", "quote": "Dogovorjeno je trimesečno poskusno delo.", "value": {"count": 3, "unit": "months"}}
+    ],
+    "term": [
+      {"clause": "1", "quote": "pogodbo o zaposlitvi za nedoločen čas", "value": "indefinite"}
+    ],
+    "work_type": [
+      {"clause": "5(1)", "quote": "Delavec sklepa pogodbo za polni delovni čas", "value": "full"}
+    ],
+    "weekly_hours": [
+      {"clause": "5(1)", "quote": "polni delovni čas, ki znaša 40 ur tedensko", "value": {"hours": 40, "minutes": 0}}
+    ],
+    "work_days_per_week": [
+      {"clause": "5(2)", "quote": "Delo se opravlja od ponedeljka do petka", "value": 5}
+    ],
+    "overtime_week": [],
+    "overtime_month": [],
+    "overtime_year": [],
+    "leave": [
+      {"clause": "7", "quote": "Delavcu pripada 20 delovnih dni letnega dopusta, ki se poveča za dodatne dni po Zakonu o delovnih razmerjih in kolektivni pogodbi.", "value": {"count": 20, "unit": "workDays", "extras_on_top": true}}
+    ],
+    "leave_category": [],
+    "children_under_15": [],
+    "pay_period": [],
+    "pay_day": [
+      {"clause": "6(3)", "quote": "Plača se izplača do 15. dne v mesecu za pretekli mesec", "value": {"day": 15, "months_after": 1}}
+    ],
+    "start_date": [
+      {"clause": "2", "quote": "Delavec nastopi delo dne 1. marca 2027.", "value": {"year": 2027, "month": 3, "day": 1}}
+    ],
+    "parties": [
+      {"clause": "uvod", "quote": "Delodajalec: Zgled d.o.o., Izmišljena ulica 1, 1000 Ljubljana (v nadaljnjem besedilu: delodajalec) Delavka: Ana Zgled, Testna cesta 2, 1000 Ljubljana", "value": true}
+    ],
+    "job_title": [
+      {"clause": "1", "quote": "za delovno mesto strokovni sodelavec v prodaji", "value": true}
+    ],
+    "job_description": [
+      {"clause": "1", "quote": "Delo obsega pripravo ponudb, obdelavo naročil in stike s kupci.", "value": true}
+    ],
+    "workplace": [
+      {"clause": "3", "quote": "Delavec opravlja delo v poslovnih prostorih delodajalca v Ljubljani.", "value": true}
+    ],
+    "fixed_term_reason": [],
+    "fixed_term_leave_use": [],
+    "work_schedule": [
+      {"clause": "5(2)", "quote": "Delo se opravlja od ponedeljka do petka; razporeditev določa letni razpored delovnega časa.", "value": true}
+    ],
+    "basic_pay": [
+      {"clause": "6(1)", "quote": "Osnovna bruto plača znaša 1.950,00 EUR na mesec", "value": true}
+    ],
+    "supplements": [
+      {"clause": "6(2)", "quote": "Dodatki k plači se obračunajo v skladu s kolektivno pogodbo.", "value": {"by_reference": true}}
+    ],
+    "pay_method": [
+      {"clause": "6(3)", "quote": "na osebni račun delavca", "value": true}
+    ],
+    "training": [],
+    "collective_agreements": [
+      {"clause": "9", "quote": "Delodajalca zavezuje Kolektivna pogodba izmišljene dejavnosti.", "value": true}
+    ]
+  }
+}

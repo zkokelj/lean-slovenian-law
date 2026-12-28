@@ -10,7 +10,7 @@ namespace SlLaw.ZZVN
 
 set_option maxRecDepth 100000
 
-theorem zzvn_article_count : zzvnArticles.length = 31 := by decide +kernel
+theorem zzvn_article_count : zzvnArticles.length = 33 := by decide +kernel
 
 theorem zzvn_not_in_force_ids :
     zzvnNotInForceIds = ["11", "12", "14"] := by decide +kernel

@@ -45,6 +45,7 @@ def zvrtArticles : List Article := [
   { id := "22", title := "(izvršilni predpis o dokumentaciji)", status := .inForce },
   { id := "23", title := "(črtan)", status := .struck },
   { id := "24", title := "(črtan)", status := .struck },
+  { id := "a24.a", title := "(varstvo predšolskih otrok)", status := .inForce },
   { id := "24.a", title := "(varuh predšolskih otrok)", status := .inForce },
   { id := "24.b", title := "(sofinanciranje varuha predšolskih otrok)", status := .inForce },
   { id := "24.c", title := "(pogodba varuha predšolskih otrok s straši)", status := .inForce },

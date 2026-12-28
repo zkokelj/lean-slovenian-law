@@ -36,3 +36,9 @@ def test_unlettered_article_skips_inserted_articles():
     act = [art("10", ["a"]), art("10.a", ["kot v prejšnjem členu"]), art("10.b", ["b"], status="annulled"),
            art("11", ["po prejšnjem členu"])]
     assert [(r.citing, r.targets, r.problem) for r in extract_relative(act)] == [("10.a", ["10"], ""), ("11", ["10"], "")]
+
+
+def test_article_inserted_before_another_does_not_shift_it():
+    act = [art("16.b", ["a"]), art("a16.c", ["po prejšnjem členu"]), art("16.c", ["po prejšnjem členu"]),
+           art("17", ["po prejšnjem členu"])]
+    assert [(r.citing, r.targets) for r in extract_relative(act)] == [("a16.c", ["16.b"]), ("16.c", ["16.b"]), ("17", [])]

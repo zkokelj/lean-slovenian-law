@@ -9,7 +9,8 @@ def zpopsrArticles : List Article := [
   { id := "2", title := "", status := .inForce },
   { id := "3", title := "", status := .inForce },
   { id := "4", title := "", status := .inForce },
-  { id := "5", title := "", status := .inForce }
+  { id := "5", title := "", status := .inForce },
+  { id := "5.a", title := "", status := .inForce }
 ]
 
 def zpopsrArticleIds : List ArtId := zpopsrArticles.map (·.id)

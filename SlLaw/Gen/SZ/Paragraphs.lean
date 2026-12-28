@@ -56,9 +56,9 @@ theorem sz_paragraphs_aligned : szParagraphs.length = szArticles.length := by de
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def szParTargets : List (Option Nat) := [
-  some 112, some 113, some 114, some 115, some 114, some 114, some 118, some 120, some 121, some 81, some 118, some 120,
-  some 122, some 132, some 112, some 113, some 114, some 115, some 122, some 115, some 114, some 113, some 32, some 35,
-  some 107, some 38, some 40, some 40, some 40, some 65, some 18
+  some 112, some 113, some 114, some 115, some 112, some 113, some 114, some 115, some 114, some 114, some 118, some 120,
+  some 121, some 81, some 118, some 120, some 122, some 132, some 112, some 113, some 114, some 115, some 122, some 115,
+  some 114, some 113, some 32, some 35, some 107, some 38, some 40, some 40, some 40, some 65, some 18
 ]
 
 theorem sz_par_targets_ok : targetsOkOpt szArticleIds szRefs szParTargets = true := by

@@ -1,9 +1,10 @@
+import re
 from pathlib import Path
 
 import pytest
 
 from sltools.normalize import normalize
-from sltools.parse import load_elements, parse_act
+from sltools.parse import article_number, load_elements, parse_act, split_header, status_of
 
 RAW = Path(__file__).resolve().parent.parent / "data" / "raw" / "zdr1_npb14.json"
 
@@ -108,7 +109,7 @@ def test_alinea_items_kept(acts):
 def test_numbering_has_no_gaps(acts):
     # article numbers run 1..max without gaps and never go back; letters only add articles
     for name, arts in acts.items():
-        nums = [int(i.split(".")[0]) for i in arts]
+        nums = [article_number(i) for i in arts]
         assert nums == sorted(nums), name
         assert set(nums) == set(range(1, max(nums) + 1)), name
     assert {k: max(int(i.split(".")[0]) for i in v) for k, v in acts.items()} == {
@@ -120,6 +121,7 @@ def test_numbering_has_no_gaps(acts):
 import json  # noqa: E402
 
 from sltools.parse import quote_depth  # noqa: E402
+from sltools.treaty import ratifying_part  # noqa: E402
 
 MANIFEST = json.loads((DATA.parent / "acts.json").read_text())
 
@@ -131,7 +133,7 @@ def corpus():
 
 def test_corpus_numbering_has_no_gaps(corpus):
     for name, arts in corpus.items():
-        nums = [int(a.id.split(".")[0]) for a in arts]
+        nums = [article_number(a.id) for a in arts]
         assert nums == sorted(nums), name
         assert set(nums) == set(range(1, max(nums) + 1)), name
         assert len({a.id for a in arts}) == len(arts), name
@@ -249,3 +251,100 @@ def test_constitution(corpus):
     ids = [a.id for a in corpus["urs"]]
     assert len(ids) == 178 and ids[-1] == "174"
     assert [i for i in ids if "." in i] == ["3.a", "62.a", "70.a", "74.a"]
+
+
+def test_split_header():
+    ids = {"94. člen": "94", "217.č člen": "217.č", "70.da člen": "70.da", "3.eaa člen": "3.eaa",
+           "25. a člen": "25.a", "5a. člen": "5.a", "244 člen": "244", "35. člena": "35",
+           "a11. člen": "a11", "a165.a člen": "a165.a", "a 48.a člen": "a48.a"}
+    assert {t: split_header(t)[0] for t in ids} == ids
+    assert split_header("14. člen (označevanje cen)") == ("14", "(označevanje cen)")
+    # quoted new wording for another act, and text about articles, are not headers
+    for t in ("»48.a člen", "»25. a člen", "- 80.g člen (povečanje dodatka)", "Razširitev uporabe prejšnjih členov",
+              "1. člani upniškega odbora", "v 5. členu"):
+        assert split_header(t) is None, t
+
+
+# Anything that reads as an article header, however it is spelled; wider than parse._HEADER on
+# purpose, so that a new spelling fails here instead of losing an article.
+_LOOSE = re.compile(r"^[^\w»\"„]{0,3}(\w{0,2}?\s?\d+\s?[.,:]?\s?[a-zčšž]{0,4}?)\s?[.,:]?\s*[čČcC]?[lL]en[a-z]?\s*(?:\(.*)?$")
+_HEADER_KINDS = {"clen", "npb", "del", "poglavje", "oddelek", "pododdelek", "odsek", "naslov"}
+
+
+def _loose_headers(elements):
+    """Header-like elements outside quotations, as the letters and digits of their number."""
+    out, depth = [], 0
+    for e in ratifying_part(elements):
+        text = normalize(e["vsebina"])
+        quoted, depth = depth > 0, quote_depth(text, depth)
+        m = _LOOSE.match(text)
+        if m and not quoted and e["struktura"] in _HEADER_KINDS:
+            out.append(re.sub(r"[\W_]", "", m.group(1)))
+    return out
+
+
+def test_no_header_is_lost(corpus):
+    # ZZLPPO quotes the new "66. člen" in a note without its »
+    known = {("zzlppo", "66")}
+    lost = set()
+    for r in MANIFEST:
+        ids = {a.id.replace(".", "") for a in corpus[r["key"]]}
+        lost |= {(r["key"], h) for h in _loose_headers(load_elements(DATA / r["text"])) if h not in ids}
+    assert lost == known
+
+
+def test_no_title_is_a_header(corpus, acts):
+    titles = [(k, a.id, a.title) for k, arts in corpus.items() for a in arts]
+    titles += [(k, a.id, a.title) for k, arts in acts.items() for a in arts.values()]
+    assert [t for t in titles if _LOOSE.match(t[2])] == []
+
+
+def test_lettered_headers_once_lost(corpus):
+    ids = {k: [a.id for a in v] for k, v in corpus.items()}
+    # a space before the letter, a letter before the dot, three letters, a header tagged oddelek
+    for key, art in [("zlpp", "25.a"), ("zzzpb", "35.b"), ("zzzpb", "66.a"), ("zpopsr", "5.a"),
+                     ("zkz", "3.eaa"), ("zppols", "25.e")]:
+        assert art in ids[key], (key, art)
+    # an article inserted next to another one: "a11. člen" stands before "11. člen"
+    before = {(k, i) for k, v in ids.items() for i in v if not i[0].isdigit()}
+    assert len(before) == 38
+    assert ids["zzvn"][11:15] == ["a11", "11", "a12", "12"]
+    ziz = ids["ziz"]
+    assert ziz[ziz.index("42.b"):][:3] == ["42.b", "a42.b", "42.c"]
+    zkp = {a.id: a for a in corpus["zkp"]}
+    assert zkp["a165.a"].paragraphs[0].text.startswith("V postopku, ki teče na podlagi Uredbe")
+    assert zkp["165.a"].title == ""
+
+
+def test_status_of():
+    assert status_of(["(črtan)"]) == status_of(["(črta)"]) == "struck"
+    assert status_of(["(prenehal veljati"]) == status_of(["(prenehal veljati)."]) == "repealed"
+    assert status_of(["(razveljavljen)", "(črtan)", "(črtan)"]) == "struck"  # the most frequent
+    assert status_of(["(črtan)", "(prenehal veljati)"]) == "struck"  # the first on a tie
+    for texts in ([], [""], ["(delno prenehal veljati)"], ["(črtan)", "Besedilo."], ["11. člen se črta."], ["(črtano)"]):
+        assert status_of(texts) is None, texts
+
+
+def test_repealed_articles_once_in_force(corpus):
+    st = {k: {a.id: a.status for a in v} for k, v in corpus.items()}
+    # every paragraph is a marker (21 articles of ZVCP-1)
+    assert all(st["zvcp1"][i] == "repealed" for i in (
+        "1 12 15 28 32 34 50 51 59 60 70 90 113 116 117 119 223 224 227 237 247").split())
+    assert st["zjf"]["9.č"] == st["zujf"]["152"] == st["ztfi"]["49"] == st["zjc"]["11"] == "repealed"
+    assert st["zjf"]["9.b"] == st["zjf"]["9.d"] == st["zdss1"]["28"] == "struck"
+    # a doubled marker, "(črta)", a missing bracket
+    assert all(st["zplap"][i] == "repealed" for i in "31 32 33 34 35 36 37 38 39 40 41 42 42.a 66".split())
+    assert st["zplap"]["23"] == st["zplap"]["63"] == st["zdavp2"]["150"] == "struck"
+    assert st["zs"]["23"] == "repealed"
+    # the marker after the title
+    assert st["zisdu3"]["380"] == "struck" and st["ziuopdve"]["52"] == "annulled"
+    # repealed in part, or amending another act: still in force
+    assert st["zpsv"]["2"] == st["zujf"]["10"] == "in_force"
+
+
+def test_no_article_in_force_is_only_markers(corpus):
+    mark = re.compile(r"\W*(?:prenehal\w* veljati|črta\w*|razveljavljen\w*)\W*")
+    left = [(k, a.id) for k, arts in corpus.items() for a in arts if a.status == "in_force"
+            for texts in [[t for p in a.paragraphs for t in [p.text, *p.items, *p.trailing] if t]]
+            if all(mark.fullmatch(t) for t in texts or [a.title])]
+    assert left == []

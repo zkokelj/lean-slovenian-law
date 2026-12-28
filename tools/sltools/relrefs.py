@@ -48,6 +48,15 @@ def _how_many(m: re.Match) -> int | None:
     return 1
 
 
+def _counts_before(earlier: str, citing: str) -> bool:
+    """Whether "prejšnji člen" in `citing` can mean `earlier`. An article inserted later (10.a, 10.b)
+    does not shift it in the unlettered article after it: Art. 11's previous article stays Art. 10
+    (ZTuj-2). Nor does one with a letter before its number: "a16.c" was added after 16.c."""
+    if citing.isdigit():
+        return earlier.isdigit()
+    return not citing[0].isdigit() or earlier[0].isdigit()
+
+
 def extract_relative(act: list[Article]) -> list[RelRef]:
     out: list[RelRef] = []
     for i, a in enumerate(act):
@@ -62,9 +71,7 @@ def extract_relative(act: list[Article]) -> list[RelRef]:
                 if m.group("unit").startswith("člen"):
                     if n is None:
                         continue
-                    # an article inserted later (10.a, 10.b) does not shift "prejšnji člen" in the
-                    # unlettered article after it: Art. 11's previous article stays Art. 10 (ZTuj-2)
-                    pool = act[:i] if "." in a.id else [b for b in act[:i] if "." not in b.id]
+                    pool = [b for b in act[:i] if _counts_before(b.id, a.id)]
                     before = pool[max(0, len(pool) - n):]
                     problem = ""
                     if len(before) < n:

@@ -35,7 +35,7 @@ theorem zvetl1_paragraphs_aligned : zvetl1Paragraphs.length = zvetl1Articles.len
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zvetl1ParTargets : List (Option Nat) := [
-  some 3, some 31, some 10, some 35, some 4, some 42, some 9, some 3, some 9
+  some 3, some 31, some 10, some 35, some 4, some 42, some 9, some 3, some 9, some 52
 ]
 
 theorem zvetl1_par_targets_ok : targetsOkOpt zvetl1ArticleIds zvetl1Refs zvetl1ParTargets = true := by

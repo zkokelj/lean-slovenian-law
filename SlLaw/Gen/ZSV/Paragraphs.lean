@@ -62,27 +62,27 @@ def zsvParagraphs : List (List Status) := [
   [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
   [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [],
-  [], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce], [.inForce],
-  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce],
-  [], [.inForce], [.inForce], [.inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce], [], [.inForce, .inForce], [],
-  [.inForce], [.inForce, .inForce], [], [],
-  [], [], [], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [], [.inForce, .inForce],
-  [.inForce], [.inForce], [.inForce], [.inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [], [.inForce],
-  [.inForce], [.inForce, .inForce], [.inForce], [.inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
-  [.inForce]
+  [], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce],
+  [.inForce], [.inForce, .inForce], [.inForce], [.inForce, .inForce],
+  [.inForce], [], [.inForce], [.inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [], [.inForce, .inForce],
+  [], [.inForce], [.inForce, .inForce], [],
+  [], [], [], [],
+  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce],
+  [.inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [],
+  [.inForce, .inForce], [.inForce], [.inForce], [.inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [],
+  [.inForce], [.inForce], [.inForce, .inForce], [.inForce],
+  [.inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce],
+  [.inForce, .inForce], [.inForce]
 ]
 
 theorem zsv_paragraphs_aligned : zsvParagraphs.length = zsvArticles.length := by decide +kernel
@@ -92,20 +92,20 @@ def zsvParTargets : List (Option Nat) := [
   some 12, some 13, some 5, some 26, some 26, some 26, some 26, some 26, some 23, some 26, some 26, some 26,
   some 26, some 139, some 164, some 21, some 23, some 20, some 22, some 156, some 139, some 139, some 26, some 21,
   some 23, some 26, some 26, some 26, some 26, some 24, some 25, some 26, some 28, some 133, some 134, some 136,
-  some 139, some 133, some 134, some 139, some 133, some 134, some 149, some 232, some 19, some 33, some 19, some 105,
+  some 139, some 133, some 134, some 139, some 133, some 134, some 149, some 233, some 19, some 33, some 19, some 105,
   some 105, some 127, some 19, some 105, some 127, some 127, some 122, some 124, some 124, some 125, some 122, some 126,
   some 124, some 125, some 124, some 19, some 19, some 19, some 19, some 19, some 19, some 19, some 128, some 132,
   some 133, some 134, some 136, some 132, some 133, some 134, some 136, some 132, some 133, some 134, some 132, some 133,
   some 134, some 136, some 20, some 22, some 133, some 134, some 136, some 139, some 139, some 139, some 26, some 26,
-  some 26, some 164, some 26, some 133, some 134, some 164, some 164, some 164, some 164, some 164, some 164, some 219,
-  some 234, some 238, some 246, some 247, some 250, some 164, some 166, some 149, some 11, some 11, some 164, some 166,
-  some 174, some 176, some 164, some 164, some 178, some 178, some 174, some 183, some 183, some 171, some 166, some 219,
-  some 243, some 143, some 53, some 8, some 187, some 52, some 193, some 193, some 194, some 193, some 193, some 193,
-  some 193, some 194, some 193, some 194, some 194, some 194, some 193, some 194, some 193, some 194, some 193, some 193,
-  some 11, some 215, some 213, some 213, some 213, some 213, some 212, some 213, some 214, some 215, some 217, some 212,
+  some 26, some 164, some 26, some 133, some 134, some 164, some 164, some 164, some 164, some 164, some 164, some 220,
+  some 235, some 239, some 247, some 248, some 251, some 164, some 166, some 149, some 11, some 11, some 164, some 166,
+  some 174, some 176, some 164, some 164, some 178, some 178, some 174, some 183, some 183, some 171, some 166, some 220,
+  some 244, some 143, some 53, some 8, some 187, some 52, some 193, some 193, some 195, some 193, some 193, some 193,
+  some 193, some 195, some 193, some 195, some 195, some 195, some 193, some 195, some 193, some 195, some 193, some 193,
+  some 11, some 216, some 214, some 214, some 214, some 214, some 213, some 214, some 215, some 216, some 218, some 213,
   some 6, some 19, some 187, some 160, some 52, some 52, some 19, some 33, some 11, some 158, some 193, some 158,
-  some 245, some 7, some 246, some 246, some 245, some 157, some 149, some 218, some 2, some 128, some 227, some 136,
-  some 227, some 223
+  some 246, some 7, some 247, some 247, some 246, some 157, some 149, some 219, some 2, some 128, some 228, some 136,
+  some 228, some 224
 ]
 
 theorem zsv_par_targets_ok : targetsOkOpt zsvArticleIds zsvRefs zsvParTargets = true := by
@@ -184,8 +184,8 @@ def zsvRelParRefs : List RelParRef := [
   { art := "79.č", citing := 2, cited := some 1 },
   { art := "79.č", citing := 8, cited := some 7 },
   { art := "79.č", citing := 11, cited := some 10 },
-  { art := "79.č", citing := 14, cited := some 13 },
-  { art := "79.č", citing := 18, cited := some 17 },
+  { art := "a79.d", citing := 2, cited := some 1 },
+  { art := "a79.d", citing := 6, cited := some 5 },
   { art := "79.d", citing := 2, cited := some 1 },
   { art := "79.e", citing := 3, cited := some 2 },
   { art := "80", citing := 2, cited := some 1 },
@@ -215,9 +215,9 @@ def zsvRelParRefs : List RelParRef := [
 def zsvRelParCerts : List Nat := [
   9, 11, 11, 15, 19, 20, 21, 22, 22, 25, 25, 28, 30, 31, 52, 54, 103, 103, 104, 112,
   129, 130, 130, 134, 136, 138, 138, 139, 140, 141, 141, 143, 143, 143, 149, 156, 157, 158, 160, 160,
-  165, 166, 167, 168, 171, 173, 173, 176, 178, 179, 180, 185, 187, 187, 187, 189, 193, 193, 193, 193,
-  193, 194, 195, 199, 200, 201, 204, 213, 214, 218, 224, 226, 226, 227, 228, 229, 230, 231, 232, 234,
-  250, 252, 253, 255, 259
+  165, 166, 167, 168, 171, 173, 173, 176, 178, 179, 180, 185, 187, 187, 187, 189, 193, 193, 193, 194,
+  194, 195, 196, 200, 201, 202, 205, 214, 215, 219, 225, 227, 227, 228, 229, 230, 231, 232, 233, 235,
+  251, 253, 254, 256, 260
 ]
 
 theorem zsv_rel_par_ok : relParOk zsvArticles zsvParagraphs zsvRelParRefs zsvRelParCerts = true := by

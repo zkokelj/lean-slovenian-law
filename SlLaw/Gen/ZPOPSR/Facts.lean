@@ -10,7 +10,7 @@ namespace SlLaw.ZPOPSR
 
 set_option maxRecDepth 100000
 
-theorem zpopsr_article_count : zpopsrArticles.length = 5 := by decide +kernel
+theorem zpopsr_article_count : zpopsrArticles.length = 6 := by decide +kernel
 
 theorem zpopsr_not_in_force_ids :
     zpopsrNotInForceIds = [] := by decide +kernel

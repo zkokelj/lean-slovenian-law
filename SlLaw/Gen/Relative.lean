@@ -633,7 +633,7 @@ theorem oz_rel_to_not_in_force :
 def zizRelRefs : List (ArtId × ArtId) := [("60", "59"), ("60", "59"), ("238.e", "238.d"), ("251", "250"), ("251", "250"), ("251", "250"), ("278", "277"), ("300", "299")]
 
 def zizRelCerts : List (Nat × Nat) := [
-  (78, 1), (78, 1), (280, 1), (299, 1), (299, 1), (299, 1), (328, 1), (378, 1)
+  (79, 1), (79, 1), (281, 1), (300, 1), (300, 1), (300, 1), (329, 1), (379, 1)
 ]
 
 theorem ziz_rel_cited_before : prevOk SlLaw.ZIZ.zizArticleIds zizRelRefs zizRelCerts = true := by decide +kernel
@@ -677,9 +677,9 @@ def zkpRelRefs : List (ArtId × ArtId) := [("9", "8"), ("33", "32"), ("40", "39"
 
 def zkpRelCerts : List (Nat × Nat) := [
   (8, 1), (34, 1), (42, 1), (42, 1), (44, 1), (44, 1), (64, 1), (143, 1), (167, 1), (171, 1),
-  (174, 1), (174, 1), (177, 1), (178, 1), (178, 1), (180, 1), (180, 1), (188, 1), (205, 1), (230, 1),
-  (241, 1), (266, 1), (271, 1), (334, 1), (334, 1), (343, 1), (376, 1), (477, 1), (485, 1), (485, 1),
-  (528, 1), (579, 1), (611, 4), (612, 1), (622, 1), (623, 1), (637, 1), (641, 1), (641, 1)
+  (174, 1), (174, 1), (177, 1), (178, 1), (178, 1), (180, 1), (180, 1), (188, 1), (206, 1), (231, 1),
+  (242, 1), (267, 1), (272, 1), (335, 1), (335, 1), (344, 1), (377, 1), (478, 1), (486, 1), (486, 1),
+  (529, 1), (580, 1), (612, 4), (613, 1), (623, 1), (624, 1), (638, 1), (642, 1), (642, 1)
 ]
 
 theorem zkp_rel_cited_before : prevOk SlLaw.ZKP.zkpArticleIds zkpRelRefs zkpRelCerts = true := by decide +kernel
@@ -724,8 +724,8 @@ theorem zddv1_rel_to_not_in_force :
 def zdavp2RelRefs : List (ArtId × ArtId) := [("217.c", "217.b"), ("217.c", "217.b"), ("247.a", "247"), ("247.a", "247"), ("248.f", "248.e"), ("248.f", "248.e"), ("255.ač", "255.ac"), ("255.al", "255.ak"), ("255.av", "255.au"), ("255.az", "255.av"), ("255.bd", "255.bč")]
 
 def zdavp2RelCerts : List (Nat × Nat) := [
-  (250, 1), (250, 1), (285, 1), (285, 1), (294, 1), (294, 1), (343, 1), (352, 1), (362, 1), (363, 1),
-  (369, 1)
+  (250, 1), (250, 1), (285, 1), (285, 1), (294, 1), (294, 1), (343, 1), (352, 1), (363, 1), (364, 1),
+  (370, 1)
 ]
 
 theorem zdavp2_rel_cited_before : prevOk SlLaw.ZDavP2.zdavp2ArticleIds zdavp2RelRefs zdavp2RelCerts = true := by decide +kernel
@@ -896,7 +896,7 @@ theorem zasp_rel_to_not_in_force :
 def zil1RelRefs : List (ArtId × ArtId) := [("11", "10"), ("12", "11"), ("12", "11"), ("110.b", "110.a"), ("110.b", "110.a"), ("123.a", "123"), ("124.a", "124"), ("126", "125")]
 
 def zil1RelCerts : List (Nat × Nat) := [
-  (10, 1), (11, 1), (11, 1), (128, 1), (128, 1), (148, 1), (150, 1), (154, 1)
+  (10, 1), (11, 1), (11, 1), (128, 1), (128, 1), (150, 1), (152, 1), (156, 1)
 ]
 
 theorem zil1_rel_cited_before : prevOk SlLaw.ZIL1.zil1ArticleIds zil1RelRefs zil1RelCerts = true := by decide +kernel
@@ -1033,7 +1033,7 @@ theorem zusts_rel_to_not_in_force :
 def zdijzRelRefs : List (ArtId × ArtId) := [("3.c", "3.b"), ("6.a", "6"), ("6.a", "6"), ("6.a", "6"), ("24", "23"), ("36", "35")]
 
 def zdijzRelCerts : List (Nat × Nat) := [
-  (6, 1), (13, 1), (13, 1), (13, 1), (40, 1), (55, 1)
+  (6, 1), (13, 1), (13, 1), (13, 1), (40, 1), (56, 1)
 ]
 
 theorem zdijz_rel_cited_before : prevOk SlLaw.ZDIJZ.zdijzArticleIds zdijzRelRefs zdijzRelCerts = true := by decide +kernel
@@ -1366,7 +1366,7 @@ theorem zju1_rel_to_not_in_force :
 def znRelRefs : List (ArtId × ArtId) := [("8.a", "8"), ("18", "17"), ("22", "21"), ("48", "47"), ("56", "55"), ("74", "73"), ("74", "73"), ("83", "82"), ("97", "96"), ("108.b", "108.a")]
 
 def znRelCerts : List (Nat × Nat) := [
-  (10, 1), (21, 1), (25, 1), (54, 1), (62, 1), (81, 1), (81, 1), (91, 1), (106, 1), (125, 1)
+  (10, 1), (21, 1), (25, 1), (54, 1), (62, 1), (82, 1), (82, 1), (92, 1), (107, 1), (126, 1)
 ]
 
 theorem zn_rel_cited_before : prevOk SlLaw.ZN.znArticleIds znRelRefs znRelCerts = true := by decide +kernel
@@ -1523,13 +1523,13 @@ theorem zlet1_rel_to_not_in_force :
   decide +kernel
 
 /-- "prejšnji člen" and the like in ZSKZDČEU-1, as (citing, cited). -/
-def zskzdceu1RelRefs : List (ArtId × ArtId) := [("19", "18"), ("19", "18"), ("20", "19"), ("20", "19"), ("21", "20"), ("21", "20"), ("31", "30"), ("38", "37"), ("38", "37"), ("50", "49"), ("50", "49"), ("50", "49"), ("54", "53"), ("54", "53"), ("54", "53"), ("54", "53"), ("63", "62"), ("77.b", "77.a"), ("77.f", "77.e"), ("103", "102"), ("125", "124"), ("146", "145"), ("161", "160"), ("164", "163"), ("171", "170"), ("176", "175"), ("179", "178"), ("184.r", "184.p"), ("187", "186"), ("201", "200"), ("210", "209"), ("214", "213"), ("228", "227"), ("235.g", "235.f")]
+def zskzdceu1RelRefs : List (ArtId × ArtId) := [("19", "18"), ("19", "18"), ("20", "19"), ("20", "19"), ("21", "20"), ("21", "20"), ("31", "30"), ("38", "37"), ("38", "37"), ("50", "49"), ("50", "49"), ("50", "49"), ("54", "53"), ("54", "53"), ("54", "53"), ("54", "53"), ("63", "62"), ("a77.b", "77.b"), ("77.f", "77.e"), ("103", "102"), ("125", "124"), ("146", "145"), ("161", "160"), ("164", "163"), ("171", "170"), ("176", "175"), ("179", "178"), ("184.r", "184.p"), ("187", "186"), ("201", "200"), ("210", "209"), ("214", "213"), ("228", "227"), ("235.g", "235.f")]
 
 def zskzdceu1RelCerts : List (Nat × Nat) := [
   (19, 1), (19, 1), (20, 1), (20, 1), (21, 1), (21, 1), (31, 1), (38, 1), (38, 1), (51, 1),
-  (51, 1), (51, 1), (55, 1), (55, 1), (55, 1), (55, 1), (64, 1), (84, 1), (89, 1), (120, 1),
-  (142, 1), (163, 1), (178, 1), (181, 1), (188, 1), (193, 1), (196, 1), (219, 1), (223, 1), (238, 1),
-  (247, 1), (251, 1), (273, 2), (288, 1)
+  (51, 1), (51, 1), (55, 1), (55, 1), (55, 1), (55, 1), (64, 1), (85, 1), (91, 1), (122, 1),
+  (144, 1), (165, 1), (180, 1), (183, 1), (190, 1), (195, 1), (198, 1), (221, 1), (225, 1), (240, 1),
+  (249, 1), (253, 1), (275, 2), (290, 1)
 ]
 
 theorem zskzdceu1_rel_cited_before : prevOk SlLaw.ZSKZDCEU1.zskzdceu1ArticleIds zskzdceu1RelRefs zskzdceu1RelCerts = true := by decide +kernel
@@ -1540,20 +1540,20 @@ theorem zskzdceu1_rel_to_not_in_force :
   decide +kernel
 
 /-- "prejšnji člen" and the like in ZSV, as (citing, cited). -/
-def zsvRelRefs : List (ArtId × ArtId) := [("45", "44"), ("47.j", "47.i"), ("47.o", "47.n"), ("57", "56"), ("57", "56"), ("57", "56"), ("66", "65"), ("69.a", "69"), ("69.a", "69"), ("70.a", "70"), ("70.a", "70"), ("75.e", "75.d"), ("75.i", "75.h"), ("78", "77"), ("79.č", "79.c"), ("79.e", "79.d"), ("87", "86"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.c", "92.b"), ("92.c", "92.b"), ("98.a", "98"), ("100.c", "100.b"), ("111", "110"), ("111", "110"), ("113.a", "113"), ("113.a", "113")]
+def zsvRelRefs : List (ArtId × ArtId) := [("45", "44"), ("47.j", "47.i"), ("47.o", "47.n"), ("57", "56"), ("57", "56"), ("57", "56"), ("66", "65"), ("69.a", "69"), ("69.a", "69"), ("70.a", "70"), ("70.a", "70"), ("75.e", "75.d"), ("75.i", "75.h"), ("78", "77"), ("a79.d", "79.č"), ("79.e", "79.d"), ("87", "86"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.b", "92.a"), ("92.c", "92.b"), ("92.c", "92.b"), ("98.a", "98"), ("100.c", "100.b"), ("111", "110"), ("111", "110"), ("113.a", "113"), ("113.a", "113")]
 
 def zsvRelCerts : List (Nat × Nat) := [
   (108, 1), (121, 1), (126, 1), (144, 1), (144, 1), (144, 1), (157, 1), (165, 1), (165, 1), (167, 1),
-  (167, 1), (179, 1), (183, 1), (188, 1), (193, 1), (195, 1), (206, 1), (214, 1), (214, 1), (214, 1),
-  (214, 1), (214, 1), (214, 1), (214, 1), (214, 1), (214, 1), (214, 1), (215, 1), (215, 1), (224, 1),
-  (230, 1), (246, 1), (246, 1), (249, 1), (249, 1)
+  (167, 1), (179, 1), (183, 1), (188, 1), (194, 1), (196, 1), (207, 1), (215, 1), (215, 1), (215, 1),
+  (215, 1), (215, 1), (215, 1), (215, 1), (215, 1), (215, 1), (215, 1), (216, 1), (216, 1), (225, 1),
+  (231, 1), (247, 1), (247, 1), (250, 1), (250, 1)
 ]
 
 theorem zsv_rel_cited_before : prevOk SlLaw.ZSV.zsvArticleIds zsvRelRefs zsvRelCerts = true := by decide +kernel
 
 /-- Relative references to an article not in force, as (citing, cited). -/
 theorem zsv_rel_to_not_in_force :
-    zsvRelRefs.filter (fun p => SlLaw.ZSV.zsvNotInForceIds.contains p.2) = [("79.č", "79.c")] := by
+    zsvRelRefs.filter (fun p => SlLaw.ZSV.zsvNotInForceIds.contains p.2) = [] := by
   decide +kernel
 
 /-- "prejšnji člen" and the like in ZDT-1, as (citing, cited). -/
@@ -1605,11 +1605,11 @@ theorem zvo1_rel_to_not_in_force :
   decide +kernel
 
 /-- "prejšnji člen" and the like in SZ-1, as (citing, cited). -/
-def sz1RelRefs : List (ArtId × ArtId) := [("8", "7"), ("35.a", "35"), ("37", "36"), ("45", "44"), ("87.b", "87.a"), ("112.a", "112"), ("121", "120"), ("121", "120"), ("126", "125"), ("151", "150"), ("163", "162")]
+def sz1RelRefs : List (ArtId × ArtId) := [("8", "7"), ("35.a", "35"), ("37", "36"), ("45", "44"), ("87.b", "87.a"), ("112.a", "112"), ("121", "120"), ("121", "120"), ("126", "125"), ("a151.a", "151"), ("163", "162")]
 
 def sz1RelCerts : List (Nat × Nat) := [
-  (7, 1), (37, 1), (39, 1), (47, 1), (91, 1), (120, 1), (130, 2), (130, 2), (138, 1), (174, 2),
-  (191, 1)
+  (7, 1), (37, 1), (39, 1), (47, 1), (91, 1), (120, 1), (130, 2), (130, 2), (138, 1), (176, 1),
+  (195, 1)
 ]
 
 theorem sz1_rel_cited_before : prevOk SlLaw.SZ1.sz1ArticleIds sz1RelRefs sz1RelCerts = true := by decide +kernel
@@ -1626,7 +1626,7 @@ def zonRelCerts : List (Nat × Nat) := [
   (14, 1), (14, 1), (20, 1), (22, 1), (22, 1), (29, 1), (36, 1), (42, 1), (50, 1), (55, 1),
   (59, 1), (63, 1), (66, 1), (72, 1), (95, 1), (101, 1), (107, 1), (108, 1), (110, 1), (110, 1),
   (110, 1), (116, 1), (117, 1), (119, 1), (126, 1), (126, 1), (126, 1), (135, 1), (135, 1), (135, 1),
-  (137, 1), (167, 1), (172, 1), (184, 1), (184, 1), (187, 1), (187, 1), (213, 1)
+  (138, 2), (168, 1), (173, 1), (185, 1), (185, 1), (188, 1), (188, 1), (214, 1)
 ]
 
 theorem zon_rel_cited_before : prevOk SlLaw.ZON.zonArticleIds zonRelRefs zonRelCerts = true := by decide +kernel
@@ -1705,7 +1705,7 @@ theorem ziuopzp_rel_to_not_in_force :
 def zrev2RelRefs : List (ArtId × ArtId) := [("45", "44"), ("49", "48"), ("50", "49"), ("51", "50"), ("81.a", "81"), ("84.c", "84.b"), ("84.c", "84.b"), ("154", "153")]
 
 def zrev2RelCerts : List (Nat × Nat) := [
-  (47, 2), (54, 2), (55, 1), (56, 1), (92, 1), (101, 1), (101, 1), (174, 1)
+  (47, 2), (54, 2), (55, 1), (56, 1), (93, 1), (103, 1), (103, 1), (176, 1)
 ]
 
 theorem zrev2_rel_cited_before : prevOk SlLaw.ZRev2.zrev2ArticleIds zrev2RelRefs zrev2RelCerts = true := by decide +kernel
@@ -1780,8 +1780,8 @@ def zpcp2RelRefs : List (ArtId × ArtId) := [("17", "16"), ("17", "16"), ("17", 
 
 def zpcp2RelCerts : List (Nat × Nat) := [
   (16, 1), (16, 1), (16, 1), (16, 1), (16, 1), (16, 1), (16, 1), (16, 1), (16, 1), (31, 1),
-  (31, 1), (31, 1), (39, 1), (41, 1), (43, 1), (80, 1), (81, 1), (81, 1), (103, 1), (112, 1),
-  (112, 1), (147, 1), (154, 1), (178, 1), (178, 1), (181, 1), (181, 1)
+  (31, 1), (31, 1), (39, 1), (41, 1), (43, 1), (81, 1), (82, 1), (82, 1), (104, 1), (113, 1),
+  (113, 1), (148, 1), (155, 1), (179, 1), (179, 1), (182, 1), (182, 1)
 ]
 
 theorem zpcp2_rel_cited_before : prevOk SlLaw.ZPCP2.zpcp2ArticleIds zpcp2RelRefs zpcp2RelCerts = true := by decide +kernel
@@ -1873,8 +1873,8 @@ theorem zs1_rel_to_not_in_force :
 def zkzRelRefs : List (ArtId × ArtId) := [("1.b", "1.a"), ("3.ča", "3.č"), ("3.ča", "3.č"), ("3.h", "3.g"), ("3.ha", "3.h"), ("21", "20"), ("23.a", "23"), ("24", "23"), ("48", "47"), ("79", "78"), ("80", "79"), ("80", "79"), ("92", "91"), ("92", "91"), ("98.a", "98"), ("98.a", "98")]
 
 def zkzRelCerts : List (Nat × Nat) := [
-  (2, 1), (12, 1), (12, 1), (23, 1), (24, 1), (46, 1), (49, 1), (50, 2), (77, 1), (110, 1),
-  (111, 1), (111, 1), (124, 1), (124, 1), (132, 1), (132, 1)
+  (2, 1), (12, 1), (12, 1), (24, 1), (25, 1), (47, 1), (50, 1), (51, 2), (78, 1), (111, 1),
+  (112, 1), (112, 1), (125, 1), (125, 1), (133, 1), (133, 1)
 ]
 
 theorem zkz_rel_cited_before : prevOk SlLaw.ZKZ.zkzArticleIds zkzRelRefs zkzRelCerts = true := by decide +kernel
@@ -2040,8 +2040,8 @@ theorem zop_rel_to_not_in_force :
 def zzadRelRefs : List (ArtId × ArtId) := [("46.b", "46.a"), ("46.b", "46.a"), ("46.č", "46.c"), ("48.p", "48.o"), ("48.p", "48.o"), ("48.š", "48.s"), ("48.š", "48.s"), ("56.o", "56.n"), ("58", "57"), ("58", "57"), ("59", "58"), ("63", "62"), ("66", "65")]
 
 def zzadRelCerts : List (Nat × Nat) := [
-  (56, 1), (56, 1), (58, 1), (80, 1), (80, 1), (83, 1), (83, 1), (110, 1), (130, 1), (130, 1),
-  (131, 1), (136, 1), (139, 1)
+  (56, 1), (56, 1), (58, 1), (81, 1), (81, 1), (84, 1), (84, 1), (111, 1), (131, 1), (131, 1),
+  (132, 1), (137, 1), (140, 1)
 ]
 
 theorem zzad_rel_cited_before : prevOk SlLaw.ZZad.zzadArticleIds zzadRelRefs zzadRelCerts = true := by decide +kernel
@@ -2129,7 +2129,7 @@ theorem zvkd1_rel_to_not_in_force :
 def zvojiRelRefs : List (ArtId × ArtId) := [("47", "46"), ("112", "111"), ("112.a", "112"), ("112.a", "112"), ("112.a", "112"), ("112.a", "112"), ("113", "112"), ("121.a", "121")]
 
 def zvojiRelCerts : List (Nat × Nat) := [
-  (46, 1), (112, 1), (113, 1), (113, 1), (113, 1), (113, 1), (114, 2), (123, 1)
+  (47, 1), (113, 1), (114, 1), (114, 1), (114, 1), (114, 1), (115, 2), (124, 1)
 ]
 
 theorem zvoji_rel_cited_before : prevOk SlLaw.ZVojI.zvojiArticleIds zvojiRelRefs zvojiRelCerts = true := by decide +kernel
@@ -2359,10 +2359,10 @@ theorem zstspjs_rel_to_not_in_force :
   decide +kernel
 
 /-- "prejšnji člen" and the like in ZZdrS, as (citing, cited). -/
-def zzdrsRelRefs : List (ArtId × ArtId) := [("12.c", "12.b"), ("14", "13"), ("18", "17"), ("20.a", "20"), ("22", "21"), ("22", "21"), ("38.b", "38.a"), ("38.b", "38.a"), ("52", "51"), ("53", "52")]
+def zzdrsRelRefs : List (ArtId × ArtId) := [("12.c", "12.b"), ("14", "13"), ("a18.a", "18"), ("20.a", "20"), ("22", "21"), ("22", "21"), ("38.b", "38.a"), ("38.b", "38.a"), ("52", "51"), ("53", "52")]
 
 def zzdrsRelCerts : List (Nat × Nat) := [
-  (15, 1), (18, 1), (23, 1), (27, 1), (30, 1), (30, 1), (48, 1), (48, 1), (70, 1), (71, 1)
+  (16, 1), (19, 1), (25, 1), (31, 1), (34, 1), (34, 1), (52, 1), (52, 1), (74, 1), (75, 1)
 ]
 
 theorem zzdrs_rel_cited_before : prevOk SlLaw.ZZdrS.zzdrsArticleIds zzdrsRelRefs zzdrsRelCerts = true := by decide +kernel
@@ -2604,7 +2604,7 @@ theorem zzvr1_rel_to_not_in_force :
 def zvrtRelRefs : List (ArtId × ArtId) := [("52.a", "52")]
 
 def zvrtRelCerts : List (Nat × Nat) := [
-  (83, 1)
+  (84, 1)
 ]
 
 theorem zvrt_rel_cited_before : prevOk SlLaw.ZVrt.zvrtArticleIds zvrtRelRefs zvrtRelCerts = true := by decide +kernel
@@ -2632,8 +2632,8 @@ theorem zspdsls1_rel_to_not_in_force :
 def zunpeoveRelRefs : List (ArtId × ArtId) := [("6", "5"), ("6", "5"), ("21", "20"), ("21", "20"), ("33", "32"), ("33", "32"), ("36", "35"), ("65", "64"), ("65", "64"), ("65", "64"), ("67", "66"), ("67", "66")]
 
 def zunpeoveRelCerts : List (Nat × Nat) := [
-  (7, 2), (7, 2), (22, 1), (22, 1), (37, 1), (37, 1), (40, 1), (69, 1), (69, 1), (69, 1),
-  (71, 1), (71, 1)
+  (7, 2), (7, 2), (22, 1), (22, 1), (38, 1), (38, 1), (41, 1), (70, 1), (70, 1), (70, 1),
+  (72, 1), (72, 1)
 ]
 
 theorem zunpeove_rel_cited_before : prevOk SlLaw.ZUNPEOVE.zunpeoveArticleIds zunpeoveRelRefs zunpeoveRelCerts = true := by decide +kernel
@@ -2864,10 +2864,10 @@ theorem zzziv_rel_to_not_in_force :
   decide +kernel
 
 /-- "prejšnji člen" and the like in ZOZP, as (citing, cited). -/
-def zozpRelRefs : List (ArtId × ArtId) := [("25", "24"), ("33.b", "33.a"), ("35", "34"), ("42", "41"), ("42", "41"), ("42", "41"), ("42.e", "42.d"), ("42.f", "42.e")]
+def zozpRelRefs : List (ArtId × ArtId) := [("25", "24"), ("33.b", "33.a"), ("35", "34"), ("b42.a", "a42.a"), ("b42.a", "a42.a"), ("b42.a", "a42.a"), ("42.e", "42.d"), ("42.f", "42.e")]
 
 def zozpRelCerts : List (Nat × Nat) := [
-  (29, 1), (40, 1), (45, 1), (52, 1), (52, 1), (52, 1), (58, 1), (59, 1)
+  (29, 1), (40, 1), (45, 1), (54, 1), (54, 1), (54, 1), (63, 1), (64, 1)
 ]
 
 theorem zozp_rel_cited_before : prevOk SlLaw.ZOZP.zozpArticleIds zozpRelRefs zozpRelCerts = true := by decide +kernel
@@ -3109,7 +3109,7 @@ theorem zppjuft_rel_to_not_in_force :
 def zopnnRelRefs : List (ArtId × ArtId) := [("40", "39"), ("43", "42"), ("43", "42"), ("56", "55")]
 
 def zopnnRelCerts : List (Nat × Nat) := [
-  (40, 1), (44, 1), (44, 1), (67, 1)
+  (40, 1), (44, 1), (44, 1), (68, 1)
 ]
 
 theorem zopnn_rel_cited_before : prevOk SlLaw.ZOPNN.zopnnArticleIds zopnnRelRefs zopnnRelCerts = true := by decide +kernel
@@ -3903,7 +3903,7 @@ theorem zduop_rel_to_not_in_force :
 def zfo1RelRefs : List (ArtId × ArtId) := [("12", "11"), ("12", "11")]
 
 def zfo1RelCerts : List (Nat × Nat) := [
-  (19, 1), (19, 1)
+  (20, 1), (20, 1)
 ]
 
 theorem zfo1_rel_cited_before : prevOk SlLaw.ZFO1.zfo1ArticleIds zfo1RelRefs zfo1RelCerts = true := by decide +kernel
@@ -5683,7 +5683,7 @@ theorem zsgsrokr_rel_to_not_in_force :
 def zzvnRelRefs : List (ArtId × ArtId) := [("9", "8"), ("26", "25")]
 
 def zzvnRelCerts : List (Nat × Nat) := [
-  (9, 1), (28, 1)
+  (9, 1), (30, 1)
 ]
 
 theorem zzvn_rel_cited_before : prevOk SlLaw.ZZVN.zzvnArticleIds zzvnRelRefs zzvnRelCerts = true := by decide +kernel
@@ -8003,7 +8003,7 @@ theorem zzk_rel_to_not_in_force :
 def zzzpbRelRefs : List (ArtId × ArtId) := [("2", "1"), ("6.a", "6"), ("6.a", "6"), ("6.č", "6.c"), ("15", "14"), ("17.d", "17.č"), ("17.d", "17.č"), ("17.h", "17.g"), ("21", "20"), ("68.a", "68")]
 
 def zzzpbRelCerts : List (Nat × Nat) := [
-  (1, 1), (9, 1), (9, 1), (12, 1), (24, 1), (32, 1), (32, 1), (36, 1), (44, 1), (119, 1)
+  (1, 1), (9, 1), (9, 1), (12, 1), (24, 1), (32, 1), (32, 1), (36, 1), (44, 1), (121, 1)
 ]
 
 theorem zzzpb_rel_cited_before : prevOk SlLaw.ZZZPB.zzzpbArticleIds zzzpbRelRefs zzzpbRelCerts = true := by decide +kernel

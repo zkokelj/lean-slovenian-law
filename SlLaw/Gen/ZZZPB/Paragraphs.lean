@@ -29,34 +29,34 @@ def zzzpbParagraphs : List (List Status) := [
   [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce], [],
   [], [], [], [.inForce, .inForce, .inForce, .inForce, .inForce],
   [.inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [], [], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [], [], [],
   [], [], [], [],
   [], [], [], [],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce], [.inForce],
-  [.inForce], [], [], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
-  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [], [],
+  [], [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce],
+  [.inForce], [.inForce], [], [],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [],
   [], [], [], [],
-  [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce], [.inForce, .inForce],
-  [.inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce], [.inForce],
-  [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce],
-  [], [.inForce], [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce],
-  [.inForce, .inForce], [.inForce, .inForce]
+  [], [.inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce], [.inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce], [.inForce, .inForce],
+  [.inForce, .inForce], [.inForce], [.inForce, .inForce, .inForce, .inForce, .inForce, .inForce], [.inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce, .inForce], [], [.inForce],
+  [.inForce, .inForce], [.inForce, .inForce, .inForce, .inForce], [.inForce, .inForce], [.inForce, .inForce]
 ]
 
 theorem zzzpb_paragraphs_aligned : zzzpbParagraphs.length = zzzpbArticles.length := by decide +kernel
 
 /-- For each internal reference, the index of its cited article (`none`: no such article). -/
 def zzzpbParTargets : List (Option Nat) := [
-  some 89, some 10, some 10, some 10, some 10, some 8, some 8, some 8, some 8, some 20, some 94, some 89,
-  some 31, some 32, some 28, some 43, some 8, some 44, some 94, some 29, some 89, some 55, some 44, some 59,
-  some 35, some 8, some 19, some 75, some 76, some 77, some 8, some 90, some 25, some 25, some 89, some 95,
-  some 90, some 8, some 8, some 118, some 118, some 8, some 8, some 8, some 10, some 17, some 18, some 19
+  some 90, some 10, some 10, some 10, some 10, some 8, some 8, some 8, some 8, some 20, some 95, some 90,
+  some 31, some 32, some 28, some 43, some 8, some 44, some 95, some 29, some 90, some 55, some 44, some 59,
+  some 35, some 8, some 19, some 76, some 77, some 78, some 8, some 91, some 25, some 25, some 90, some 96,
+  some 91, some 8, some 8, some 120, some 120, some 8, some 8, some 8, some 10, some 17, some 18, some 19
 ]
 
 theorem zzzpb_par_targets_ok : targetsOkOpt zzzpbArticleIds zzzpbRefs zzzpbParTargets = true := by
@@ -115,7 +115,7 @@ def zzzpbRelParRefs : List RelParRef := [
 
 def zzzpbRelParCerts : List Nat := [
   4, 8, 8, 8, 10, 21, 24, 25, 27, 29, 30, 37, 48, 49, 50, 55, 55, 57, 57, 57,
-  58, 59, 72, 78, 94, 101, 101, 109, 120, 123, 126, 127, 127, 128, 129
+  58, 59, 73, 79, 95, 102, 102, 110, 122, 125, 128, 129, 129, 130, 131
 ]
 
 theorem zzzpb_rel_par_ok : relParOk zzzpbArticles zzzpbParagraphs zzzpbRelParRefs zzzpbRelParCerts = true := by

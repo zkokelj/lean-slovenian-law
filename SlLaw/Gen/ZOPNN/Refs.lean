@@ -29,11 +29,11 @@ def zopnnRefs : List Ref := [
   { citing := "30", cited := "16", citedPar := none, kind := .explicit },
   { citing := "30", cited := "17", citedPar := none, kind := .explicit },
   { citing := "30", cited := "18", citedPar := none, kind := .explicit },
-  { citing := "34", cited := "44.a", citedPar := none, kind := .explicit },
+  { citing := "34", cited := "a44.a", citedPar := none, kind := .explicit },
   { citing := "38", cited := "34", citedPar := none, kind := .explicit },
   { citing := "44", cited := "39", citedPar := none, kind := .explicit },
-  { citing := "44", cited := "39", citedPar := some 1, kind := .explicit },
-  { citing := "44", cited := "35", citedPar := some 2, kind := .explicit },
+  { citing := "a44.a", cited := "39", citedPar := some 1, kind := .explicit },
+  { citing := "a44.a", cited := "35", citedPar := some 2, kind := .explicit },
   { citing := "44.d", cited := "44.a", citedPar := none, kind := .explicit },
   { citing := "44.h", cited := "44.e", citedPar := none, kind := .explicit },
   { citing := "44.h", cited := "44.e", citedPar := none, kind := .explicit },
@@ -67,9 +67,9 @@ def zopnnRefs : List Ref := [
 def zopnnRefTargets : List (Option Nat) := [
   some 8, some 27, some 9, some 25, some 16, some 17, some 18, some 16, some 16, some 17, some 18, some 19,
   some 20, some 16, some 17, some 17, some 18, some 18, some 20, some 25, some 25, some 16, some 17, some 18,
-  some 46, some 34, some 39, some 39, some 35, some 46, some 51, some 51, some 51, some 51, some 57, some 4,
-  some 28, some 30, some 66, some 66, some 69, some 17, some 17, some 30, some 30, some 31, some 33, some 44,
-  some 31, some 53, some 77, some 77, some 5, some 39, some 40
+  some 46, some 34, some 39, some 39, some 35, some 47, some 52, some 52, some 52, some 52, some 58, some 4,
+  some 28, some 30, some 67, some 67, some 70, some 17, some 17, some 30, some 30, some 31, some 33, some 44,
+  some 31, some 54, some 78, some 78, some 5, some 39, some 40
 ]
 
 end SlLaw.ZOPNN

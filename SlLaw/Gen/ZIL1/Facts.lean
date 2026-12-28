@@ -10,12 +10,12 @@ namespace SlLaw.ZIL1
 
 set_option maxRecDepth 100000
 
-theorem zil1_article_count : zil1Articles.length = 173 := by decide +kernel
+theorem zil1_article_count : zil1Articles.length = 175 := by decide +kernel
 
 theorem zil1_not_in_force_ids :
     zil1NotInForceIds = ["114", "119", "120"] := by decide +kernel
 
-theorem zil1_ref_count : zil1Refs.length = 279 := by decide +kernel
+theorem zil1_ref_count : zil1Refs.length = 282 := by decide +kernel
 
 theorem zil1_ref_targets_ok : targetsOkOpt zil1ArticleIds zil1Refs zil1RefTargets = true := by
   decide +kernel

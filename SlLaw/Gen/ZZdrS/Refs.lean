@@ -6,7 +6,7 @@ namespace SlLaw.ZZdrS
 /-- Internal references of ZZdrS (explicit and parenthetical), in extraction order. -/
 def zzdrsRefs : List Ref := [
   { citing := "9", cited := "18", citedPar := some 2, kind := .explicit },
-  { citing := "9", cited := "18.a", citedPar := none, kind := .explicit },
+  { citing := "9", cited := "a18.a", citedPar := some 1, kind := .explicit },
   { citing := "10.a", cited := "5", citedPar := none, kind := .explicit },
   { citing := "10.a", cited := "10", citedPar := none, kind := .explicit },
   { citing := "10.a", cited := "12", citedPar := some 1, kind := .explicit },
@@ -22,11 +22,11 @@ def zzdrsRefs : List Ref := [
   { citing := "15.a", cited := "10.a", citedPar := none, kind := .explicit },
   { citing := "15.a", cited := "37", citedPar := some 3, kind := .explicit },
   { citing := "16", cited := "14", citedPar := none, kind := .explicit },
-  { citing := "18", cited := "22", citedPar := none, kind := .explicit },
+  { citing := "b18.a", cited := "22", citedPar := none, kind := .explicit },
   { citing := "19", cited := "17", citedPar := none, kind := .explicit },
-  { citing := "23", cited := "18.a", citedPar := none, kind := .explicit },
+  { citing := "23", cited := "c18.a", citedPar := none, kind := .explicit },
   { citing := "23", cited := "25", citedPar := some 6, kind := .explicit },
-  { citing := "25", cited := "18.a", citedPar := none, kind := .explicit },
+  { citing := "25", cited := "c18.a", citedPar := none, kind := .explicit },
   { citing := "25", cited := "23", citedPar := none, kind := .explicit },
   { citing := "37", cited := "11", citedPar := none, kind := .explicit },
   { citing := "38.a", cited := "35", citedPar := some 1, kind := .explicit },
@@ -69,11 +69,11 @@ def zzdrsRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zzdrsRefTargets : List (Option Nat) := [
-  some 23, some 24, some 4, some 9, some 12, some 9, some 11, some 60, some 9, some 79, some 79, some 60,
-  some 11, some 30, some 10, some 45, some 18, some 30, some 22, some 24, some 33, some 24, some 31, some 11,
-  some 43, some 55, some 39, some 89, some 47, some 14, some 30, some 64, some 79, some 32, some 9, some 9,
-  some 11, some 19, some 20, some 26, some 37, some 39, some 45, some 50, some 59, some 64, some 65, some 67,
-  some 14, some 56, some 29, some 61, some 7, some 25, some 36, some 37, some 79, some 82, some 86
+  some 24, some 25, some 5, some 10, some 13, some 10, some 12, some 64, some 10, some 83, some 83, some 64,
+  some 12, some 34, some 11, some 49, some 19, some 34, some 23, some 27, some 37, some 27, some 35, some 12,
+  some 47, some 59, some 43, some 93, some 51, some 15, some 34, some 68, some 83, some 36, some 10, some 10,
+  some 12, some 20, some 21, some 30, some 41, some 43, some 49, some 54, some 63, some 68, some 69, some 71,
+  some 15, some 60, some 33, some 65, some 8, some 29, some 40, some 41, some 83, some 86, some 90
 ]
 
 end SlLaw.ZZdrS

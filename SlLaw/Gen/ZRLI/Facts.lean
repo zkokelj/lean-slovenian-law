@@ -10,7 +10,7 @@ namespace SlLaw.ZRLI
 
 set_option maxRecDepth 100000
 
-theorem zrli_article_count : zrliArticles.length = 89 := by decide +kernel
+theorem zrli_article_count : zrliArticles.length = 90 := by decide +kernel
 
 theorem zrli_not_in_force_ids :
     zrliNotInForceIds = ["10", "12.a", "14", "15", "16", "17", "18", "19", "24", "44", "47", "59.a"] := by decide +kernel

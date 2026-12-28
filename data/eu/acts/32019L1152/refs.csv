@@ -1,0 +1,105 @@
+kind,from,act,to,form,units_named,quote
+internal,art. 1(4),,1(3),relative,1,Odstavek 3
+internal,art. 1(5)[2],,1(5),self,1,Ta odstavek
+internal,art. 1(7),,12,absolute,1,členov 12 in 13
+internal,art. 1(7),,13,absolute,1,členov 12 in 13
+internal,art. 1(7),,15(1)(a),absolute,1,točke (a) člena 15(1)
+internal,art. 1(8),,4(2)(m),absolute,1,točk (m) in (o) člena 4(2)
+internal,art. 1(8),,4(2)(o),absolute,1,točk (m) in (o) člena 4(2)
+internal,art. 1(8),,7,absolute,1,"členov 7, 9, 10 in 12"
+internal,art. 1(8),,9,absolute,1,"členov 7, 9, 10 in 12"
+internal,art. 1(8),,10,absolute,1,"členov 7, 9, 10 in 12"
+internal,art. 1(8),,12,absolute,1,"členov 7, 9, 10 in 12"
+internal,art. 4(2),,4(1),relative,1,odstavka 1
+internal,art. 4(2)(m)(iii),,10(3),absolute,1,člena 10(3)
+internal,art. 4(3),,4(2)(g),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 4(3),,4(2)(h),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 4(3),,4(2)(i),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 4(3),,4(2)(j),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 4(3),,4(2)(k),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 4(3),,4(2)(l),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 4(3),,4(2)(o),relative,1,odstavka 2(g) do (l) in (o)
+internal,art. 5(1),,4(2)(a),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(b),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(c),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(d),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(e),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(g),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(k),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(l),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2)(m),absolute,1,"točk (a) do (e), (g), (k), (l) in (m) člena 4(2)"
+internal,art. 5(1),,4(2),absolute,1,člena 4(2)
+internal,art. 5(2),,5(1),relative,1,odstavka 1
+internal,art. 6(1),,4(2),absolute,1,člena 4(2)
+internal,art. 6(1),,7,absolute,1,člena 7
+internal,art. 6(2),,6(1),relative,1,odstavka 1
+internal,art. 6(2),,5(1),absolute,1,člena 5(1)
+internal,art. 6(2),,7,absolute,1,člena 7
+internal,art. 7(1),,5(1),absolute,1,člena 5(1)
+internal,art. 7(3),,7(1)(b),relative,1,točke (b) odstavka 1
+internal,art. 7(3),,7(2)(a),relative,1,točke (a) odstavka 2
+internal,art. 7(4),,7(1),relative,1,odstavka 1 in 2
+internal,art. 7(4),,7(2),relative,1,odstavka 1 in 2
+internal,art. 10(1)(a),,4(2)(m)(ii),absolute,1,točke (m)(ii) člena 4(2)
+internal,art. 10(1)(b),,4(2)(m)(iii),absolute,1,točke (m)(iii) člena 4(2)
+internal,art. 10(2),,10(1),relative,1,odstavka 1
+internal,art. 10(4),,10,self,1,tega člena
+internal,art. 12(1),,12,self,1,tega člena
+internal,art. 12(2),,12(1),relative,1,odstavka 1
+internal,art. 14,,8,absolute,1,členih 8 do 13
+internal,art. 14,,9,absolute,1,členih 8 do 13
+internal,art. 14,,10,absolute,1,členih 8 do 13
+internal,art. 14,,11,absolute,1,členih 8 do 13
+internal,art. 14,,12,absolute,1,členih 8 do 13
+internal,art. 14,,13,absolute,1,členih 8 do 13
+internal,art. 15(1),,5(1),absolute,1,člena 5(1)
+internal,art. 15(1),,6,absolute,1,člena 6
+internal,art. 15(2),,15(1),relative,1,odstavka 1
+internal,art. 18(3),,18(2),relative,1,odstavka 2
+internal,art. 18(3),,18(1),relative,1,odstavka 1
+internal,art. 18(4),,18(3),relative,1,Odstavek 3
+internal,art. 18(5),,18(3),relative,1,odstavka 3
+internal,art. 18(6),,18(3),relative,1,Odstavek 3
+internal,art. 21(2),,21(1),relative,1,odstavka 1
+internal,art. 22,,5(1),absolute,1,člena 5(1)
+internal,art. 22,,6,absolute,1,členov 6 in 7
+internal,art. 22,,7,absolute,1,členov 6 in 7
+internal,art. 22,,8,absolute,1,členov 8 do 13
+internal,art. 22,,9,absolute,1,členov 8 do 13
+internal,art. 22,,10,absolute,1,členov 8 do 13
+internal,art. 22,,11,absolute,1,členov 8 do 13
+internal,art. 22,,12,absolute,1,členov 8 do 13
+internal,art. 22,,13,absolute,1,členov 8 do 13
+chapter,art. 1(6),,III,,,poglavja III
+chapter,art. 1(8),,II,,,Poglavje II
+other act,citation 1,12016E/TXT,,,,Pogodbe o delovanju Evropske unije
+other act,citation 1,12016E/TXT,153(2)(b),,,točke (b) člena 153(2) v povezavi s točko (b) člena 153(1) Pogodbe
+other act,citation 1,12016E/TXT,153(1)(b),,,točko (b) člena 153(1) Pogodbe
+other act,recital 1,12016P/TXT,31,,,Člen 31 Listine Evropske unije o temeljnih pravicah
+other act,recital 4,31991L0533,,,,Direktive Sveta 91/533/EGS
+other act,recital 5,31991L0533,,,,Direktive 91/533/EGS
+other act,recital 5,31991L0533,,,,Direktiva 91/533/EGS
+other act,recital 7,12016E/TXT,154,,,členom 154 Pogodbe o delovanju Evropske unije
+other act,recital 7,31991L0533,,,,Direktive 91/533/EGS
+other act,recital 10,32009L0013,,,,Direktivi Sveta 2009/13/ES
+other act,recital 10,32017L0159,,,,Direktivi Sveta (EU) 2017/159
+other act,recital 11,31991L0533,1,,,člena 1 Direktive 91/533/EGS
+other act,recital 15,31991L0533,,,,Direktivo 91/533/EGS
+other act,recital 19,32003L0088,,,,Direktivo 2003/88/ES
+other act,recital 22,32014L0050,,,,Direktive 2014/50/EU
+other act,recital 22,31998L0049,,,,Direktive Sveta 98/49/ES
+other act,recital 26,31996L0071,,,,Direktive Evropskega parlamenta in Sveta 96/71/ES
+other act,recital 32,32002L0015,,,,Direktivo 2002/15/ES
+other act,recital 39,31991L0533,,,,Direktive 91/533/EGS
+other act,recital 40,31991L0533,,,,Direktive 91/533/EGS
+other act,recital 46,12016M/TXT,5,,,člena 5 Pogodbe o Evropski uniji
+other act,recital 51,31991L0533,,,,Direktive 91/533/EGS
+other act,recital 51,31991L0533,,,,Direktivo 91/533/EGS
+other act,art. 1(5)[2],32008L0104,,,,Direktivo 2008/104/ES
+other act,art. 1(8),32009L0013,,,,direktivi 2009/13/ES
+other act,art. 1(8),32017L0159,,,,(EU) 2017/159
+other act,art. 7(2),31996L0071,,,,Direktive 96/71/ES
+other act,art. 7(2)(c),32014L0067,5(2),,,člena 5(2) Direktive 2014/67/EU
+other act,art. 24,31991L0533,,,,Direktiva 91/533/EGS
+not extracted,recital 46,,,,,m sorazmernosti iz navedenega člena ta direktiva ne presega tiste
+not extracted,art. 4(3),,,,," pogodbe, ki urejajo navedene točke."

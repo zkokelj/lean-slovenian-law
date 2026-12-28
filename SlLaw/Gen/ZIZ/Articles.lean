@@ -62,6 +62,7 @@ def zizArticles : List Article := [
   { id := "42", title := "(Potrdilo o izvršljivosti)", status := .inForce },
   { id := "42.a", title := "(Potrdilo o izvršljivosti na podlagi Uredbe 2201/2003/ES, Uredbe 805/2004/ES, Uredbe 1896/2006/ES, Uredbe 861/2007/ES, Uredbe 4/2009/ES, Uredbe 1215/2012/EU, Uredbe 606/2013/EU, Uredbe 2016/1103/EU in Uredbe 2016/1104/EU ter na podlagi Uredbe 207/2009/ES, Uredbe 6/2002/ES, Pogodbe o ustanovitvi Evropske skupnosti za atomsko energijo in Pogodbe o delovanju Evropske unije)", status := .inForce },
   { id := "42.b", title := "(Priznanje in izvršitev tuje odločbe, tuje poravnave ali tuje javne listine)", status := .inForce },
+  { id := "a42.b", title := "(Priznanje in izvršitev po Uredbi 1215/2012/EU in Uredbi 606/2013/EU)", status := .inForce },
   { id := "42.c", title := "(Popravek in razveljavitev potrdila o izvršljivosti)", status := .inForce },
   { id := "43", title := "(Umik in omejitev predloga)", status := .inForce },
   { id := "44", title := "(Sklep o izvršbi)", status := .inForce },

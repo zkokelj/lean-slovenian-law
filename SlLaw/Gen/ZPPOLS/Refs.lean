@@ -57,10 +57,10 @@ def zppolsRefs : List Ref := [
 /-- For each reference, the index of its cited article in the article list, or
 `none` if no article has the cited id. -/
 def zppolsRefTargets : List (Option Nat) := [
-  some 25, some 22, some 30, some 31, some 0, some 6, some 0, some 4, some 0, some 11, some 15, some 0,
+  some 25, some 22, some 31, some 32, some 0, some 6, some 0, some 4, some 0, some 11, some 15, some 0,
   some 9, some 0, some 11, some 11, some 11, some 11, some 11, some 11, some 15, some 26, some 25, some 25,
-  some 25, some 25, some 25, some 25, some 25, some 25, some 26, some 25, some 26, none, some 22, none,
-  none, none, some 30, some 25, none, some 32, some 30, some 25, some 25, some 0, some 25
+  some 25, some 25, some 25, some 25, some 25, some 25, some 26, some 25, some 26, some 30, some 22, some 30,
+  some 30, some 30, some 31, some 25, some 30, some 33, some 31, some 25, some 25, some 0, some 25
 ]
 
 end SlLaw.ZPPOLS
